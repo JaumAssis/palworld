@@ -10,13 +10,13 @@ import './learning.css'
 
 // Cursos sem conteúdo/rota nenhuma por trás — só pra dar volume visual ao catálogo, mostrando a
 // variedade de trilhas que podem vir depois. Sempre desabilitados (tom cinza escuro + "Em breve").
-const COMING_SOON_COURSE_IDS = [
-  'php', 'bigdata', 'nuvemModelos', 'iac', 'cloud'
-]
+// Vazia por enquanto: todos os cursos planejados já têm conteúdo. Para anunciar um novo, adicione o
+// id aqui e as chaves comingSoon_<id>_title / comingSoon_<id>_desc em learningI18n.js.
+const COMING_SOON_COURSE_IDS = []
 
 // Catálogo de cursos (/learning/catalogo) — um nível abaixo da tela inicial (/learning, ver
 // LearningLanding.jsx). Lógica de Programação, Python, Rust, Arduino, GameMaker, SPED, Containers, Redes, C#, Computação
-// Distribuída, Linux, Segurança Web (OWASP), Cibersegurança, Node.js e Frameworks Frontend já têm conteúdo real por trás — Lógica aparece acima do Python por pedido do usuário, e Rust e Arduino logo
+// Distribuída, Linux, Segurança Web (OWASP), Cibersegurança, Node.js, Frameworks Frontend, PHP, Big Data, Modelos de Nuvem, Infraestrutura como Código e Computação em Nuvem já têm conteúdo real por trás — Lógica aparece acima do Python por pedido do usuário, e Rust e Arduino logo
 // abaixo do Python (idem). XP e sequência de dias são globais (soma de todos os cursos, ver GET /api/learning/stats)
 // e aparecem só aqui, não repetidos por curso. SPED é um curso conceitual (jargões/estrutura
 // fiscal-contábil), sem dado pessoal/real de empresa em nenhum exemplo de conteúdo.
@@ -203,6 +203,51 @@ export default function LearningCatalog() {
             <span className="learn-node-body">
               <span className="learn-node-title">{t('courseFrontendTitle')}</span>
               <span className="learn-node-goal">{t('courseFrontendDescription')}</span>
+            </span>
+            <span className="learn-node-xp">{t('catalogAvailableTag')}</span>
+          </button>
+
+          <button className="learn-node learn-node--available" onClick={() => navigate('/learning/php')}>
+            <span className="learn-node-icon">🐘</span>
+            <span className="learn-node-body">
+              <span className="learn-node-title">{t('coursePhpTitle')}</span>
+              <span className="learn-node-goal">{t('coursePhpDescription')}</span>
+            </span>
+            <span className="learn-node-xp">{t('catalogAvailableTag')}</span>
+          </button>
+
+          <button className="learn-node learn-node--available" onClick={() => navigate('/learning/bigdata')}>
+            <span className="learn-node-icon">📊</span>
+            <span className="learn-node-body">
+              <span className="learn-node-title">{t('courseBigdataTitle')}</span>
+              <span className="learn-node-goal">{t('courseBigdataDescription')}</span>
+            </span>
+            <span className="learn-node-xp">{t('catalogAvailableTag')}</span>
+          </button>
+
+          <button className="learn-node learn-node--available" onClick={() => navigate('/learning/modelosnuvem')}>
+            <span className="learn-node-icon">☁️</span>
+            <span className="learn-node-body">
+              <span className="learn-node-title">{t('courseModelosnuvemTitle')}</span>
+              <span className="learn-node-goal">{t('courseModelosnuvemDescription')}</span>
+            </span>
+            <span className="learn-node-xp">{t('catalogAvailableTag')}</span>
+          </button>
+
+          <button className="learn-node learn-node--available" onClick={() => navigate('/learning/iac')}>
+            <span className="learn-node-icon">🏗️</span>
+            <span className="learn-node-body">
+              <span className="learn-node-title">{t('courseIacTitle')}</span>
+              <span className="learn-node-goal">{t('courseIacDescription')}</span>
+            </span>
+            <span className="learn-node-xp">{t('catalogAvailableTag')}</span>
+          </button>
+
+          <button className="learn-node learn-node--available" onClick={() => navigate('/learning/cloud')}>
+            <span className="learn-node-icon">⛅</span>
+            <span className="learn-node-body">
+              <span className="learn-node-title">{t('courseCloudTitle')}</span>
+              <span className="learn-node-goal">{t('courseCloudDescription')}</span>
             </span>
             <span className="learn-node-xp">{t('catalogAvailableTag')}</span>
           </button>

@@ -53,18 +53,18 @@ const t = {
   courseNodejsDescription: 'JavaScript no back-end: do primeiro script a APIs, tempo real, bancos de dados e operação em produção.',
   courseFrontendTitle: 'Frameworks Frontend (React, Vue, Angular)',
   courseFrontendDescription: 'Construindo interfaces modernas com os frameworks mais usados do mercado, do componente à arquitetura e ao desempenho.',
+  coursePhpTitle: 'PHP',
+  coursePhpDescription: 'Back-end com PHP moderno: da primeira linha a aplicações seguras, APIs, frameworks e operação em produção.',
+  courseBigdataTitle: 'Big Data',
+  courseBigdataDescription: 'Dados em escala: armazenamento, processamento, pipelines, governança e privacidade, do conceito à arquitetura de plataforma.',
+  courseModelosnuvemTitle: 'Modelos de Nuvem (SaaS, IaaS, PaaS)',
+  courseModelosnuvemDescription: 'Como a nuvem funciona e como consumi-la: modelos de serviço e de implantação, responsabilidades, custos, segurança, privacidade e migração.',
+  courseIacTitle: 'Infraestrutura como Código',
+  courseIacDescription: 'Declarar, versionar, revisar, testar e aplicar infraestrutura por código: do estado desejado a pipelines, políticas e plataformas seguras.',
+  courseCloudTitle: 'Computação em Nuvem',
+  courseCloudDescription: 'Como os serviços de nuvem funcionam por dentro e como combiná-los: computação, armazenamento, redes, dados, mensageria e segurança, da primeira aplicação à arquitetura resiliente.',
 
   // ---------- catálogo: cursos "em breve" (só visual, sem conteúdo/rota por trás) ----------
-  comingSoon_php_title: 'PHP',
-  comingSoon_php_desc: 'Uma das linguagens mais usadas para desenvolvimento web no back-end.',
-  comingSoon_bigdata_title: 'Big Data',
-  comingSoon_bigdata_desc: 'Processar e analisar grandes volumes de dados.',
-  comingSoon_nuvemModelos_title: 'Modelos de Nuvem (SaaS, IaaS, PaaS)',
-  comingSoon_nuvemModelos_desc: 'As diferentes formas de consumir software e infraestrutura como serviço.',
-  comingSoon_iac_title: 'Infraestrutura como Código',
-  comingSoon_iac_desc: 'Provisionar e gerenciar servidores e redes através de código.',
-  comingSoon_cloud_title: 'Computação em Nuvem',
-  comingSoon_cloud_desc: 'Fundamentos de serviços de nuvem: armazenamento, servidores e escalabilidade.',
 
   // ---------- trilha (qualquer curso) ----------
   backToCatalogButton: 'Voltar aos cursos',
