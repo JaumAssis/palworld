@@ -66,6 +66,36 @@ const t = {
 
   // ---------- catálogo: cursos "em breve" (só visual, sem conteúdo/rota por trás) ----------
 
+  // ---------- instalação (/learning/instalacao) ----------
+  installListTitle: 'Instalação',
+  installListSubtitle: 'Guias para instalar e começar a usar as ferramentas dos cursos, passo a passo.',
+  installBaseSection: 'Para começar (servem para todos os cursos)',
+  installCourseSection: 'Por curso',
+  installListNote: 'Os passos de instalação mudam com o tempo. Se algo estiver diferente na sua tela, vale a página oficial da ferramenta. Baixe sempre do site oficial.',
+  installBackToList: 'Voltar aos guias',
+  installLoading: 'Carregando o guia...',
+  installLoadError: 'Não foi possível carregar este guia. Tente recarregar a página.',
+  installNotFound: 'Guia não encontrado.',
+  installUsedIn: 'Usado nos cursos:',
+  installIntroTitle: 'O que é',
+  installRequirementsTitle: 'O que você precisa',
+  installStepsTitle: 'Passo a passo',
+  installOsLabel: 'Seu sistema:',
+  osName_windows: 'Windows',
+  osName_macos: 'macOS',
+  osName_linux: 'Linux',
+  osName_todos: 'Qualquer sistema',
+  installVerifyTitle: 'Como saber se deu certo',
+  installExpectedLabel: 'O que deve aparecer:',
+  installFirstStepsTitle: 'Seus primeiros passos',
+  installTroubleTitle: 'Problemas comuns',
+  installSafetyTitle: 'Cuidados de segurança',
+  installLinksTitle: 'Links oficiais',
+  installGoToCourse: ({ title }) => `Ir para o curso: ${title}`,
+  installCopy: 'Copiar',
+  installCopied: 'Copiado!',
+  installOfficialNote: 'Os passos mudam com o tempo: em caso de diferença, vale a página oficial da ferramenta.',
+
   // ---------- trilha (qualquer curso) ----------
   backToCatalogButton: 'Voltar aos cursos',
   trackLoading: 'Carregando trilha...',
