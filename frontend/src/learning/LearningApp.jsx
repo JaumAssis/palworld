@@ -5,6 +5,9 @@ import LearningHome from './LearningHome'
 import LearningLesson from './LearningLesson'
 import LearningInstallList from './LearningInstallList'
 import LearningInstallGuide from './LearningInstallGuide'
+import LearningMinigames from './LearningMinigames'
+import LearningMinigameGame from './LearningMinigameGame'
+import LearningMinigamePlay from './LearningMinigamePlay'
 
 // Roteamento interno do /learning — o App.jsx do jogo só monta <Route path="/learning/*"
 // element={<LearningApp />} />; rotas novas aqui dentro não exigem tocar em arquivo do jogo.
@@ -14,9 +17,10 @@ import LearningInstallGuide from './LearningInstallGuide'
 // na sua própria subrota genérica /learning/:courseId (ex: /learning/python, /learning/logica) —
 // LearningHome/LearningLesson leem o courseId da URL e chamam a API com ?course=<courseId>, sem
 // nada específico de curso no código. React Router dá prioridade a rotas estáticas (/catalogo,
-// /instalacao) sobre a dinâmica (/:courseId) independente da ordem declarada aqui, mas a ordem
-// abaixo já segue essa prioridade por clareza. Por isso "catalogo" e "instalacao" não podem ser
-// ids de curso.
+// /instalacao, /minigames) sobre a dinâmica (/:courseId) independente da ordem declarada aqui, mas
+// a ordem abaixo já segue essa prioridade por clareza. Por isso "catalogo", "instalacao" e
+// "minigames" não podem ser ids de curso. /learning/minigames lista os jogos, /minigames/:gameId as
+// fases de um jogo e /minigames/:gameId/:phaseNumber uma fase (conteúdo estático em minigames/).
 export default function LearningApp() {
   return (
     <Routes>
@@ -24,10 +28,24 @@ export default function LearningApp() {
       <Route path="/catalogo" element={<LearningCatalog />} />
       <Route path="/instalacao" element={<LearningInstallList />} />
       <Route path="/instalacao/:toolId" element={<LearningInstallGuideRoute />} />
+      <Route path="/minigames" element={<LearningMinigames />} />
+      <Route path="/minigames/:gameId" element={<LearningMinigameGameRoute />} />
+      <Route path="/minigames/:gameId/:phaseNumber" element={<LearningMinigamePlayRoute />} />
       <Route path="/:courseId" element={<LearningHomeRoute />} />
       <Route path="/:courseId/:lessonId" element={<LearningLessonRoute />} />
     </Routes>
   )
+}
+
+// key remonta a página ao trocar de jogo/fase, zerando carregamento, embaralhamento e estado do jogo.
+function LearningMinigameGameRoute() {
+  const { gameId } = useParams()
+  return <LearningMinigameGame key={gameId} gameId={gameId} />
+}
+
+function LearningMinigamePlayRoute() {
+  const { gameId, phaseNumber } = useParams()
+  return <LearningMinigamePlay key={`${gameId}/${phaseNumber}`} gameId={gameId} phaseNumber={phaseNumber} />
 }
 
 // key={toolId} remonta a página ao trocar de guia, zerando o carregamento e a aba de sistema.
