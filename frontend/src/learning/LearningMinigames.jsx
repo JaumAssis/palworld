@@ -5,6 +5,8 @@ import { TerminalTopBar } from './LearningUI'
 import { COURSES_IN_ORDER } from './guides/registry'
 import { GAMES, ENGINES } from './minigames/registry'
 import { useAllProgress, resetAll } from './minigames/progress'
+import CourseFilter from './CourseFilter'
+import { useCourseFilter } from './useCourseFilter'
 import './learning.css'
 
 // Lista de minigames (/learning/minigames): uma seção por curso do catálogo, com os jogos dele.
@@ -16,9 +18,11 @@ export default function LearningMinigames() {
   const progress = useAllProgress()
   const [confirming, setConfirming] = useState(false)
 
-  const sections = COURSES_IN_ORDER
+  const allSections = COURSES_IN_ORDER
     .map(course => ({ course, games: GAMES.filter(g => g.courseId === course.id) }))
     .filter(section => section.games.length > 0)
+  const filter = useCourseFilter(allSections.map(section => section.course))
+  const sections = filter.isActive ? allSections.filter(section => filter.selected.includes(section.course.id)) : allSections
 
   return (
     <div className="learn-page">
@@ -33,6 +37,8 @@ export default function LearningMinigames() {
         </header>
 
         <p className="learn-install-note">{t('mgListNote')}</p>
+
+        <CourseFilter courses={allSections.map(section => section.course)} selected={filter.selected} onChange={filter.setSelected} />
 
         {sections.map(({ course, games }) => (
           <section key={course.id} className="learn-module" style={{ '--module-accent': '#a78bfa' }}>

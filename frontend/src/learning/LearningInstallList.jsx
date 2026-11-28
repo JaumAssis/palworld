@@ -2,6 +2,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useLearningT } from './learningI18n'
 import { TerminalTopBar } from './LearningUI'
 import { GUIDES, COURSES_IN_ORDER } from './guides/registry'
+import CourseFilter from './CourseFilter'
+import { useCourseFilter } from './useCourseFilter'
 import './learning.css'
 
 // Lista de guias de instalação (/learning/instalacao): primeiro os que servem para todos os cursos
@@ -26,9 +28,12 @@ export default function LearningInstallList() {
   const open = id => navigate(`/learning/instalacao/${id}`)
 
   const baseGuides = GUIDES.filter(g => g.group === 'base')
-  const courseSections = COURSES_IN_ORDER
+  const allCourseSections = COURSES_IN_ORDER
     .map(course => ({ course, guides: GUIDES.filter(g => g.courseIds.includes(course.id)) }))
     .filter(section => section.guides.length > 0)
+  const filter = useCourseFilter(allCourseSections.map(section => section.course))
+  // Com filtro ativo, só as seções dos cursos marcados (a seção "para todos" volta ao limpar).
+  const courseSections = filter.isActive ? allCourseSections.filter(section => filter.selected.includes(section.course.id)) : allCourseSections
 
   return (
     <div className="learn-page">
@@ -44,14 +49,18 @@ export default function LearningInstallList() {
 
         <p className="learn-install-note">{t('installListNote')}</p>
 
-        <section className="learn-module" style={{ '--module-accent': '#38bdf8' }}>
-          <div className="learn-module-header">
-            <h2 className="learn-module-title">{t('installBaseSection')}</h2>
-          </div>
-          <div className="learn-lesson-list">
-            {baseGuides.map(guide => <GuideNode key={guide.id} guide={guide} onOpen={open} />)}
-          </div>
-        </section>
+        <CourseFilter courses={allCourseSections.map(section => section.course)} selected={filter.selected} onChange={filter.setSelected} />
+
+        {!filter.isActive && (
+          <section className="learn-module" style={{ '--module-accent': '#38bdf8' }}>
+            <div className="learn-module-header">
+              <h2 className="learn-module-title">{t('installBaseSection')}</h2>
+            </div>
+            <div className="learn-lesson-list">
+              {baseGuides.map(guide => <GuideNode key={guide.id} guide={guide} onOpen={open} />)}
+            </div>
+          </section>
+        )}
 
         <h2 className="learn-install-heading">{t('installCourseSection')}</h2>
         {courseSections.map(({ course, guides }) => (
