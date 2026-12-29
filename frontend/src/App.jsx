@@ -1494,7 +1494,7 @@ function MainMenu() {
   )
 }
 
-const PalidleApp = import.meta.env.DEV ? lazy(() => import('./idle/PalidleApp')) : null
+const PalidleApp = lazy(() => import('./idle/PalidleApp'))
 
 function App() {
   return (
@@ -1523,8 +1523,8 @@ function App() {
         {/* Produto à parte (trilha de Python) — roteamento próprio dentro de LearningApp; ver
             frontend/src/learning/. Sem link no menu, só alcançável digitando /learning direto. */}
         <Route path="/learning/*" element={<LearningApp />} />
-        {/* Palidle: só existe em `npm run dev`, porque os sprites são confidenciais. */}
-        {PalidleApp && <Route path="/idle/*" element={<Suspense fallback={null}><PalidleApp /></Suspense>} />}
+        {/* Palidle, o jogo idle: roteamento próprio em frontend/src/idle/, baixado só ao abrir. */}
+        <Route path="/idle/*" element={<Suspense fallback={null}><PalidleApp /></Suspense>} />
       </Routes>
     </BrowserRouter>
   )

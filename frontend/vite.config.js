@@ -1,10 +1,10 @@
-import { createReadStream } from 'node:fs'
+import { createReadStream, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Os sprites do Palidle são confidenciais (ver .gitignore): ficam só em todos/, fora do Git e de
-// public/. Este plugin os entrega apenas no `npm run dev`; no build ele nem existe.
+// Os sprites do Palidle ficam em todos/. Este plugin publica em /__palidle/ só os que o jogo usa
+// (a lista abaixo); o resto da pasta não vai para o site.
 function palidleSprites() {
   const spheres = ['pal', 'mega', 'giga', 'hyper', 'ultra', 'legendary', 'ultimate', 'exotic']
   const files = new Map([
@@ -13,14 +13,17 @@ function palidleSprites() {
     ...['jogador', 'jogadora'].map((id) => [id, `Player/${id}.png`]),
     ...spheres.map((id) => [`${id}_sphere`, `spheres/${id}_sphere.png`]),
   ])
+  const pathOf = (name) => fileURLToPath(new URL(`../todos/${files.get(name)}`, import.meta.url))
   return {
     name: 'palidle-sprites',
-    apply: 'serve',
+    generateBundle() {
+      for (const name of files.keys()) this.emitFile({ type: 'asset', fileName: `__palidle/${name}.png`, source: readFileSync(pathOf(name)) })
+    },
     configureServer(server) {
       server.middlewares.use('/__palidle', (req, res, next) => {
         const name = /^\/([a-z_]+)\.png$/.exec(req.url.split('?')[0])?.[1]
         if (!files.has(name)) return next()
-        const file = createReadStream(fileURLToPath(new URL(`../todos/${files.get(name)}`, import.meta.url)))
+        const file = createReadStream(pathOf(name))
         file.on('open', () => {
           res.setHeader('Content-Type', 'image/png')
           file.pipe(res)
