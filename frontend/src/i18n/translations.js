@@ -8,6 +8,12 @@ const pt = {
   searchCard: 'Buscar carta...',
   onlineBadgeTitle: 'Jogadores online agora',
 
+  // ---------- aviso de atualização ----------
+  updateTitle: 'Nova versão disponível!',
+  updateText: 'Atualize a página para receber as novidades. Se estiver em uma partida, termine antes.',
+  updateNow: 'Atualizar',
+  updateLater: 'Depois',
+
   // ---------- login / cadastro ----------
   authLoggedInAs: ({ username }) => `Logado como ${username}`,
   authLogout: 'Sair da conta',
@@ -709,6 +715,12 @@ const en = {
   filterAll: 'All',
   searchCard: 'Search card...',
   onlineBadgeTitle: 'Players online now',
+
+  // ---------- update notice ----------
+  updateTitle: 'New version available!',
+  updateText: 'Refresh the page to get the latest changes. If you are in a match, finish it first.',
+  updateNow: 'Refresh',
+  updateLater: 'Later',
 
   // ---------- login / register ----------
   authLoggedInAs: ({ username }) => `Logged in as ${username}`,

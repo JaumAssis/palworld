@@ -1,0 +1,111 @@
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
+import { createEngine } from './engine'
+import { openStore } from './saveStore'
+import { BeforeLeave, useLeave } from './session'
+import { useIdleText } from './strings'
+import Hud from './Hud'
+import Landing from './Landing'
+import Welcome from './Welcome'
+import { useEngineClock } from './useEngineClock'
+import './palidle.css'
+
+function Notice({ text, action, onAction }) {
+  const { t } = useIdleText()
+  return (
+    <main className="pl-page pi-start">
+      <section className="pl-panel pi-starter" role="status">
+        <p>{t(text)}</p>
+        {action && <button className="pl-cta pl-cta-small pi-notice-btn" onClick={onAction}>{t(action)}</button>}
+      </section>
+    </main>
+  )
+}
+
+function SessionEnded() {
+  const { leave } = useLeave()
+  return <Notice text="sessionEnded" action="backHome" onAction={leave} />
+}
+
+function Outdated() {
+  return <Notice text="outdated" action="reload" onAction={() => window.location.reload()} />
+}
+
+function Play({ store }) {
+  const { t } = useIdleText()
+  const [engine] = useState(() => createEngine({ storage: store }))
+  const [beforeLeave] = useState(() => () => {
+    engine.persist()
+    return store.flush()
+  })
+  const game = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
+  const status = useSyncExternalStore(store.subscribe, store.getStatus)
+
+  useEngineClock(engine)
+
+  useEffect(() => {
+    const close = () => {
+      engine.persist()
+      store.send()
+    }
+    window.addEventListener('pagehide', close)
+    return () => {
+      window.removeEventListener('pagehide', close)
+      close()
+    }
+  }, [engine, store])
+
+  return (
+    <BeforeLeave value={beforeLeave}>
+      {game.active ? <Hud engine={engine} game={game} /> : <Welcome engine={engine} />}
+      {status === 'offline' && <p className="pi-unsaved" role="alert">{t('unsaved')}</p>}
+    </BeforeLeave>
+  )
+}
+
+function Opened({ store, onReopen }) {
+  const status = useSyncExternalStore(store.subscribe, store.getStatus)
+  if (status === 'taken') return <Notice text="openedElsewhere" action="playHere" onAction={onReopen} />
+  if (status === 'outdated') return <Outdated />
+  if (status === 'out') return <SessionEnded />
+  return <Play store={store} />
+}
+
+function Loader({ onReopen }) {
+  const [store, setStore] = useState(null)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    let alive = true
+    openStore().then((next) => { if (alive) setStore(next) }, (err) => { if (alive) setError(err) })
+    return () => { alive = false }
+  }, [])
+
+  if (error?.status === 401) return <SessionEnded />
+  if (error?.code === 'outdated') return <Outdated />
+  if (error) return <Notice text="offline" action="tryAgain" onAction={onReopen} />
+  return store ? <Opened store={store} onReopen={onReopen} /> : <Notice text="loading" />
+}
+
+function Game() {
+  const [attempt, setAttempt] = useState(0)
+  return <Loader key={attempt} onReopen={() => setAttempt(attempt + 1)} />
+}
+
+// Só joga quem tem conta. O servidor também recusa quem não entrou; aqui é só a navegação.
+function RequireAccount({ children }) {
+  const { user, loading } = useAuth()
+  if (loading) return <Notice text="loading" />
+  return user ? children(user) : <Navigate to="/idle" replace />
+}
+
+export default function PalidleApp() {
+  return (
+    <Routes>
+      <Route index element={<Landing />} />
+      <Route path="app" element={<RequireAccount>{(user) => <Game key={user.id} />}</RequireAccount>} />
+      <Route path="*" element={<Navigate to="/idle" replace />} />
+    </Routes>
+  )
+}

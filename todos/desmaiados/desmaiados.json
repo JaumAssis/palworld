@@ -1,0 +1,23 @@
+{
+  "frame": 96,
+  "chao_y": 88,
+  "imagens": {
+    "cattiva": "cattiva.png",
+    "lamball": "lamball.png",
+    "chikipi": "chikipi.png"
+  },
+  "animacoes": {
+    "queda": {
+      "linha": 0,
+      "frames": 8,
+      "fps": 10,
+      "repete": false
+    },
+    "desmaiado": {
+      "linha": 1,
+      "frames": 8,
+      "fps": 8,
+      "repete": true
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import './App.css'
 import CardGrid from './CardGrid'
@@ -1494,6 +1494,8 @@ function MainMenu() {
   )
 }
 
+const PalidleApp = import.meta.env.DEV ? lazy(() => import('./idle/PalidleApp')) : null
+
 function App() {
   return (
     <BrowserRouter>
@@ -1521,6 +1523,8 @@ function App() {
         {/* Produto à parte (trilha de Python) — roteamento próprio dentro de LearningApp; ver
             frontend/src/learning/. Sem link no menu, só alcançável digitando /learning direto. */}
         <Route path="/learning/*" element={<LearningApp />} />
+        {/* Palidle: só existe em `npm run dev`, porque os sprites são confidenciais. */}
+        {PalidleApp && <Route path="/idle/*" element={<Suspense fallback={null}><PalidleApp /></Suspense>} />}
       </Routes>
     </BrowserRouter>
   )

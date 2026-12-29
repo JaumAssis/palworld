@@ -1,0 +1,49 @@
+{
+ "folha": "quadros da esquerda para a direita, de cima para baixo; volta completa e continua",
+ "frame": 64,
+ "colunas": 8,
+ "quadros": 32,
+ "fps": 8,
+ "esferas": [
+  {
+   "id": "pal_sphere",
+   "nome": "Pal Sphere",
+   "arquivo": "pal_sphere.png"
+  },
+  {
+   "id": "mega_sphere",
+   "nome": "Mega Sphere",
+   "arquivo": "mega_sphere.png"
+  },
+  {
+   "id": "giga_sphere",
+   "nome": "Giga Sphere",
+   "arquivo": "giga_sphere.png"
+  },
+  {
+   "id": "hyper_sphere",
+   "nome": "Hyper Sphere",
+   "arquivo": "hyper_sphere.png"
+  },
+  {
+   "id": "ultra_sphere",
+   "nome": "Ultra Sphere",
+   "arquivo": "ultra_sphere.png"
+  },
+  {
+   "id": "legendary_sphere",
+   "nome": "Legendary Sphere",
+   "arquivo": "legendary_sphere.png"
+  },
+  {
+   "id": "ultimate_sphere",
+   "nome": "Ultimate Sphere",
+   "arquivo": "ultimate_sphere.png"
+  },
+  {
+   "id": "exotic_sphere",
+   "nome": "Exotic Sphere",
+   "arquivo": "exotic_sphere.png"
+  }
+ ]
+}

@@ -159,6 +159,14 @@ try {
   console.error('[learning] rota desativada — currículo ou módulo inválido:', err.message);
 }
 
+// /idle (Palidle): progresso por conta, em banco próprio (backend/idle/). Mesmo isolamento do /learning.
+try {
+  const { createIdleRouter } = require('./idle/routes');
+  app.use('/api/idle', createIdleRouter(require('./idle/db')));
+} catch (err) {
+  console.error('[idle] rota desativada:', err.message);
+}
+
 // Serve as imagens das cartas como arquivos estáticos
 // /cardart/BP01-001.png
 app.use('/cardart', express.static(path.join(__dirname, 'public', 'cardart')));

@@ -1,0 +1,97 @@
+import { apiJson } from '../api'
+
+// Progresso guardado na conta, no servidor. O motor lê e grava aqui como se fosse o localStorage;
+// os envios saem agrupados, no máximo um por segundo.
+// Formato do progresso, igual ao SAVE_VERSION de backend/idle/routes.js. Se não baterem, ninguém grava:
+// uma página antiga apagaria os campos que não conhece.
+const SAVE_VERSION = 2
+const SEND_AFTER = 1000
+const RETRY_AFTER = 5000
+
+let last = Promise.resolve() // a abertura espera o último envio, para nunca ler progresso velho
+
+function createStore(save, session) {
+  let data = JSON.stringify(save)
+  let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou)
+  let dirty = false
+  let sending = null
+  let timer = null
+  const listeners = new Set()
+
+  const ended = () => status === 'taken' || status === 'outdated' || status === 'out'
+
+  function setStatus(next) {
+    if (next === status) return
+    status = next
+    listeners.forEach((fn) => fn())
+  }
+
+  function schedule(ms) {
+    timer ??= setTimeout(send, ms)
+  }
+
+  async function request() {
+    try {
+      // keepalive: o envio termina mesmo se a aba estiver fechando.
+      await apiJson('/api/idle/save', { method: 'PUT', body: `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`, keepalive: true })
+      if (!ended()) setStatus('ok')
+    } catch (err) {
+      if (err.code === 'outdated') setStatus('outdated')
+      else if (err.status === 409) setStatus('taken')
+      else if (err.status === 401) setStatus('out')
+      else if (!ended()) {
+        dirty = true
+        setStatus('offline')
+      }
+    }
+  }
+
+  function send() {
+    clearTimeout(timer)
+    timer = null
+    if (!dirty || ended()) return sending
+    dirty = false
+    const current = request().then(() => {
+      if (sending === current) sending = null
+      if (dirty && !ended()) schedule(status === 'offline' ? RETRY_AFTER : SEND_AFTER)
+    })
+    sending = current
+    last = current
+    return current
+  }
+
+  return {
+    getItem: () => data,
+    setItem(_key, value) {
+      data = value
+      dirty = true
+      if (!ended() && !sending) schedule(SEND_AFTER)
+    },
+    send,
+    // Antes de sair da conta: só segue quando o progresso estiver salvo.
+    async flush() {
+      await send()
+      if (status === 'offline') throw new Error('offline')
+    },
+    getStatus: () => status,
+    subscribe(fn) {
+      listeners.add(fn)
+      return () => listeners.delete(fn)
+    },
+  }
+}
+
+export function openStore() {
+  const opening = last.catch(() => {}).then(() => apiJson('/api/idle/open', { method: 'POST' }))
+  last = opening
+  return opening.then(({ save, session, version }) => {
+    if (version !== SAVE_VERSION) throw Object.assign(new Error('outdated'), { code: 'outdated' })
+    // Sobra de quando o progresso ficava no navegador, sem dono: qualquer conta o veria.
+    try {
+      localStorage.removeItem('palidle.save.v1')
+    } catch {
+      // Armazenamento bloqueado: não há o que limpar.
+    }
+    return createStore(save, session)
+  })
+}

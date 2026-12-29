@@ -1,0 +1,39 @@
+{
+ "folha": "8 linhas x 8 quadros; cada quadro tem frame x frame pixels",
+ "linhas": [
+  "andar_direita",
+  "andar_esquerda",
+  "andar_frente",
+  "andar_costas",
+  "parado_direita",
+  "parado_esquerda",
+  "parado_frente",
+  "parado_costas"
+ ],
+ "personagens": [
+  {
+   "id": "jogador",
+   "nome": "Jogador",
+   "arquivo": "jogador.png",
+   "frame": 96,
+   "chao_y": 94,
+   "andar_pixels_por_quadro": 5.8,
+   "fps_andar": 10,
+   "fps_parado": 5,
+   "contato": true,
+   "animacao": "andar e parado criados"
+  },
+  {
+   "id": "jogadora",
+   "nome": "Jogadora",
+   "arquivo": "jogadora.png",
+   "frame": 96,
+   "chao_y": 94,
+   "andar_pixels_por_quadro": 5.8,
+   "fps_andar": 10,
+   "fps_parado": 5,
+   "contato": true,
+   "animacao": "andar e parado criados"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+/* Identidade do Palidle: o fundo é o mapa do jogo; a interface vem da Pal Sphere, azul esmaltado
+   com friso dourado. Contorno e creme são os mesmos dos sprites. */
+.pl-page, .ph-hud, .ph-tour {
+  --ink: #0d0d1b;
+  --deep: #10265a;
+  --blue: #1a418c;
+  --sky: #8fd0ff;
+  --gold: #f0ac3c;
+  --gold-light: #ffe08a;
+  --cream: #fffbf0;
+  --sun: #ffd23f;
+  /* Borda em degrau de pixel: friso dourado por dentro, contorno escuro por fora. */
+  --frame: 0 -4px var(--gold), 0 4px var(--gold), -4px 0 var(--gold), 4px 0 var(--gold),
+    -4px -4px var(--ink), 4px -4px var(--ink), -4px 4px var(--ink), 4px 4px var(--ink),
+    0 -8px var(--ink), 0 8px var(--ink), -8px 0 var(--ink), 8px 0 var(--ink);
+}
+
+/* Letreiro em pixel */
+.px-text { --px: 4px; display: flex; flex-wrap: wrap; gap: 0 calc(var(--px) * 4); }
+.px-word { flex: none; width: calc(var(--units) * var(--px)); height: calc(13 * var(--px)); margin-right: calc(var(--px) * -1); overflow: visible; shape-rendering: crispEdges; }
+.px-edge { fill: var(--ink); stroke: var(--ink); stroke-width: 2; }
+.px-face { fill: var(--cream); }
+.px-strong .px-face { fill: #ffd23f; }
+.px-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pi-btn {
+  display: inline-block;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: inset 0 -3px 0 rgba(29, 35, 64, 0.18);
+  font: bold 1em var(--mono);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pi-btn:hover:not(:disabled) { background: #fff0b3; }
+.pi-btn:active:not(:disabled) { transform: translateY(2px); }
+.pi-btn:focus-visible { outline: 3px solid #b3261e; outline-offset: 2px; }
+.pi-btn:disabled { color: #626680; background: #e2ddcf; cursor: not-allowed; }
+.pi-btn-main:not(:disabled), .pi-btn[aria-pressed='true'] { background: var(--sun); }
+.pi-btn-small { padding: 4px 8px; font-size: 0.85em; }
+
+.pi-sprite {
+  --size: 64px;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  background-position: 0 calc(var(--size) * -6);
+  background-size: calc(var(--size) * 8) calc(var(--size) * 8);
+  image-rendering: pixelated;
+}
+.pi-sprite-walk { background-position: 0 calc(var(--size) * -2); animation: pi-walk 0.8s steps(8) infinite; }
+.pi-sprite-locked { filter: brightness(0); opacity: 0.45; }
+@keyframes pi-walk { to { background-position-x: calc(var(--size) * -8); } }
+
+
+.pi-sphere { --size: 24px; display: inline-block; flex: none; width: var(--size); height: var(--size); background-size: calc(var(--size) * 8) calc(var(--size) * 4); image-rendering: pixelated; animation: pi-spin-x 1s steps(8) infinite, pi-spin-y 4s steps(4) infinite; }
+/* 32 quadros a 8 por segundo: a coluna anda a cada quadro e a linha a cada volta. Gira sempre, mesmo
+   com as animações do sistema desligadas (pedido do dono do jogo). */
+@keyframes pi-spin-x { to { background-position-x: calc(var(--size) * -8); } }
+@keyframes pi-spin-y { to { background-position-y: calc(var(--size) * -4); } }
+.pi-view { position: relative; width: 100%; height: 100%; overflow: hidden; line-height: 0; background: #1d443f; }
+.pi-view canvas { display: block; image-rendering: pixelated; }
+.pi-view-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #fff; line-height: 1.45; text-align: center; }
+
+.pi-login :where(p) { margin: 0; }
+.pi-login { display: grid; gap: 12px; width: min(100%, 340px); padding: 0 18px 16px; color: #fff2dc; background: #10265a; border: 3px solid #0d0d1b; box-shadow: inset 0 0 0 2px #f0ac3c, 0 10px 0 rgba(18, 13, 38, 0.35); }
+.pi-login h2.pi-login-title { margin: 2px -16px 0; padding: 12px 16px; color: #ffcb4c; background: #0b1b42; border-bottom: 2px solid #f0ac3c; font-size: 20px; }
+.pi-login form { display: grid; gap: 10px; }
+.pi-login label { display: grid; gap: 4px; font-weight: bold; }
+.pi-login input { width: 100%; padding: 9px 10px; color: #fff2dc; background: #0d0d1b; border: 2px solid #4a7fd0; border-radius: 0; font: 16px var(--mono); color-scheme: dark; }
+.pi-login .pi-btn:not(.pi-btn-main) { color: #fff2dc; background: #1a418c; border-color: #0d0d1b; }
+.pi-login .pi-btn:not(.pi-btn-main):hover:not(:disabled) { background: #2859b4; }
+.pi-login .pi-btn:disabled { color: #b8cdf0; background: #17346e; }
+.pi-login input:focus-visible { outline: 2px solid #ffcb4c; outline-offset: 1px; }
+.pi-login .pi-error { color: #ffa08c; font-weight: bold; }
+.pi-small { font-size: 0.85em; }
+.pi-social { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Escolha do personagem e do primeiro Pal */
+.pi-start { position: relative; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 24px 16px; background: #4a9a54; }
+.pi-start > :not(.pl-backdrop) { position: relative; }
+.pi-start-top { display: flex; align-items: center; gap: 20px; }
+.pi-start-top a { line-height: 0; }
+.pi-start-top svg { width: 230px; height: auto; }
+.pi-starter { width: min(760px, 100% - 16px); text-align: center; }
+.pi-starter .px-text { --px: 2px; justify-content: center; margin-bottom: 10px; }
+.pi-starter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 18px; }
+.pi-starter-option { display: grid; justify-items: center; align-content: end; padding: 10px; color: var(--cream); background: var(--blue); border: 4px solid var(--ink); font: 700 17px/1.4 var(--sans); cursor: pointer; }
+.pi-starter-option:hover { background: #2859b4; }
+.pi-starter-option[aria-pressed='true'] { border-color: var(--sun); }
+.pl-page .pi-starter-option:focus-visible { outline-width: 3px; outline-offset: 3px; }
+
+/* Criação do personagem */
+.pi-creator { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; margin-top: 6px; text-align: left; }
+.pi-creator-stage { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; background: linear-gradient(#5cae58 62%, #c69a6a 62%); box-shadow: inset 0 0 0 4px var(--ink); }
+.pi-creator-stage > div { display: flex; padding-bottom: 12px; }
+.pi-creator-form { display: grid; align-content: start; gap: 12px; }
+.pi-creator-form > .pl-cta { justify-self: end; padding: 6px 22px; }
+.pi-nick { display: grid; gap: 4px; font-weight: 700; }
+.pi-nick input { width: 100%; padding: 8px 10px; color: var(--cream); background: var(--ink); border: 2px solid var(--gold); border-radius: 0; font: 600 18px var(--sans); }
+.pi-nick input:focus-visible { outline: 3px solid var(--cream); }
+.pl-page .pi-hint { margin-top: -6px; color: #b8cdf0; font-size: 14px; line-height: 1.4; }
+.pl-page .pi-starter > .pi-hint { margin-top: 0; }
+.pl-page .pi-hint-error { color: #ffa08c; }
+.pi-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pi-choice button { padding: 8px; color: var(--cream); background: var(--blue); border: 3px solid var(--ink); font: 700 16px var(--sans); cursor: pointer; }
+.pi-choice button:hover { background: #2859b4; }
+.pi-choice button[aria-pressed='true'] { color: var(--ink); background: var(--sun); }
+.pi-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pi-colors span { width: 60px; font-weight: 700; }
+.pi-colors button { width: 28px; height: 28px; padding: 0; border: 3px solid var(--ink); cursor: pointer; }
+.pi-colors button:hover { border-color: #b8cdf0; }
+.pi-colors button[aria-pressed='true'] { border-color: var(--cream); box-shadow: 0 0 0 3px var(--gold); }
+.pl-page :is(.pi-choice, .pi-colors) button:focus-visible { outline-width: 3px; outline-offset: 4px; }
+.pi-back { margin-top: 18px; padding: 6px 10px; color: var(--gold-light); background: none; border: 0; font: 700 16px var(--sans); cursor: pointer; }
+@media (max-width: 720px) {
+  .pi-creator { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Avisos da conta */
+.pi-notice-btn { margin: 18px auto 0; }
+.pi-unsaved { position: fixed; bottom: 12px; left: 50%; z-index: 6; margin: 0; padding: 8px 14px; transform: translateX(-50%); color: #fff6dc; background: #8c2f2f; border: 2px solid #160f1c; font: 600 15px/1.4 system-ui, sans-serif; }

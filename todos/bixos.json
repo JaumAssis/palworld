@@ -1,0 +1,52 @@
+{
+  "frame": 64,
+  "chao_y": 62,
+  "andar_pixels_por_quadro": 2,
+  "imagens": {
+    "lamball": "lamball.png",
+    "cattiva": "cattiva.png",
+    "chikipi": "chikipi.png"
+  },
+  "animacoes": {
+    "andar_direita": {
+      "linha": 0,
+      "frames": 8,
+      "fps": 10
+    },
+    "andar_esquerda": {
+      "linha": 1,
+      "frames": 8,
+      "fps": 10
+    },
+    "andar_frente": {
+      "linha": 2,
+      "frames": 8,
+      "fps": 10
+    },
+    "andar_costas": {
+      "linha": 3,
+      "frames": 8,
+      "fps": 10
+    },
+    "parado_direita": {
+      "linha": 4,
+      "frames": 8,
+      "fps": 6
+    },
+    "parado_esquerda": {
+      "linha": 5,
+      "frames": 8,
+      "fps": 6
+    },
+    "parado_frente": {
+      "linha": 6,
+      "frames": 8,
+      "fps": 6
+    },
+    "parado_costas": {
+      "linha": 7,
+      "frames": 8,
+      "fps": 6
+    }
+  }
+}
