@@ -1,16 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, HUNTS, POTIONS, SPECIES_IDS, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX, boostFits, xpToNext } from './engine'
+import { xpToNext } from './balance'
+import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX, boostFits } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { PATCH_NOTES } from './patchNotes'
-import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
+import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Bar from './Bar'
+import Battles from './Battles'
 import ChatBox from './ChatBox'
 import Icon from './Icon'
 import Inventory, { Pals as Deposit } from './Inventory'
 import LangButton from './LangButton'
-import PalInfo from './PalInfo'
+import MapWindow from './MapWindow'
+import { MedalGuide } from './Medals'
+import Paldeck from './Paldeck'
 import PalSprite from './PalSprite'
 import Phone from './Phone'
 import PixelText from './PixelText'
@@ -25,6 +29,7 @@ import Tour from './Tour'
 import TrainerSprite from './TrainerSprite'
 import './hud.css'
 
+const PalInfo = lazy(() => import('./PalInfo')) // traz as fichas de todas as espécies, só quando alguém abre
 const MENU = [['base', 'base', 36], ['paldeck', 'book'], ['map', 'map'], ['inventory', 'bag', 36], ['help', 'help']]
 
 const sum = (values) => values.reduce((a, b) => a + b, 0)
@@ -123,8 +128,8 @@ function Pals({ engine, game, onInfo }) {
   const index = team.findIndex((p) => p.id === game.active)
   const pal = team[index]
   const next = [...team.slice(index + 1), ...team.slice(0, index)].find((p) => p.hp > 0)
-  const swapTitle = next ? `${t('swapTo')} ${PAL_NAMES[next.species]} ${t('level')} ${next.level}` : t(team.length < 2 ? 'swapAlone' : 'swapNobody')
-  const name = (p) => `${PAL_NAMES[p.species]} ${t('level')} ${p.level}`
+  const swapTitle = next ? `${t('swapTo')} ${palName(next)} ${t('level')} ${next.level}` : t(team.length < 2 ? 'swapAlone' : 'swapNobody')
+  const name = (p) => `${palName(p)} ${t('level')} ${p.level}`
   const over = (id) => drag?.over === String(id) || undefined
 
   return (
@@ -136,7 +141,7 @@ function Pals({ engine, game, onInfo }) {
           </button>
         }>{t('inField')}</Title>
         <div className="ph-card ph-field" data-drop="field" data-over={over('field')}>
-          <button key={pal.id} className="ph-grab" title={`${t('seeInfo')}. ${t('dragField')}`} {...grab(pal, 'field')} onClick={() => { if (!wasDragged()) onInfo(pal.id) }}><PalSprite id={pal.species} walking={!game.fainted} /></button>
+          <button key={pal.id} className="ph-grab" title={`${t('seeInfo')}. ${t('dragField')}`} {...grab(pal, 'field')} onClick={() => { if (!wasDragged()) onInfo(pal.id) }}><PalSprite id={pal.species} kind={pal.kind} walking={!game.fainted} /></button>
           <div>
             <strong>{name(pal)}</strong>
             <small>{t('power')} {game.power}</small>
@@ -166,7 +171,7 @@ function Pals({ engine, game, onInfo }) {
                 {...grab(p, 'team')}
                 onClick={() => { if (!wasDragged()) onInfo(p.id) }}
               >
-                <PalSprite id={p.species} size={48} />
+                <PalSprite id={p.species} kind={p.kind} size={48} />
                 <small>{t('level')} {p.level}</small>
                 <i className="ph-mini-hp"><b style={{ width: `${(p.hp / p.maxHp) * 100}%` }} /></i>
               </button>
@@ -174,47 +179,9 @@ function Pals({ engine, game, onInfo }) {
           })}
         </div>
       </section>
-      {drag && <span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} walking /></span>}
+      {drag && <span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>}
     </div>
   )
-}
-
-function Paldeck({ game }) {
-  const { t } = useIdleText()
-  return SPECIES_IDS.map((id) => {
-    const caught = game.caught[id]
-    const places = Object.keys(HUNTS).filter((h) => HUNTS[h].species.includes(id)).map((h) => t(h)).join(', ')
-    return (
-      <div key={id} className="ph-card ph-entry">
-        <PalSprite id={id} walking={Boolean(caught)} locked={!caught} />
-        <div>
-          <strong>{PAL_NAMES[id]}</strong>
-          <small>{t('foundIn')}: {places}</small>
-          <small>{caught ? `${t('caught')}: ${caught} · ${t('bonus')}: +${Math.min(100, (caught - 1) * 2)}%` : t('notCaught')}</small>
-        </div>
-      </div>
-    )
-  })
-}
-
-function MapWindow({ engine, game, onClose }) {
-  const { t } = useIdleText()
-  return Object.entries(HUNTS).map(([id, hunt]) => (
-    <button
-      key={id}
-      className="ph-card ph-entry"
-      title={id === game.hunt && !game.base ? t('hunting') : `${t('tipHunt')}: ${t(id)}`}
-      aria-pressed={id === game.hunt && !game.base}
-      disabled={game.level < hunt.minLevel}
-      onClick={() => { engine.setHunt(id); onClose() }}
-    >
-      <span className="ph-entry-pals">{hunt.species.map((s) => <PalSprite key={s} id={s} size={48} />)}</span>
-      <span>
-        <strong>{t(id)}</strong>
-        <small>{id === game.hunt && !game.base ? t('hunting') : `${t('unlock')} ${hunt.minLevel}`}</small>
-      </span>
-    </button>
-  ))
 }
 
 function Price({ cost }) {
@@ -224,6 +191,7 @@ function Price({ cost }) {
 
 function SphereShop({ engine, game }) {
   const { t } = useIdleText()
+  const { lang } = useLanguage()
   return SPHERE_IDS.map((id) => {
     const { cost, strength } = SPHERES[id]
     const price = cost * SPHERE_PACK
@@ -232,7 +200,7 @@ function SphereShop({ engine, game }) {
         <SphereIcon id={id} size={44} />
         <div>
           <strong>{SPHERE_NAMES[id]}</strong>
-          <small>{t('owned')}: {game.spheres[id] ?? 0} · {t('escape')}: {strength === 1 ? t('normal') : `−${Math.round((1 - 1 / strength) * 100)}%`}</small>
+          <small>{t('owned')}: {game.spheres[id] ?? 0} · {t('catchChance')}: ×{strength.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US')}</small>
         </div>
         <button className="ph-btn" title={`${t('buy')} ${SPHERE_PACK} ${SPHERE_NAMES[id]}: ${price} ${t('coins')}`} disabled={game.coins < price} onClick={() => engine.buySpheres(id)}>+{SPHERE_PACK} <Price cost={price} /></button>
       </div>
@@ -302,7 +270,8 @@ function HelpWindow() {
   const { t } = useIdleText()
   return (
     <>
-      {[1, 2, 3, 4].map((n) => <div key={n} className="ph-card"><strong>{t(`how${n}Title`)}</strong><p>{t(`how${n}`)}</p></div>)}
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <div key={n} className="ph-card"><strong>{t(`how${n}Title`)}</strong><p>{t(`how${n}`)}</p></div>)}
+      <MedalGuide />
       <p className="ph-card">{t('tabNote')}</p>
     </>
   )
@@ -332,7 +301,7 @@ function SoonWindow({ id }) {
   )
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: HelpWindow, patch: PatchWindow, palInfo: PalInfo, deposit: Deposit, guild: SoonWindow, friends: SoonWindow, equipment: SoonWindow }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: HelpWindow, patch: PatchWindow, boss: Battles, tower: Battles, palInfo: PalInfo, deposit: Deposit, guild: SoonWindow, friends: SoonWindow, equipment: SoonWindow }
 
 function Window({ id, onClose, ...props }) {
   const { t } = useIdleText()
@@ -349,10 +318,10 @@ function Window({ id, onClose, ...props }) {
   return (
     <div className={`ph-panel ph-window ph-window-${id}`} role="dialog" aria-label={t(id)}>
       <header>
-        <Title>{t(id)}</Title>
+        <Title>{t(id === 'tower' ? 'realms' : id)}</Title>
         <button ref={closeRef} className="ph-btn ph-icon-btn" onClick={onClose} title={t('close')} aria-label={t('close')}><Icon name="close" /></button>
       </header>
-      <div className="ph-scroll"><Content {...props} id={id} onClose={onClose} /></div>
+      <div className="ph-scroll"><Suspense fallback={<p>{t('loading')}</p>}><Content {...props} id={id} onClose={onClose} /></Suspense></div>
     </div>
   )
 }
@@ -386,7 +355,7 @@ export default function Hud({ engine, game }) {
 
   return (
     <>
-    <main className="ph-hud" inert={touring}>
+    <main className={`ph-hud${game.clock.night ? ' ph-night' : ''}`} inert={touring}>
       <TopBar game={game} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
       <div className="ph-stage">
         <Scene engine={engine} game={game} onDeposit={openDeposit}>
@@ -409,7 +378,7 @@ export default function Hud({ engine, game }) {
           <Pals engine={engine} game={game} onInfo={openPal} />
         </div>
         <div className="ph-col ph-right" data-tour="phone">
-          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onShop={() => setOpen('shop')} />
+          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} />
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} />
         </div>
         {open && <Window key={open === 'palInfo' ? palId : open} id={open} palId={palId} engine={engine} game={game} onClose={close} />}

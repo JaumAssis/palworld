@@ -1,6 +1,10 @@
 // Motor do Palidle: sem React e sem DOM. Quem chama passa o tempo decorrido em tick().
 // O progresso vai para o `storage` recebido: no jogo, a conta da pessoa (saveStore.js).
 
+import {
+  BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, NEWCOMER, PREDATOR, SPECIES, SPECIES_IDS, STARTERS, arenaOf, catchRate, coinsOf,
+  defenseOf, gameClock, maxHpOf, palStats, rareShare, rarityBonus, talentsOf, typeMult, wildAttack, wildHp, xpOf, xpToNext,
+} from './balance.js'
 import { ORIGINAL, cleanLook, cleanNick } from './look.js'
 
 export const WORLD = { w: 2400, h: 1680 }
@@ -8,27 +12,15 @@ export const WORLD = { w: 2400, h: 1680 }
 export const FIELD = { x: 100, y: 120, w: WORLD.w - 200, h: WORLD.h - 190 }
 // A base: mapa próprio, sem selvagens, onde é o jogador quem anda. Iguais em scripts/palidle_base.py.
 export const BASE = { w: 1200, h: 800, yard: { x: 250, y: 190, w: 640, h: 440 }, bench: { x: 640, y: 330 }, chest: { x: 490, y: 315 }, start: { x: 560, y: 450 } }
-export const SPECIES = {
-  lamball: { hp: 1.15, atk: 0.9, speed: 38, catchRate: 0.5 },
-  cattiva: { hp: 0.95, atk: 1.2, speed: 48, catchRate: 0.35 },
-  chikipi: { hp: 0.85, atk: 1.0, speed: 44, catchRate: 0.6 },
-}
-export const SPECIES_IDS = Object.keys(SPECIES)
-// minLevel é o nível do jogador, não o do Pal em campo.
-export const HUNTS = {
-  meadow: { minLevel: 1, levels: [1, 3], species: ['chikipi', 'lamball'] },
-  woods: { minLevel: 5, levels: [5, 8], species: ['lamball', 'cattiva'] },
-  hills: { minLevel: 10, levels: [10, 14], species: ['chikipi', 'lamball', 'cattiva'] },
-}
-// strength divide a chance de o Pal escapar: 2 = escapa metade das vezes.
+// strength multiplica a chance de captura da espécie.
 export const SPHERES = {
   pal: { cost: 15, strength: 1 },
-  mega: { cost: 40, strength: 1.25 },
-  giga: { cost: 90, strength: 1.6 },
-  hyper: { cost: 180, strength: 2.1 },
-  ultra: { cost: 350, strength: 2.8 },
-  legendary: { cost: 700, strength: 4 },
-  ultimate: { cost: 1300, strength: 6 },
+  mega: { cost: 40, strength: 1.3 },
+  giga: { cost: 90, strength: 1.7 },
+  hyper: { cost: 180, strength: 2.3 },
+  ultra: { cost: 350, strength: 3.2 },
+  legendary: { cost: 700, strength: 4.5 },
+  ultimate: { cost: 1300, strength: 6.5 },
   exotic: { cost: 2200, strength: 10 },
 }
 export const SPHERE_IDS = Object.keys(SPHERES)
@@ -48,13 +40,13 @@ export const POTION_IDS = Object.keys(POTIONS)
 export const BOOST_SECONDS = 30 * 60
 export const BOOST_MAX = 10 * 60 * 60 // quanto dá para acumular de cada efeito
 export const XP_BOOST = 0.5 // +50% de XP
-export const CAPTURE_BOOST = 2 // divide a chance de escapar, como a força da esfera
+export const CAPTURE_BOOST = 2 // multiplica a chance de captura
 export const BOOST_EFFECTS = ['playerXp', 'palXp', 'capture']
 export const BOOSTS = {
-  playerXp: { cost: 2000, gives: ['playerXp'] },
-  palXp: { cost: 2000, gives: ['palXp'] },
-  bothXp: { cost: 3500, gives: ['playerXp', 'palXp'] },
-  capture: { cost: 2500, gives: ['capture'] },
+  playerXp: { cost: 5000, gives: ['playerXp'] },
+  palXp: { cost: 5000, gives: ['palXp'] },
+  bothXp: { cost: 9000, gives: ['playerXp', 'palXp'] },
+  capture: { cost: 8000, gives: ['capture'] },
 }
 export const boostFits = (boosts, id) => BOOSTS[id].gives.every((effect) => boosts[effect] + BOOST_SECONDS <= BOOST_MAX)
 export const BODY_SECONDS = 30
@@ -79,6 +71,7 @@ const SLOW = 0.3
 const QUEUE = 150
 const APART = 36
 const REACH = 26
+const BOSS_REACH = 70 // o chefe é desenhado no dobro do tamanho
 const HIT_EVERY = 0.8
 const FAINT_SECONDS = 1.6 // caído antes de o próximo da equipe entrar
 const BASE_LOCK = 2 // segundos sem poder ir para a base depois de começar uma luta
@@ -88,24 +81,20 @@ export const SWAP_SECONDS = 0.8 // um Pal volta para o jogador e o outro entra
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
-export const xpToNext = (level) => Math.round(20 * level ** 1.5)
-
-const maxHpOf = ({ species, level }) => Math.round((40 + 10 * level) * SPECIES[species].hp)
-// Os números de um Pal na luta. Cada captura repetida da espécie vale +2% de ataque (até +100%).
-export function palStats(pal, caught) {
-  const { atk, speed } = SPECIES[pal.species]
-  return { maxHp: maxHpOf(pal), power: (6 + 2 * pal.level) * atk * (1 + Math.min(1, 0.02 * (caught - 1))), speed }
-}
-
 const bySlot = (team) => [...team].sort((a, b) => a.slot - b.slot)
 const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n) => !team.some((p) => p.slot === n))
 
 // Cada Pal é um só, mesmo repetido: { id, species, level, xp, hp }. A vida só volta com poção ou na
 // base; com 0 ele está desmaiado. Os da equipe têm também slot, a vaga
 // em que estão (0 a 4); a lista fica sempre nessa ordem e pode haver vaga livre no meio. active é o id do que está em campo,
-// sempre um da equipe; caught conta as capturas por espécie, para a Paldeck e o bônus de ataque.
+// sempre um da equipe; caught conta as capturas por espécie, para a Palpédia e o bônus de ataque;
+// seen, quantos de cada espécie o jogador já viu de perto.
+// tower é quantos andares já venceu; bossAt, quando cada chefe volta a aceitar luta (em ms).
+// iv são os talentos do Pal e kind é 'lucky' ou não existe (balance.js).
+// No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
+const SEEN_RANGE = 360 // distância em que o selvagem já aparece na tela, mesmo em celular
 function newSave() {
-  return { active: null, hunt: 'meadow', coins: 0, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: 10 }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0 }, defeated: 0, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {} }
+  return { active: null, hunt: HUNT_IDS[0], coins: 0, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: 10 }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0 }, defeated: 0, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, tower: 0, bossAt: {} }
 }
 
 // Antes havia um registro por espécie, com a conta de capturas. Vira um Pal com aquele nível e os
@@ -120,7 +109,7 @@ function fromSpecies(raw) {
 }
 
 // Tudo que vem do progresso salvo é validado. Campo novo precisa entrar também em backend/idle/routes.js.
-function loadSave(storage) {
+function loadSave(storage, now) {
   const save = newSave()
   let raw
   try {
@@ -135,7 +124,9 @@ function loadSave(storage) {
   let nextPal = 1
   const pals = (list, max) => (Array.isArray(list) ? list : []).filter((p) => SPECIES_IDS.includes(p?.species)).slice(0, max).map((p) => {
     const level = int(p.level, 1, 999, 1)
-    const pal = { id: nextPal++, species: p.species, level, xp: int(p.xp, 0, xpToNext(level) - 1, 0) }
+    const pal = { id: nextPal++, species: p.species, level, xp: int(p.xp, 0, xpToNext(level) - 1, 0), iv: talentsOf({}).map((old, n) => int(p.iv?.[n], 0, 100, old)) }
+    if (p.kind === 'lucky') pal.kind = 'lucky'
+    if (p.kept === true) pal.kept = true
     pal.hp = int(p.hp, 0, maxHpOf(pal), maxHpOf(pal))
     if (p.id !== undefined && p.id === raw.active) save.active = pal.id
     return pal
@@ -153,6 +144,8 @@ function loadSave(storage) {
     const owned = [...save.team, ...save.box].filter((p) => p.species === id).length
     const caught = int(raw.caught?.[id], owned, 1e6, owned)
     if (caught > 0) save.caught[id] = caught
+    const seen = int(raw.seen?.[id], caught, 1e6, caught) // quem foi capturado também foi visto
+    if (seen > 0) save.seen[id] = seen
   }
   // Progresso de antes de o jogador ter nível: começa no do Pal mais forte, para manter as áreas.
   save.level = int(raw.level, 1, 999, Math.max(1, ...save.team.map((p) => p.level)))
@@ -170,6 +163,12 @@ function loadSave(storage) {
   for (const id of BOOST_EFFECTS) save.boosts[id] = int(raw.boosts?.[id], 0, BOOST_MAX, 0)
   save.defeated = int(raw.defeated, 0, 1e9, 0)
   for (const key of AUTOMATIONS) save[key] = raw[key] === true
+  save.tower = int(raw.tower, 0, FLOORS.length, 0)
+  for (const { key, wait } of [...BOSSES, ...FLOORS]) {
+    // Nunca além de uma espera inteira: se o relógio do aparelho estava adiantado, o chefe não fica preso.
+    const at = int(raw.bossAt?.[key], 0, now + wait, 0)
+    if (at > now) save.bossAt[key] = at
+  }
   save.potion = POTION_IDS.find((id) => id === raw.potion) ?? save.potion
   save.potionAt = int(Math.round(raw.potionAt / POTION_AT.step) * POTION_AT.step, POTION_AT.min, POTION_AT.max, save.potionAt)
   save.restockAmount = int(raw.restockAmount, 1, RESTOCK_MAX, save.restockAmount)
@@ -188,8 +187,8 @@ function loadSave(storage) {
 }
 
 // endless: a demonstração da página inicial nunca vai para a base; com todos desmaiados, segue dali.
-export function createEngine({ storage, random = Math.random, endless = false }) {
-  const save = loadSave(storage)
+export function createEngine({ storage, random = Math.random, now = Date.now, endless = false }) {
+  const save = loadSave(storage, now())
   const pal = () => save.team.find((p) => p.id === save.active)
   const hero = {
     x: WORLD.w / 2, y: WORLD.h / 2, dir: 'front', moving: false, cooldown: 0, lunge: 0, fainted: 0, swap: 0, out: null,
@@ -207,6 +206,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
   let target = null // selvagem que o Pal em campo está indo enfrentar
   let fighting = null // com quem a luta atual começou
   let baseLock = 0
+  let battle = null // luta contra um chefe: { foe, left, won }; não fica salva
   let steer = null // para onde as setas da base apontam: { x, y }, de -1 a 1
   let rescued = false // foi parar na base porque todos desmaiaram
   let pending = 0
@@ -216,6 +216,8 @@ export function createEngine({ storage, random = Math.random, endless = false })
   let snapshot = null
   const listeners = new Set()
 
+  const captures = () => Object.values(save.caught).reduce((a, b) => a + b, 0)
+  const place = () => (save.base ? 'base' : battle ? arenaOf(battle.foe.species) : HUNTS[save.hunt].biome)
   const maxHp = () => maxHpOf(pal())
   const heroSpeed = () => SPECIES[pal().species].speed
   const attackPower = () => palStats(pal(), save.caught[pal().species]).power
@@ -225,7 +227,13 @@ export function createEngine({ storage, random = Math.random, endless = false })
       ...save,
       // box vai sem cópia: a lista é trocada a cada mudança, e a tela do depósito só redesenha nessa hora.
       team: save.team.map((p) => ({ ...p, maxHp: maxHpOf(p) })),
+      place: place(),
+      clock: gameClock(now()),
+      battle: battle && { ...battle, left: Math.ceil(battle.left), hp: wilds[0]?.hp ?? 0, maxHp: wilds[0]?.maxHp ?? 1 },
+      waits: Object.fromEntries(Object.entries(save.bossAt).map(([key, at]) => [key, Math.max(0, Math.ceil((at - now()) / 60000))])), // minutos
+      newcomer: captures() < NEWCOMER.until,
       caught: { ...save.caught },
+      seen: { ...save.seen },
       spheres: { ...save.spheres },
       potions: { ...save.potions },
       boosts: { ...save.boosts },
@@ -236,7 +244,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
       fainted: hero.fainted > 0,
       baseLock: Math.ceil(baseLock),
       rescued,
-      bodies: freeBodies().map(({ id, species, dead }) => ({ id, species, left: dead })),
+      bodies: freeBodies().map(({ id, species, kind, dead }) => ({ id, species, kind, left: dead })),
       log,
       notices,
     }
@@ -258,7 +266,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
   }
 
   const say = (key, species, value) => {
-    log = [...log, { id: nextId++, at: Date.now(), key, species, value }].slice(-LOG_SIZE)
+    log = [...log, { id: nextId++, at: now(), key, species, value }].slice(-LOG_SIZE)
     if (key === 'defeated') return
     const kind = CAPTURE_EVENTS.includes(key) ? 'captures' : 'combat'
     notices = { ...notices, [kind]: notices[kind] + 1 }
@@ -266,7 +274,14 @@ export function createEngine({ storage, random = Math.random, endless = false })
   const float = (at, text, color) => floats.push({ x: at.x, y: at.y - 44, text, color, life: 0.9 })
 
   // at: onde o jogador fica. Sem ele, no meio da área.
-  function resetScene(at = { x: WORLD.w / 2 - 40, y: WORLD.h / 2 }) {
+  function resetScene(at) {
+    clearScene(at)
+    // Ao entrar na área já há alguns a caminho, para não começar com o mapa vazio.
+    for (let i = 0; i < 4; i++) spawn()
+  }
+
+  function clearScene(at = { x: WORLD.w / 2 - 40, y: WORLD.h / 2 }) {
+    battle = null
     wilds = []
     throws = []
     floats = []
@@ -278,8 +293,6 @@ export function createEngine({ storage, random = Math.random, endless = false })
     rescued = false
     Object.assign(hero, { x: at.x + 40, y: at.y, cooldown: 0, lunge: 0, fainted: 0, moving: false, swap: 0, out: null })
     Object.assign(trainer, { x: at.x, y: at.y, dir: 'right', moving: false })
-    // Ao entrar na área já há alguns a caminho, para não começar com o mapa vazio.
-    for (let i = 0; i < 4; i++) spawn()
   }
 
   function enterBase({ x, y } = BASE.start) {
@@ -289,6 +302,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
     floats = []
     target = null
     steer = null
+    battle = null
     save.base = true
     Object.assign(hero, { x: x - 50, y, dir: 'front', cooldown: 0, lunge: 0, fainted: 0, moving: false, swap: 0, out: null })
     Object.assign(trainer, { x, y, dir: 'front', moving: false })
@@ -303,7 +317,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
 
   // Troca no mesmo lugar, sem mexer na caçada. Quem entra vem com a vida que tinha.
   function field(id) {
-    const out = { species: pal().species, lying: hero.hp <= 0, down: hero.down }
+    const out = { species: pal().species, kind: pal().kind, lying: hero.hp <= 0, down: hero.down }
     save.active = id
     Object.assign(hero, { fainted: 0, lunge: 0, moving: false, swap: SWAP_SECONDS, out })
   }
@@ -315,6 +329,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
       field(next.id)
       return
     }
+    if (battle) say('bossLost', battle.foe.species)
     healTeam()
     if (endless) return
     enterBase()
@@ -343,15 +358,71 @@ export function createEngine({ storage, random = Math.random, endless = false })
     return edgeAt(at)
   }
 
+  // hpTimes e atkTimes: quanto ele é mais forte que um selvagem comum daquele nível. reward multiplica moedas e XP.
+  function makeWild({ species, level, kind, hpTimes = 1, atkTimes = 1, reward = 1 }) {
+    const low = kind === 'lucky' ? LUCKY.talent : 0
+    const wild = { id: nextId++, species, level, kind, iv: [0, 0, 0].map(() => low + Math.floor(random() * (101 - low))), hpTimes, atkTimes, reward, dir: 'front', moving: false, cooldown: HIT_EVERY, lunge: 0, dead: 0, targeted: false }
+    wild.hp = wildHp(wild)
+    wild.maxHp = wild.hp
+    return wild
+  }
+
   function spawn() {
-    const hunt = HUNTS[save.hunt]
-    const species = hunt.species[Math.floor(random() * hunt.species.length)]
-    const [lo, hi] = hunt.levels
-    // A última área acompanha o nível do jogador, para não ficar sem desafio.
-    const top = save.hunt === 'hills' ? Math.max(hi, pal().level) : hi
-    const level = lo + Math.floor(random() * (top - lo + 1))
-    const hp = Math.round((18 + 8 * level) * SPECIES[species].hp)
-    wilds.push({ id: nextId++, species, level, hp, maxHp: hp, ...edgePoint(), dir: 'front', moving: false, cooldown: HIT_EVERY, lunge: 0, dead: 0, targeted: false })
+    const { levels: [lo, hi], tier, [gameClock(now()).night ? 'night' : 'day']: ids } = HUNTS[save.hunt]
+    // Dentro da faixa da área, os selvagens acompanham o nível do jogador, até 2 acima dele.
+    const top = save.hunt === LAST_HUNT ? Math.max(lo + 1, save.level + 2) : clamp(save.level + 2, lo + 1, hi)
+    const hunted = { hpTimes: tier, atkTimes: tier, reward: tier }
+    const angry = random() < PREDATOR.chance ? ids.filter((id) => SPECIES[id].floor[3]) : []
+    if (angry.length > 0) {
+      wilds.push({ ...makeWild({ species: angry[Math.floor(random() * angry.length)], level: top, kind: 'predator', hpTimes: tier * PREDATOR.hp, atkTimes: tier * PREDATOR.atk, reward: tier * PREDATOR.reward }), ...edgePoint() })
+      say('predatorSeen', wilds.at(-1).species)
+      return
+    }
+    const species = ids[random() < rareShare(ids[1]) ? 1 : 0]
+    // Na última área só os 25 níveis de cima, para o jogador forte não caçar iniciante.
+    const from = save.hunt === LAST_HUNT ? Math.max(lo, top - 25) : lo
+    const level = from + Math.floor(random() * (top - from + 1))
+    const lucky = SPECIES[species].floor[2] > 0 && random() < LUCKY.chance
+    wilds.push({ ...makeWild({ species, level, ...hunted, ...(lucky && { kind: 'lucky', reward: tier * LUCKY.reward }) }), ...edgePoint() })
+    if (lucky) say('luckySeen', species)
+  }
+
+  // Quando o chefe aceita luta de novo, em ms. 0 = agora.
+  const waitOf = (foe) => Math.max(0, (save.bossAt[foe.key] ?? 0) - now())
+
+  function startBattle(foe) {
+    throws.forEach(resolveThrow) // esfera no ar não se perde
+    save.base = false
+    clearScene()
+    battle = { foe, left: foe.seconds, won: false }
+    wilds = [{ ...makeWild({ species: foe.species, level: foe.level, hpTimes: foe.hpTimes, atkTimes: foe.atkTimes, reward: foe.reward }), boss: true, x: hero.x + 260, y: hero.y }]
+  }
+
+  function beatBoss(wild) {
+    const { foe } = battle
+    battle.won = true
+    save.bossAt[foe.key] = now() + foe.wait
+    if (foe.floor > save.tower) {
+      save.tower = foe.floor
+      wild.reward *= FIRST_CLEAR
+    }
+    // O de raid some logo e pode deixar um filhote.
+    if (!foe.catch) {
+      wild.dead = 4
+      if (random() < foe.egg) keep({ species: foe.species, level: 1, iv: wild.iv })
+    }
+  }
+
+  // Tempo da luta e a volta para a caçada quando o corpo some.
+  function battleStep(dt) {
+    if (battle.won) {
+      if (wilds.length === 0) resetScene()
+      return
+    }
+    battle.left -= dt
+    if (battle.left > 0) return
+    say('bossTime', battle.foe.species)
+    enterBase()
   }
 
   function walk(who, goal, speed, dt) {
@@ -387,19 +458,24 @@ export function createEngine({ storage, random = Math.random, endless = false })
     wild.dead = BODY_SECONDS
     wild.down = 0
     wild.moving = false
-    const coins = 2 + wild.level * 2
+    if (wild.boss) beatBoss(wild)
+    if (wild.kind === 'predator') wild.dead = 4 // não se captura
+    const bonus = wild.reward * rarityBonus(wild.species)
+    const coins = Math.round(coinsOf(wild.level) * bonus)
     save.coins += coins
     save.defeated += 1
-    say('defeated', wild.species, coins)
+    say(wild.boss ? 'bossWon' : wild.kind === 'predator' ? 'predatorWon' : 'defeated', wild.species, coins)
     float(wild, `+${coins}`, '#ffd84a')
     // O Pal e o jogador ganham a mesma experiência, cada um no seu nível e com o seu boost.
-    const xpFor = (boost) => Math.round((6 + 4 * wild.level) * (save.boosts[boost] > 0 ? 1 + XP_BOOST : 1))
+    const xpFor = (boost) => Math.round(xpOf(wild.level) * bonus * (save.boosts[boost] > 0 ? 1 + XP_BOOST : 1))
     gainXp(pal(), xpFor('palXp'), (level) => {
       hero.hp += maxHp() - maxHpOf({ ...pal(), level: level - 1 }) // só o que a vida máxima cresceu
       say('levelUp', pal().species, level)
     })
     gainXp(save, xpFor('playerXp'), (level) => say('levelUp', save.trainer, level))
   }
+
+  const hit = (power, from, to) => Math.max(1, Math.round((power / defenseOf(to)) * typeMult(SPECIES[from.species].el, SPECIES[to.species].el) * (0.85 + random() * 0.3)))
 
   function heroStep(dt) {
     hero.cooldown -= dt
@@ -427,7 +503,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
     const nearest = alive.reduce((a, b) => (dist(hero, b) < dist(hero, a) ? b : a))
     if (!alive.includes(target) || dist(hero, nearest) < dist(hero, target) * 0.6) target = nearest
     // Para ao lado do alvo, e não em cima, para os dois sprites aparecerem.
-    if (dist(hero, target) > REACH) {
+    if (dist(hero, target) > (target.boss ? BOSS_REACH : REACH)) {
       walk(hero, target, heroSpeed(), dt)
       return
     }
@@ -440,7 +516,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
     face(hero, target)
     face(target, hero)
     if (hero.cooldown <= 0) {
-      const damage = Math.max(1, Math.round(attackPower() * (0.85 + random() * 0.3)))
+      const damage = hit(attackPower(), pal(), target)
       hero.cooldown = HIT_EVERY
       hero.lunge = 0.2
       target.hp -= damage
@@ -452,7 +528,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
     }
     target.cooldown -= dt
     if (target.cooldown <= 0) {
-      const damage = Math.max(1, Math.round((2 + 1.2 * target.level) * SPECIES[target.species].atk))
+      const damage = hit(wildAttack(target), target, pal())
       target.cooldown = HIT_EVERY
       target.lunge = 0.2
       hero.hp -= damage
@@ -487,7 +563,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
     // Todos vêm até o Pal: o alvo chega ao corpo a corpo e os outros esperam a vez em volta.
     const away = dist(w, hero)
     const isTarget = w === target && !hero.fainted
-    const stop = isTarget ? REACH : QUEUE
+    const stop = !isTarget ? QUEUE : w.boss ? BOSS_REACH : REACH
     if (away <= stop + (w.moving ? 0 : 6)) {
       w.moving = false
       face(w, hero)
@@ -513,22 +589,47 @@ export function createEngine({ storage, random = Math.random, endless = false })
     }))
   }
 
+  // Cada selvagem conta uma vez, quando chega perto.
+  function notice(w) {
+    if (w.seen || dist(hero, w) > SEEN_RANGE) return
+    w.seen = true
+    save.seen[w.species] = (save.seen[w.species] ?? 0) + 1
+  }
+
   function resolveThrow(t) {
     const w = t.target
     w.gone = true // cada Pal só recebe uma esfera: se ela falha, ele foge
-    if (random() < (1 - SPECIES[w.species].catchRate) / (SPHERES[t.sphere].strength * (save.boosts.capture > 0 ? CAPTURE_BOOST : 1))) {
+    if (random() >= captureChance(w.species, t.sphere, w.boss && battle?.foe.catch)) {
       say('escaped', w.species)
       return
     }
-    save.caught[w.species] = (save.caught[w.species] ?? 0) + 1
-    const caught = { id: nextId++, species: w.species, level: w.level, xp: 0, hp: maxHpOf(w) }
+    keep(w)
+  }
+
+  // Chance de uma esfera capturar. base é a de um chefe; sem ela, vale a da raridade da espécie.
+  function captureChance(species, sphere, base) {
+    const start = !base && captures() < NEWCOMER.until ? NEWCOMER.times : 1
+    return Math.min(CATCH_MAX, (base || catchRate(species)) * start * SPHERES[sphere].strength * (save.boosts.capture > 0 ? CAPTURE_BOOST : 1))
+  }
+
+  // O Pal passa a ser do jogador.
+  function keep({ species, level, iv, kind }) {
+    save.caught[species] = (save.caught[species] ?? 0) + 1
+    save.seen[species] = Math.max(save.seen[species] ?? 0, 1)
+    const caught = { id: nextId++, species, level, xp: 0, iv, ...(kind === 'lucky' && { kind }) }
+    caught.hp = maxHpOf(caught)
     if (save.team.length < TEAM_MAX) {
       save.team = bySlot([...save.team, { ...caught, slot: freeSlot(save.team) }])
-      say('captured', w.species)
+      say('captured', species)
     } else if (save.box.length < BOX_MAX) {
       save.box = [...save.box, caught]
-      say('stored', w.species)
-    } else say('released', w.species) // depósito cheio: vale para a Paldeck e o bônus, mas o Pal não fica
+      say('stored', species)
+    } else if (kind === 'lucky' && save.box.some((p) => !p.kind && !p.kept)) {
+      // Um Lucky não se perde por falta de espaço: sai da caixa o comum de nível mais baixo.
+      const out = save.box.filter((p) => !p.kind && !p.kept).reduce((a, b) => (b.level < a.level ? b : a))
+      save.box = [...save.box.filter((p) => p !== out), caught]
+      say('stored', species)
+    } else say('released', species) // depósito cheio: vale para a Palpédia e o bônus, mas o Pal não fica
   }
 
   function launch(target) {
@@ -582,7 +683,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
     return true
   }
 
-  const freeBodies = () => wilds.filter((w) => w.dead && !w.targeted)
+  const freeBodies = () => wilds.filter((w) => w.dead && !w.targeted && w.kind !== 'predator' && !(w.boss && !battle?.foe.catch))
 
   // Um eixo por vez, para deslizar ao encostar na cerca, na bancada ou no baú.
   function trainerMove(axis, by) {
@@ -623,7 +724,9 @@ export function createEngine({ storage, random = Math.random, endless = false })
     baseLock = Math.max(0, baseLock - dt)
     for (const id of BOOST_EFFECTS) save.boosts[id] = Math.max(0, save.boosts[id] - dt)
     spawnIn -= dt
-    if (spawnIn <= 0 && wilds.filter((w) => !w.dead).length < MAX_WILDS) {
+    if (battle) battleStep(dt)
+    if (save.base) return
+    if (!battle && spawnIn <= 0 && wilds.filter((w) => !w.dead).length < MAX_WILDS) {
       spawn()
       spawnIn = SPAWN_EVERY
     }
@@ -632,8 +735,10 @@ export function createEngine({ storage, random = Math.random, endless = false })
     if (save.autoPotion && hero.hp <= maxHp() * (save.potionAt / 100)) drink(save.potion)
     trainerStep(dt)
     wilds.forEach((w) => wildStep(w, dt))
+    wilds.forEach(notice)
     spread()
-    if (save.auto && throws.length === 0) launch(freeBodies()[0])
+    // Contra um chefe a esfera é escolha do jogador: a captura automática fica parada.
+    if (save.auto && !battle && throws.length === 0) launch(freeBodies()[0])
     if (save.restock && !save.spheres[save.sphere]) restock()
     if (save.restockPotion && !save.potions[save.potion]) restockPotion()
     throws.forEach((t) => {
@@ -667,7 +772,7 @@ export function createEngine({ storage, random = Math.random, endless = false })
       return () => listeners.delete(fn)
     },
     getSnapshot: () => snapshot,
-    getScene: () => ({ hero, trainer, avatar: save.trainer, look: save.look, wilds, throws, floats, active: pal()?.species, hunt: save.base ? 'base' : save.hunt, maxHp: save.active ? maxHp() : 1 }),
+    getScene: () => ({ hero, trainer, avatar: save.trainer, look: save.look, wilds, throws, floats, active: pal()?.species, kind: pal()?.kind, hunt: place(), maxHp: save.active ? maxHp() : 1 }),
     persist,
     tick(seconds) {
       if (!save.active) return
@@ -686,13 +791,14 @@ export function createEngine({ storage, random = Math.random, endless = false })
     },
     // Fim da criação do personagem: { trainer, nick, look } e o primeiro Pal.
     chooseStarter(id, { trainer: avatar, nick, look } = {}) {
-      if (save.active || !Object.hasOwn(SPECIES, id)) return
+      if (save.active || !STARTERS.includes(id)) return
       if (TRAINERS.includes(avatar)) save.trainer = avatar
       save.nick = cleanNick(nick)
       save.look = cleanLook(look)
       save.active = nextId++
-      save.team = [{ id: save.active, species: id, level: 1, xp: 0, slot: 0, hp: maxHpOf({ species: id, level: 1 }) }]
+      save.team = [{ id: save.active, species: id, level: 1, xp: 0, iv: talentsOf({}), slot: 0, hp: maxHpOf({ species: id, level: 1 }) }]
       save.caught = { [id]: 1 }
+      save.seen = { [id]: 1 }
       resetScene()
       commit()
     },
@@ -705,6 +811,15 @@ export function createEngine({ storage, random = Math.random, endless = false })
       field(id)
       commit()
     },
+    // which é 'boss' ou 'tower'; n, a posição na lista.
+    fight(which, n) {
+      const foe = (which === 'tower' ? FLOORS : BOSSES)[n]
+      if (!foe || !save.active || battle || hero.hp <= 0 || waitOf(foe) > 0 || foe.floor > save.tower + 1) return false
+      startBattle(foe)
+      commit()
+      return true
+    },
+    chanceOf: captureChance,
     goBase() {
       if (!save.active || save.base || baseLock > 0) return
       if (hero.hp <= 0) relay()
@@ -733,25 +848,33 @@ export function createEngine({ storage, random = Math.random, endless = false })
       save.team = bySlot(save.team)
       commit()
     },
-    // Da equipe para o depósito. Quem está em campo não sai.
+    // Da equipe para a coleção do depósito, só na base. Quem está em campo não sai.
     store(id) {
+      if (!save.base) return
       const found = save.team.find((p) => p.id === id)
       if (!found || id === save.active || save.box.length >= BOX_MAX) return
       save.team = save.team.filter((p) => p !== found)
-      save.box = [...save.box, { ...found, slot: undefined }]
+      save.box = [...save.box, { ...found, slot: undefined, kept: true }]
       commit()
     },
-    // Do depósito para a equipe, se houver vaga.
+    // Do depósito para a equipe, se houver vaga. Também só na base.
     recruit(id) {
+      if (!save.base) return
       const found = save.box.find((p) => p.id === id)
       if (!found || save.team.length >= TEAM_MAX) return
       save.box = save.box.filter((p) => p !== found)
       save.team = bySlot([...save.team, { ...found, slot: freeSlot(save.team) }])
       commit()
     },
+    // No depósito, passa o Pal da caixa para a coleção (kept) ou de volta.
+    collect(id, kept) {
+      if (!save.box.some((p) => p.id === id)) return
+      save.box = save.box.map((p) => (p.id === id ? { ...p, kept: kept ? true : undefined } : p))
+      commit()
+    },
     // Vai para a área, ou volta da base para ela.
     setHunt(id) {
-      if (!save.active || !Object.hasOwn(HUNTS, id) || (id === save.hunt && !save.base) || save.level < HUNTS[id].minLevel) return
+      if (!save.active || !Object.hasOwn(HUNTS, id) || (id === save.hunt && !save.base && !battle) || save.level < HUNTS[id].minLevel) return
       save.hunt = id
       save.base = false
       resetScene()

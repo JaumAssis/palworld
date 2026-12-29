@@ -7,14 +7,14 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const crypto = require('crypto');
 
-const ID_RE = /^[a-zA-Z][a-zA-Z0-9]{0,23}$/;
+const ID_RE = /^[a-zA-Z][a-zA-Z0-9_]{0,31}$/;
 const NICK_RE = /^[\p{L}\p{N}_]{3,16}$/u;
-const MAX_ENTRIES = 100;
+const MAX_ENTRIES = 400; // espécies na Palpédia
 const TEAM_MAX = 5;
 const BOX_MAX = 480;
 // Formato do progresso. Suba junto com o de frontend/src/idle/saveStore.js quando um campo mudar de forma:
 // páginas antigas ainda abertas param de gravar, em vez de apagar o que não conhecem.
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo);
@@ -25,6 +25,9 @@ const map = (v, clean) => Object.fromEntries(
 
 const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, max).map((p) => ({
   id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, 999), xp: int(p.xp, 0, 1e9),
+  ...(Array.isArray(p.iv) && { iv: [0, 1, 2].map((n) => int(p.iv[n], 0, 100)) }), // talentos: vida, ataque e defesa
+  ...(p.kind === 'lucky' && { kind: 'lucky' }),
+  ...(p.kept === true && { kept: true }), // no depósito: está na coleção, e não na caixa
   ...(Number.isFinite(p.hp) && { hp: int(p.hp, 0, 1e6) }), // sem ele, o jogo entende vida cheia
   ...(Number.isFinite(p.slot) && { slot: int(p.slot, 0, TEAM_MAX - 1) }) // vaga na equipe; quem está no depósito não tem
 }));
@@ -59,6 +62,9 @@ function cleanSave(raw) {
     spheres: map(raw.spheres, (n) => int(n, 0, 1e6)),
     potions: map(raw.potions, (n) => int(n, 0, 1e6)),
     caught: map(raw.caught, (n) => int(n, 0, 1e6)),
+    tower: int(raw.tower, 0, 100), // andares vencidos
+    bossAt: map(raw.bossAt, (n) => int(n, 0, 1e14)), // quando cada chefe volta
+    seen: map(raw.seen, (n) => int(n, 0, 1e6)),
     team: pals(raw.team, TEAM_MAX),
     box: pals(raw.box, BOX_MAX)
   };

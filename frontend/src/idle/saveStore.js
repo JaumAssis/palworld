@@ -4,9 +4,10 @@ import { apiJson } from '../api'
 // os envios saem agrupados, no máximo um por segundo.
 // Formato do progresso, igual ao SAVE_VERSION de backend/idle/routes.js. Se não baterem, ninguém grava:
 // uma página antiga apagaria os campos que não conhece.
-const SAVE_VERSION = 2
+const SAVE_VERSION = 3
 const SEND_AFTER = 1000
 const RETRY_AFTER = 5000
+const KEEPALIVE_MAX = 60000 // o navegador recusa keepalive acima de 64 KB
 
 let last = Promise.resolve() // a abertura espera o último envio, para nunca ler progresso velho
 
@@ -33,7 +34,8 @@ function createStore(save, session) {
   async function request() {
     try {
       // keepalive: o envio termina mesmo se a aba estiver fechando.
-      await apiJson('/api/idle/save', { method: 'PUT', body: `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`, keepalive: true })
+      const body = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`
+      await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
       if (!ended()) setStatus('ok')
     } catch (err) {
       if (err.code === 'outdated') setStatus('outdated')

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useState } from 'react'
 import { AUTOMATIONS, CAPTURE_EVENTS, POTION_AT, POTION_IDS, RESTOCK_MAX } from './engine'
 import { PAL_NAMES, useIdleText } from './strings'
 import Badge from './Badge'
@@ -10,20 +10,23 @@ import SphereIcon from './SphereIcon'
 import { clock } from './clock'
 
 const STEP = 5 // quanto o − e o + mudam
+const COMBAT = ['luckySeen', 'predatorSeen', 'predatorWon', 'bossWon', 'bossLost', 'bossTime']
 const LOG_TABS = {
   all: () => true,
   captures: (m) => CAPTURE_EVENTS.includes(m.key),
-  combat: (m) => m.key === 'defeated' || m.key === 'fainted' || m.key === 'levelUp' || m.key === 'teamDown',
+  combat: (m) => m.key === 'defeated' || m.key === 'fainted' || m.key === 'levelUp' || m.key === 'teamDown' || COMBAT.includes(m.key),
 }
 const TABS = Object.keys(LOG_TABS)
 
-function Clock() {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 5000)
-    return () => clearInterval(timer)
-  }, [])
-  return <time>{clock(now)}</time>
+// A hora do jogo, não a do aparelho.
+function Clock({ clock: { minutes, night, left } }) {
+  const { t } = useIdleText()
+  const two = (n) => String(n).padStart(2, '0')
+  return (
+    <time className="ph-clock" title={`${t(night ? 'dawnIn' : 'duskIn')} ${left} min`}>
+      <Icon name={night ? 'moon' : 'sun'} size={18} alt={t(night ? 'night' : 'day')} />{two(Math.floor(minutes / 60))}:{two(minutes % 60)}
+    </time>
+  )
 }
 
 // Número com − e +. O que está sendo digitado só vale quando é aceito pelo jogo.
@@ -125,21 +128,44 @@ function Journal({ game, tab, onTab, seen, unread, muted, onMute }) {
   )
 }
 
-// Ainda não existem batalhas: o app só avisa.
-function Battles() {
+function AppIcon({ id, unread, onClick }) {
   const { t } = useIdleText()
-  return <div className="ph-chat-soon"><Icon name="swords" size={90} /><strong>{t('bagSoon')}</strong><p>{t('battlesText')}</p></div>
+  const { icon, size = 40 } = APPS[id]
+  return (
+    <button className="ph-app-icon" title={t(`tip_${id}`)} onClick={onClick}>
+      <span className={`ph-tile ph-tile-${id}`}>
+        <Icon name={icon} size={size} />
+        <Badge count={unread} />
+      </span>
+      {t(id)}
+    </button>
+  )
+}
+
+function Battles({ onOpen }) {
+  return <div className="ph-folder">{appsIn('battles').map((id) => <AppIcon key={id} id={id} onClick={() => onOpen(id)} />)}</div>
+}
+
+// O PvP ainda não existe: a tela só avisa.
+function BattleSoon({ id }) {
+  const { t } = useIdleText()
+  return <div className="ph-chat-soon"><Icon name={APPS[id].icon} size={90} /><strong>{t('bagSoon')}</strong><p>{t(`${id}Text`)}</p></div>
 }
 
 // Um app novo no celular é só uma linha aqui. Sem Content, ele abre uma janela por cima do mapa.
+// Com parent, o ícone fica dentro daquele app, e o voltar leva a ele.
 const APPS = {
   automations: { icon: 'card', size: 56, Content: Automations },
   journal: { icon: 'journal', Content: Journal },
   shop: { icon: 'shop' },
   battles: { icon: 'swords', size: 54, Content: Battles },
+  boss: { icon: 'boss', size: 54, parent: 'battles' },
+  tower: { icon: 'tower', size: 54, parent: 'battles' },
+  pvp: { icon: 'pvp', size: 54, parent: 'battles', Content: BattleSoon },
 }
+const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)
 
-export default function Phone({ engine, game, muted, onMute, onShop }) {
+export default function Phone({ engine, game, muted, onMute, onWindow }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const [tab, setTab] = useState(TABS[0])
@@ -174,6 +200,10 @@ export default function Phone({ engine, game, muted, onMute, onShop }) {
   }
 
   function openApp(id, firstTab = TABS[0]) {
+    if (!APPS[id].Content) {
+      onWindow(id)
+      return
+    }
     setTab(firstTab)
     setOpen(id)
   }
@@ -189,25 +219,22 @@ export default function Phone({ engine, game, muted, onMute, onShop }) {
     setOpen(null)
   }
 
+  function goBack() {
+    if (APPS[open].parent) setOpen(APPS[open].parent)
+    else goHome()
+  }
+
   return (
     <section className="ph-phone" aria-label={t('phone')}>
-      <div className="ph-status"><Clock /><span aria-hidden="true"><i /><i /><i /><i /></span></div>
+      <div className="ph-status"><Clock clock={game.clock} /><span aria-hidden="true"><i /><i /><i /><i /></span></div>
       {Content ? (
         <div className="ph-app">
-          <h2><button className="ph-back" onClick={goHome} title={t('back')} aria-label={t('back')}>‹</button><PixelText>{t(open)}</PixelText></h2>
-          <Content engine={engine} game={game} tab={tab} onTab={changeTab} seen={seen} unread={unread} muted={muted} onMute={toggleMute} />
+          <h2><button className="ph-back" onClick={goBack} title={t('back')} aria-label={t('back')}>‹</button><PixelText>{t(open)}</PixelText></h2>
+          <Content id={open} onOpen={openApp} engine={engine} game={game} tab={tab} onTab={changeTab} seen={seen} unread={unread} muted={muted} onMute={toggleMute} />
         </div>
       ) : (
         <div className="ph-home">
-          {Object.entries(APPS).map(([id, { icon, size = 40 }]) => (
-            <button key={id} className="ph-app-icon" title={t(`tip_${id}`)} onClick={() => (id === 'shop' ? onShop() : openApp(id))}>
-              <span className={`ph-tile ph-tile-${id}`}>
-                <Icon name={icon} size={size} />
-                <Badge count={appUnread[id]} />
-              </span>
-              {t(id)}
-            </button>
-          ))}
+          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} onClick={() => openApp(id)} />)}
           {event && (
             <button className="ph-news" title={t('tipNews')} onClick={() => openApp('journal', eventTab)}>
               <small>{t(eventTab)} · {clock(event.at)}</small>

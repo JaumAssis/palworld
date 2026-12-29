@@ -1,15 +1,8 @@
-// Arte gerada por scripts/palidle_map.py e, a da base, por palidle_base.py; para mudar o mapa, edite o script e rode de novo.
+// Arte gerada por scripts/palidle_map.py, palidle_biomes.py e, a da base, por palidle_base.py; para mudar o mapa, edite o script e rode de novo.
 import data from './map/maps.json'
-import meadow from './map/meadow.png'
-import meadowProps from './map/meadow_props.png'
-import woods from './map/woods.png'
-import woodsProps from './map/woods_props.png'
-import base from './map/base.png'
-import baseProps from './map/base_props.png'
-import hills from './map/hills.png'
-import hillsProps from './map/hills_props.png'
 
-const FILES = { meadow: [meadow, meadowProps], woods: [woods, woodsProps], hills: [hills, hillsProps], base: [base, baseProps] }
+// Um par de imagens por ambiente: { './map/meadow.png': endereço, './map/meadow_props.png': endereço, ... }
+const FILES = import.meta.glob('./map/*.png', { eager: true, import: 'default' })
 
 async function loadImage(src) {
   const img = new Image()
@@ -18,9 +11,9 @@ async function loadImage(src) {
   return img
 }
 
-// Devolve { ground, sheet, props }; cada objeto já vem com o recorte e a posição na tela.
+// hunt é o ambiente ou 'base'. Devolve { ground, sheet, props }; cada objeto já vem com o recorte e a posição na tela.
 export async function loadMap(hunt) {
-  const [ground, sheet] = await Promise.all(FILES[hunt].map(loadImage))
+  const [ground, sheet] = await Promise.all([FILES[`./map/${hunt}.png`], FILES[`./map/${hunt}_props.png`]].map(loadImage))
   const frames = data[hunt].frames.map(([x, y, w, h, footX, footY]) => ({ x, y, w, h, footX, footY }))
   const props = data[hunt].props.map(([index, x, y]) => {
     const frame = frames[index]

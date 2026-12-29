@@ -1,14 +1,14 @@
 import { recolor } from './look'
-import { SPECIES_IDS, SPHERE_IDS, TRAINERS } from './engine'
+import { SPECIES } from './balance'
+import { SPHERE_IDS, TRAINERS } from './engine'
 
 // Servidos direto de todos/ pelo plugin palidleSprites (vite.config.js), só em desenvolvimento.
 export const spriteUrl = (id) => `/__palidle/${id}.png`
 export const sphereUrl = (id) => spriteUrl(`${id}_sphere`)
 // Medidas das folhas: lado do quadro, linha do chão e quadros por segundo.
-export const PAL_SHEET = { frame: 64, floor: 62, walk: 10, idle: 6 }
 export const TRAINER_SHEET = { frame: 96, floor: 94, walk: 10, idle: 5 }
 // Desmaio: a linha 0 é a queda, uma vez só; a linha 1 são as estrelas, em repetição.
-export const KO_SHEET = { frame: 96, floor: 88, fall: 10, stars: 8 }
+const KO_FPS = { fall: 10, stars: 8 }
 export const SPHERE_FRAME = 64
 const ROWS = { right: 0, left: 1, front: 2, back: 3 }
 
@@ -18,11 +18,11 @@ export function frameFor(sheet, { dir, moving }, now) {
 }
 
 // down: segundos desde que o Pal caiu.
-export function koFrame(down) {
-  const fall = Math.floor(down * KO_SHEET.fall)
-  if (fall < 8) return { sx: fall * KO_SHEET.frame, sy: 0 }
-  const stars = Math.floor((down - 8 / KO_SHEET.fall) * KO_SHEET.stars) % 8
-  return { sx: stars * KO_SHEET.frame, sy: KO_SHEET.frame }
+export function koFrame({ frame }, down) {
+  const fall = Math.floor(down * KO_FPS.fall)
+  if (fall < 8) return { sx: fall * frame, sy: 0 }
+  const stars = Math.floor((down - 8 / KO_FPS.fall) * KO_FPS.stars) % 8
+  return { sx: stars * frame, sy: frame }
 }
 
 async function load(id, url) {
@@ -63,12 +63,57 @@ export function trainerUrl(trainer, look) {
   return urls.get(key)
 }
 
-// { lamball, ..., jogador, jogadora, ko: { lamball, ... }, spheres: { pal, mega, ... } }
+// Folhas dos Pals no mapa. São centenas, então cada uma só é baixada quando o Pal aparece, já no tamanho
+// da espécie (scale, em species.js). Guarda as SHEETS_KEPT usadas por último.
+const SHEETS_KEPT = 60
+const RETRY_AFTER = 5000
+const FLOORS = { normal: 0, ko: 1, lucky: 2, predator: 3 } // posição em SPECIES[id].floor
+const sheets = new Map()
+
+// Reduz quadro a quadro, para um não vazar no outro, e deixa a borda sem meio-tom, como no original.
+function resize(img, scale) {
+  const from = img.width / 8
+  const frame = Math.round(from * scale)
+  if (frame === from) return { img, frame, scale: 1 }
+  const canvas = document.createElement('canvas')
+  canvas.width = frame * 8
+  canvas.height = frame * (img.height / from)
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  ctx.imageSmoothingQuality = 'high'
+  for (let y = 0; y < img.height / from; y++) {
+    for (let x = 0; x < 8; x++) ctx.drawImage(img, x * from, y * from, from, from, x * frame, y * frame, frame, frame)
+  }
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] = pixels.data[i] > 120 ? 255 : 0
+  ctx.putImageData(pixels, 0, 0)
+  return { img: canvas, frame, scale: frame / from }
+}
+
+// kind: normal, lucky, predator ou ko (desmaiado). Devolve null enquanto a imagem não chega.
+export function palSheet(species, kind = 'normal') {
+  const key = kind === 'normal' ? species : `${species}_${kind}`
+  const kept = sheets.get(key)
+  if (kept) {
+    sheets.delete(key) // volta para o fim da fila
+    sheets.set(key, kept)
+    return kept.sheet
+  }
+  const entry = { sheet: null }
+  sheets.set(key, entry)
+  if (sheets.size > SHEETS_KEPT) sheets.delete(sheets.keys().next().value)
+  const { floor, fps, scale } = SPECIES[species]
+  load(key, spriteUrl(key)).then(([, img]) => {
+    const sized = resize(img, scale)
+    entry.sheet = { ...sized, floor: Math.round(floor[FLOORS[kind]] * sized.scale), walk: fps[0], idle: fps[1] }
+  }).catch(() => setTimeout(() => sheets.delete(key), RETRY_AFTER))
+  return null
+}
+
+// { jogador, jogadora, spheres: { pal, mega, ... } }
 export async function loadSprites() {
-  const [actors, ko, spheres] = await Promise.all([
-    Promise.all([...SPECIES_IDS, ...TRAINERS].map((id) => load(id, spriteUrl(id)))),
-    Promise.all(SPECIES_IDS.map((id) => load(id, spriteUrl(`${id}_ko`)))),
+  const [trainers, spheres] = await Promise.all([
+    Promise.all(TRAINERS.map((id) => load(id, spriteUrl(id)))),
     Promise.all(SPHERE_IDS.map((id) => load(id, sphereUrl(id)))),
   ])
-  return { ...Object.fromEntries(actors), ko: Object.fromEntries(ko), spheres: Object.fromEntries(spheres) }
+  return { ...Object.fromEntries(trainers), spheres: Object.fromEntries(spheres) }
 }

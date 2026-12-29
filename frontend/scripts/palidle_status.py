@@ -1,20 +1,21 @@
-"""Junta as fichas dos Pals que já estão no jogo em src/idle/palInfo.json.
+"""Junta as fichas dos Pals do jogo (os que têm sprite) em src/idle/palInfo.json.
 
 Uso: python scripts/palidle_status.py      (a partir de frontend/)
 
-Lê ../todos/status/status.json, que só tem os textos em português. Ao pôr um Pal novo no jogo,
-acrescente o id em PALS e as traduções em EN; o script para se faltar alguma.
+Lê ../todos/status/status.json, que só tem os textos em português. As traduções ficam em EN;
+o que não estiver lá sai só em português, e a ficha avisa.
 """
 import json
 from pathlib import Path
 
-PALS = ['lamball', 'cattiva', 'chikipi']
 STATS = ['hp', 'ataque_corpo', 'ataque_distancia', 'defesa', 'suporte', 'stamina']
 EN = {
     'Comum': 'Common', 'Normal': 'Neutral', 'Terra': 'Ground', 'Folha': 'Grass', 'Fogo': 'Fire', 'Eletricidade': 'Electric',
     'Trabalho Manual': 'Handiwork', 'Transporte': 'Transporting', 'Agricultura': 'Farming', 'Coleta': 'Gathering', 'Mineração': 'Mining',
     'Lã': 'Wool', 'Carne de Lamball': 'Lamball Mutton', 'Frutinha Vermelha': 'Red Berries', 'Ovo': 'Egg', 'Carne de Chikipi': 'Chikipi Poultry',
-    'Medroso': 'Coward',
+    'Medroso': 'Coward', 'Raro': 'Rare', 'Épico': 'Epic', 'Lendário': 'Legendary', 'Água': 'Water', 'Gelo': 'Ice', 'Sombra': 'Dark', 'Dragão': 'Dragon',
+    'Desmatamento': 'Lumbering', 'Geração de Eletricidade': 'Generating Electricity', 'Plantio': 'Planting', 'Resfriamento': 'Cooling',
+    'Produção de Medicamentos': 'Medicine Production', 'Regar': 'Watering', 'Acendimento': 'Kindling',
     'Imensa Fofura': 'Big Floof', 'Fanfarrão': 'Show-off', 'Pronta para a Panela': 'Ready for the Pot',
     'Escudo Almofadado': 'Fluffy Shield', 'Quem Não Tem Cão': 'Cat Helper', 'Produção de Ovo': 'Egg Layer',
     'Fofura Rolante': 'Roly Poly', 'Soco Incessante': 'Punch Flurry', 'Empurrão de Galinha': 'Chicken Rush', 'Canhão de Ar': 'Air Cannon',
@@ -49,24 +50,25 @@ EN_MOVES = {
     'Tornado de Areia': 'Creates sand whirlwinds on both sides and sends them at the enemy.',
     'Tempestade de Fulgor': 'Creates scorching whirlwinds on both sides and sends them at the enemy.',
 }
-both = lambda text: {'pt': text, 'en': EN[text]}
+both = lambda text: {'pt': text, **({'en': EN[text]} if text in EN else {})}
 
 
 def sheet(p):
-    about, partner = EN_ABOUT[p['id']]
+    about, partner = EN_ABOUT.get(p['id'], (None, None))
+    long = lambda pt, en: {'pt': pt, **({'en': en} if en else {})}
     return {
         'number': p['numero'], 'title': both(p['titulo']), 'rarity': both(p['raridade']['nome']),
         'elements': [both(e) for e in p['elementos']],
         'stats': [p['status'][k] for k in STATS],
         'moves': [{
             'name': both(g['nome']), 'level': g['nivel'], 'element': both(g['elemento']), 'power': g['poder'], 'cooldown': g['recarga'],
-            'text': {'pt': g['descricao'], 'en': EN_MOVES[g['nome']]},
+            'text': long(g['descricao'], EN_MOVES.get(g['nome'])),
         } for g in p['golpes']],
-        'partner': {'name': both(p['habilidade_parceiro']['nome']), 'text': {'pt': p['habilidade_parceiro']['descricao'], 'en': partner}},
+        'partner': {'name': both(p['habilidade_parceiro']['nome']), 'text': long(p['habilidade_parceiro']['descricao'], partner)},
         'passives': [both(x['nome']) for x in p['passivas']],
         'jobs': [{'name': both(k), 'level': v} for k, v in p['trabalhos'].items()],
         'drops': [{'name': both(i['nome']), 'amount': i['quantidade'], 'chance': i['chance']} for i in p['itens']],
-        'about': {'pt': p['descricao'], 'en': about},
+        'about': long(p['descricao'], about),
     }
 
 
@@ -76,6 +78,6 @@ if __name__ == '__main__':
     found = {p['id']: p for p in pals}
     out = {
         'average': [round(sum(p['status'][k] for p in pals) / len(pals)) for k in STATS],  # de todos os Pals
-        'pals': {i: sheet(found[i]) for i in PALS},
+        'pals': {i: sheet(p) for i, p in found.items() if Path(f'../todos/{i}.png').exists()},
     }
     Path('src/idle/palInfo.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

@@ -1,0 +1,32 @@
+CHEFES DOS REINOS SELADOS (SEALED REALMS) - PALWORLD 1.1
+19 reinos, cada um com um único chefe de nível fixo.
+São Pals Alfa que ficam dentro de uma arena própria, em vez de soltos no mapa.
+Podem ser derrotados ou capturados, e reaparecem depois de um tempo.
+
+NÍVEL  PAL               ELEMENTO         REINO SELADO         COORDENADAS
+15     Penking           Água / Gelo      Frozen Wings         113, -352
+15     Arsox             Fogo             Ardent               -117, -490
+15     Foxcicle          Gelo             Frigid Fox           242, -332
+15     Foxparks Cryst    Gelo             Frost Flower         -411, -55
+23     Caprity Noct      Sombra           Luxurious Thicket    -147, -659
+25     Bushi             Fogo             Swordmaster          -203, -346
+27     Vaelet            Folha            Guardian             -19, -265
+28     Wixen             Fogo             Sorcerer             161, -223
+30     Blazehowl         Fogo             Myriad Flames        -256, -130
+35     Lunaris           Normal           Mystic               129, -50
+35     Verdash           Folha            Swift                285, 10
+40     Sibelyx           Gelo             Pristine             252, 69
+45     Olho de Cthulhu   Sombra           Terraria             -422, -795
+60     Neptilius         Água             Glacial Core         138, 651
+60     Smokie            Sombra           Little Hero          -879, -1467
+60     Nitemary          Sombra           Soul                 -923, -1014
+60     Tetroise Primo    Normal           Wardenstone          -1082, -1320
+63     Prunelia          Folha / Sombra   Indigo               -1355, -967
+66     Wistella          Sombra           Astral Vow           -232, -1415
+
+SEM SPRITE: Olho de Cthulhu (vem do evento com o Terraria). Os outros 18 já têm.
+
+FONTES (consultadas em 29/12/2026)
+https://pindrop.gg/palworld/guides/sealed-realms
+https://www.palworld.tools/sealed-realms
+https://paldb.cc

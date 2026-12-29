@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { SPECIES_IDS, TRAINERS } from './engine'
+import { STARTERS } from './balance'
+import { TRAINERS } from './engine'
 import { COLORS, NICK_MAX, ORIGINAL, PARTS, cleanNick, swatch } from './look'
 import { PAL_NAMES, useIdleText } from './strings'
 import LangButton from './LangButton'
@@ -99,7 +100,7 @@ export default function Welcome({ engine }) {
             <h2><PixelText>{t('chooseStarter')}</PixelText></h2>
             <p className="pi-hint">{t('starterHint')}</p>
             <div className="pi-starter-list">
-              {SPECIES_IDS.map((id) => (
+              {STARTERS.map((id) => (
                 <button key={id} className="pi-starter-option" title={`${t('tipStarter')} ${PAL_NAMES[id]}`} onClick={() => engine.chooseStarter(id, profile)}>
                   <PalSprite id={id} size={128} walking />
                   {PAL_NAMES[id]}

@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import { BASE, BODY_SECONDS, HUNTS } from './engine'
+import { HUNTS, LAST_HUNT, SPECIES } from './balance'
+import { BASE, BODY_SECONDS } from './engine'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
+import Bar from './Bar'
+import Elements from './Elements'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
 import SceneCanvas from './SceneCanvas'
@@ -32,21 +35,30 @@ export default function Scene({ engine, game, onDeposit, children }) {
   const { t } = useIdleText()
   const [zoom, setZoom] = useState(1)
   const [lo, hi] = HUNTS[game.hunt].levels
-  const { base } = game
+  const { base, battle } = game
   const empty = !game.spheres[game.sphere]
   return (
     <section className="ph-scene">
-      <SceneCanvas engine={engine} hunt={base ? 'base' : game.hunt} zoom={ZOOMS[zoom]}>
+      <SceneCanvas engine={engine} hunt={game.place} zoom={ZOOMS[zoom]}>
         {base && <Stations engine={engine} team={game.team} onDeposit={onDeposit} />}
       </SceneCanvas>
       {base && <WalkPad engine={engine} />}
 
       <div className="ph-area" data-tour="area">
-        <p className="ph-plate">
+        {!battle && <p className="ph-plate">
           <Icon name={base ? 'home' : 'map'} />
           <strong>{t(base ? 'base' : game.hunt)}</strong>
-          {!base && <span>{t('levelWord')} {game.hunt === 'hills' ? `${lo}+` : `${lo}–${hi}`}</span>}
-        </p>
+          {!base && <span>{t('levelWord')} {game.hunt === LAST_HUNT ? `${lo}+` : `${lo}–${hi}`}</span>}
+        </p>}
+        {battle && (
+          <div className="ph-panel ph-battle">
+            <p><strong>{PAL_NAMES[battle.foe.species]} {t('level')} {battle.foe.level}</strong> <Elements ids={SPECIES[battle.foe.species].el} /></p>
+            {battle.won
+              ? <p role="status">{t(battle.foe.catch ? 'bossDown' : 'raidDown')}</p>
+              : <><Bar label={t('hp')} value={battle.hp} max={battle.maxHp} kind="boss" /><p>{t('timeLeft')}: {Math.floor(battle.left / 60)}:{String(battle.left % 60).padStart(2, '0')}</p></>}
+            <button className="ph-btn" title={t('tipLeaveBattle')} onClick={() => engine.setHunt(game.hunt)}>{t('leaveBattle')}</button>
+          </div>
+        )}
         {base && game.rescued && <p className="ph-tag" role="status">{t('rescued')}</p>}
         {base && <button className="ph-btn" title={`${t('tipHunt')}: ${t(game.hunt)}`} onClick={() => engine.setHunt(game.hunt)}><Icon name="map" />{t('backToHunt')}</button>}
         {game.fainted && !base && <p className="ph-tag">{t('recovering')}</p>}
@@ -61,7 +73,7 @@ export default function Scene({ engine, game, onDeposit, children }) {
               aria-label={`${t('throwSphere')}: ${PAL_NAMES[b.species]}`}
               onClick={() => engine.throwAt(b.id)}
             >
-              <PalSprite id={b.species} size={32} />
+              <PalSprite id={b.species} kind={b.kind} size={32} />
             </button>
           ))}
         </div>

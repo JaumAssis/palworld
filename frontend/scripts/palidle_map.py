@@ -4,6 +4,7 @@ Uso: python scripts/palidle_map.py src/idle/map      (precisa de pillow e numpy)
 
 Segue a técnica dos sprites do jogo: contorno de 1 px em #0d0d1b, rampas de poucos tons com a
 sombra puxando para o frio, luz vindo de cima à esquerda e manchas limpas, sem degradê.
+Os outros ambientes (praia, deserto, vulcão...) estão em palidle_biomes.py, que usa este arquivo.
 Saída por área: <area>.png (chão), <area>_props.png (objetos) e maps.json (recortes e posições).
 """
 import json
@@ -206,11 +207,12 @@ def rock(rng, theme):
     edge = np.zeros_like(inside)
     edge[:-1] = near[1:] != near[:-1]
     tone = np.where(edge & (tone < 4) & (v < 0.3), tone + 1, tone)
-    put(img, inside, STONE[tone])
+    stone = theme.get('stone', STONE)
+    put(img, inside, stone[tone])
     top = inside & ~np.roll(inside, 1, 0)
-    put(img, top & (u < 0.4), STONE[4])
+    put(img, top & (u < 0.4), stone[4])
     moss = inside & (v < -0.3 + 0.2 * np.sin(xx * 0.9)) & (u > -0.2)
-    if rng.random() < 0.6:
+    if theme.get('moss', True) and rng.random() < 0.6:
         put(img, moss, theme['leaf'][0][np.where(np.roll(moss, -2, 0), 3, 2)])
     return crop(outline(img), int(cy + h * 0.33))
 
@@ -347,11 +349,15 @@ def paint_ground(rng, t):
     ground[~mask & shifted(mask, 1)] = g[3]
 
     free = lambda x, y, m=8: not mask[max(0, y - 2):y + m, max(0, x - 1):x + m].any()
-    for _ in range(9000):
+    if 'veins' in t:  # rachaduras no chão
+        crack = np.abs(noise(rng, W, H, 120) * 0.8 + noise(rng, W, H, 30) * 0.2 - 0.5) + noise(rng, W, H, 60) * 0.03
+        for wide, color in zip((0.03, 0.024, 0.017), t['veins']):
+            ground[~mask & (crack < wide)] = color
+    for _ in range(t.get('tufts', 9000)):
         x, y = int(rng.integers(W)), int(rng.integers(H))
         if free(x, y):
             stamp(ground, x, y, TUFTS[rng.integers(3)], dict(l=g[3], m=g[2] if rng.random() < 0.4 else g[3], d=g[0]))
-    for _ in range(26):  # canteiros de flores
+    for _ in range(t.get('beds', 26)):  # canteiros de flores
         cx, cy = int(rng.integers(W)), int(rng.integers(H))
         petal, core = (ramp(c)[0] for c in t['flowers'][rng.integers(len(t['flowers']))])
         for _ in range(14):
@@ -362,7 +368,7 @@ def paint_ground(rng, t):
         x, y = int(rng.integers(W - 8)), int(rng.integers(H - 8))
         if mask[y:y + 6, x:x + 6].all():
             stamp(ground, x, y, PEBBLES[rng.integers(2)], dict(l=d[3], m=d[1], d=d[0]))
-    for _ in range(22):  # capim alto, em fileiras sobrepostas
+    for _ in range(t.get('tall', 22)):  # capim alto, em fileiras sobrepostas
         cx, cy = FIELD[0] + rng.random() * FIELD[2], FIELD[1] + rng.random() * FIELD[3]
         rx, ry = 50 + rng.random() * 60, 28 + rng.random() * 34
         for row, y in enumerate(range(int(cy - ry), int(cy + ry), 5)):
@@ -394,7 +400,8 @@ def shade(ground, x, y, rx, ry):
 def place(rng, t, kinds, mask):
     """Posições: mata fechada na borda e objetos espaçados no meio."""
     items = []
-    trees = [k for k in kinds if k in ('round', 'pine') for _ in range(t['mix'][k])]
+    wall = t.get('border', ('round', 'pine'))
+    trees = [k for k in kinds if k in wall for _ in range(t['mix'][k])]
     pick = lambda pool: pool[rng.integers(len(pool))]
     for x in range(-10, W + 40, 46):
         for y in (38, 84, H - 18, H + 30):
@@ -413,8 +420,8 @@ def place(rng, t, kinds, mask):
         spots.append((x, y))
         kind = pick(pool)
         items.append((kind, x, y))
-        if kind in ('round', 'pine') and rng.random() < 0.5:  # quase sempre há algo ao pé da árvore
-            items.append((pick(['bush', 'rock']), x + int(rng.choice([-1, 1])) * int(rng.integers(30, 44)), y + int(rng.integers(4, 14))))
+        if kind in t.get('border', ('round', 'pine')) and rng.random() < 0.5:  # quase sempre há algo ao pé da árvore
+            items.append((pick(t.get('foot', ['bush', 'rock'])), x + int(rng.choice([-1, 1])) * int(rng.integers(30, 44)), y + int(rng.integers(4, 14))))
     return sorted(((k, int(x), int(y)) for k, x, y in items), key=lambda i: i[2])
 
 

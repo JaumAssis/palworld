@@ -2,14 +2,20 @@ import { createReadStream, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { SPECIES } from './src/idle/species.js'
 
 // Os sprites do Palidle ficam em todos/. Este plugin publica em /__palidle/ só os que o jogo usa
 // (a lista abaixo); o resto da pasta não vai para o site.
 function palidleSprites() {
   const spheres = ['pal', 'mega', 'giga', 'hyper', 'ultra', 'legendary', 'ultimate', 'exotic']
   const files = new Map([
-    ...['lamball', 'cattiva', 'chikipi'].map((id) => [id, `${id}.png`]),
-    ...['lamball', 'cattiva', 'chikipi'].map((id) => [`${id}_ko`, `desmaiados/${id}.png`]),
+    // floor diz quais folhas o Pal tem: normal, desmaiado, Lucky e Predador.
+    ...Object.entries(SPECIES).flatMap(([id, { floor }]) => [
+      [id, `${id}.png`],
+      [`${id}_ko`, `desmaiados/${id}.png`],
+      ...(floor[2] ? [[`${id}_lucky`, `sprites_variantes/lucky/${id}.png`]] : []),
+      ...(floor[3] ? [[`${id}_predator`, `sprites_variantes/predador/${id}.png`]] : []),
+    ]),
     ...['jogador', 'jogadora'].map((id) => [id, `Player/${id}.png`]),
     ...spheres.map((id) => [`${id}_sphere`, `spheres/${id}_sphere.png`]),
   ])

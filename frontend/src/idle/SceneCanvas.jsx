@@ -1,63 +1,86 @@
 import { useEffect, useRef, useState } from 'react'
 import { BASE, WORLD, BODY_SECONDS, SWAP_SECONDS } from './engine'
 import { loadMap } from './maps'
-import { KO_SHEET, PAL_SHEET, SPHERE_FRAME, TRAINER_SHEET, frameFor, koFrame, loadSprites, trainerSheet } from './sprites'
+import { darkness } from './balance'
+import { SPHERE_FRAME, TRAINER_SHEET, frameFor, koFrame, loadSprites, palSheet, trainerSheet } from './sprites'
 import { useIdleText } from './strings'
 
-// Quanto a borda da tela escurece em cada área.
-const GLOOM = { base: 0.12, meadow: 0.18, woods: 0.5, hills: 0.24 }
+const NIGHT = [84, 94, 160] // a cor que cobre tudo à noite
+const BOSS_ZOOM = 2
+const HEAD = 62 // altura da barra de vida enquanto o desenho não chega
 
-function drawBar(ctx, who, max, color) {
+function drawBar(ctx, who, max, color, top) {
   const x = Math.round(who.x) - 15
-  const y = Math.round(who.y) - PAL_SHEET.floor + 2
+  const y = Math.round(who.y) - top - 6
   ctx.fillStyle = '#1d2340'
   ctx.fillRect(x, y, 30, 4)
   ctx.fillStyle = color
   ctx.fillRect(x + 1, y + 1, Math.round(28 * Math.max(0, who.hp / max)), 2)
 }
 
-function drawActor(ctx, img, sheet, who, now) {
+function drawActor(ctx, img, sheet, who, now, zoom = 1) {
   const x = Math.round(who.x)
   const y = Math.round(who.y)
   ctx.fillStyle = 'rgba(20, 30, 40, 0.25)'
-  ctx.fillRect(x - 14, y - 2, 28, 4)
+  const wide = Math.round(Math.min(44, sheet.frame * 0.44) * zoom)
+  ctx.fillRect(x - wide / 2, y - 2, wide, 4)
   const { sx, sy } = frameFor(sheet, who, now)
   const push = who.lunge > 0 ? 5 : 0
   const dx = { right: push, left: -push }[who.dir] ?? 0
   const dy = { front: push, back: -push }[who.dir] ?? 0
   const { frame, floor } = sheet
-  ctx.drawImage(img, sx, sy, frame, frame, x + dx - frame / 2, y + dy - floor, frame, frame)
+  ctx.drawImage(img, sx, sy, frame, frame, x + dx - Math.round((frame * zoom) / 2), y + dy - floor * zoom, frame * zoom, frame * zoom)
+}
+
+// Topo do desenho parado de frente, para a barra de vida ficar logo acima da cabeça.
+const tops = new WeakMap()
+function topOf(sheet) {
+  if (!tops.has(sheet)) {
+    const canvas = document.createElement('canvas')
+    canvas.width = sheet.frame
+    canvas.height = sheet.frame
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    ctx.drawImage(sheet.img, 0, sheet.frame * 6, sheet.frame, sheet.frame, 0, 0, sheet.frame, sheet.frame)
+    const { data } = ctx.getImageData(0, 0, sheet.frame, sheet.frame)
+    const first = data.findIndex((v, i) => i % 4 === 3 && v > 40)
+    tops.set(sheet, sheet.floor - Math.max(0, Math.floor(first / 4 / sheet.frame)))
+  }
+  return tops.get(sheet)
 }
 
 // Pal desmaiado: cai e fica no chão com estrelas. A arte olha para a direita.
-function drawFainted(ctx, img, who) {
-  const { sx, sy } = koFrame(who.down)
-  const { frame, floor } = KO_SHEET
+function drawFainted(ctx, species, who, zoom = 1) {
+  const sheet = palSheet(species, 'ko')
+  if (!sheet) return
+  const { sx, sy } = koFrame(sheet, who.down)
+  const { frame, floor } = sheet
   ctx.save()
   ctx.translate(Math.round(who.x), Math.round(who.y))
   ctx.fillStyle = 'rgba(20, 30, 40, 0.25)'
   ctx.fillRect(-16, -2, 32, 4)
-  if (who.dir === 'left') ctx.scale(-1, 1)
-  ctx.drawImage(img, sx, sy, frame, frame, -frame / 2, -floor, frame, frame)
+  ctx.scale(who.dir === 'left' ? -zoom : zoom, zoom)
+  ctx.drawImage(sheet.img, sx, sy, frame, frame, -frame / 2, -floor, frame, frame)
   ctx.restore()
 }
 
 // Troca de Pal: quem sai corre até o jogador e some; logo depois o outro vem de lá.
-function drawSwap(ctx, images, hero, trainer, species, now) {
+function drawSwap(ctx, hero, trainer, species, kind, now) {
   const part = (from, to) => Math.min(1, Math.max(0, (1 - hero.swap / SWAP_SECONDS - from) / (to - from)))
-  const run = (id, from, to, k) => {
+  const run = (id, look, from, to, k) => {
+    const sheet = palSheet(id, look)
+    if (!sheet) return
     const dx = to.x - from.x
     const dy = to.y - from.y
     const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'front' : 'back')
-    drawActor(ctx, images[id], PAL_SHEET, { x: from.x + dx * k, y: from.y + dy * k, dir, moving: true, lunge: 0 }, now)
+    drawActor(ctx, sheet.img, sheet, { x: from.x + dx * k, y: from.y + dy * k, dir, moving: true, lunge: 0 }, now)
   }
   const leaving = part(0, 0.55)
   const entering = part(0.45, 1)
   ctx.globalAlpha = 1 - leaving
-  if (hero.out.lying) drawFainted(ctx, images.ko[hero.out.species], { ...hero, down: hero.out.down })
-  else if (leaving < 1) run(hero.out.species, hero, trainer, leaving)
+  if (hero.out.lying) drawFainted(ctx, hero.out.species, { ...hero, down: hero.out.down })
+  else if (leaving < 1) run(hero.out.species, hero.out.kind, hero, trainer, leaving)
   ctx.globalAlpha = entering
-  if (entering > 0) run(species, trainer, hero, entering)
+  if (entering > 0) run(species, kind, trainer, hero, entering)
   ctx.globalAlpha = 1
 }
 
@@ -80,17 +103,17 @@ function cameraFor(scene, canvas, focus) {
   return { x: along(who.x, canvas.width, world.w, focus.x), y: along(who.y - 20, canvas.height, world.h, focus.y) }
 }
 
-function drawLight(ctx, x, y, gloom) {
-  const { width, height } = ctx.canvas
-  const light = ctx.createRadialGradient(x, y, 30, x, y, Math.max(width, height) * 0.7)
-  light.addColorStop(0, 'rgba(12, 16, 48, 0)')
-  light.addColorStop(1, `rgba(12, 16, 48, ${gloom})`)
-  ctx.fillStyle = light
-  ctx.fillRect(0, 0, width, height)
+// Noite: a cena inteira escurece por igual, com mapa, Pals e jogador. De dia não muda nada.
+function drawNight(ctx, dark) {
+  if (dark <= 0) return
+  ctx.globalCompositeOperation = 'multiply'
+  ctx.fillStyle = `rgb(${NIGHT.map((v) => Math.round(255 - (255 - v) * dark)).join()})`
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  ctx.globalCompositeOperation = 'source-over'
 }
 
 function draw(ctx, images, map, scene, now, focus) {
-  const { hero, trainer, avatar, look, wilds, throws, floats, active, hunt, maxHp } = scene
+  const { hero, trainer, avatar, look, wilds, throws, floats, active, kind, maxHp } = scene
   ctx.imageSmoothingEnabled = false
   const camera = cameraFor(scene, ctx.canvas, focus)
   const leader = leaderOf(scene)
@@ -106,15 +129,16 @@ function draw(ctx, images, map, scene, now, focus) {
   const props = map.props.filter(({ left, top, frame }) => (
     left < camera.x + width && left + frame.w > camera.x && top < camera.y + height && top + frame.h > camera.y
   ))
-  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.map((w) => ({ who: w, species: w.species })), { who: hero, species: active, isHero: true }, { who: trainer, isTrainer: true }]
+  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.map((w) => ({ who: w, species: w.species, kind: w.kind })), { who: hero, species: active, kind, isHero: true }, { who: trainer, isTrainer: true }]
   actors.sort((a, b) => a.who.y - b.who.y)
-  for (const { who, species, isHero, isProp, isTrainer } of actors) {
+  const bars = [] // desenhadas depois da noite, para continuarem legíveis
+  for (const { who, species, kind: variant, isHero, isProp, isTrainer } of actors) {
     if (isTrainer) {
       drawActor(ctx, trainerSheet(images[avatar], avatar, look), TRAINER_SHEET, who, now)
       continue
     }
     if (isHero && who.swap > 0) {
-      drawSwap(ctx, images, who, trainer, species, now)
+      drawSwap(ctx, who, trainer, species, variant, now)
       continue
     }
     if (isProp) {
@@ -129,12 +153,16 @@ function draw(ctx, images, map, scene, now, focus) {
     const lying = isHero ? who.fainted > 0 : who.dead > 0
     // Pisca nos últimos 5 segundos antes de sumir.
     if (!isHero && lying && who.dead < 5 && Math.floor(now / 200) % 2) continue
-    if (lying) drawFainted(ctx, images.ko[species], who)
-    else drawActor(ctx, images[species], PAL_SHEET, who, now)
-    if (!lying) drawBar(ctx, who, isHero ? maxHp : who.maxHp, isHero ? '#5ee06a' : '#ff6b5b')
+    const zoom = who.boss ? BOSS_ZOOM : 1
+    const sheet = lying ? null : palSheet(species, variant)
+    if (lying) drawFainted(ctx, species, who, zoom)
+    else if (sheet) drawActor(ctx, sheet.img, sheet, who, now, zoom)
+    if (!lying && !who.boss) bars.push(() => drawBar(ctx, who, isHero ? maxHp : who.maxHp, isHero ? '#5ee06a' : variant === 'lucky' ? '#ffd84a' : variant === 'predator' ? '#c060ff' : '#ff6b5b', sheet ? topOf(sheet) : HEAD))
     else if (!isHero) {
-      ctx.fillStyle = '#4fc3f7'
-      ctx.fillRect(Math.round(who.x) - 14, Math.round(who.y) + 4, Math.round(28 * (who.dead / BODY_SECONDS)), 2)
+      bars.push(() => {
+        ctx.fillStyle = '#4fc3f7'
+        ctx.fillRect(Math.round(who.x) - 14, Math.round(who.y) + 4, Math.round(28 * (who.dead / BODY_SECONDS)), 2)
+      })
     }
   }
   for (const { from, target, t, sphere } of throws) {
@@ -143,9 +171,10 @@ function draw(ctx, images, map, scene, now, focus) {
     drawSphere(ctx, images.spheres[sphere], Math.round(x), Math.round(y))
   }
   ctx.restore()
-  drawLight(ctx, leader.x - camera.x, leader.y - camera.y - 20, GLOOM[hunt])
+  drawNight(ctx, darkness(Date.now()))
   ctx.save()
   ctx.translate(-camera.x, -camera.y)
+  bars.forEach((bar) => bar())
   ctx.font = 'bold 10px monospace'
   ctx.textAlign = 'center'
   for (const f of floats) {
