@@ -1,0 +1,64 @@
+﻿Celesdir Noct  (Nº 157B)
+Criatura do Caos
+
+Elemento: Sombra
+Raridade: Raro (7)
+
+STATUS
+  HP                                 120
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 115
+  Defesa                             100
+  Suporte                            100
+  Stamina                            260
+  Velocidade de Corrida              800
+  Velocidade de Sprint Montado      1200
+  Velocidade de Caminhada Lenta       70
+  Preço                             3528
+
+GOLPES (8)
+  Nível 1   Canhão Negro  [Sombra]
+            Poder 70 | Recarga 4 s | Alcance 500 a 5000
+            Dispara um projétil de energia contendo força de escuridão em alta velocidade na direção do inimigo.
+  Nível 7   Flecha Negra  [Sombra]
+            Poder 120 | Recarga 8 s | Alcance 500 a 5000
+            Dispara de forma contínua e em alta velocidade várias flechas que perseguem o inimigo com a força da escuridão.
+  Nível 15  Chama de Espíritos  [Sombra]
+            Poder 200 | Recarga 12 s | Alcance 500 a 5000
+            Dispara três rancores que perseguem o inimigo de forma obstinada.
+  Nível 22  Bola de Pesadelos  [Sombra]
+            Poder 300 | Recarga 16 s | Alcance 1000 a 5000
+            Cria uma grande bola de escuridão e a dispara em alta velocidade na direção do inimigo.
+  Nível 30  Apocalipse  [Sombra]
+            Poder 400 | Recarga 20 s | Alcance 100 a 5000
+            Cria vários redemoinhos de escuridão ao redor do inimigo.
+  Nível 40  Laser Negro  [Sombra]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega a energia das trevas para disparar um raio poderoso contra o inimigo.
+  Nível 50  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+  Nível 70  Nova Escura  [Sombra]
+            Poder 700 | Recarga 30 s | Alcance 0 a 2000
+            Habilidade exclusiva de Celesdir Noct. Depois de causar uma explosão de escuridão em uma grande área à sua frente, gera pilares de escuridão ao seu redor enquanto caminha.
+
+HABILIDADE DE PARCEIRO
+  Bênção do Caos: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, o PV do Pal lutando ao seu lado diminui gradualmente, mas, em compensação, o poder de ataque do Pal aumenta em 40~80%. (Efeito não acumulável)
+
+TRABALHOS
+  Coleta: nível 4
+  Desmatamento: nível 8
+
+ITENS QUE DEIXA CAIR
+  Couro: 2 - 3 (100%)
+  Chifre: 2 - 2 (100%)
+  Fragmento de Escuridão: 2 - 3 (100%)
+  Água Benta da Árvore Mundial: 2 - 4 (75%)
+  Fulgorita da Escuridão: 1 - 3 (50%)
+  Relíquia Deteriorada da Civilização Antiga: 1 - 10 (10%)
+  Relíquia Adormecida da Civilização Antiga: 1 - 5 (5%)
+  Relíquia Deslumbrante da Civilização Antiga: 1 - 3 (3.33%)
+  Relíquia Brilhante da Civilização Antiga: 1 - 2 (2.5%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (2%)
+
+Fonte: https://palworld.gg/pt-BR/pal/celesdir-noct

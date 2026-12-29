@@ -1,0 +1,63 @@
+﻿Beegarde  (Nº 067)
+Comandante da Guarda
+
+Elemento: Folha
+Raridade: Comum (4)
+
+STATUS
+  HP                                  80
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                  90
+  Defesa                              90
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              450
+  Velocidade de Sprint Montado       550
+  Velocidade de Caminhada Lenta      125
+  Preço                             1166
+
+GOLPES (9)
+  Nível 1   Canhão de Ar  [Normal]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara uma massa de ar que voa a grande velocidade.
+  Nível 7   Cortador de Vento  [Folha]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara uma lâmina de vento ultraveloz que voa em linha reta na direção do inimigo.
+  Nível 11  Lança de Agulha  [Folha]
+            Poder 120 | Recarga 8 s | Alcance 0 a 2000
+            Habilidade exclusiva de Beegarde. Avança em grande velocidade contra o inimigo e termina por espetá-lo com uma lança, só por garantia.
+  Nível 15  Não Seja Abelhudo  [Folha]
+            Poder 300 | Recarga 16 s | Alcance 0 a 1000
+            Arrisca a própria vida para causar uma explosão. Técnica honrada de quem se sacrifica pelo próprio dever.
+  Nível 22  Disparo de Veneno  [Sombra]
+            Poder 30 | Recarga 2 s | Alcance 500 a 5000
+            Dispara lodo contendo um poder venenoso na direção do inimigo.
+  Nível 30  Chuva Ácida  [Água]
+            Poder 120 | Recarga 8 s | Alcance 100 a 5000
+            Cria nuvens ácidas e faz cair uma chuva corrosiva sobre a cabeça do inimigo.
+  Nível 40  Tornado de Grama  [Folha]
+            Poder 200 | Recarga 12 s | Alcance 700 a 3000
+            Gera redemoinhos para os lados, lançando-os contra o inimigo.
+  Nível 50  Rajada Solar  [Folha]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega energia solar para disparar um raio poderoso contra o inimigo.
+  Nível 70  Rajada de Vento  [Folha]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1200
+            Provoca um turbilhão de vento imenso ao seu redor, realizando um ataque de grande potência.
+
+HABILIDADE DE PARCEIRO
+  Abelha Operária: Se você colocar este Pal em uma Fazenda de Criação, às vezes ele poderá deixar cair Mel. Enquanto este Pal estiver com você, aumenta o poder de ataque da Elizabee.
+
+TRABALHOS
+  Plantio: nível 2
+  Trabalho Manual: nível 2
+  Coleta: nível 3
+  Desmatamento: nível 2
+  Produção de Medicamentos: nível 2
+  Transporte: nível 2
+  Agricultura: nível 3
+
+ITENS QUE DEIXA CAIR
+  Mel: 1 - 2 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/beegarde

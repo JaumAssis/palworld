@@ -1,0 +1,61 @@
+﻿Eidrolon  (Nº 171)
+Asas da Liberdade
+
+Elemento: Dragão, Sombra
+Raridade: Raro (7)
+
+STATUS
+  HP                                 115
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 125
+  Defesa                             120
+  Suporte                            100
+  Stamina                            130
+  Velocidade de Corrida             1400
+  Velocidade de Sprint Montado      2750
+  Velocidade de Caminhada Lenta      100
+  Preço                             3323
+
+GOLPES (8)
+  Nível 1   Estouro de Dragão  [Dragão]
+            Poder 80 | Recarga 4 s | Alcance 0 a 200
+            Libera força dracônica rapidamente para causar um choque nos arredores.
+  Nível 7   Sopro de Dragão  [Dragão]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Dispara uma baforada contendo força dracônica para a frente, causando dano contínuo.
+  Nível 15  Raio Fatiador  [Dragão]
+            Poder 350 | Recarga 16 s | Alcance 0 a 4000
+            Devasta a área em frente com raios de luz que concentram poder dracônico. O local devastado explode momentos depois.
+  Nível 22  Queda de Cometa  [Dragão]
+            Poder 450 | Recarga 20 s | Alcance 0 a 5000
+            Faz caírem meteoritos em sequência, gerando uma onda de choque nos arredores.
+  Nível 30  Corte de Cauda  [Dragão]
+            Poder 550 | Recarga 24 s | Alcance 0 a 3000
+            Habilidade exclusiva de espécies de Eidrolon. Aproxima-se em alta velocidade do inimigo e ataca como se o cortasse com a cauda.
+  Nível 40  Meteoro de Dragão  [Dragão]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Invoca um grande número de pequenos meteoritos para dispará-los contra o inimigo.
+  Nível 50  Raio Refulgente  [Dragão]
+            Poder 700 | Recarga 30 s | Alcance 0 a 2500
+            Habilidade exclusiva de espécies de Eidrolon. Cospe raios de luz incandescentes de forma contínua por algum tempo. Quando termina, causa uma grande explosão no local alvejado.
+  Nível 70  Chuva de Meteoros  [Dragão]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Faz caírem inúmeros meteoritos, gerando uma onda de choque nos arredores.
+
+HABILIDADE DE PARCEIRO
+  Dragão Alado da Liberdade: Você pode montar nas suas costas para voar. O poder de ataque e a velocidade de movimento deste Pal aumentam em 2~6% por cada Pal do elemento Dracônico ou Escuridão (exceto por Eidrolon) que estiver no grupo.
+
+TRABALHOS
+  Transporte: nível 6
+
+ITENS QUE DEIXA CAIR
+  Couro: 4 - 5 (100%)
+  Óleo de Pal Requintado: 5 - 6 (100%)
+  Fulgorita do Dragão: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/eidrolon

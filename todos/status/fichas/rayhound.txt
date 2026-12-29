@@ -1,0 +1,63 @@
+﻿Rayhound  (Nº 098)
+Corredor Relâmpago
+
+Elemento: Eletricidade
+Raridade: Raro (5)
+
+STATUS
+  HP                                  90
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 100
+  Defesa                              80
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              700
+  Velocidade de Sprint Montado      1150
+  Velocidade de Caminhada Lenta      110
+  Preço                             1205
+
+GOLPES (11)
+  Nível 1   Presas Duplas (Raio)  [Eletricidade]
+            Poder 40 | Recarga 2 s | Alcance 0 a 180
+            Ataca o inimigo com várias mordidas rápidas consecutivas.
+  Nível 2   Presas Selvagens (Raio)  [Eletricidade]
+            Poder 50 | Recarga 2 s | Alcance 800 a 900
+            Ele salta rapidamente contra o inimigo, atacando com uma mordida.
+  Nível 3   Disparo de Lama  [Terra]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara uma lama pegajosa na direção do inimigo.
+  Nível 7   Onda de Choque  [Eletricidade]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Descarrega energia rapidamente para causar um choque nos arredores.
+  Nível 15  Tiro de Faísca  [Eletricidade]
+            Poder 50 | Recarga 2 s | Alcance 1200 a 5000
+            Dispara uma bola elétrica que se espalha em forma de leque.
+  Nível 22  Rajada de Pedra  [Terra]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Dispara inúmeras pedras pequenas para a frente.
+  Nível 26  Invocar Raio  [Eletricidade]
+            Poder 100 | Recarga 8 s | Alcance 500 a 1200
+            Habilidade exclusiva de Rayhound. Invoca relâmpagos em sequência à sua frente, investindo em alta velocidade por entre eles.
+  Nível 30  Bola Trovão  [Eletricidade]
+            Poder 100 | Recarga 8 s | Alcance 500 a 2500
+            Dispara uma bola elétrica que persegue o inimigo lentamente.
+  Nível 40  Trovão Linear  [Eletricidade]
+            Poder 160 | Recarga 8 s | Alcance 500 a 2000
+            Gera um ataque elétrico que avança em linha reta.
+  Nível 50  Faísca Relâmpago  [Eletricidade]
+            Poder 450 | Recarga 20 s | Alcance 500 a 3000
+            Carrega energia elétrica para lançar um ataque de eletricidade poderoso contra o inimigo.
+  Nível 70  Tempestade de Trovões  [Eletricidade]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Gera um redemoinho elétrico gigantesco que se move lentamente rumo ao inimigo.
+
+HABILIDADE DE PARCEIRO
+  Cão do Trovão: Você pode montar nas suas costas para se locomover. Enquanto monta, você pode dar um pulo duplo. A velocidade de movimento deste Pal aumenta em 5~25% por cada Pal do elemento Elétrico (exceto por Rayhound) que estiver no grupo.
+
+TRABALHOS
+  Geração de Eletricidade: nível 4
+
+ITENS QUE DEIXA CAIR
+  Órgão Elétrico: 1 - 2 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/rayhound

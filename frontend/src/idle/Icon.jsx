@@ -14,11 +14,16 @@ const ICONS = {
   map: ['kkk....kkk', 'kggkkkkggk', 'kggpgggggk', 'kgppgbbggk', 'kgpggbbbgk', 'kgppggbbgk', 'kggppgrggk', 'kggggpgggk', 'kggkkkkggk', 'kkk....kkk'],
   shop: ['.kkkkkkkk.', 'krrwwrrwwk', 'krrwwrrwwk', 'kkkkkkkkkk', '.kppppppk.', '.kpbbpkkk.', '.kpbbpkpk.', '.kppppkpk.', '.kppppkpk.', '.kkkkkkkk.'],
   help: ['..kkkkkk..', '.kyyyyyyk.', 'kyykkkkyyk', '.kk...kyyk', '....kkyyk.', '...kyykk..', '...kyyk...', '...kkkk...', '...kyyk...', '...kkkk...'],
-  attack: ['.......kkk', '......kwbk', '.....kwbk.', '....kwbk..', '.k.kwbk...', '.kkwbk....', '..kkk.....', '.kokkk....', 'kok..k....', 'kk........'],
-  speed: ['....kkkkk.', '...kyyyk..', '..kyyyk...', '.kyyykkkk.', 'kyyyyyyk..', 'kkkkyyk...', '...kyk....', '..kyk.....', '..kk......', '..k.......'],
+  playerXp: ['...kkkk...', '..kppppk..', '..kppppk..', '...kppk...', '..kkkkkk..', '.kbbbbbbk.', 'kbbyyyybbk', 'kbbbyybbbk', 'kbbbbbbbbk', 'kkkkkkkkkk'],
+  palXp: ['..kk..kk..', '.koykkoyk.', '.kookkook.', 'kkkkkkkkkk', 'kokkookkok', 'kokoooykok', 'kkkoooookk', '.kooooook.', '.kookkook.', '..kk..kk..'],
+  bothXp: ['....kk....', '...kyyk...', '..kyyyyk..', '.kyykkyyk.', '.kkkyykkk.', '..kyyyyk..', '.kyyooyyk.', '.kkkookkk.', '...kook...', '...kkkk...'],
   card: ['............................', '.........kkkkkkkkkkkkkk.....', '.......kllllllllllllllk.....', '.......klmmmmmmmmmmmmsk.....', '.......klmmccvvvvccmmsk.....', '.......klmcevvvvvuecmsk.....', '.......klccvvvvvuuvccsk.....', '......klmvvvvvuuvvvmsk......', '......klmvvvvuuvvvvmsk......', '......klmvvvuuvvvvvmsk......', '......klmvvuuvvvvvvmsk......', '......klmvuuvvvvvvvmsk......', '.....klmvvvvvvvvvvmsk.......', '.....klmvvvvvvvvvvmsk.......', '.....klmvvvvvvvvvvmsk.......', '.....klmvvvvvvvvvvmsk.......', '.....klmvvvvvvvvvvmsk.......', '....klccvvvvvvvvccsk........', '....klmcevvvvvvecmsk........', '....klmmccvvvvccmmsk........', '....klmmmmmmmmmmmmsk........', '....klmmmmmmmmmmmmsk........', '...klmmmmmeemmmmmsk.........', '...klccccessecccck..........', '...klmmmmmeemmmmk...........', '...klssssssssssk............', '....kkkkkkkkkkk.............', '............................'],
-  gear: ['...kkkk...', '.kkkwwkkk.', 'kwwwwwwwwk', '.kwwkkwwk.', 'kkwkbbkwkk', 'kkwkbbkwkk', '.kwwkkwwk.', 'kwwwwwwwwk', '.kkkwwkkk.', '...kkkk...'],
   journal: ['.kkkkkkkk.', 'kwwwwwwwwk', 'kwddddddwk', 'kwwwwwwwwk', 'kwddddwwwk', 'kwwwwwwwwk', '.kkkwwkkk.', '...kwwk...', '...kwk....', '...kk.....'],
+  swap: ['......kk..', 'kkkkkkkwk.', 'kwwwwwwwwk', 'kkkkkkkwk.', '......kk..', '..kk......', '.kwkkkkkkk', 'kwwwwwwwwk', '.kwkkkkkkk', '..kk......'],
+  cross: ['...kkkk...', '...kHgk...', '...kHgk...', 'kkkkHgkkkk', 'kHHHggggIk', 'kggggggIIk', 'kkkkgIkkkk', '...kgIk...', '...kgIk...', '...kkkk...'],
+  swords: ['..................', '..kk..........kk..', '.kW1k........k1Wk.', '.k3W1k......k1W3k.', '..k3W1k....k1W3k..', '...k3W1k..k1W3k...', '....k3W1kk1W3k....', '.....k3Wk1W3k.....', '..k...kk1W3k...k..', '.kBk..k1W3kk..kBk.', '.kDBkk1W3kW1kkBDk.', '..kDB1W3kk3W1BDk..', '...kDB3k..k3BDk...', '..kQQDBk..kBDQQk..', '.kQQPkDBkkBDkPQQk.', 'kBBPk.kDBkDk.kPBBk', 'kBDk...kDkk...kDBk', '.kk.....kk.....kk.'],
+  arrow: ['....kk....', '...kwwk...', '..kwwwwk..', '.kwwwwwwk.', 'kwwwwwwwwk', 'kkkkwwkkkk', '...kwwk...', '...kwwk...', '...kwwk...', '...kkkk...'],
+  chest: ['.kkkkkkkk.', 'kQQkQQkQQk', 'kQQkQQkQQk', 'kPPkPPkPPk', 'kkkkyykkkk', 'kQQkyykQQk', 'kQQkkkkQQk', 'kQQkQQkQQk', 'kPPkPPkPPk', 'kkkkkkkkkk'],
   plus: ['..........', '...kkkk...', '...kwwk...', '.kkkwwkkk.', '.kwwwwwwk.', '.kwwwwwwk.', '.kkkwwkkk.', '...kwwk...', '...kkkk...', '..........'],
   minus: ['..........', '..........', '..........', '.kkkkkkkk.', '.kwwwwwwk.', '.kwwwwwwk.', '.kkkkkkkk.', '..........', '..........', '..........'],
   close: ['..........', '.kk....kk.', '.kwk..kwk.', '..kwkkwk..', '...kwwk...', '...kwwk...', '..kwkkwk..', '.kwk..kwk.', '.kk....kk.', '..........'],
@@ -29,10 +34,11 @@ const ICONS = {
 const toRuns = (rows) => rows.flatMap((row, y) => [...row.matchAll(/([^.])\1*/g)].map((m) => ({ x: m.index, y, width: m[0].length, fill: COLORS[m[1]] })))
 const RUNS = Object.fromEntries(Object.entries(ICONS).map(([name, rows]) => [name, toRuns(rows)]))
 
-export default function Icon({ name, size = 20 }) {
+// Ao lado de um texto que já diz o que é, o ícone fica sem alt para o leitor de tela não repetir.
+export default function Icon({ name, size = 20, alt }) {
   const grid = ICONS[name].length
   return (
-    <svg className="ph-icon" width={size} height={size} viewBox={`0 0 ${grid} ${grid}`} shapeRendering="crispEdges" aria-hidden="true">
+    <svg className="ph-icon" width={size} height={size} viewBox={`0 0 ${grid} ${grid}`} shapeRendering="crispEdges" {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}>
       {RUNS[name].map((run) => <rect key={`${run.x}-${run.y}`} height="1" {...run} />)}
     </svg>
   )

@@ -1,0 +1,56 @@
+﻿Rooby  (Nº 026)
+Líder do Bando
+
+Elemento: Fogo
+Raridade: Comum (2)
+
+STATUS
+  HP                                  75
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                  70
+  Defesa                              75
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              400
+  Velocidade de Sprint Montado       550
+  Velocidade de Caminhada Lenta       70
+  Preço                              459
+
+GOLPES (8)
+  Nível 1   Tiro de Fogo  [Fogo]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de fogo que voa em linha reta na direção do inimigo.
+  Nível 7   Tiro de Poder  [Normal]
+            Poder 80 | Recarga 4 s | Alcance 600 a 3000
+            Carrega energia para dispará-la como um projétil.
+  Nível 15  Fogo Fendido  [Fogo]
+            Poder 80 | Recarga 4 s | Alcance 1000 a 3000
+            Dispara uma bola de fogo contra o inimigo. Ela estoura depois de avançar certa distância, espalhando bolas de fogo menores pela frente.
+  Nível 22  Flecha de Fulgor  [Fogo]
+            Poder 120 | Recarga 8 s | Alcance 500 a 5000
+            Dispara três flechas de fogo contínuas que perseguem o inimigo em alta velocidade.
+  Nível 30  Tempestade de Fulgor  [Fogo]
+            Poder 200 | Recarga 12 s | Alcance 700 a 3000
+            Gera redemoinhos escaldantes para os lados, lançando-os contra o inimigo.
+  Nível 40  Inferno  [Fogo]
+            Poder 500 | Recarga 24 s | Alcance 100 a 1000
+            Estimula o solo ao redor do inimigo, fazendo-o explodir após certo tempo.
+  Nível 50  Bola de Fogo  [Fogo]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Cria uma bola de fogo gigantesca sobre sua cabeça e a dispara contra o inimigo. Ao fazer contato, ela explode e espalha sua rajada por uma grande área.
+  Nível 70  Rajada de Vento  [Folha]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1200
+            Provoca um turbilhão de vento imenso ao seu redor, realizando um ataque de grande potência.
+
+HABILIDADE DE PARCEIRO
+  Pequena Centelha: Enquanto este Pal estiver com você, aumenta a defesa de Pals do elemento Fogo em 15~30%. (Efeito não acumulável) Se você colocá-lo em uma Fazenda de Criação, às vezes ele poderá deixar cair Órgão de Ignição.
+
+TRABALHOS
+  Acendimento: nível 1
+  Agricultura: nível 1
+
+ITENS QUE DEIXA CAIR
+  Órgão de Ignição: 2 - 3 (100%)
+  Couro: 1 - 1 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/rooby

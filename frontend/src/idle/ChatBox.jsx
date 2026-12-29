@@ -1,0 +1,175 @@
+import { Fragment, memo, useEffect, useRef, useState } from 'react'
+import { useAuth } from '../auth/AuthContext'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useLobbyChat } from '../live/LiveContext'
+import { useIdleText } from './strings'
+import Badge from './Badge'
+import EventList from './EventList'
+import Icon from './Icon'
+import PixelText from './PixelText'
+import UnreadLine from './unread'
+import { clock } from './clock'
+import { useStoredFlag } from './useStoredFlag'
+
+const TABS = ['global', 'guildChat', 'notices']
+const isNotice = (m) => m.key !== 'defeated'
+const MAX_MESSAGE = 200 // mesmo limite do servidor
+
+// Horário da última mensagem lida. Fica no navegador para a linha de não lidas valer depois de
+// fechar a página; é só um número, sem dado de quem usa.
+const CHAT_READ_KEY = 'palidle.chatRead.v1'
+function loadChatRead() {
+  try {
+    const at = Number(localStorage.getItem(CHAT_READ_KEY))
+    if (at > 0 && at <= Date.now()) return at
+  } catch {
+    // Armazenamento bloqueado: começa do zero.
+  }
+  return Date.now()
+}
+function saveChatRead(at) {
+  try {
+    localStorage.setItem(CHAT_READ_KEY, String(at))
+  } catch {
+    // Sem armazenamento, a marca vale só até fechar a página.
+  }
+}
+
+const isNew = (m, user, readAt) => m.ts > readAt && m.author !== user?.username
+
+// Chat do site (mesma sala do lobby de partidas). O servidor exige login e valida cada mensagem.
+// Abre na linha de não lidas; readAt é até onde a pessoa tinha lido quando saiu.
+function GlobalChat({ readAt, onReply, text, onText }) {
+  const { t } = useIdleText()
+  const { t: site } = useLanguage()
+  const { user } = useAuth()
+  const { messages, chatError, sendMessage } = useLobbyChat()
+  const [openedAt, setOpenedAt] = useState(0)
+  const listRef = useRef(null)
+  const placedRef = useRef(false)
+  const atEndRef = useRef(true)
+  const last = messages.at(-1)
+
+  // O que chega com o chat à vista já está sendo lido: a linha só conta o que veio antes de abrir.
+  if (!openedAt && last) setOpenedAt(last.ts)
+  const unread = messages.filter((m) => m.ts <= openedAt && isNew(m, user, readAt))
+
+  useEffect(() => {
+    const list = listRef.current
+    if (!list || !last) return
+    const line = placedRef.current ? null : list.querySelector('.ph-unread')
+    if (line) list.scrollTop = line.offsetTop - 8
+    else if (atEndRef.current) list.scrollTop = list.scrollHeight
+    placedRef.current = true
+    atEndRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 24
+    saveChatRead(last.ts)
+  }, [last])
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    if (!text.trim()) return
+    atEndRef.current = true
+    onReply()
+    sendMessage(text)
+    onText('')
+  }
+
+  function handleScroll(e) {
+    const { scrollHeight, scrollTop, clientHeight } = e.currentTarget
+    atEndRef.current = scrollHeight - scrollTop - clientHeight < 24
+  }
+
+  return (
+    <>
+      <ul ref={listRef} className="ph-scroll ph-messages" onScroll={handleScroll}>
+        {messages.length === 0 && <li>{site('lobbyChatEmpty')}</li>}
+        {messages.map((m) => (
+          <Fragment key={`${m.ts}-${m.playerId}`}>
+            {m === unread[0] && <UnreadLine>{unread.length} {t(unread.length === 1 ? 'unreadOne' : 'unreadMany')}</UnreadLine>}
+            <li className={m.author === user?.username ? 'ph-mine' : undefined}>
+              <small>{m.author} · {clock(m.ts)}</small>{m.text}
+            </li>
+          </Fragment>
+        ))}
+      </ul>
+      {chatError && <p className="ph-chat-error" role="alert">{chatError}</p>}
+      <form className="ph-chat-form" onSubmit={handleSubmit}>
+        <input value={text} onChange={(e) => onText(e.target.value)} maxLength={MAX_MESSAGE} autoComplete="off" placeholder={site('lobbyChatPlaceholder')} aria-label={site('lobbyChatPlaceholder')} />
+        <button className="ph-btn" title={t('tipSend')}>{site('lobbyChatSend')}</button>
+      </form>
+      <small className="ph-chat-note" title={t('chatNoteFull')}>{t('chatNote')}</small>
+    </>
+  )
+}
+
+// Quadro embaixo do celular: conversa global, guilda (ainda não existe) e avisos da caçada.
+// memo: o jogo redesenha 20 vezes por segundo.
+export default memo(function ChatBox({ log, notices, nick, muted }) {
+  const { t } = useIdleText()
+  const { user } = useAuth()
+  const { messages } = useLobbyChat()
+  const [tab, setTab] = useState(TABS[0])
+  const [text, setText] = useState('')
+  const [minimized, toggleMinimized] = useStoredFlag('palidle.chatMin.v1')
+  const total = notices.captures + notices.combat
+  // Até onde cada aba foi lida. Só muda ao sair da aba, para a linha de não lidas não andar.
+  const [readAt, setReadAt] = useState(loadChatRead)
+  const [seen, setSeen] = useState(() => ({ total, id: log.at(-1)?.id ?? 0 }))
+  const [wasMuted, setWasMuted] = useState(muted)
+
+  // O que aconteceu enquanto estava mutado não volta como aviso.
+  if (muted !== wasMuted) {
+    setWasMuted(muted)
+    if (!muted) setSeen({ ...seen, total })
+  }
+
+  const unread = {
+    global: messages.filter((m) => isNew(m, user, readAt)).length,
+    notices: muted ? 0 : total - seen.total,
+  }
+
+  function markRead() {
+    if (minimized) return
+    if (tab === 'global' && messages.length > 0) setReadAt(messages.at(-1).ts)
+    if (tab === 'notices') setSeen({ total, id: log.at(-1)?.id ?? 0 })
+  }
+
+  function changeTab(id) {
+    if (id === tab) return
+    markRead()
+    setTab(id)
+  }
+
+  function handleToggle() {
+    markRead()
+    toggleMinimized()
+  }
+
+  const toggleLabel = t(minimized ? 'openChat' : 'minimizeChat')
+  return (
+    <section className={`ph-panel ph-chat${minimized ? ' ph-chat-min' : ''}`} aria-label={t('chat')}>
+      <h2 className="ph-title">
+        <PixelText>{t('chat')}</PixelText>
+        {minimized && <Badge count={unread.global} />}
+        <button className="ph-btn ph-chat-toggle" title={toggleLabel} aria-label={toggleLabel} aria-expanded={!minimized} onClick={handleToggle}>
+          <Icon name={minimized ? 'plus' : 'minus'} />
+        </button>
+      </h2>
+      {!minimized && (
+        <>
+          <div className="ph-tabs">
+            {TABS.map((id) => (
+              <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === tab} onClick={() => changeTab(id)}>
+                {t(id)}
+                {id !== tab && <Badge count={unread[id]} />}
+              </button>
+            ))}
+          </div>
+          {tab === 'global' && <GlobalChat readAt={readAt} onReply={() => setReadAt(Date.now())} text={text} onText={setText} />}
+          {tab === 'guildChat' && <div className="ph-chat-soon"><Icon name="guild" size={54} /><strong>{t('bagSoon')}</strong><p>{t('guildChatText')}</p></div>}
+          {tab === 'notices' && <EventList log={log} nick={nick} filter={isNotice} readId={seen.id} />}
+        </>
+      )}
+    </section>
+  )
+})

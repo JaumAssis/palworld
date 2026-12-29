@@ -1,0 +1,64 @@
+﻿Blazehowl  (Nº 112)
+Rei das Cem Labaredas
+
+Elemento: Fogo
+Raridade: Raro (7)
+
+STATUS
+  HP                                 105
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 110
+  Defesa                              80
+  Suporte                            100
+  Stamina                            150
+  Velocidade de Corrida              800
+  Velocidade de Sprint Montado      1200
+  Velocidade de Caminhada Lenta       90
+  Preço                             1794
+
+GOLPES (9)
+  Nível 1   Tiro de Fogo  [Fogo]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de fogo que voa em linha reta na direção do inimigo.
+  Nível 7   Tiro de Poder  [Normal]
+            Poder 80 | Recarga 4 s | Alcance 600 a 3000
+            Carrega energia para dispará-la como um projétil.
+  Nível 15  Flecha de Fulgor  [Fogo]
+            Poder 120 | Recarga 8 s | Alcance 500 a 5000
+            Dispara três flechas de fogo contínuas que perseguem o inimigo em alta velocidade.
+  Nível 22  Baforada de Fogo  [Fogo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Lança contra o inimigo uma chama que causa dano contínuo.
+  Nível 30  Inferno  [Fogo]
+            Poder 500 | Recarga 24 s | Alcance 100 a 1000
+            Estimula o solo ao redor do inimigo, fazendo-o explodir após certo tempo.
+  Nível 35  Presa Vulcânica  [Fogo]
+            Poder 400 | Recarga 20 s | Alcance 1500 a 5000
+            Habilidade exclusiva de Blazehowl e subespécies. Voa em uma investida sem piedade contra os inimigos, fazendo suas chamas estourarem ao se aproximar.
+  Nível 40  Bola de Fogo  [Fogo]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Cria uma bola de fogo gigantesca sobre sua cabeça e a dispara contra o inimigo. Ao fazer contato, ela explode e espalha sua rajada por uma grande área.
+  Nível 50  Rajada Pal  [Normal]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega uma energia destruidora para disparar um raio superpoderoso contra uma grande área à sua frente.
+  Nível 70  Tempestade de Trovões  [Eletricidade]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Gera um redemoinho elétrico gigantesco que se move lentamente rumo ao inimigo.
+
+HABILIDADE DE PARCEIRO
+  Leão da Chama Infernal: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, a quantidade de itens obtidos ao derrotar um Pal do elemento Grama aumenta em 40~80%. (Efeito não acumulável)
+
+TRABALHOS
+  Acendimento: nível 5
+  Desmatamento: nível 3
+
+ITENS QUE DEIXA CAIR
+  Órgão de Ignição: 3 - 5 (100%)
+  Fulgorita do Fogo: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/blazehowl

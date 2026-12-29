@@ -1,0 +1,61 @@
+﻿Azurobe  (Nº 041)
+Rainha do Lago
+
+Elemento: Água, Dragão
+Raridade: Raro (7)
+
+STATUS
+  HP                                 110
+  Ataque Corpo a Corpo                70
+  Ataque à Distância                 100
+  Defesa                             100
+  Suporte                            100
+  Stamina                            160
+  Velocidade de Corrida              600
+  Velocidade de Sprint Montado       900
+  Velocidade de Caminhada Lenta       75
+  Preço                             1831
+
+GOLPES (8)
+  Nível 1   Tiro Aquático  [Água]
+            Poder 50 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de água que voa em linha reta contra o alvo.
+  Nível 7   Canhão de Dragão  [Dragão]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara um projétil de energia contendo força dracônica na direção do inimigo.
+  Nível 15  Tiro de Bolha  [Água]
+            Poder 80 | Recarga 4 s | Alcance 1000 a 3500
+            Dispara uma grande quantidade de bolhas que perseguem o inimigo lentamente.
+  Nível 22  Estouro de Dragão  [Dragão]
+            Poder 80 | Recarga 4 s | Alcance 0 a 200
+            Libera força dracônica rapidamente para causar um choque nos arredores.
+  Nível 30  Sopro de Dragão  [Dragão]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Dispara uma baforada contendo força dracônica para a frente, causando dano contínuo.
+  Nível 40  Corrente Hídrica  [Água]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Lança água com um ímpeto incrível, devastando uma grande área à sua frente.
+  Nível 50  Meteoro de Dragão  [Dragão]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Invoca um grande número de pequenos meteoritos para dispará-los contra o inimigo.
+  Nível 70  Erupção de Colunas de Água  [Água]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Faz jorrar uma grande quantidade de colunas de água no local do inimigo e seus arredores.
+
+HABILIDADE DE PARCEIRO
+  Dança Alada de Água: Você pode montar nas suas costas para se locomover sobre a água. Enquanto monta, os ataques do seu personagem são alterados para o elemento Água e seu poder de ataque aumenta em 5~20%.
+
+TRABALHOS
+  Regar: nível 4
+
+ITENS QUE DEIXA CAIR
+  Pano: 1 - 3 (100%)
+  Muco de Pal Aquático: 2 - 4 (100%)
+  Fulgorita da Água: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/azurobe

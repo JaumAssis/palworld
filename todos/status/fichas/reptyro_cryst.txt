@@ -1,0 +1,58 @@
+﻿Reptyro Cryst  (Nº 129B)
+Besta que Cobiça a Poeira de Gelo
+
+Elemento: Gelo, Terra
+Raridade: Raro (7)
+
+STATUS
+  HP                                 110
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 105
+  Defesa                             130
+  Suporte                            100
+  Stamina                            220
+  Velocidade de Corrida              550
+  Velocidade de Sprint Montado      1000
+  Velocidade de Caminhada Lenta       50
+  Preço                             2797
+
+GOLPES (8)
+  Nível 1   Míssil de Gelo  [Gelo]
+            Poder 40 | Recarga 2 s | Alcance 800 a 3000
+            Produz pedaços afiados de gelo em pleno ar e os dispara contra o inimigo.
+  Nível 7   Rajada de Pedra  [Terra]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Dispara inúmeras pedras pequenas para a frente.
+  Nível 15  Iceberg  [Gelo]
+            Poder 120 | Recarga 8 s | Alcance 100 a 5000
+            Faz aparecer uma lâmina de gelo afiada sob os pés do inimigo.
+  Nível 22  Baforada Gélida  [Gelo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Expele um ar gélido na direção do inimigo, causando dano contínuo.
+  Nível 30  Estouro de Geada  [Gelo]
+            Poder 400 | Recarga 20 s | Alcance 0 a 5000
+            Habilidade exclusiva de Reptyro Cryst. Ele ergue as patas dianteiras e golpeia o solo, criando uma erupção de neve junto ao inimigo. Durante a erupção, também chovem bolas de neve nos arredores.
+  Nível 40  Aguilhão de Nevasca  [Gelo]
+            Poder 450 | Recarga 20 s | Alcance 1000 a 5000
+            Cria um aglomerado de gelo gigantesco e o dispara em alta velocidade na direção do inimigo. Ao fazer contato, o gelo cria um choque nos arredores.
+  Nível 50  Lança de Rocha  [Terra]
+            Poder 400 | Recarga 20 s | Alcance 100 a 5000
+            Faz aparecer uma lança de rocha afiada sob os pés do inimigo.
+  Nível 70  Queda de Diamantes  [Gelo]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Cria aglomerados de gelo sobre a cabeça do inimigo e faz com que caiam sobre este um após o outro.
+
+HABILIDADE DE PARCEIRO
+  Besta que Cobiça o Gelo: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, o peso de todo tipo de minério diminui em 35~65%. (Efeito não acumulável)
+
+HABILIDADES PASSIVAS
+  Peso Pesado: Defesa +20% Anula lançamento para longe
+
+TRABALHOS
+  Mineração: nível 5
+  Resfriamento: nível 5
+
+ITENS QUE DEIXA CAIR
+  Órgão de Congelamento: 3 - 4 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/reptyro-cryst

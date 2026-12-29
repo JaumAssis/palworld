@@ -1,0 +1,55 @@
+﻿Puffolt  (Nº 062)
+Eletricidade Estática Mal-Humorada
+
+Elemento: Eletricidade
+Raridade: Comum (2)
+
+STATUS
+  HP                                  75
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                  80
+  Defesa                              70
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              200
+  Velocidade de Sprint Montado       400
+  Velocidade de Caminhada Lenta       35
+  Preço                              556
+
+GOLPES (8)
+  Nível 1   Presas Duplas (Raio)  [Eletricidade]
+            Poder 40 | Recarga 2 s | Alcance 0 a 100
+            Ataca o inimigo com várias mordidas rápidas consecutivas.
+  Nível 2   Presas Selvagens (Raio)  [Eletricidade]
+            Poder 50 | Recarga 2 s | Alcance 0 a 250
+            Ele salta rapidamente contra o inimigo, atacando com uma mordida.
+  Nível 7   Onda de Choque  [Eletricidade]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Descarrega energia rapidamente para causar um choque nos arredores.
+  Nível 15  Bola Trovão  [Eletricidade]
+            Poder 100 | Recarga 8 s | Alcance 500 a 2500
+            Dispara uma bola elétrica que persegue o inimigo lentamente.
+  Nível 22  Faísca Tripla  [Eletricidade]
+            Poder 250 | Recarga 12 s | Alcance 300 a 3000
+            Dispara projéteis de eletricidade velozes que voam em linha reta e, ao mesmo tempo, outros mais lentos que perseguem o inimigo.
+  Nível 30  Golpe Relâmpago  [Eletricidade]
+            Poder 300 | Recarga 16 s | Alcance 0 a 500
+            Servindo de para-raios para causar a queda de um relâmpago, cria uma descarga elétrica explosiva no local.
+  Nível 40  Faísca Relâmpago  [Eletricidade]
+            Poder 450 | Recarga 20 s | Alcance 500 a 3000
+            Carrega energia elétrica para lançar um ataque de eletricidade poderoso contra o inimigo.
+  Nível 50  Trovão a Todo Alcance  [Eletricidade]
+            Poder 500 | Recarga 24 s | Alcance 0 a 2000
+            Gera um ataque elétrico que avança em linha reta em todas as direções.
+
+HABILIDADE DE PARCEIRO
+  Intensificador de Estalidos: Enquanto estiver na base, aplica +1 ao nível de aptidão para trabalho de Geração de energia dos outros Pals na base. (Efeito não acumulável)
+
+TRABALHOS
+  Geração de Eletricidade: nível 2
+  Transporte: nível 1
+
+ITENS QUE DEIXA CAIR
+  Órgão Elétrico: 1 - 1 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/puffolt

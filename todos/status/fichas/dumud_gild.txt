@@ -1,0 +1,59 @@
+﻿Dumud Gild  (Nº 109B)
+Sem Motivo para Motivar-se
+
+Elemento: Terra, Água
+Raridade: Raro (5)
+
+STATUS
+  HP                                 105
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                  75
+  Defesa                             100
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              450
+  Velocidade de Sprint Montado       600
+  Velocidade de Caminhada Lenta      100
+  Preço                            19900
+
+GOLPES (8)
+  Nível 1   Disparo de Lama  [Terra]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara uma lama pegajosa na direção do inimigo.
+  Nível 7   Tiro Aquático  [Água]
+            Poder 50 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de água que voa em linha reta contra o alvo.
+  Nível 15  Rajada de Pedra  [Terra]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Dispara inúmeras pedras pequenas para a frente.
+  Nível 22  Tornado de Areia  [Terra]
+            Poder 200 | Recarga 12 s | Alcance 100 a 3000
+            Gera redemoinhos de areia para os lados, lançando-os contra o inimigo.
+  Nível 30  Jato Pressurizado  [Água]
+            Poder 250 | Recarga 12 s | Alcance 500 a 3000
+            Dispara um jato d’água em alta pressão para a frente. Após algum tempo, o jato também se divide para os lados.
+  Nível 40  Estouro de Rochas  [Terra]
+            Poder 300 | Recarga 16 s | Alcance 0 a 1200
+            Estremece a terra e faz voar um grande aglomerado de rochas pelos arredores.
+  Nível 50  Furacão de Areia  [Terra]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Gera vários redemoinhos de areia que rodopiam continuamente como que traçando um círculo no ar.
+  Nível 70  Batida de Pedra  [Terra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Estremece o solo e faz levitar uma rocha gigantesca.
+
+HABILIDADE DE PARCEIRO
+  Colheita de Ouro: Enquanto este Pal estiver com você, aumenta a quantidade de Moeda de Ouro deixado pelos inimigos derrotados em 100~200%. (Efeito não acumulável) Se você colocá-lo em uma Fazenda de Criação, às vezes ele poderá deixar cair Óleo de Pal Requintado ou, mais raramente, Moeda de Ouro.
+
+TRABALHOS
+  Regar: nível 2
+  Mineração: nível 2
+  Transporte: nível 1
+  Agricultura: nível 4
+
+ITENS QUE DEIXA CAIR
+  Carne de Dumud: 2 - 2 (100%)
+  Óleo de Pal Requintado: 1 - 1 (100%)
+  Moeda de Ouro: 100 - 200 (50%)
+
+Fonte: https://palworld.gg/pt-BR/pal/dumud-gild

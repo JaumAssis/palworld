@@ -61,9 +61,9 @@ export default function Tour({ name, onDone }) {
         <h2 id="tour-title">{t(`tour_${id}Title`)}{id === 'welcome' && `, ${name}!`}</h2>
         <p id="tour-text">{t(`tour_${id}`)}</p>
         <div>
-          {!isLast && <button className="ph-tour-skip" onClick={onDone}>{t('skip')}</button>}
-          {step > 0 && <button className="ph-btn" onClick={() => setStep(step - 1)}>{t('back')}</button>}
-          <button className="ph-btn ph-tour-next" autoFocus onClick={() => (isLast ? onDone() : setStep(step + 1))}>{t(isLast ? 'startGame' : 'next')}</button>
+          {!isLast && <button className="ph-tour-skip" title={t('tipSkip')} onClick={onDone}>{t('skip')}</button>}
+          {step > 0 && <button className="ph-btn" title={t('back')} onClick={() => setStep(step - 1)}>{t('back')}</button>}
+          <button className="ph-btn ph-tour-next" title={t(isLast ? 'startGame' : 'next')} autoFocus onClick={() => (isLast ? onDone() : setStep(step + 1))}>{t(isLast ? 'startGame' : 'next')}</button>
         </div>
       </section>
     </div>

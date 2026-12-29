@@ -1,0 +1,59 @@
+﻿Katress Ignis  (Nº 079B)
+Mago-Gato Escaldante
+
+Elemento: Sombra, Fogo
+Raridade: Raro (6)
+
+STATUS
+  HP                                  95
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 105
+  Defesa                              90
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              440
+  Velocidade de Sprint Montado       620
+  Velocidade de Caminhada Lenta       70
+  Preço                             1675
+
+GOLPES (8)
+  Nível 1   Tiro de Fogo  [Fogo]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de fogo que voa em linha reta na direção do inimigo.
+  Nível 7   Canhão Negro  [Sombra]
+            Poder 70 | Recarga 4 s | Alcance 500 a 5000
+            Dispara um projétil de energia contendo força de escuridão em alta velocidade na direção do inimigo.
+  Nível 15  Flecha de Fulgor  [Fogo]
+            Poder 120 | Recarga 8 s | Alcance 500 a 5000
+            Dispara três flechas de fogo contínuas que perseguem o inimigo em alta velocidade.
+  Nível 22  Tempestade de Fulgor  [Fogo]
+            Poder 200 | Recarga 12 s | Alcance 700 a 3000
+            Gera redemoinhos escaldantes para os lados, lançando-os contra o inimigo.
+  Nível 30  Parede de Chamas  [Fogo]
+            Poder 250 | Recarga 12 s | Alcance 0 a 5000
+            Gera uma parede de fogo ardente no local do inimigo. A parede de fogo continua queimando por algum tempo, causando dano nos inimigos que a tocarem.
+  Nível 40  Funil de Chamas  [Fogo]
+            Poder 300 | Recarga 16 s | Alcance 0 a 5000
+            Cria esferas contendo energia flamejante e as usa para disparar inúmeros projéteis de fogo contra o inimigo.
+  Nível 50  Bola de Fogo  [Fogo]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Cria uma bola de fogo gigantesca sobre sua cabeça e a dispara contra o inimigo. Ao fazer contato, ela explode e espalha sua rajada por uma grande área.
+  Nível 70  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+
+HABILIDADE DE PARCEIRO
+  Magia Negra Fervorosa: Enquanto estiver na base, aplica +1 ao nível de aptidão para trabalho de Acender fogo dos outros Pals na base. (Efeito não acumulável)
+
+TRABALHOS
+  Acendimento: nível 3
+  Trabalho Manual: nível 3
+  Produção de Medicamentos: nível 3
+  Transporte: nível 2
+
+ITENS QUE DEIXA CAIR
+  Órgão de Ignição: 1 - 2 (100%)
+  Pelo de Katress: 1 - 1 (50%)
+  Manual Técnico Avançado: 1 - 1 (1%)
+
+Fonte: https://palworld.gg/pt-BR/pal/katress-ignis

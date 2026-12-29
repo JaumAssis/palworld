@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { WORLD, BODY_SECONDS } from './engine'
+import { BASE, WORLD, BODY_SECONDS, SWAP_SECONDS } from './engine'
 import { loadMap } from './maps'
 import { KO_SHEET, PAL_SHEET, SPHERE_FRAME, TRAINER_SHEET, frameFor, koFrame, loadSprites, trainerSheet } from './sprites'
 import { useIdleText } from './strings'
 
 // Quanto a borda da tela escurece em cada área.
-const GLOOM = { meadow: 0.18, woods: 0.5, hills: 0.24 }
+const GLOOM = { base: 0.12, meadow: 0.18, woods: 0.5, hills: 0.24 }
 
 function drawBar(ctx, who, max, color) {
   const x = Math.round(who.x) - 15
@@ -42,17 +42,42 @@ function drawFainted(ctx, img, who) {
   ctx.restore()
 }
 
+// Troca de Pal: quem sai corre até o jogador e some; logo depois o outro vem de lá.
+function drawSwap(ctx, images, hero, trainer, species, now) {
+  const part = (from, to) => Math.min(1, Math.max(0, (1 - hero.swap / SWAP_SECONDS - from) / (to - from)))
+  const run = (id, from, to, k) => {
+    const dx = to.x - from.x
+    const dy = to.y - from.y
+    const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'front' : 'back')
+    drawActor(ctx, images[id], PAL_SHEET, { x: from.x + dx * k, y: from.y + dy * k, dir, moving: true, lunge: 0 }, now)
+  }
+  const leaving = part(0, 0.55)
+  const entering = part(0.45, 1)
+  ctx.globalAlpha = 1 - leaving
+  if (hero.out.lying) drawFainted(ctx, images.ko[hero.out.species], { ...hero, down: hero.out.down })
+  else if (leaving < 1) run(hero.out.species, hero, trainer, leaving)
+  ctx.globalAlpha = entering
+  if (entering > 0) run(species, trainer, hero, entering)
+  ctx.globalAlpha = 1
+}
+
 // Esfera arremessada: sempre no primeiro quadro, sem girar.
 function drawSphere(ctx, sheet, x, y) {
   const size = SPHERE_FRAME / 2
   ctx.drawImage(sheet, 0, 0, SPHERE_FRAME, SPHERE_FRAME, x - size / 2, y - size / 2, size, size)
 }
 
-// Canto da câmera: segue o Pal em campo sem mostrar nada fora do mapa. focus diz em que parte da
+const worldOf = (place) => (place === 'base' ? BASE : WORLD)
+// Quem a câmera segue: o Pal em campo, ou o jogador na base.
+const leaderOf = (scene) => (scene.hunt === 'base' ? scene.trainer : scene.hero)
+
+// Canto da câmera: segue o líder sem mostrar nada fora do mapa. focus diz em que parte da
 // tela ele fica (0.5, 0.5 = no meio).
-function cameraFor(hero, canvas, focus) {
+function cameraFor(scene, canvas, focus) {
+  const who = leaderOf(scene)
+  const world = worldOf(scene.hunt)
   const along = (pos, view, size, at) => Math.round(Math.min(Math.max(0, size - view), Math.max(0, pos - view * at)))
-  return { x: along(hero.x, canvas.width, WORLD.w, focus.x), y: along(hero.y - 20, canvas.height, WORLD.h, focus.y) }
+  return { x: along(who.x, canvas.width, world.w, focus.x), y: along(who.y - 20, canvas.height, world.h, focus.y) }
 }
 
 function drawLight(ctx, x, y, gloom) {
@@ -67,7 +92,8 @@ function drawLight(ctx, x, y, gloom) {
 function draw(ctx, images, map, scene, now, focus) {
   const { hero, trainer, avatar, look, wilds, throws, floats, active, hunt, maxHp } = scene
   ctx.imageSmoothingEnabled = false
-  const camera = cameraFor(hero, ctx.canvas, focus)
+  const camera = cameraFor(scene, ctx.canvas, focus)
+  const leader = leaderOf(scene)
   ctx.save()
   ctx.translate(-camera.x, -camera.y)
   const { width, height } = ctx.canvas
@@ -87,9 +113,13 @@ function draw(ctx, images, map, scene, now, focus) {
       drawActor(ctx, trainerSheet(images[avatar], avatar, look), TRAINER_SHEET, who, now)
       continue
     }
+    if (isHero && who.swap > 0) {
+      drawSwap(ctx, images, who, trainer, species, now)
+      continue
+    }
     if (isProp) {
-      // Árvores ficam translúcidas quando cobrem o Pal em campo.
-      const covers = who.y > hero.y && who.top < hero.y - 24 && Math.abs(who.x - hero.x) < who.frame.w / 2
+      // Árvores ficam translúcidas quando cobrem quem a câmera segue.
+      const covers = who.y > leader.y && who.top < leader.y - 24 && Math.abs(who.x - leader.x) < who.frame.w / 2
       ctx.globalAlpha = covers ? 0.45 : 1
       const { x, y, w, h } = who.frame
       ctx.drawImage(map.sheet, x, y, w, h, who.left, who.top, w, h)
@@ -113,7 +143,7 @@ function draw(ctx, images, map, scene, now, focus) {
     drawSphere(ctx, images.spheres[sphere], Math.round(x), Math.round(y))
   }
   ctx.restore()
-  drawLight(ctx, hero.x - camera.x, hero.y - camera.y - 20, GLOOM[hunt])
+  drawLight(ctx, leader.x - camera.x, leader.y - camera.y - 20, GLOOM[hunt])
   ctx.save()
   ctx.translate(-camera.x, -camera.y)
   ctx.font = 'bold 10px monospace'
@@ -127,12 +157,15 @@ function draw(ctx, images, map, scene, now, focus) {
   ctx.restore()
 }
 
-// Desenha a caçada de um motor, com a câmera no Pal em campo. zoom é sempre inteiro, para todo
+// Desenha a cena de um motor. hunt é a área ou 'base'; os children ficam presos ao mapa, cada um
+// em left/top = posição no mapa * var(--scale) px. zoom é sempre inteiro, para todo
 // pixel da arte sair do mesmo tamanho.
-export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY = 0.5, interactive = true }) {
+export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY = 0.5, interactive = true, children }) {
   const { t } = useIdleText()
   const canvasRef = useRef(null)
   const viewRef = useRef(null)
+  const anchorRef = useRef(null)
+  const world = worldOf(hunt)
   const [images, setImages] = useState(null)
   const [maps, setMaps] = useState({})
   const [failed, setFailed] = useState(false)
@@ -162,7 +195,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
     const observer = new ResizeObserver(() => {
       const { clientWidth, clientHeight } = view
       if (!clientWidth || !clientHeight) return
-      const scale = Math.max(zoom, Math.ceil(clientWidth / WORLD.w), Math.ceil(clientHeight / WORLD.h))
+      const scale = Math.max(zoom, Math.ceil(clientWidth / world.w), Math.ceil(clientHeight / world.h))
       canvas.width = Math.ceil(clientWidth / scale)
       canvas.height = Math.ceil(clientHeight / scale)
       canvas.style.width = `${canvas.width * scale}px`
@@ -170,7 +203,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
     })
     observer.observe(view)
     return () => observer.disconnect()
-  }, [zoom])
+  }, [zoom, world])
 
   useEffect(() => {
     if (!images) return undefined
@@ -178,6 +211,13 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
     let frame = requestAnimationFrame(function loop(now) {
       const scene = engine.getScene()
       if (maps[scene.hunt]) draw(ctx, images, maps[scene.hunt], scene, now, { x: focusX, y: focusY })
+      if (anchorRef.current) {
+        const { canvas } = ctx
+        const camera = cameraFor(scene, canvas, { x: focusX, y: focusY })
+        const scale = canvas.clientWidth / canvas.width
+        anchorRef.current.style.transform = `translate(${Math.round(-camera.x * scale)}px, ${Math.round(-camera.y * scale)}px)`
+        anchorRef.current.style.setProperty('--scale', scale)
+      }
       frame = requestAnimationFrame(loop)
     })
     return () => cancelAnimationFrame(frame)
@@ -186,7 +226,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
   function handleClick(e) {
     const canvas = e.currentTarget
     const box = canvas.getBoundingClientRect()
-    const camera = cameraFor(engine.getScene().hero, canvas, { x: focusX, y: focusY })
+    const camera = cameraFor(engine.getScene(), canvas, { x: focusX, y: focusY })
     engine.throwSphere({
       x: camera.x + ((e.clientX - box.left) / box.width) * canvas.width,
       y: camera.y + ((e.clientY - box.top) / box.height) * canvas.height,
@@ -195,7 +235,8 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
 
   return (
     <div ref={viewRef} className="pi-view">
-      <canvas ref={canvasRef} onClick={interactive ? handleClick : undefined} role="img" aria-label={t(interactive ? 'scene' : 'demo')} />
+      <canvas ref={canvasRef} onClick={interactive ? handleClick : undefined} role="img" aria-label={t(hunt === 'base' ? 'baseScene' : interactive ? 'scene' : 'demo')} />
+      {children && <div ref={anchorRef} className="ph-anchor">{children}</div>}
       {(failed || !images || !maps[hunt]) && <p className="pi-view-note">{t(failed ? 'spriteError' : 'loading')}</p>}
     </div>
   )

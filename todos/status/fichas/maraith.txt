@@ -1,0 +1,60 @@
+﻿Maraith  (Nº 117)
+Enviado do Além
+
+Elemento: Sombra
+Raridade: Raro (6)
+
+STATUS
+  HP                                  75
+  Ataque Corpo a Corpo                50
+  Ataque à Distância                 105
+  Defesa                              80
+  Suporte                            100
+  Stamina                            130
+  Velocidade de Corrida              700
+  Velocidade de Sprint Montado      1100
+  Velocidade de Caminhada Lenta      100
+  Preço                             1110
+
+GOLPES (9)
+  Nível 1   Tiro de Fogo  [Fogo]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de fogo que voa em linha reta na direção do inimigo.
+  Nível 7   Esfera Negra  [Sombra]
+            Poder 50 | Recarga 2 s | Alcance 500 a 1000
+            Dispara uma bola de escuridão que persegue o inimigo lentamente.
+  Nível 15  Flecha de Fulgor  [Fogo]
+            Poder 120 | Recarga 8 s | Alcance 500 a 5000
+            Dispara três flechas de fogo contínuas que perseguem o inimigo em alta velocidade.
+  Nível 22  Estouro de Sombras  [Sombra]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Libera uma força de escuridão rapidamente para causar um choque nos arredores.
+  Nível 30  Chama de Espíritos  [Sombra]
+            Poder 200 | Recarga 12 s | Alcance 500 a 5000
+            Dispara três rancores que perseguem o inimigo de forma obstinada.
+  Nível 35  Corrida de Espíritos  [Sombra]
+            Poder 300 | Recarga 16 s | Alcance 1000 a 2500
+            Habilidade exclusiva de Maraith. Corre sem pressa enquanto vai fazendo voarem bolas de fogo tremulantes contra o inimigo.
+  Nível 40  Bola de Pesadelos  [Sombra]
+            Poder 300 | Recarga 16 s | Alcance 1000 a 5000
+            Cria uma grande bola de escuridão e a dispara em alta velocidade na direção do inimigo.
+  Nível 50  Laser Negro  [Sombra]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega a energia das trevas para disparar um raio poderoso contra o inimigo.
+  Nível 70  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+
+HABILIDADE DE PARCEIRO
+  Enviado do Além: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, diminui em 30~60% o tempo de recarga de habilidades ativas de todos os Pals no grupo ao derrotar um inimigo. (Efeito não acumulável)
+
+TRABALHOS
+  Coleta: nível 4
+  Mineração: nível 4
+
+ITENS QUE DEIXA CAIR
+  Osso: 1 - 2 (100%)
+  Alma de Pal Pequena: 1 - 1 (15%)
+  Óleo cru: 1 - 1 (50%)
+
+Fonte: https://palworld.gg/pt-BR/pal/maraith

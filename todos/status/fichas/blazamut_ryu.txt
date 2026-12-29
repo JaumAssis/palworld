@@ -1,0 +1,65 @@
+﻿Blazamut Ryu  (Nº 137B)
+Manifestação da Chama Eterna
+
+Elemento: Dragão, Fogo
+Raridade: Épico (10)
+
+STATUS
+  HP                                 105
+  Ataque Corpo a Corpo               150
+  Ataque à Distância                 130
+  Defesa                             125
+  Suporte                             50
+  Stamina                            190
+  Velocidade de Corrida              800
+  Velocidade de Sprint Montado      1200
+  Velocidade de Caminhada Lenta      150
+  Preço                             3651
+
+GOLPES (8)
+  Nível 1   Estouro de Dragão  [Dragão]
+            Poder 80 | Recarga 4 s | Alcance 0 a 200
+            Libera força dracônica rapidamente para causar um choque nos arredores.
+  Nível 7   Baforada de Fogo  [Fogo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Lança contra o inimigo uma chama que causa dano contínuo.
+  Nível 15  Parede de Chamas  [Fogo]
+            Poder 250 | Recarga 12 s | Alcance 0 a 5000
+            Gera uma parede de fogo ardente no local do inimigo. A parede de fogo continua queimando por algum tempo, causando dano nos inimigos que a tocarem.
+  Nível 22  Cometa  [Dragão]
+            Poder 180 | Recarga 8 s | Alcance 0 a 5000
+            Faz cair um meteorito verticalmente, gerando uma onda de choque nos arredores.
+  Nível 30  Raio Fatiador  [Dragão]
+            Poder 350 | Recarga 16 s | Alcance 0 a 4000
+            Devasta a área em frente com raios de luz que concentram poder dracônico. O local devastado explode momentos depois.
+  Nível 40  Impacto de Braço  [Fogo]
+            Poder 600 | Recarga 30 s | Alcance 0 a 600
+            Habilidade exclusiva de Blazamut e subespécies. Ele ergue os braços e, depois de expandi-los, batendo um contra o outro para criar uma grande explosão nos arredores.
+  Nível 50  Esmagamento Magno  [Dragão]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Habilidade exclusiva de Blazamut Ryu. Ele dá um grande salto e se move em alta velocidade pelo céu enquanto concentra energia para desferir um soco com todas as suas forças.
+  Nível 70  Chuva de Meteoros  [Dragão]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Faz caírem inúmeros meteoritos, gerando uma onda de choque nos arredores.
+
+HABILIDADE DE PARCEIRO
+  Kaiser Dracônico: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, o dano causado por você e pelo Pal ao atingir um ponto fraco com o elemento Dracônico aumenta em 25~40%. (Efeito não acumulável)
+
+HABILIDADES PASSIVAS
+  Chama Eterna: Aumenta o dano de ataques de fogo em 30%. Aumenta o dano de ataques elétricos em 30%.
+
+TRABALHOS
+  Acendimento: nível 6
+  Mineração: nível 7
+
+ITENS QUE DEIXA CAIR
+  Carvão Mineral: 10 - 10 (100%)
+  Alma de Pal Média: 1 - 1 (5%)
+  Fulgorita do Dragão: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/blazamut-ryu

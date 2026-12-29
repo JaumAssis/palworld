@@ -1,0 +1,55 @@
+﻿Loupmoon Cryst  (Nº 056B)
+Movido pelo Luar Gélido
+
+Elemento: Gelo
+Raridade: Comum (3)
+
+STATUS
+  HP                                  80
+  Ataque Corpo a Corpo               130
+  Ataque à Distância                 105
+  Defesa                              80
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              600
+  Velocidade de Sprint Montado       800
+  Velocidade de Caminhada Lenta      100
+  Preço                             1176
+
+GOLPES (8)
+  Nível 1   Míssil de Gelo  [Gelo]
+            Poder 40 | Recarga 2 s | Alcance 800 a 3000
+            Produz pedaços afiados de gelo em pleno ar e os dispara contra o inimigo.
+  Nível 7   Cortador de Gelo  [Gelo]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Cria uma lâmina de gelo na forma da lua crescente e a dispara para a frente.
+  Nível 15  Garra de Neve  [Gelo]
+            Poder 160 | Recarga 8 s | Alcance 400 a 500
+            Habilidade exclusiva de Were Wolf Ice. Ele salta para a frente e dá dois arranhões velozes, um ataque lancinante que contém a força do gelo.
+  Nível 22  Parede de Gelo  [Gelo]
+            Poder 200 | Recarga 12 s | Alcance 0 a 5000
+            Faz surgir uma muralha de gelo do solo. A muralha permanece por algum tempo, mas se rompe depois de sofrer certo dano.
+  Nível 30  Projétil de Sincelo  [Gelo]
+            Poder 250 | Recarga 12 s | Alcance 100 a 3000
+            Produz vários volumes afiados de gelo em pleno ar e os dispara contra o inimigo.
+  Nível 40  Linha de Sincelos  [Gelo]
+            Poder 300 | Recarga 16 s | Alcance 0 a 2500
+            Gera pilares de gelo que avançam em linha reta em três direções.
+  Nível 50  Aguilhão de Nevasca  [Gelo]
+            Poder 450 | Recarga 20 s | Alcance 1000 a 5000
+            Cria um aglomerado de gelo gigantesco e o dispara em alta velocidade na direção do inimigo. Ao fazer contato, o gelo cria um choque nos arredores.
+  Nível 70  Queda de Diamantes  [Gelo]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Cria aglomerados de gelo sobre a cabeça do inimigo e faz com que caiam sobre este um após o outro.
+
+HABILIDADE DE PARCEIRO
+  Garras de Fio Congelante: Quando ativado, ataca o inimigo na sua mira com sua Garra de Neve. A potência da Garra de Neve usada por este Pal é fortalecida em 1.1~2.5x. Enquanto este Pal estiver com você, a velocidade de ataque da arma de curto alcance do seu personagem aumenta em 15~30%. (Efeito não acumulável)
+
+TRABALHOS
+  Trabalho Manual: nível 4
+  Resfriamento: nível 4
+
+ITENS QUE DEIXA CAIR
+  Osso: 1 - 1 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/loupmoon-cryst

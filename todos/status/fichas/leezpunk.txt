@@ -1,0 +1,58 @@
+﻿Leezpunk  (Nº 073)
+Gênio
+
+Elemento: Sombra
+Raridade: Comum (2)
+
+STATUS
+  HP                                  80
+  Ataque Corpo a Corpo                90
+  Ataque à Distância                  80
+  Defesa                              50
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              600
+  Velocidade de Sprint Montado       800
+  Velocidade de Caminhada Lenta      100
+  Preço                              476
+
+GOLPES (8)
+  Nível 1   Disparo de Veneno  [Sombra]
+            Poder 30 | Recarga 2 s | Alcance 500 a 5000
+            Dispara lodo contendo um poder venenoso na direção do inimigo.
+  Nível 7   Esfera Negra  [Sombra]
+            Poder 50 | Recarga 2 s | Alcance 500 a 1000
+            Dispara uma bola de escuridão que persegue o inimigo lentamente.
+  Nível 15  Estouro de Sombras  [Sombra]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Libera uma força de escuridão rapidamente para causar um choque nos arredores.
+  Nível 22  Chama de Espíritos  [Sombra]
+            Poder 200 | Recarga 12 s | Alcance 500 a 5000
+            Dispara três rancores que perseguem o inimigo de forma obstinada.
+  Nível 30  Bola de Pesadelos  [Sombra]
+            Poder 300 | Recarga 16 s | Alcance 1000 a 5000
+            Cria uma grande bola de escuridão e a dispara em alta velocidade na direção do inimigo.
+  Nível 40  Baforada de Fogo  [Fogo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Lança contra o inimigo uma chama que causa dano contínuo.
+  Nível 50  Laser Negro  [Sombra]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega a energia das trevas para disparar um raio poderoso contra o inimigo.
+  Nível 70  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+
+HABILIDADE DE PARCEIRO
+  Invisibilidade: Quando ativado, por {ActiveSkillOverWriteEffectTime} s, você e Leezpunk se tornam invisíveis, deixando de serem vistos pelos inimigos.
+
+TRABALHOS
+  Trabalho Manual: nível 2
+  Coleta: nível 1
+  Transporte: nível 1
+
+ITENS QUE DEIXA CAIR
+  Chave de Bronze: 1 - 1 (100%)
+  Chave de Prata: 1 - 1 (1%)
+  Crista de Leezpunk: 1 - 1 (50%)
+
+Fonte: https://palworld.gg/pt-BR/pal/leezpunk

@@ -1,0 +1,57 @@
+﻿Leafan  (Nº 090)
+Especialista do Kata Platônico
+
+Elemento: Folha
+Raridade: Raro (7)
+
+STATUS
+  HP                                 100
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 115
+  Defesa                              95
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              600
+  Velocidade de Sprint Montado       750
+  Velocidade de Caminhada Lenta       60
+  Preço                             1806
+
+GOLPES (8)
+  Nível 1   Metralhadora de Sementes  [Folha]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Lança diversas sementes rígidas para atacar o inimigo à frente.
+  Nível 7   Cortador Múltiplo  [Folha]
+            Poder 160 | Recarga 8 s | Alcance 500 a 5000
+            Dispara três lâminas de vento ultravelozes que voam em linha reta na direção do inimigo.
+  Nível 15  Gume de Vento  [Folha]
+            Poder 200 | Recarga 12 s | Alcance 1500 a 5000
+            Lança uma lâmina de vento afiada em forma de leque.
+  Nível 22  Sequência de Chutes Giratórios  [Folha]
+            Poder 250 | Recarga 12 s | Alcance 0 a 800
+            Habilidade exclusiva de Leafan. Realiza chutes giratórios contínuos rapidamente e, por fim, lança uma onda de ki.
+  Nível 30  Cortador de Assalto  [Folha]
+            Poder 400 | Recarga 20 s | Alcance 500 a 5000
+            Dispara inúmeras lâminas de vento que voam na direção do inimigo.
+  Nível 40  Folha Refletora  [Folha]
+            Poder 400 | Recarga 20 s | Alcance 500 a 4000
+            Lança uma lâmina de vento capaz de criar uma série de ataques ao ricochetear em inimigos ou árvores. A lâmina pode ricochetear um máximo de quatro vezes.
+  Nível 50  Vento Cruzado  [Folha]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Ataca cruzando as lâminas de vento que cria na frente do inimigo.
+  Nível 70  Rajada de Vento  [Folha]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1200
+            Provoca um turbilhão de vento imenso ao seu redor, realizando um ataque de grande potência.
+
+HABILIDADE DE PARCEIRO
+  Treino de Abnegação: O poder de ataque e a defesa deste Pal aumentam em 2~6% por cada Pal do elemento Grama (exceto por Leafan) que estiver no grupo.
+
+TRABALHOS
+  Plantio: nível 3
+  Trabalho Manual: nível 3
+  Coleta: nível 3
+  Transporte: nível 2
+
+ITENS QUE DEIXA CAIR
+  Couro: 2 - 3 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/leafan

@@ -1,0 +1,57 @@
+﻿Needoll Noct  (Nº 100B)
+Prisão dos Mil Espinhos
+
+Elemento: Sombra, Folha
+Raridade: Comum (3)
+
+STATUS
+  HP                                  75
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                  90
+  Defesa                              70
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              525
+  Velocidade de Sprint Montado       630
+  Velocidade de Caminhada Lenta       50
+  Preço                              749
+
+GOLPES (8)
+  Nível 1   Disparo de Veneno  [Sombra]
+            Poder 30 | Recarga 2 s | Alcance 500 a 5000
+            Dispara lodo contendo um poder venenoso na direção do inimigo.
+  Nível 7   Mina de Sementes  [Folha]
+            Poder 120 | Recarga 8 s | Alcance 800 a 5000
+            Dispara sementes perigosas que explodem em contato com o inimigo.
+  Nível 15  Chuva de Veneno  [Sombra]
+            Poder 160 | Recarga 8 s | Alcance 0 a 1000
+            Concentra a própria força e faz voarem bolas de veneno em todas as direções.
+  Nível 22  Vinhas em Círculo  [Folha]
+            Poder 300 | Recarga 16 s | Alcance 0 a 5000
+            Projeta raízes afiadas contra o local do inimigo e seus arredores.
+  Nível 30  Laser Negro  [Sombra]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega a energia das trevas para disparar um raio poderoso contra o inimigo.
+  Nível 40  Vento Cruzado  [Folha]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Ataca cruzando as lâminas de vento que cria na frente do inimigo.
+  Nível 50  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+  Nível 70  Rajada de Vento  [Folha]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1200
+            Provoca um turbilhão de vento imenso ao seu redor, realizando um ataque de grande potência.
+
+HABILIDADE DE PARCEIRO
+  Muitos Abraços: Enquanto este Pal estiver com você, é aplicado 2~6 da condição negativa Prisão de vinhas aos ataques do seu personagem. (Efeito não acumulável)
+
+TRABALHOS
+  Plantio: nível 3
+  Coleta: nível 3
+  Transporte: nível 1
+
+ITENS QUE DEIXA CAIR
+  Fibra: 1 - 2 (100%)
+  Glândula de Veneno: 1 - 1 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/needoll-noct

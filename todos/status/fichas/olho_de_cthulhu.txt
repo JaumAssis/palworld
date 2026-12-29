@@ -1,0 +1,36 @@
+﻿Olho de Cthulhu
+
+
+Elemento: Sombra
+Raridade: Raro (6)
+
+STATUS
+  HP                                 110
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 105
+  Defesa                              95
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              900
+  Velocidade de Sprint Montado      1200
+  Velocidade de Caminhada Lenta      100
+  Preço                             3000
+
+GOLPES (2)
+  Nível 1   Acometida de Olhar Fixo  [Sombra]
+            Poder 300 | Recarga 15 s | Alcance 1500 a 3000
+            Habilidade exclusiva de Olho de Cthulhu. Avança várias vezes contra o inimigo.
+  Nível 2   Chamar Servos  [Sombra]
+            Poder 300 | Recarga 10 s | Alcance 0 a 1000
+            Habilidade exclusiva de Olho de Cthulhu. Chama quatro servos que seguem na direção do inimigo e se chocam contra ele para causar dano. Os servos desaparecem ao serem atacados ou após um certo tempo.
+
+HABILIDADE DE PARCEIRO
+  Investida dos Olhos de Cthulhu: Quando ativado, ataca o inimigo na sua mira com uma investida de Olho de Cthulhu.
+
+TRABALHOS
+  Transporte: nível 4
+
+ITENS QUE DEIXA CAIR
+  Barra Consagrada: 2 - 2 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/olho-de-cthulhu

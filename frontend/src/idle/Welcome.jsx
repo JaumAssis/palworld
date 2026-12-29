@@ -50,7 +50,7 @@ function Creator({ profile, onChange, onNext }) {
         <p id="nick-hint" className={failed ? 'pi-hint pi-hint-error' : 'pi-hint'} role={failed ? 'alert' : undefined}>{t(failed ? 'nickError' : 'nickHint')}</p>
         <div className="pi-choice" role="group" aria-label={t('character')}>
           {TRAINERS.map((id) => (
-            <button key={id} type="button" aria-pressed={id === trainer} onClick={() => onChange({ ...profile, trainer: id })}>{t(id)}</button>
+            <button key={id} type="button" title={`${t('tipTrainer')}: ${t(id)}`} aria-pressed={id === trainer} onClick={() => onChange({ ...profile, trainer: id })}>{t(id)}</button>
           ))}
         </div>
         {PARTS.map((part) => (
@@ -62,13 +62,14 @@ function Creator({ profile, onChange, onNext }) {
                 type="button"
                 style={{ background: swatch(trainer, part, id) }}
                 aria-pressed={look[part] === id}
+                title={`${t(part)} ${n + 1}`}
                 aria-label={`${t(part)} ${n + 1}`}
                 onClick={() => onChange({ ...profile, look: { ...look, [part]: id } })}
               />
             ))}
           </div>
         ))}
-        <button className="pl-cta pl-cta-small">{t('next')}</button>
+        <button className="pl-cta pl-cta-small" title={t('tipNext')}>{t('next')}</button>
       </div>
     </form>
   )
@@ -99,13 +100,13 @@ export default function Welcome({ engine }) {
             <p className="pi-hint">{t('starterHint')}</p>
             <div className="pi-starter-list">
               {SPECIES_IDS.map((id) => (
-                <button key={id} className="pi-starter-option" onClick={() => engine.chooseStarter(id, profile)}>
+                <button key={id} className="pi-starter-option" title={`${t('tipStarter')} ${PAL_NAMES[id]}`} onClick={() => engine.chooseStarter(id, profile)}>
                   <PalSprite id={id} size={128} walking />
                   {PAL_NAMES[id]}
                 </button>
               ))}
             </div>
-            <button className="pi-back" onClick={() => setStep('look')}>‹ {t('back')}</button>
+            <button className="pi-back" title={t('tipBackLook')} onClick={() => setStep('look')}>‹ {t('back')}</button>
           </>
         )}
       </section>

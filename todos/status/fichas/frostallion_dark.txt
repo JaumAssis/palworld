@@ -1,0 +1,68 @@
+﻿Frostallion Noct  (Nº 200B)
+Lendário Cavalo do Céu Negro
+
+Elemento: Sombra
+Raridade: Lendário (20)
+
+STATUS
+  HP                                 140
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 140
+  Defesa                             135
+  Suporte                             70
+  Stamina                            300
+  Velocidade de Corrida             1200
+  Velocidade de Sprint Montado      1800
+  Velocidade de Caminhada Lenta      120
+  Preço                             5000
+
+GOLPES (11)
+  Nível 1   Canhão de Ar  [Normal]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara uma massa de ar que voa a grande velocidade.
+  Nível 7   Esfera Negra  [Sombra]
+            Poder 50 | Recarga 2 s | Alcance 500 a 1000
+            Dispara uma bola de escuridão que persegue o inimigo lentamente.
+  Nível 15  Estouro de Sombras  [Sombra]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Libera uma força de escuridão rapidamente para causar um choque nos arredores.
+  Nível 22  Chama de Espíritos  [Sombra]
+            Poder 200 | Recarga 12 s | Alcance 500 a 5000
+            Dispara três rancores que perseguem o inimigo de forma obstinada.
+  Nível 30  Asas de Cristal  [Gelo]
+            Poder 700 | Recarga 30 s | Alcance 0 a 2500
+            Habilidade exclusiva de Frostallion e subespécies. Ele condensa o ar frio para cobrir as asas de gelo e então as usa para dilacerar o inimigo enquanto passa por ele a galope.
+  Nível 40  Bola de Pesadelos  [Sombra]
+            Poder 300 | Recarga 16 s | Alcance 1000 a 5000
+            Cria uma grande bola de escuridão e a dispara em alta velocidade na direção do inimigo.
+  Nível 45  Asas Negras  [Sombra]
+            Poder 700 | Recarga 30 s | Alcance 0 a 2500
+            Habilidade exclusiva de Frostallion Noct. Cobre as asas de energia escura e as usa para dilacerar o inimigo enquanto passa por ele a galope. Por fim, a energia escura se transforma num projétil perseguidor.
+  Nível 50  Laser Negro  [Sombra]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega a energia das trevas para disparar um raio poderoso contra o inimigo.
+  Nível 55  Duplo Aguilhão de Nevasca  [Gelo]
+            Poder 700 | Recarga 30 s | Alcance 1000 a 5000
+            Cria dois aglomerados de gelo gigantescos e os dispara um após o outro na direção do inimigo. Ao fazer contato, o gelo cria um choque nos arredores.
+  Nível 60  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+  Nível 70  Geada Absoluta  [Gelo]
+            Poder 700 | Recarga 30 s | Alcance 100 a 3000
+            Faz sincelos perfurarem o chão em grande área ao redor dos pés do inimigo.
+
+HABILIDADE DE PARCEIRO
+  Cavalo do Céu Negro: Você pode montar nas suas costas para voar. Enquanto monta, os ataques do seu personagem são alterados para o elemento Escuridão, seu poder de ataque aumenta em 10~40% e é aplicado 2~6 da condição negativa Escuridão aos seus ataques.
+
+HABILIDADES PASSIVAS
+  Lendário: Ataque +20% Defesa +20% Velocidade de movimento +20%
+  Monarca do Breu: Aumenta o dano de ataques de escuridão em 30%.
+
+TRABALHOS
+  Coleta: nível 7
+
+ITENS QUE DEIXA CAIR
+  Diamante: 1 - 1 (100%)
+  Alma de Pal Grande: 1 - 2 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/frostallion-noct

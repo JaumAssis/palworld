@@ -1,0 +1,57 @@
+﻿Skutlass  (Nº 128)
+Saque Desesperado da Lâmina de Água
+
+Elemento: Água
+Raridade: Raro (5)
+
+STATUS
+  HP                                  70
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 100
+  Defesa                              80
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              500
+  Velocidade de Sprint Montado       800
+  Velocidade de Caminhada Lenta      100
+  Preço                             1342
+
+GOLPES (8)
+  Nível 1   Jato de Água  [Água]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara projéteis de água a alta velocidade contra o inimigo.
+  Nível 7   Tiro de Bolha  [Água]
+            Poder 80 | Recarga 4 s | Alcance 1000 a 3500
+            Dispara uma grande quantidade de bolhas que perseguem o inimigo lentamente.
+  Nível 15  Linha de Salpicos  [Água]
+            Poder 160 | Recarga 8 s | Alcance 0 a 2500
+            Gera um pilar de água que avança em linha reta.
+  Nível 22  Jato Pressurizado  [Água]
+            Poder 250 | Recarga 12 s | Alcance 500 a 3000
+            Dispara um jato d’água em alta pressão para a frente. Após algum tempo, o jato também se divide para os lados.
+  Nível 30  Hidrofatiador  [Água]
+            Poder 350 | Recarga 16 s | Alcance 0 a 4000
+            Devasta a área em frente com uma corrente de água pressurizada. Após algum tempo, mais água começa a jorrar do local atingido.
+  Nível 40  Corrente Hídrica  [Água]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Lança água com um ímpeto incrível, devastando uma grande área à sua frente.
+  Nível 50  Pico Aquático  [Água]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Gera ondas esmagadoras nos arredores do inimigo. No final, as ondas explodem ao centro e fazem com que se erga uma coluna de água.
+  Nível 70  Erupção de Colunas de Água  [Água]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Faz jorrar uma grande quantidade de colunas de água no local do inimigo e seus arredores.
+
+HABILIDADE DE PARCEIRO
+  Dilacerador: Quando ativado, o Skutlass se torna sua katana (Ataque: 2600~3900). Caso não retorne logo ao seu corpo, o Skutlass acabará incapacitado. Usar o iai-kiri também o deixa incapacitado.
+
+TRABALHOS
+  Regar: nível 4
+  Coleta: nível 1
+  Desmatamento: nível 4
+
+ITENS QUE DEIXA CAIR
+  Filé de Skutlass: 1 - 2 (100%)
+  Muco de Pal Aquático: 1 - 2 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/skutlass

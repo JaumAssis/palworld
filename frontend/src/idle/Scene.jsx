@@ -1,36 +1,63 @@
 import { useState } from 'react'
-import { BODY_SECONDS, HUNTS } from './engine'
-import { PAL_NAMES, useIdleText } from './strings'
+import { BASE, BODY_SECONDS, HUNTS } from './engine'
+import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
 import SceneCanvas from './SceneCanvas'
-import SphereIcon from './SphereIcon'
+import SpherePicker from './SpherePicker'
+import WalkPad from './WalkPad'
 
 const ZOOMS = [1, 2, 3, 4]
+const over = ({ x, y }, height) => ({ left: `calc(${x}px * var(--scale))`, top: `calc(${y - height}px * var(--scale))` })
+const OVER_BENCH = over(BASE.bench, 74)
+const OVER_CHEST = over(BASE.chest, 59)
 
-export default function Scene({ engine, game, children }) {
+// Ficam em cima da bancada de medicina e do baú.
+function Stations({ engine, team, onDeposit }) {
+  const { t } = useIdleText()
+  const full = team.every((p) => p.hp >= p.maxHp)
+  return (
+    <>
+      <button className="ph-btn ph-station" style={OVER_CHEST} title={t('openDepositHint')} onClick={onDeposit}>
+        <Icon name="chest" />{t('openDeposit')}
+      </button>
+      <button className="ph-btn ph-station" style={OVER_BENCH} disabled={full} title={t(full ? 'teamHealed' : 'healTeamHint')} onClick={engine.healAtBench}>
+        <Icon name="cross" />{t(full ? 'teamHealed' : 'healTeam')}
+      </button>
+    </>
+  )
+}
+
+export default function Scene({ engine, game, onDeposit, children }) {
   const { t } = useIdleText()
   const [zoom, setZoom] = useState(1)
   const [lo, hi] = HUNTS[game.hunt].levels
+  const { base } = game
+  const empty = !game.spheres[game.sphere]
   return (
     <section className="ph-scene">
-      <SceneCanvas engine={engine} hunt={game.hunt} zoom={ZOOMS[zoom]} />
+      <SceneCanvas engine={engine} hunt={base ? 'base' : game.hunt} zoom={ZOOMS[zoom]}>
+        {base && <Stations engine={engine} team={game.team} onDeposit={onDeposit} />}
+      </SceneCanvas>
+      {base && <WalkPad engine={engine} />}
 
       <div className="ph-area" data-tour="area">
         <p className="ph-plate">
-          <Icon name="map" />
-          <strong>{t(game.hunt)}</strong>
-          <span>{t('levelWord')} {game.hunt === 'hills' ? `${lo}+` : `${lo}–${hi}`}</span>
+          <Icon name={base ? 'home' : 'map'} />
+          <strong>{t(base ? 'base' : game.hunt)}</strong>
+          {!base && <span>{t('levelWord')} {game.hunt === 'hills' ? `${lo}+` : `${lo}–${hi}`}</span>}
         </p>
-        {game.fainted && <p className="ph-tag">{t('recovering')}</p>}
+        {base && game.rescued && <p className="ph-tag" role="status">{t('rescued')}</p>}
+        {base && <button className="ph-btn" title={`${t('tipHunt')}: ${t(game.hunt)}`} onClick={() => engine.setHunt(game.hunt)}><Icon name="map" />{t('backToHunt')}</button>}
+        {game.fainted && !base && <p className="ph-tag">{t('recovering')}</p>}
         <div className="ph-bodies" role="group" aria-label={t('bodiesLabel')}>
           {game.bodies.slice(0, 8).map((b) => (
             <button
               key={b.id}
               className="ph-body"
               style={{ '--left': `${(b.left / BODY_SECONDS) * 100}%` }}
-              disabled={!game.sphereCount}
-              title={`${t('throwSphere')}: ${PAL_NAMES[b.species]}`}
+              disabled={empty}
+              title={empty ? `${t('noSphere')} ${SPHERE_NAMES[game.sphere]}` : `${t('throwSphere')}: ${PAL_NAMES[b.species]}`}
               aria-label={`${t('throwSphere')}: ${PAL_NAMES[b.species]}`}
               onClick={() => engine.throwAt(b.id)}
             >
@@ -49,7 +76,7 @@ export default function Scene({ engine, game, children }) {
       <div className="ph-bottom">
         {children}
         <div className="ph-tools" data-tour="throw">
-          <button className="ph-throw" disabled={!game.bodies.length || !game.sphereCount} title={t('throwSphere')} aria-label={t('throwSphere')} onClick={() => engine.throwSphere()}><SphereIcon id={game.sphere} size={48} /></button>
+          <SpherePicker engine={engine} game={game} />
           <div className="ph-zoom">
             <button className="ph-btn ph-icon-btn" disabled={zoom === ZOOMS.length - 1} title={t('zoomIn')} aria-label={t('zoomIn')} onClick={() => setZoom((z) => z + 1)}><Icon name="plus" /></button>
             <button className="ph-btn ph-icon-btn" disabled={zoom === 0} title={t('zoomOut')} aria-label={t('zoomOut')} onClick={() => setZoom((z) => z - 1)}><Icon name="minus" /></button>

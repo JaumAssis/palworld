@@ -1,0 +1,59 @@
+﻿Bushi  (Nº 085)
+Samurai Andarilho
+
+Elemento: Fogo
+Raridade: Raro (7)
+
+STATUS
+  HP                                  80
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 125
+  Defesa                              80
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              600
+  Velocidade de Sprint Montado       900
+  Velocidade de Caminhada Lenta       80
+  Preço                             1442
+
+GOLPES (8)
+  Nível 1   Tiro de Fogo  [Fogo]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara um projétil de fogo que voa em linha reta na direção do inimigo.
+  Nível 7   Cortador de Vento  [Folha]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara uma lâmina de vento ultraveloz que voa em linha reta na direção do inimigo.
+  Nível 15  Cortador de Gelo  [Gelo]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Cria uma lâmina de gelo na forma da lua crescente e a dispara para a frente.
+  Nível 22  Iai-kiri  [Fogo]
+            Poder 160 | Recarga 8 s | Alcance 1000 a 5000
+            Habilidade exclusiva de espécies de Bushi e subespécies. Levando a mão à espada, ele surge na frente do inimigo num piscar de olhos e desfere um único golpe de velocidade impressionante.
+  Nível 30  Baforada de Fogo  [Fogo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Lança contra o inimigo uma chama que causa dano contínuo.
+  Nível 40  Golpe Relâmpago  [Eletricidade]
+            Poder 300 | Recarga 16 s | Alcance 0 a 500
+            Servindo de para-raios para causar a queda de um relâmpago, cria uma descarga elétrica explosiva no local.
+  Nível 50  Inferno  [Fogo]
+            Poder 500 | Recarga 24 s | Alcance 100 a 1000
+            Estimula o solo ao redor do inimigo, fazendo-o explodir após certo tempo.
+  Nível 70  Bola de Fogo  [Fogo]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Cria uma bola de fogo gigantesca sobre sua cabeça e a dispara contra o inimigo. Ao fazer contato, ela explode e espalha sua rajada por uma grande área.
+
+HABILIDADE DE PARCEIRO
+  Lampejo de Raio Púrpura: Quando ativado, ataca o inimigo na sua mira com um Iai-kiri. A potência do Iai-kiri usado por este Pal é fortalecida em 1.1~2.5x.
+
+TRABALHOS
+  Acendimento: nível 2
+  Trabalho Manual: nível 2
+  Coleta: nível 1
+  Desmatamento: nível 3
+  Transporte: nível 2
+
+ITENS QUE DEIXA CAIR
+  Osso: 1 - 2 (100%)
+  Lingote de Metal: 2 - 3 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/bushi

@@ -1,0 +1,62 @@
+﻿Verdash  (Nº 152)
+Ventania dos Bosques
+
+Elemento: Folha
+Raridade: Épico (8)
+
+STATUS
+  HP                                  90
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 115
+  Defesa                              90
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              500
+  Velocidade de Sprint Montado       700
+  Velocidade de Caminhada Lenta       50
+  Preço                             1947
+
+GOLPES (9)
+  Nível 1   Cortador de Vento  [Folha]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara uma lâmina de vento ultraveloz que voa em linha reta na direção do inimigo.
+  Nível 7   Canhão de Pedra  [Terra]
+            Poder 120 | Recarga 8 s | Alcance 500 a 2500
+            Retira uma rocha do solo à sua frente e a dispara na direção do inimigo.
+  Nível 15  Metralhadora de Sementes  [Folha]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Lança diversas sementes rígidas para atacar o inimigo à frente.
+  Nível 22  Rajada de Pedra  [Terra]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Dispara inúmeras pedras pequenas para a frente.
+  Nível 30  Tornado de Grama  [Folha]
+            Poder 200 | Recarga 12 s | Alcance 700 a 3000
+            Gera redemoinhos para os lados, lançando-os contra o inimigo.
+  Nível 35  Arranque de Perna Giratória  [Folha]
+            Poder 250 | Recarga 12 s | Alcance 0 a 1200
+            Habilidade exclusiva de Verdash. Dá um pulo para a frente e executa um chute giratório para aniquilar todos ao redor.
+  Nível 40  Vinha Espinhosa  [Folha]
+            Poder 250 | Recarga 12 s | Alcance 500 a 5000
+            Raízes afiadas enterradas no solo perseguem o inimigo e então o perfuram quando chegam aos seus pés.
+  Nível 50  Rajada Solar  [Folha]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega energia solar para disparar um raio poderoso contra o inimigo.
+  Nível 70  Rajada de Vento  [Folha]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1200
+            Provoca um turbilhão de vento imenso ao seu redor, realizando um ataque de grande potência.
+
+HABILIDADE DE PARCEIRO
+  Acrobata das Pradarias: Enquanto este Pal estiver com você, confere um adicional de +1 de pulo e +1 de corrida no ar. (Efeito não acumulável)
+
+TRABALHOS
+  Plantio: nível 4
+  Trabalho Manual: nível 5
+  Coleta: nível 5
+  Desmatamento: nível 3
+  Transporte: nível 3
+
+ITENS QUE DEIXA CAIR
+  Couro: 1 - 2 (100%)
+  Osso: 1 - 1 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/verdash

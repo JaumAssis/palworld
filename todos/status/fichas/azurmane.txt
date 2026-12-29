@@ -1,0 +1,60 @@
+﻿Azurmane  (Nº 161)
+Corcel do Relâmpago Azul
+
+Elemento: Eletricidade
+Raridade: Raro (7)
+
+STATUS
+  HP                                 130
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 120
+  Defesa                             110
+  Suporte                            100
+  Stamina                            220
+  Velocidade de Corrida              900
+  Velocidade de Sprint Montado      1260
+  Velocidade de Caminhada Lenta       90
+  Preço                             3079
+
+GOLPES (8)
+  Nível 1   Tiro de Faísca  [Eletricidade]
+            Poder 50 | Recarga 2 s | Alcance 1200 a 5000
+            Dispara uma bola elétrica que se espalha em forma de leque.
+  Nível 7   Onda de Choque  [Eletricidade]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Descarrega energia rapidamente para causar um choque nos arredores.
+  Nível 15  Trovão Linear  [Eletricidade]
+            Poder 160 | Recarga 8 s | Alcance 500 a 2000
+            Gera um ataque elétrico que avança em linha reta.
+  Nível 22  Faísca Tripla  [Eletricidade]
+            Poder 250 | Recarga 12 s | Alcance 300 a 3000
+            Dispara projéteis de eletricidade velozes que voam em linha reta e, ao mesmo tempo, outros mais lentos que perseguem o inimigo.
+  Nível 30  Trovão a Todo Alcance  [Eletricidade]
+            Poder 500 | Recarga 24 s | Alcance 0 a 2000
+            Gera um ataque elétrico que avança em linha reta em todas as direções.
+  Nível 45  Investida Relâmpago  [Eletricidade]
+            Poder 500 | Recarga 24 s | Alcance 0 a 2500
+            Habilidade exclusiva de Azurmane. Avança em grande velocidade contra o inimigo enquanto envolto em raios.
+  Nível 50  Lampejo de Faísca  [Eletricidade]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Habilidade exclusiva de Azurmane. Move-se tão rápido quanto um relâmpago, envolvendo no ataque tudo que estiver no seu caminho.
+  Nível 70  Tempestade de Trovões  [Eletricidade]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Gera um redemoinho elétrico gigantesco que se move lentamente rumo ao inimigo.
+
+HABILIDADE DE PARCEIRO
+  Corrida de Plasma: Você pode montar nas suas costas para se locomover. Também é possível correr em pleno ar para se mover em alta velocidade.
+
+TRABALHOS
+  Geração de Eletricidade: nível 5
+
+ITENS QUE DEIXA CAIR
+  Órgão Elétrico: 2 - 3 (100%)
+  Fulgorita do Raio: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/azurmane

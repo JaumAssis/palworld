@@ -1,0 +1,56 @@
+﻿Mau Cryst  (Nº 027B)
+Lampejo de Limpidez
+
+Elemento: Gelo
+Raridade: Comum (2)
+
+STATUS
+  HP                                  70
+  Ataque Corpo a Corpo                70
+  Ataque à Distância                  65
+  Defesa                              70
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              475
+  Velocidade de Sprint Montado       550
+  Velocidade de Caminhada Lenta       52
+  Preço                              385
+
+GOLPES (8)
+  Nível 1   Míssil de Gelo  [Gelo]
+            Poder 40 | Recarga 2 s | Alcance 800 a 3000
+            Produz pedaços afiados de gelo em pleno ar e os dispara contra o inimigo.
+  Nível 7   Canhão de Ar  [Normal]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara uma massa de ar que voa a grande velocidade.
+  Nível 15  Disparo de Lama  [Terra]
+            Poder 40 | Recarga 2 s | Alcance 500 a 5000
+            Dispara uma lama pegajosa na direção do inimigo.
+  Nível 22  Cortador de Gelo  [Gelo]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Cria uma lâmina de gelo na forma da lua crescente e a dispara para a frente.
+  Nível 30  Iceberg  [Gelo]
+            Poder 120 | Recarga 8 s | Alcance 100 a 5000
+            Faz aparecer uma lâmina de gelo afiada sob os pés do inimigo.
+  Nível 40  Baforada Gélida  [Gelo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Expele um ar gélido na direção do inimigo, causando dano contínuo.
+  Nível 50  Aguilhão de Nevasca  [Gelo]
+            Poder 450 | Recarga 20 s | Alcance 1000 a 5000
+            Cria um aglomerado de gelo gigantesco e o dispara em alta velocidade na direção do inimigo. Ao fazer contato, o gelo cria um choque nos arredores.
+  Nível 70  Queda de Diamantes  [Gelo]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Cria aglomerados de gelo sobre a cabeça do inimigo e faz com que caiam sobre este um após o outro.
+
+HABILIDADE DE PARCEIRO
+  Congelado de Surpresa: Se você colocar este Pal em uma Fazenda de Criação, às vezes ele poderá deixar cair Iceorgan.
+
+TRABALHOS
+  Resfriamento: nível 1
+  Agricultura: nível 1
+
+ITENS QUE DEIXA CAIR
+  Órgão de Congelamento: 1 - 2 (100%)
+  Safira: 1 - 1 (1%)
+
+Fonte: https://palworld.gg/pt-BR/pal/mau-cryst

@@ -1,0 +1,63 @@
+﻿Celesdir  (Nº 157)
+Criatura da Salvação
+
+Elemento: Normal
+Raridade: Raro (6)
+
+STATUS
+  HP                                 120
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 110
+  Defesa                             100
+  Suporte                            100
+  Stamina                            260
+  Velocidade de Corrida              800
+  Velocidade de Sprint Montado      1200
+  Velocidade de Caminhada Lenta       70
+  Preço                             2911
+
+GOLPES (8)
+  Nível 1   Tiro de Poder  [Normal]
+            Poder 80 | Recarga 4 s | Alcance 600 a 3000
+            Carrega energia para dispará-la como um projétil.
+  Nível 7   Bomba Poderosa  [Normal]
+            Poder 120 | Recarga 8 s | Alcance 1000 a 5000
+            Carrega grande quantidade de energia para dispará-la como uma esfera gigantesca.
+  Nível 15  Lâmina de Ar  [Normal]
+            Poder 160 | Recarga 8 s | Alcance 1500 a 5000
+            Lança uma lâmina de ar cortante em forma de leque.
+  Nível 22  Cometa  [Dragão]
+            Poder 180 | Recarga 8 s | Alcance 0 a 5000
+            Faz cair um meteorito verticalmente, gerando uma onda de choque nos arredores.
+  Nível 30  Estouro Sagrado  [Normal]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Causa explosões de luz em grande área no local do inimigo e seus arredores.
+  Nível 40  Rajada Pal  [Normal]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega uma energia destruidora para disparar um raio superpoderoso contra uma grande área à sua frente.
+  Nível 50  Nova Sagrada  [Normal]
+            Poder 700 | Recarga 30 s | Alcance 0 a 2000
+            Habilidade exclusiva de Celesdir. Depois de causar uma explosão de luz sagrada numa grande área à sua frente, gera mais luz sagrada ao seu redor enquanto caminha.
+  Nível 70  Barragem Radiante  [Normal]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Dispara uma bola de luz que persegue o inimigo lentamente. Quando se aproxima do alvo, ela se parte em inúmeros projéteis luminosos para atacá-lo.
+
+HABILIDADE DE PARCEIRO
+  Bênção da Purificação: Você pode montar nas suas costas para se locomover. O poder de ataque e a velocidade de movimento deste Pal aumentam em 2~6% por cada Pal do elemento Não elemental (exceto por Celesdir) que estiver no grupo. Enquanto este Pal estiver com você, cura o PV do seu personagem e dos Pals no grupo em 0.15~0.75% a cada segundo fora de batalhas. (Efeito não acumulável)
+
+TRABALHOS
+  Coleta: nível 4
+  Desmatamento: nível 7
+
+ITENS QUE DEIXA CAIR
+  Couro: 2 - 3 (100%)
+  Chifre: 2 - 2 (100%)
+  Exoquartzo: 2 - 3 (100%)
+  Fulgorita Não Elemental: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/celesdir

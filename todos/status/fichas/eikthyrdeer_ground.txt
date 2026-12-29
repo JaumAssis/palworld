@@ -1,0 +1,65 @@
+﻿Eikthyrdeer Terra  (Nº 032B)
+Chifres Dourados
+
+Elemento: Terra
+Raridade: Raro (6)
+
+STATUS
+  HP                                  95
+  Ataque Corpo a Corpo                70
+  Ataque à Distância                  80
+  Defesa                              80
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              700
+  Velocidade de Sprint Montado       900
+  Velocidade de Caminhada Lenta       80
+  Preço                              891
+
+GOLPES (9)
+  Nível 1   Tiro de Poder  [Normal]
+            Poder 80 | Recarga 4 s | Alcance 600 a 3000
+            Carrega energia para dispará-la como um projétil.
+  Nível 7   Gancho com Chifre  [Normal]
+            Poder 90 | Recarga 4 s | Alcance 550 a 2000
+            Habilidade exclusiva de Eikthyrdeer e subespécies. Ele investe contra o inimigo e ataca com uma chifrada para cima. Quando ativada durante a montaria, permite controlar a direção da investida.
+  Nível 15  Rajada de Pedra  [Terra]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Dispara inúmeras pedras pequenas para a frente.
+  Nível 18  Chifre de Lama  [Terra]
+            Poder 120 | Recarga 8 s | Alcance 550 a 2000
+            Habilidade exclusiva de Eikthyrdeer Terra. Ele investe contra o inimigo e ataca levantando uma onda de lama com uma chifrada. Quando ativada durante a montaria, permite controlar a direção da investida.
+  Nível 22  Canhão de Pedra  [Terra]
+            Poder 120 | Recarga 8 s | Alcance 500 a 2500
+            Retira uma rocha do solo à sua frente e a dispara na direção do inimigo.
+  Nível 30  Bomba Poderosa  [Normal]
+            Poder 120 | Recarga 8 s | Alcance 1000 a 5000
+            Carrega grande quantidade de energia para dispará-la como uma esfera gigantesca.
+  Nível 40  Tornado de Areia  [Terra]
+            Poder 200 | Recarga 12 s | Alcance 100 a 3000
+            Gera redemoinhos de areia para os lados, lançando-os contra o inimigo.
+  Nível 50  Lança de Rocha  [Terra]
+            Poder 400 | Recarga 20 s | Alcance 100 a 5000
+            Faz aparecer uma lança de rocha afiada sob os pés do inimigo.
+  Nível 70  Batida de Pedra  [Terra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Estremece o solo e faz levitar uma rocha gigantesca.
+
+HABILIDADE DE PARCEIRO
+  Protetor da Floresta Dourada: Você pode montar nas suas costas para se locomover. Enquanto monta, você pode dar um pulo duplo. Enquanto estiver na base, aplica +1 ao nível de aptidão para trabalho de Cortar árvores dos outros Pals na base. (Efeito não acumulável)
+
+TRABALHOS
+  Desmatamento: nível 2
+
+ITENS QUE DEIXA CAIR
+  Carne de Eikthyrdeer: 2 - 2 (100%)
+  Couro: 2 - 3 (100%)
+  Chifre: 2 - 2 (100%)
+  Fulgorita da Terra: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/eikthyrdeer-terra

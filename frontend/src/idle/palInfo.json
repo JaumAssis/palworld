@@ -1,0 +1,666 @@
+{
+ "average": [
+  95,
+  98,
+  97,
+  93,
+  100,
+  133
+ ],
+ "pals": {
+  "lamball": {
+   "number": "001",
+   "title": {
+    "pt": "Imensa Fofura",
+    "en": "Big Floof"
+   },
+   "rarity": {
+    "pt": "Comum",
+    "en": "Common"
+   },
+   "elements": [
+    {
+     "pt": "Normal",
+     "en": "Neutral"
+    }
+   ],
+   "stats": [
+    70,
+    70,
+    70,
+    70,
+    100,
+    100
+   ],
+   "moves": [
+    {
+     "name": {
+      "pt": "Fofura Rolante",
+      "en": "Roly Poly"
+     },
+     "level": 1,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Habilidade exclusiva de Lamball. Ela persegue o inimigo enquanto sai rolando pelo solo. Após o ataque, acaba ficando tonta e incapaz de se mover.",
+      "en": "Exclusive to Lamball. It chases the enemy while rolling on the ground, and ends up too dizzy to move."
+     }
+    },
+    {
+     "name": {
+      "pt": "Canhão de Ar",
+      "en": "Air Cannon"
+     },
+     "level": 7,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Dispara uma massa de ar que voa a grande velocidade.",
+      "en": "Fires a mass of air that flies at great speed."
+     }
+    },
+    {
+     "name": {
+      "pt": "Tiro de Poder",
+      "en": "Power Shot"
+     },
+     "level": 15,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 80,
+     "cooldown": 4,
+     "text": {
+      "pt": "Carrega energia para dispará-la como um projétil.",
+      "en": "Gathers energy and fires it as a projectile."
+     }
+    },
+    {
+     "name": {
+      "pt": "Explosão Suicida",
+      "en": "Implode"
+     },
+     "level": 22,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 300,
+     "cooldown": 16,
+     "text": {
+      "pt": "Arrisca a própria vida para causar uma explosão, ficando incapacitado.",
+      "en": "Risks its own life to cause an explosion and is left incapacitated."
+     }
+    },
+    {
+     "name": {
+      "pt": "Bola Trovão",
+      "en": "Electric Ball"
+     },
+     "level": 30,
+     "element": {
+      "pt": "Eletricidade",
+      "en": "Electric"
+     },
+     "power": 100,
+     "cooldown": 8,
+     "text": {
+      "pt": "Dispara uma bola elétrica que persegue o inimigo lentamente.",
+      "en": "Fires a ball of electricity that slowly chases the enemy."
+     }
+    },
+    {
+     "name": {
+      "pt": "Bomba Poderosa",
+      "en": "Power Bomb"
+     },
+     "level": 40,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 120,
+     "cooldown": 8,
+     "text": {
+      "pt": "Carrega grande quantidade de energia para dispará-la como uma esfera gigantesca.",
+      "en": "Gathers a large amount of energy and fires it as a gigantic sphere."
+     }
+    },
+    {
+     "name": {
+      "pt": "Rajada Pal",
+      "en": "Pal Blast"
+     },
+     "level": 50,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 450,
+     "cooldown": 20,
+     "text": {
+      "pt": "Carrega uma energia destruidora para disparar um raio superpoderoso contra uma grande área à sua frente.",
+      "en": "Gathers destructive energy and fires an extremely powerful beam over a wide area ahead."
+     }
+    },
+    {
+     "name": {
+      "pt": "Estouro Sagrado",
+      "en": "Holy Burst"
+     },
+     "level": 70,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 700,
+     "cooldown": 30,
+     "text": {
+      "pt": "Causa explosões de luz em grande área no local do inimigo e seus arredores.",
+      "en": "Causes wide explosions of light on the enemy and everything around it."
+     }
+    }
+   ],
+   "partner": {
+    "name": {
+     "pt": "Escudo Almofadado",
+     "en": "Fluffy Shield"
+    },
+    "text": {
+     "pt": "Quando ativado, este Pal se converte num escudo que você pode equipar. Se você colocar este Pal em uma Fazenda de Criação, às vezes ele poderá deixar cair Lã.",
+     "en": "When used, this Pal becomes a shield you can equip. At a Ranch it sometimes drops Wool."
+    }
+   },
+   "passives": [],
+   "jobs": [
+    {
+     "name": {
+      "pt": "Trabalho Manual",
+      "en": "Handiwork"
+     },
+     "level": 1
+    },
+    {
+     "name": {
+      "pt": "Transporte",
+      "en": "Transporting"
+     },
+     "level": 1
+    },
+    {
+     "name": {
+      "pt": "Agricultura",
+      "en": "Farming"
+     },
+     "level": 1
+    }
+   ],
+   "drops": [
+    {
+     "name": {
+      "pt": "Lã",
+      "en": "Wool"
+     },
+     "amount": "1 - 3",
+     "chance": "100%"
+    },
+    {
+     "name": {
+      "pt": "Carne de Lamball",
+      "en": "Lamball Mutton"
+     },
+     "amount": "1 - 1",
+     "chance": "100%"
+    }
+   ],
+   "about": {
+    "pt": "Quando encontram uma ladeira, acabam caindo naturalmente por ela. Como então ficam tontos e não conseguem se mover, podem ser apanhados facilmente, formando por isso a base da cadeia alimentar.",
+    "en": "On a slope it simply rolls all the way down. Too dizzy to move afterwards, it is easily caught, which put it at the very bottom of the food chain."
+   }
+  },
+  "cattiva": {
+   "number": "002",
+   "title": {
+    "pt": "Fanfarrão",
+    "en": "Show-off"
+   },
+   "rarity": {
+    "pt": "Comum",
+    "en": "Common"
+   },
+   "elements": [
+    {
+     "pt": "Normal",
+     "en": "Neutral"
+    }
+   ],
+   "stats": [
+    70,
+    70,
+    70,
+    70,
+    100,
+    100
+   ],
+   "moves": [
+    {
+     "name": {
+      "pt": "Soco Incessante",
+      "en": "Punch Flurry"
+     },
+     "level": 1,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Habilidade exclusiva de Cattiva. Ele persegue o inimigo enquanto gira ambos os braços, executando socos consecutivos.",
+      "en": "Exclusive to Cattiva. It chases the enemy while spinning both arms and landing punch after punch."
+     }
+    },
+    {
+     "name": {
+      "pt": "Canhão de Ar",
+      "en": "Air Cannon"
+     },
+     "level": 7,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Dispara uma massa de ar que voa a grande velocidade.",
+      "en": "Fires a mass of air that flies at great speed."
+     }
+    },
+    {
+     "name": {
+      "pt": "Disparo de Lama",
+      "en": "Mud Shot"
+     },
+     "level": 15,
+     "element": {
+      "pt": "Terra",
+      "en": "Ground"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Dispara uma lama pegajosa na direção do inimigo.",
+      "en": "Fires sticky mud at the enemy."
+     }
+    },
+    {
+     "name": {
+      "pt": "Tiro de Poder",
+      "en": "Power Shot"
+     },
+     "level": 22,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 80,
+     "cooldown": 4,
+     "text": {
+      "pt": "Carrega energia para dispará-la como um projétil.",
+      "en": "Gathers energy and fires it as a projectile."
+     }
+    },
+    {
+     "name": {
+      "pt": "Cortador de Vento",
+      "en": "Wind Cutter"
+     },
+     "level": 30,
+     "element": {
+      "pt": "Folha",
+      "en": "Grass"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Dispara uma lâmina de vento ultraveloz que voa em linha reta na direção do inimigo.",
+      "en": "Fires a very fast blade of wind that flies straight at the enemy."
+     }
+    },
+    {
+     "name": {
+      "pt": "Metralhadora de Sementes",
+      "en": "Seed Machine Gun"
+     },
+     "level": 40,
+     "element": {
+      "pt": "Folha",
+      "en": "Grass"
+     },
+     "power": 80,
+     "cooldown": 4,
+     "text": {
+      "pt": "Lança diversas sementes rígidas para atacar o inimigo à frente.",
+      "en": "Shoots many hard seeds at the enemy ahead."
+     }
+    },
+    {
+     "name": {
+      "pt": "Rajada Pal",
+      "en": "Pal Blast"
+     },
+     "level": 50,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 450,
+     "cooldown": 20,
+     "text": {
+      "pt": "Carrega uma energia destruidora para disparar um raio superpoderoso contra uma grande área à sua frente.",
+      "en": "Gathers destructive energy and fires an extremely powerful beam over a wide area ahead."
+     }
+    },
+    {
+     "name": {
+      "pt": "Estouro Sagrado",
+      "en": "Holy Burst"
+     },
+     "level": 70,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 700,
+     "cooldown": 30,
+     "text": {
+      "pt": "Causa explosões de luz em grande área no local do inimigo e seus arredores.",
+      "en": "Causes wide explosions of light on the enemy and everything around it."
+     }
+    }
+   ],
+   "partner": {
+    "name": {
+     "pt": "Quem Não Tem Cão",
+     "en": "Cat Helper"
+    },
+    "text": {
+     "pt": "Enquanto estiver com você, o Cattiva carrega sua bagagem, aumentando sua capacidade de carga em 100~200. (Efeito não acumulável)",
+     "en": "While it is with you, Cattiva carries your things and raises your carrying capacity by 100~200. (Does not stack)"
+    }
+   },
+   "passives": [
+    {
+     "pt": "Medroso",
+     "en": "Coward"
+    }
+   ],
+   "jobs": [
+    {
+     "name": {
+      "pt": "Trabalho Manual",
+      "en": "Handiwork"
+     },
+     "level": 1
+    },
+    {
+     "name": {
+      "pt": "Coleta",
+      "en": "Gathering"
+     },
+     "level": 1
+    },
+    {
+     "name": {
+      "pt": "Mineração",
+      "en": "Mining"
+     },
+     "level": 1
+    },
+    {
+     "name": {
+      "pt": "Transporte",
+      "en": "Transporting"
+     },
+     "level": 1
+    }
+   ],
+   "drops": [
+    {
+     "name": {
+      "pt": "Frutinha Vermelha",
+      "en": "Red Berries"
+     },
+     "amount": "1 - 1",
+     "chance": "100%"
+    }
+   ],
+   "about": {
+    "pt": "À primeira vista ele pode parecer convencido, mas na verdade é muito acanhado. De certo modo, ser desdenhado por um Cattiva pode ser considerado como a maior das humilhações.",
+    "en": "It looks full of itself at first glance, but it is actually very timid. Being looked down on by a Cattiva may well be the worst humiliation of all."
+   }
+  },
+  "chikipi": {
+   "number": "003",
+   "title": {
+    "pt": "Pronta para a Panela",
+    "en": "Ready for the Pot"
+   },
+   "rarity": {
+    "pt": "Comum",
+    "en": "Common"
+   },
+   "elements": [
+    {
+     "pt": "Normal",
+     "en": "Neutral"
+    }
+   ],
+   "stats": [
+    60,
+    70,
+    60,
+    60,
+    70,
+    100
+   ],
+   "moves": [
+    {
+     "name": {
+      "pt": "Empurrão de Galinha",
+      "en": "Chicken Rush"
+     },
+     "level": 1,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 30,
+     "cooldown": 2,
+     "text": {
+      "pt": "Habilidade exclusiva de Chikipi. Ela salta na direção do inimigo para atacá-lo com seu bico afiado.",
+      "en": "Exclusive to Chikipi. It leaps at the enemy and attacks with its sharp beak."
+     }
+    },
+    {
+     "name": {
+      "pt": "Canhão de Ar",
+      "en": "Air Cannon"
+     },
+     "level": 7,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 40,
+     "cooldown": 2,
+     "text": {
+      "pt": "Dispara uma massa de ar que voa a grande velocidade.",
+      "en": "Fires a mass of air that flies at great speed."
+     }
+    },
+    {
+     "name": {
+      "pt": "Tiro de Poder",
+      "en": "Power Shot"
+     },
+     "level": 15,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 80,
+     "cooldown": 4,
+     "text": {
+      "pt": "Carrega energia para dispará-la como um projétil.",
+      "en": "Gathers energy and fires it as a projectile."
+     }
+    },
+    {
+     "name": {
+      "pt": "Explosão Suicida",
+      "en": "Implode"
+     },
+     "level": 22,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 300,
+     "cooldown": 16,
+     "text": {
+      "pt": "Arrisca a própria vida para causar uma explosão, ficando incapacitado.",
+      "en": "Risks its own life to cause an explosion and is left incapacitated."
+     }
+    },
+    {
+     "name": {
+      "pt": "Tornado de Grama",
+      "en": "Grass Tornado"
+     },
+     "level": 30,
+     "element": {
+      "pt": "Folha",
+      "en": "Grass"
+     },
+     "power": 200,
+     "cooldown": 12,
+     "text": {
+      "pt": "Gera redemoinhos para os lados, lançando-os contra o inimigo.",
+      "en": "Creates whirlwinds on both sides and sends them at the enemy."
+     }
+    },
+    {
+     "name": {
+      "pt": "Tornado de Areia",
+      "en": "Sand Tornado"
+     },
+     "level": 40,
+     "element": {
+      "pt": "Terra",
+      "en": "Ground"
+     },
+     "power": 200,
+     "cooldown": 12,
+     "text": {
+      "pt": "Gera redemoinhos de areia para os lados, lançando-os contra o inimigo.",
+      "en": "Creates sand whirlwinds on both sides and sends them at the enemy."
+     }
+    },
+    {
+     "name": {
+      "pt": "Tempestade de Fulgor",
+      "en": "Flare Storm"
+     },
+     "level": 50,
+     "element": {
+      "pt": "Fogo",
+      "en": "Fire"
+     },
+     "power": 200,
+     "cooldown": 12,
+     "text": {
+      "pt": "Gera redemoinhos escaldantes para os lados, lançando-os contra o inimigo.",
+      "en": "Creates scorching whirlwinds on both sides and sends them at the enemy."
+     }
+    },
+    {
+     "name": {
+      "pt": "Estouro Sagrado",
+      "en": "Holy Burst"
+     },
+     "level": 70,
+     "element": {
+      "pt": "Normal",
+      "en": "Neutral"
+     },
+     "power": 700,
+     "cooldown": 30,
+     "text": {
+      "pt": "Causa explosões de luz em grande área no local do inimigo e seus arredores.",
+      "en": "Causes wide explosions of light on the enemy and everything around it."
+     }
+    }
+   ],
+   "partner": {
+    "name": {
+     "pt": "Produção de Ovo",
+     "en": "Egg Layer"
+    },
+    "text": {
+     "pt": "Se você colocar este Pal em uma Fazenda de Criação, às vezes ele poderá gerar Ovo.",
+     "en": "At a Ranch it sometimes lays an Egg."
+    }
+   },
+   "passives": [],
+   "jobs": [
+    {
+     "name": {
+      "pt": "Coleta",
+      "en": "Gathering"
+     },
+     "level": 1
+    },
+    {
+     "name": {
+      "pt": "Agricultura",
+      "en": "Farming"
+     },
+     "level": 1
+    }
+   ],
+   "drops": [
+    {
+     "name": {
+      "pt": "Ovo",
+      "en": "Egg"
+     },
+     "amount": "1 - 1",
+     "chance": "100%"
+    },
+    {
+     "name": {
+      "pt": "Carne de Chikipi",
+      "en": "Chikipi Poultry"
+     },
+     "amount": "1 - 1",
+     "chance": "100%"
+    }
+   ],
+   "about": {
+    "pt": "É fraca e deliciosa demais. Junto com Lamball, é um dos Pals mais frágeis. Por mais que sejam caçadas, não param de crescer em número.",
+    "en": "Far too weak and far too tasty. Along with Lamball it is one of the frailest Pals. However many are hunted, their numbers keep growing."
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+﻿Xenolord  (Nº 196)
+Invasor do Espaço
+
+Elemento: Sombra, Dragão
+Raridade: Épico (8)
+
+STATUS
+  HP                                 130
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 120
+  Defesa                             120
+  Suporte                            100
+  Stamina                            300
+  Velocidade de Corrida              550
+  Velocidade de Sprint Montado       660
+  Velocidade de Caminhada Lenta      100
+  Preço                             3622
+
+GOLPES (8)
+  Nível 1   Canhão de Dragão  [Dragão]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara um projétil de energia contendo força dracônica na direção do inimigo.
+  Nível 7   Espalhamento de Escuridão  [Sombra]
+            Poder 60 | Recarga 4 s | Alcance 1200 a 5000
+            Dispara uma rápida bola de escuridão que se espalha em forma de leque.
+  Nível 15  Peças Satélite  [Dragão]
+            Poder 400 | Recarga 20 s | Alcance 0 a 5000
+            Habilidade exclusiva de Xenolord. Cria quatro asas satélite com capacidade de ataque automático. No momento de executar o próximo golpe, as asas perseguem o inimigo de modo autônomo para atingi-lo.
+  Nível 22  Corte de Raio  [Dragão]
+            Poder 450 | Recarga 20 s | Alcance 0 a 3000
+            Habilidade exclusiva de Xenolord. Cria uma espada de elevada potência com a mão direita e se desloca em alta velocidade enquanto realiza dois cortes.
+  Nível 30  Raio Astral  [Sombra]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Habilidade exclusiva de Xenolord. Concentra energia repleta de escuridão e a dispara de uma só vez em linha reta.
+  Nível 40  Meteoro Cósmico  [Dragão]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Habilidade exclusiva de Xenolord. Sobe até os céus na velocidade da luz e dispara inúmeros meteoros. Em seguida ele mesmo se torna um cometa para realizar uma investida, causando uma enorme explosão no ponto de impacto.
+  Nível 50  Laser Ômega  [Dragão]
+            Poder 700 | Recarga 30 s | Alcance 0 a 3500
+            Habilidade exclusiva de Xenolord. Dispara de forma indiscriminada uma luz aniquiladora trazida do hiperespaço, reduzindo a cinzas tudo aquilo que sua vista alcança.
+  Nível 70  Chuva de Meteoros  [Dragão]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Faz caírem inúmeros meteoritos, gerando uma onda de choque nos arredores.
+
+HABILIDADE DE PARCEIRO
+  Asas de Meteoro: Você pode montar nas suas costas para voar. Enquanto este Pal estiver com você, o dano de habilidades de companheiro de Pals armados aumenta em 20~50%. (Efeito não acumulável)
+
+HABILIDADES PASSIVAS
+  Invasor: Aumenta o dano de ataques de escuridão em 30%. Aumenta o dano de ataques dracônicos em 30%.
+  Célula Viva Desconhecida: Ataque +10% Reduz o dano por ataques de fogo em 15% Reduz o dano por ataques elétricos em 15%
+
+TRABALHOS
+  Coleta: nível 2
+
+ITENS QUE DEIXA CAIR
+  Fragmento de Meteorito: 7 - 15 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/xenolord

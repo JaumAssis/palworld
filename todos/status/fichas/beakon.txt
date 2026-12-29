@@ -1,0 +1,65 @@
+﻿Beakon  (Nº 096)
+Asas Fulminantes
+
+Elemento: Eletricidade
+Raridade: Raro (6)
+
+STATUS
+  HP                                 105
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 115
+  Defesa                              80
+  Suporte                            100
+  Stamina                            160
+  Velocidade de Corrida              750
+  Velocidade de Sprint Montado      1200
+  Velocidade de Caminhada Lenta      100
+  Preço                             1934
+
+GOLPES (9)
+  Nível 1   Canhão de Ar  [Normal]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara uma massa de ar que voa a grande velocidade.
+  Nível 7   Tiro de Faísca  [Eletricidade]
+            Poder 50 | Recarga 2 s | Alcance 1200 a 5000
+            Dispara uma bola elétrica que se espalha em forma de leque.
+  Nível 15  Onda de Choque  [Eletricidade]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Descarrega energia rapidamente para causar um choque nos arredores.
+  Nível 22  Trovão Linear  [Eletricidade]
+            Poder 160 | Recarga 8 s | Alcance 500 a 2000
+            Gera um ataque elétrico que avança em linha reta.
+  Nível 26  Mergulho Relâmpago  [Eletricidade]
+            Poder 180 | Recarga 8 s | Alcance 500 a 1500
+            Habilidade exclusiva de Beakon. Primeiro faz cair um raio no local onde o inimigo se encontra, para então realizar uma investida aérea e continuar soltando raios para os lados.
+  Nível 30  Trovão Triplo  [Eletricidade]
+            Poder 200 | Recarga 12 s | Alcance 0 a 5000
+            Gera três raios que fulminam o inimigo a partir dos céus.
+  Nível 40  Tornado de Areia  [Terra]
+            Poder 200 | Recarga 12 s | Alcance 100 a 3000
+            Gera redemoinhos de areia para os lados, lançando-os contra o inimigo.
+  Nível 50  Faísca Relâmpago  [Eletricidade]
+            Poder 450 | Recarga 20 s | Alcance 500 a 3000
+            Carrega energia elétrica para lançar um ataque de eletricidade poderoso contra o inimigo.
+  Nível 70  Tempestade de Trovões  [Eletricidade]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Gera um redemoinho elétrico gigantesco que se move lentamente rumo ao inimigo.
+
+HABILIDADE DE PARCEIRO
+  Relâmpago Celeste: Você pode montar nas suas costas para voar. Enquanto monta, os ataques do seu personagem são alterados para o elemento Elétrico e seu poder de ataque aumenta em 5~20%. A velocidade de movimento deste Pal aumenta em 5~25% para cada Pal do elemento Elétrico (exceto por Beakon) que estiver no grupo.
+
+TRABALHOS
+  Geração de Eletricidade: nível 4
+  Coleta: nível 2
+  Transporte: nível 5
+
+ITENS QUE DEIXA CAIR
+  Órgão Elétrico: 1 - 2 (100%)
+  Fulgorita do Raio: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/beakon

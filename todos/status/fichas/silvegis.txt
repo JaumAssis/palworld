@@ -1,0 +1,63 @@
+﻿Silvegis  (Nº 160)
+Dragão Protetor Impérvio
+
+Elemento: Dragão
+Raridade: Épico (8)
+
+STATUS
+  HP                                 120
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 110
+  Defesa                             115
+  Suporte                            100
+  Stamina                            280
+  Velocidade de Corrida              700
+  Velocidade de Sprint Montado      1050
+  Velocidade de Caminhada Lenta       90
+  Preço                             3710
+
+GOLPES (8)
+  Nível 1   Canhão de Dragão  [Dragão]
+            Poder 40 | Recarga 2 s | Alcance 500 a 4000
+            Dispara um projétil de energia contendo força dracônica na direção do inimigo.
+  Nível 7   Cortador de Gelo  [Gelo]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Cria uma lâmina de gelo na forma da lua crescente e a dispara para a frente.
+  Nível 15  Iceberg  [Gelo]
+            Poder 120 | Recarga 8 s | Alcance 100 a 5000
+            Faz aparecer uma lâmina de gelo afiada sob os pés do inimigo.
+  Nível 22  Sopro de Dragão  [Dragão]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Dispara uma baforada contendo força dracônica para a frente, causando dano contínuo.
+  Nível 30  Canhão de Rajada  [Dragão]
+            Poder 200 | Recarga 12 s | Alcance 0 a 3000
+            Dispara um projétil de energia contendo força dracônica no local do inimigo. O projétil se expande ao fazer contato com o alvo, causando uma explosão em grande área à frente.
+  Nível 40  Canhão Carregado  [Dragão]
+            Poder 400 | Recarga 20 s | Alcance 0 a 4000
+            Dispara um projétil de energia com força dracônica acumulada na direção do inimigo. O projétil causa uma explosão em grande área ao fazer contato.
+  Nível 50  Investida de Égide  [Dragão]
+            Poder 600 | Recarga 30 s | Alcance 0 a 4000
+            Habilidade exclusiva de Silvegis. Cria um escudo capaz de atenuar todo e qualquer ataque à sua frente e investe contra o inimigo para esmagá-lo.
+  Nível 70  Meteoro de Dragão  [Dragão]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Invoca um grande número de pequenos meteoritos para dispará-los contra o inimigo.
+
+HABILIDADE DE PARCEIRO
+  Escudo de Égide: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, diminui em 30~60% o tempo até o escudo começar a se restaurar e em 65~80% a quantidade de dano sofrida pelo escudo. (Efeito não acumulável)
+
+HABILIDADES PASSIVAS
+  Peso Pesado: Defesa +20% Anula lançamento para longe
+
+TRABALHOS
+  Desmatamento: nível 6
+
+ITENS QUE DEIXA CAIR
+  Cromita: 2 - 3 (100%)
+  Fulgorita do Dragão: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/silvegis

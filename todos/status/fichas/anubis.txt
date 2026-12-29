@@ -1,0 +1,70 @@
+﻿Anubis  (Nº 139)
+Protetor do Sol Sombrio
+
+Elemento: Terra
+Raridade: Épico (10)
+
+STATUS
+  HP                                 120
+  Ataque Corpo a Corpo               130
+  Ataque à Distância                 130
+  Defesa                             100
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              800
+  Velocidade de Sprint Montado      1000
+  Velocidade de Caminhada Lenta       80
+  Preço                             3217
+
+GOLPES (9)
+  Nível 1   Rajada de Pedra  [Terra]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Dispara inúmeras pedras pequenas para a frente.
+  Nível 7   Bomba Poderosa  [Normal]
+            Poder 120 | Recarga 8 s | Alcance 1000 a 5000
+            Carrega grande quantidade de energia para dispará-la como uma esfera gigantesca.
+  Nível 15  Tornado de Areia  [Terra]
+            Poder 200 | Recarga 12 s | Alcance 100 a 3000
+            Gera redemoinhos de areia para os lados, lançando-os contra o inimigo.
+  Nível 22  Corte de Perna Giratória  [Terra]
+            Poder 300 | Recarga 16 s | Alcance 0 a 300
+            Habilidade exclusiva de Anubis. Ele executa um chute giratório com suas pernas poderosas para aniquilar todos em uma grande área ao redor.
+  Nível 30  Impulso de Força  [Terra]
+            Poder 400 | Recarga 20 s | Alcance 1500 a 3000
+            Habilidade exclusiva de Anubis. Ele persegue o inimigo em alta velocidade, liberando energia para executar um soco poderoso.
+  Nível 40  Esmagador de Chão  [Terra]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Habilidade exclusiva de Anubis. Ele salta às alturas e desce com um soco contra o chão. O choque se espalha pelo solo, causando dano em grande área.
+  Nível 50  Lança de Rocha  [Terra]
+            Poder 400 | Recarga 20 s | Alcance 100 a 5000
+            Faz aparecer uma lança de rocha afiada sob os pés do inimigo.
+  Nível 55  Furacão de Areia  [Terra]
+            Poder 500 | Recarga 24 s | Alcance 0 a 5000
+            Gera vários redemoinhos de areia que rodopiam continuamente como que traçando um círculo no ar.
+  Nível 70  Batida de Pedra  [Terra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Estremece o solo e faz levitar uma rocha gigantesca.
+
+HABILIDADE DE PARCEIRO
+  Deus Guardião do Deserto: Quando ativado, Anubis compartilha sua força e altera os ataques do jogador para o elemento Terra, aumentando o poder de ataque em 30~50%. Durante a batalha, às vezes se esquiva de ataques com um passo rápido.
+
+HABILIDADES PASSIVAS
+  Regente de Terra: Aumenta o dano de ataques de terra em 30%.
+
+TRABALHOS
+  Trabalho Manual: nível 6
+  Mineração: nível 6
+  Transporte: nível 4
+
+ITENS QUE DEIXA CAIR
+  Osso: 3 - 5 (100%)
+  Alma de Pal Grande: 1 - 1 (100%)
+  Manual Técnico Inovador: 1 - 1 (5%)
+  Fulgorita da Terra: 10 - 20 (100%)
+  Relíquia Deteriorada da Civilização Antiga: 30 - 50 (100%)
+  Relíquia Adormecida da Civilização Antiga: 10 - 20 (100%)
+  Relíquia Deslumbrante da Civilização Antiga: 4 - 8 (100%)
+  Relíquia Brilhante da Civilização Antiga: 2 - 3 (50%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (25%)
+
+Fonte: https://palworld.gg/pt-BR/pal/anubis

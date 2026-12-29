@@ -1,13 +1,15 @@
-// Arte gerada por scripts/palidle_map.py; para mudar o mapa, edite o script e rode de novo.
+// Arte gerada por scripts/palidle_map.py e, a da base, por palidle_base.py; para mudar o mapa, edite o script e rode de novo.
 import data from './map/maps.json'
 import meadow from './map/meadow.png'
 import meadowProps from './map/meadow_props.png'
 import woods from './map/woods.png'
 import woodsProps from './map/woods_props.png'
+import base from './map/base.png'
+import baseProps from './map/base_props.png'
 import hills from './map/hills.png'
 import hillsProps from './map/hills_props.png'
 
-const FILES = { meadow: [meadow, meadowProps], woods: [woods, woodsProps], hills: [hills, hillsProps] }
+const FILES = { meadow: [meadow, meadowProps], woods: [woods, woodsProps], hills: [hills, hillsProps], base: [base, baseProps] }
 
 async function loadImage(src) {
   const img = new Image()

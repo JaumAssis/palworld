@@ -17,7 +17,7 @@ function Notice({ text, action, onAction }) {
     <main className="pl-page pi-start">
       <section className="pl-panel pi-starter" role="status">
         <p>{t(text)}</p>
-        {action && <button className="pl-cta pl-cta-small pi-notice-btn" onClick={onAction}>{t(action)}</button>}
+        {action && <button className="pl-cta pl-cta-small pi-notice-btn" title={t(action)} onClick={onAction}>{t(action)}</button>}
       </section>
     </main>
   )

@@ -13,8 +13,8 @@ export default function UpdateNotice() {
     <div className="update-notice" role="status">
       <p><strong>{t('updateTitle')}</strong> {t('updateText')}</p>
       <div>
-        <button type="button" onClick={() => window.location.reload()}>{t('updateNow')}</button>
-        <button type="button" className="update-later" onClick={() => setHidden(true)}>{t('updateLater')}</button>
+        <button type="button" title={t('updateNow')} onClick={() => window.location.reload()}>{t('updateNow')}</button>
+        <button type="button" className="update-later" title={t('updateLater')} onClick={() => setHidden(true)}>{t('updateLater')}</button>
       </div>
     </div>
   )

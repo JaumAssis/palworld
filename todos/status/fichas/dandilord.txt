@@ -1,0 +1,67 @@
+﻿Dandilord  (Nº 194)
+Bruma Oculta à Sombra das Árvores
+
+Elemento: Folha, Sombra
+Raridade: Épico (8)
+
+STATUS
+  HP                                 125
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 135
+  Defesa                             110
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida             1000
+  Velocidade de Sprint Montado      1000
+  Velocidade de Caminhada Lenta       50
+  Preço                             4442
+
+GOLPES (8)
+  Nível 1   Canhão Negro  [Sombra]
+            Poder 70 | Recarga 4 s | Alcance 500 a 5000
+            Dispara um projétil de energia contendo força de escuridão em alta velocidade na direção do inimigo.
+  Nível 7   Mina de Sementes  [Folha]
+            Poder 120 | Recarga 8 s | Alcance 800 a 5000
+            Dispara sementes perigosas que explodem em contato com o inimigo.
+  Nível 15  Vinhas em Círculo  [Folha]
+            Poder 300 | Recarga 16 s | Alcance 0 a 5000
+            Projeta raízes afiadas contra o local do inimigo e seus arredores.
+  Nível 22  Laser Negro  [Sombra]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega a energia das trevas para disparar um raio poderoso contra o inimigo.
+  Nível 30  Fogo-Fátuo Negro  [Sombra]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1500
+            Dispara várias bolas de escuridão que perseguem o inimigo.
+  Nível 40  Rajada de Vento  [Folha]
+            Poder 600 | Recarga 30 s | Alcance 0 a 1200
+            Provoca um turbilhão de vento imenso ao seu redor, realizando um ataque de grande potência.
+  Nível 50  Passeio Venenoso  [Sombra]
+            Poder 700 | Recarga 30 s | Alcance 0 a 2000
+            Habilidade exclusiva de Dandilord. Libera uma névoa corrosiva enquanto avança como que deslizando pelo chão. A névoa corrosiva permanece no local por tempo limitado.
+  Nível 70  Dança Venenosa  [Sombra]
+            Poder 800 | Recarga 30 s | Alcance 0 a 2000
+            Habilidade exclusiva de Dandilord. Libera uma névoa corrosiva enquanto dança. A névoa corrosiva liberada permanece no local por tempo limitado.
+
+HABILIDADE DE PARCEIRO
+  Guardião da Neblina: Quando ativado, é aplicado 2~6 da condição negativa Veneno aos ataques do seu personagem. Enquanto este Pal estiver com você, anula a condição Veneno para você e seus Pals, além de anular o gás venenoso na área da Árvore Mundial. (Efeito não acumulável)
+
+TRABALHOS
+  Plantio: nível 8
+  Trabalho Manual: nível 6
+  Coleta: nível 5
+  Produção de Medicamentos: nível 6
+  Transporte: nível 3
+
+ITENS QUE DEIXA CAIR
+  Alma de Pal Suprema: 1 - 1 (100%)
+  Núcleo da Civilização Antiga: 1 - 1 (100%)
+  Glândula de Veneno: 4 - 5 (100%)
+  Água Benta da Árvore Mundial: 2 - 4 (75%)
+  Fulgorita da Grama: 1 - 3 (50%)
+  Relíquia Deteriorada da Civilização Antiga: 1 - 10 (10%)
+  Relíquia Adormecida da Civilização Antiga: 1 - 5 (5%)
+  Relíquia Deslumbrante da Civilização Antiga: 1 - 3 (3.33%)
+  Relíquia Brilhante da Civilização Antiga: 1 - 2 (2.5%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (2%)
+
+Fonte: https://palworld.gg/pt-BR/pal/dandilord

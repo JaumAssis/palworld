@@ -1,0 +1,62 @@
+﻿Tetroise Primo  (Nº 142B)
+Rocha Guardiã do Deserto
+
+Elemento: Normal
+Raridade: Épico (8)
+
+STATUS
+  HP                                  95
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 100
+  Defesa                             140
+  Suporte                            100
+  Stamina                            200
+  Velocidade de Corrida              360
+  Velocidade de Sprint Montado       540
+  Velocidade de Caminhada Lenta       80
+  Preço                             2945
+
+GOLPES (8)
+  Nível 1   Tiro de Poder  [Normal]
+            Poder 80 | Recarga 4 s | Alcance 600 a 3000
+            Carrega energia para dispará-la como um projétil.
+  Nível 7   Bomba Poderosa  [Normal]
+            Poder 120 | Recarga 8 s | Alcance 1000 a 5000
+            Carrega grande quantidade de energia para dispará-la como uma esfera gigantesca.
+  Nível 15  Lâmina de Ar  [Normal]
+            Poder 160 | Recarga 8 s | Alcance 1500 a 5000
+            Lança uma lâmina de ar cortante em forma de leque.
+  Nível 22  Linha de Sincelos  [Gelo]
+            Poder 300 | Recarga 16 s | Alcance 0 a 2500
+            Gera pilares de gelo que avançam em linha reta em três direções.
+  Nível 30  Rajada Pal  [Normal]
+            Poder 450 | Recarga 20 s | Alcance 500 a 1800
+            Carrega uma energia destruidora para disparar um raio superpoderoso contra uma grande área à sua frente.
+  Nível 40  Queda de Diamantes  [Gelo]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Cria aglomerados de gelo sobre a cabeça do inimigo e faz com que caiam sobre este um após o outro.
+  Nível 50  Estouro Sagrado  [Normal]
+            Poder 700 | Recarga 30 s | Alcance 0 a 5000
+            Causa explosões de luz em grande área no local do inimigo e seus arredores.
+  Nível 70  Prensa Sagrada  [Normal]
+            Poder 700 | Recarga 30 s | Alcance 500 a 4000
+            Habilidade exclusiva de Tetroise Primo. Salta como se estivesse flutuando no ar e pulveriza o inimigo. Uma luz então se espalha pelo local, atacando novamente com pilares luminosos.
+
+HABILIDADE DE PARCEIRO
+  Tartaruga Antiga Caça-Pedras: Você pode montar nas suas costas para se locomover. Enquanto este Pal estiver com você, o consumo de durabilidade de armas e armaduras diminui em 80~100%. (Efeito não acumulável)
+
+TRABALHOS
+  Mineração: nível 6
+
+ITENS QUE DEIXA CAIR
+  Esmeralda: 1 - 2 (100%)
+  Alma de Pal Grande: 1 - 1 (100%)
+  Água Benta da Árvore Mundial: 2 - 4 (75%)
+  Fulgorita Não Elemental: 1 - 3 (50%)
+  Relíquia Deteriorada da Civilização Antiga: 1 - 10 (10%)
+  Relíquia Adormecida da Civilização Antiga: 1 - 5 (5%)
+  Relíquia Deslumbrante da Civilização Antiga: 1 - 3 (3.33%)
+  Relíquia Brilhante da Civilização Antiga: 1 - 2 (2.5%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (2%)
+
+Fonte: https://palworld.gg/pt-BR/pal/tetroise-primo

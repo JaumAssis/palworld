@@ -1,0 +1,60 @@
+﻿Cryolinx  (Nº 132)
+Predador da Montanha Nevada
+
+Elemento: Gelo
+Raridade: Raro (7)
+
+STATUS
+  HP                                 100
+  Ataque Corpo a Corpo               140
+  Ataque à Distância                 100
+  Defesa                             110
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              720
+  Velocidade de Sprint Montado       900
+  Velocidade de Caminhada Lenta      100
+  Preço                             1987
+
+GOLPES (9)
+  Nível 1   Tiro de Poder  [Normal]
+            Poder 80 | Recarga 4 s | Alcance 600 a 3000
+            Carrega energia para dispará-la como um projétil.
+  Nível 7   Míssil de Gelo  [Gelo]
+            Poder 40 | Recarga 2 s | Alcance 800 a 3000
+            Produz pedaços afiados de gelo em pleno ar e os dispara contra o inimigo.
+  Nível 15  Canhão de Pedra  [Terra]
+            Poder 120 | Recarga 8 s | Alcance 500 a 2500
+            Retira uma rocha do solo à sua frente e a dispara na direção do inimigo.
+  Nível 22  Cortador de Gelo  [Gelo]
+            Poder 80 | Recarga 4 s | Alcance 500 a 4000
+            Cria uma lâmina de gelo na forma da lua crescente e a dispara para a frente.
+  Nível 30  Iceberg  [Gelo]
+            Poder 120 | Recarga 8 s | Alcance 100 a 5000
+            Faz aparecer uma lâmina de gelo afiada sob os pés do inimigo.
+  Nível 35  Garra de Nevasca  [Gelo]
+            Poder 300 | Recarga 16 s | Alcance 0 a 300
+            Habilidade exclusiva de Cryolinx. Dilacera o inimigo com as garras no primeiro e segundo ataques e por último usa o corpo inteiro para rasgá-lo em pedaços. Quando golpeia com as garras, lança 3 pilares de gelo para a frente em forma de leque.
+  Nível 40  Baforada Gélida  [Gelo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Expele um ar gélido na direção do inimigo, causando dano contínuo.
+  Nível 50  Aguilhão de Nevasca  [Gelo]
+            Poder 450 | Recarga 20 s | Alcance 1000 a 5000
+            Cria um aglomerado de gelo gigantesco e o dispara em alta velocidade na direção do inimigo. Ao fazer contato, o gelo cria um choque nos arredores.
+  Nível 70  Queda de Diamantes  [Gelo]
+            Poder 600 | Recarga 30 s | Alcance 0 a 5000
+            Cria aglomerados de gelo sobre a cabeça do inimigo e faz com que caiam sobre este um após o outro.
+
+HABILIDADE DE PARCEIRO
+  Caçador de Dragões: Enquanto este Pal estiver com você, a quantidade de itens obtidos ao derrotar um Pal do elemento Dracônico aumenta em 40~80%. (Efeito não acumulável)
+
+TRABALHOS
+  Trabalho Manual: nível 3
+  Desmatamento: nível 4
+  Resfriamento: nível 4
+  Transporte: nível 4
+
+ITENS QUE DEIXA CAIR
+  Órgão de Congelamento: 1 - 3 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/cryolinx

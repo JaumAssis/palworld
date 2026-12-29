@@ -1,0 +1,32 @@
+﻿Astralym  (Nº 204)
+
+
+Elemento: o site não informa
+Raridade: Épico (10)
+
+STATUS
+  HP                                 200
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 200
+  Defesa                             200
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida                -
+  Velocidade de Sprint Montado         -
+  Velocidade de Caminhada Lenta        -
+  Preço                            10000
+
+GOLPES (0)
+  O site não lista golpes para este Pal.
+
+HABILIDADE DE PARCEIRO
+  -: As aptidões deste Pal ainda estão sendo investigadas.
+
+TRABALHOS
+  Nenhum
+
+ITENS QUE DEIXA CAIR
+  Couro: 1 - 1 (100%)
+  Óleo de Pal Requintado: 1 - 1 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/astralym

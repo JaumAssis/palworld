@@ -17,6 +17,7 @@ import './landing.css'
 // Partida de demonstração: só na memória, sem ler nem gravar o jogo da pessoa.
 const DEMO = JSON.stringify({
   active: 1, auto: true, restock: true, coins: 5000, sphere: 'pal', spheres: { pal: 50 },
+  autoPotion: true, restockPotion: true, potions: { small: 50 },
   team: [{ id: 1, species: 'lamball', level: 4, xp: 0 }],
 })
 const demoStorage = { getItem: () => DEMO, setItem: () => {} }
@@ -31,7 +32,7 @@ const wideScreen = {
 }
 
 function LiveGame() {
-  const [engine] = useState(() => createEngine({ storage: demoStorage }))
+  const [engine] = useState(() => createEngine({ storage: demoStorage, endless: true }))
   const game = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const wide = useSyncExternalStore(wideScreen.subscribe, wideScreen.get)
   useEngineClock(engine)
@@ -40,8 +41,9 @@ function LiveGame() {
 }
 
 function PlayButton({ onClick, small = false, children }) {
+  const { t } = useIdleText()
   return (
-    <button type="button" className={`pl-cta${small ? ' pl-cta-small' : ''}`} onClick={onClick}>
+    <button type="button" className={`pl-cta${small ? ' pl-cta-small' : ''}`} title={t('tipPlay')} onClick={onClick}>
       <SphereIcon id="pal" size={small ? 32 : 64} />{children}
     </button>
   )

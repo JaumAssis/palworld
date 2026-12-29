@@ -24,7 +24,9 @@ const map = (v, clean) => Object.fromEntries(
 );
 
 const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, max).map((p) => ({
-  id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, 999), xp: int(p.xp, 0, 1e9)
+  id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, 999), xp: int(p.xp, 0, 1e9),
+  ...(Number.isFinite(p.hp) && { hp: int(p.hp, 0, 1e6) }), // sem ele, o jogo entende vida cheia
+  ...(Number.isFinite(p.slot) && { slot: int(p.slot, 0, TEAM_MAX - 1) }) // vaga na equipe; quem está no depósito não tem
 }));
 
 // Monta o progresso campo a campo: o que não está aqui não é gravado. Campo novo no jogo
@@ -42,13 +44,20 @@ function cleanSave(raw) {
     xp: int(raw.xp, 0, 1e9),
     coins: int(raw.coins, 0, 1e12),
     doge: int(raw.doge, 0, 1e12),
-    attack: int(raw.attack, 0, 1000),
-    speed: int(raw.speed, 0, 1000),
+    boosts: map(raw.boosts, (n) => int(n, 0, 36000)), // segundos que restam, até 10 horas
     defeated: int(raw.defeated, 0, 1e9),
     auto: raw.auto === true,
     restock: raw.restock === true,
-    autoUpgrade: raw.autoUpgrade === true,
+    base: raw.base === true,
+    ...(isObject(raw.at) && { at: { x: int(raw.at.x, 0, 1e4), y: int(raw.at.y, 0, 1e4) } }), // posição no mapa
+    autoPotion: raw.autoPotion === true,
+    restockPotion: raw.restockPotion === true,
+    ...(Number.isFinite(raw.potionAmount) && { potionAmount: int(raw.potionAmount, 1, 999) }),
+    potion: id(raw.potion),
+    ...(Number.isFinite(raw.potionAt) && { potionAt: int(raw.potionAt, 1, 99) }),
+    ...(Number.isFinite(raw.restockAmount) && { restockAmount: int(raw.restockAmount, 1, 999) }),
     spheres: map(raw.spheres, (n) => int(n, 0, 1e6)),
+    potions: map(raw.potions, (n) => int(n, 0, 1e6)),
     caught: map(raw.caught, (n) => int(n, 0, 1e6)),
     team: pals(raw.team, TEAM_MAX),
     box: pals(raw.box, BOX_MAX)

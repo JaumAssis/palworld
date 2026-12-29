@@ -1,0 +1,52 @@
+﻿Snock  (Nº 163)
+Lerdeza do Relâmpago Azul
+
+Elemento: Eletricidade
+Raridade: Comum (2)
+
+STATUS
+  HP                                  65
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                  70
+  Defesa                              75
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              360
+  Velocidade de Sprint Montado       945
+  Velocidade de Caminhada Lenta       30
+  Preço                             1523
+
+GOLPES (7)
+  Nível 1   Onda de Choque  [Eletricidade]
+            Poder 80 | Recarga 4 s | Alcance 0 a 300
+            Descarrega energia rapidamente para causar um choque nos arredores.
+  Nível 7   Trovão Linear  [Eletricidade]
+            Poder 160 | Recarga 8 s | Alcance 500 a 2000
+            Gera um ataque elétrico que avança em linha reta.
+  Nível 15  Faísca Tripla  [Eletricidade]
+            Poder 250 | Recarga 12 s | Alcance 300 a 3000
+            Dispara projéteis de eletricidade velozes que voam em linha reta e, ao mesmo tempo, outros mais lentos que perseguem o inimigo.
+  Nível 22  Golpe Relâmpago  [Eletricidade]
+            Poder 300 | Recarga 16 s | Alcance 0 a 500
+            Servindo de para-raios para causar a queda de um relâmpago, cria uma descarga elétrica explosiva no local.
+  Nível 30  Faísca Relâmpago  [Eletricidade]
+            Poder 450 | Recarga 20 s | Alcance 500 a 3000
+            Carrega energia elétrica para lançar um ataque de eletricidade poderoso contra o inimigo.
+  Nível 40  Trovão a Todo Alcance  [Eletricidade]
+            Poder 500 | Recarga 24 s | Alcance 0 a 2000
+            Gera um ataque elétrico que avança em linha reta em todas as direções.
+  Nível 50  Investida de Concha  [Eletricidade]
+            Poder 500 | Recarga 24 s | Alcance 0 a 500
+            Habilidade exclusiva de espécies de Snock. Esconde-se na sua concha para reduzir o dano sofrido e começa a carregar energia elétrica. Ao terminar de carregar, libera a eletricidade para causar dano nos inimigos ao redor. Depois do ataque elétrico, o poder de ataque de habilidades elétricas deste Pal aumenta por tempo limitado.
+
+HABILIDADE DE PARCEIRO
+  Bateria Ressoante: Enquanto este Pal estiver com você, é aplicado 2~6 da condição negativa Eletrificação aos ataques do seu personagem. (Efeito não acumulável)
+
+TRABALHOS
+  Geração de Eletricidade: nível 4
+
+ITENS QUE DEIXA CAIR
+  Órgão Elétrico: 1 - 2 (100%)
+  Muco de Pal Aquático: 1 - 2 (100%)
+
+Fonte: https://palworld.gg/pt-BR/pal/snock

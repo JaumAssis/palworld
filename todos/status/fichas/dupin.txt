@@ -1,0 +1,65 @@
+﻿Dupin  (Nº 176)
+Coelho Cômico da Ilusão
+
+Elemento: Fogo
+Raridade: Raro (7)
+
+STATUS
+  HP                                 100
+  Ataque Corpo a Corpo               100
+  Ataque à Distância                 110
+  Defesa                             100
+  Suporte                            100
+  Stamina                            100
+  Velocidade de Corrida              500
+  Velocidade de Sprint Montado       750
+  Velocidade de Caminhada Lenta      100
+  Preço                             3191
+
+GOLPES (8)
+  Nível 1   Fogo Fendido  [Fogo]
+            Poder 80 | Recarga 4 s | Alcance 1000 a 3000
+            Dispara uma bola de fogo contra o inimigo. Ela estoura depois de avançar certa distância, espalhando bolas de fogo menores pela frente.
+  Nível 7   Baforada de Fogo  [Fogo]
+            Poder 160 | Recarga 8 s | Alcance 500 a 1500
+            Lança contra o inimigo uma chama que causa dano contínuo.
+  Nível 15  Parede de Chamas  [Fogo]
+            Poder 250 | Recarga 12 s | Alcance 0 a 5000
+            Gera uma parede de fogo ardente no local do inimigo. A parede de fogo continua queimando por algum tempo, causando dano nos inimigos que a tocarem.
+  Nível 22  Funil de Chamas  [Fogo]
+            Poder 300 | Recarga 16 s | Alcance 0 a 5000
+            Cria esferas contendo energia flamejante e as usa para disparar inúmeros projéteis de fogo contra o inimigo.
+  Nível 30  Chuva Vulcânica  [Fogo]
+            Poder 450 | Recarga 20 s | Alcance 0 a 2000
+            Dispara incontáveis bombas vulcânicas rumo ao céu. Depois de passado algum tempo, as bombas retornam chovendo ao redor de quem as lançou.
+  Nível 40  Inferno  [Fogo]
+            Poder 500 | Recarga 24 s | Alcance 100 a 1000
+            Estimula o solo ao redor do inimigo, fazendo-o explodir após certo tempo.
+  Nível 50  Bola de Fogo  [Fogo]
+            Poder 600 | Recarga 30 s | Alcance 500 a 5000
+            Cria uma bola de fogo gigantesca sobre sua cabeça e a dispara contra o inimigo. Ao fazer contato, ela explode e espalha sua rajada por uma grande área.
+  Nível 70  Espetáculo de Truques  [Fogo]
+            Poder 700 | Recarga 30 s | Alcance 0 a 4000
+            Habilidade exclusiva de Dupin. Cria duas ilusões para confundir o inimigo enquanto ataca lançando um pássaro de fogo da sua cartola.
+
+HABILIDADE DE PARCEIRO
+  Espetáculo de Truques Dupin: Enquanto estiver com você, o Dupin causa uma rajada explosiva ao redor do seu personagem quando seu PV for reduzido a 50% ou menos (Fogo / Potência: 100~200 / Queimadura Valor acumulado: 777). Também aumenta o ataque do seu personagem em 30~50% quando seu PV for reduzido a 50% ou menos. (Efeito não acumulável)
+
+TRABALHOS
+  Acendimento: nível 7
+  Trabalho Manual: nível 5
+  Produção de Medicamentos: nível 4
+  Transporte: nível 2
+
+ITENS QUE DEIXA CAIR
+  Couro: 2 - 3 (100%)
+  Órgão de Ignição: 2 - 2 (100%)
+  Água Benta da Árvore Mundial: 2 - 4 (75%)
+  Fulgorita do Fogo: 1 - 3 (50%)
+  Relíquia Deteriorada da Civilização Antiga: 1 - 10 (10%)
+  Relíquia Adormecida da Civilização Antiga: 1 - 5 (5%)
+  Relíquia Deslumbrante da Civilização Antiga: 1 - 3 (3.33%)
+  Relíquia Brilhante da Civilização Antiga: 1 - 2 (2.5%)
+  Relíquia Reluzente da Civilização Antiga: 1 - 1 (2%)
+
+Fonte: https://palworld.gg/pt-BR/pal/dupin

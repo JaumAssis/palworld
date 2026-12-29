@@ -14,7 +14,7 @@ export default function LoginDialog({ onClose }) {
   return (
     <dialog ref={ref} className="pl-dialog" aria-label={t('login')} onClose={onClose} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <LoginPanel onDone={onClose} />
-      <button type="button" className="pl-dialog-close" aria-label={t('close')} onClick={onClose}>×</button>
+      <button type="button" className="pl-dialog-close" title={t('close')} aria-label={t('close')} onClick={onClose}>×</button>
     </dialog>
   )
 }

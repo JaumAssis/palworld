@@ -63,7 +63,7 @@ export default function LoginPanel({ onDone }) {
         <h2 className="pi-login-title">{t('login')}</h2>
         <p>{site('authLoggedInAs', { username: user.username })}</p>
         <Link className="pi-btn pi-btn-main" to="/idle/app" onClick={onDone}>{t('play')}</Link>
-        <button className="pi-btn" onClick={() => logout().then(refreshSocket).catch((err) => setError(message(err)))}>{site('authLogout')}</button>
+        <button className="pi-btn" title={t('tipLogout')} onClick={() => logout().then(refreshSocket).catch((err) => setError(message(err)))}>{site('authLogout')}</button>
         {error && <p className="pi-error" role="alert">{error}</p>}
       </section>
     )
@@ -76,8 +76,8 @@ export default function LoginPanel({ onDone }) {
       {confirming ? (
         <>
           <p>{site('authRegisterConfirmMsg')}</p>
-          <button className="pi-btn pi-btn-main" disabled={busy} onClick={() => send(register)}>{site('authRegisterConfirmYes')}</button>
-          <button className="pi-btn" disabled={busy} onClick={() => setConfirming(false)}>{site('authRegisterConfirmNo')}</button>
+          <button className="pi-btn pi-btn-main" title={site('authRegisterConfirmYes')} disabled={busy} onClick={() => send(register)}>{site('authRegisterConfirmYes')}</button>
+          <button className="pi-btn" title={site('authRegisterConfirmNo')} disabled={busy} onClick={() => setConfirming(false)}>{site('authRegisterConfirmNo')}</button>
         </>
       ) : (
         <form onSubmit={handleSubmit}>
@@ -93,8 +93,8 @@ export default function LoginPanel({ onDone }) {
             </label>
           )}
           {error && <p className="pi-error" role="alert">{error}</p>}
-          <button className="pi-btn pi-btn-main" disabled={busy}>{site(isLogin ? 'authLoginBtn' : 'authRegisterBtn')}</button>
-          <button type="button" className="pi-btn" onClick={() => changeMode(isLogin ? 'register' : 'login')}>
+          <button className="pi-btn pi-btn-main" title={t(isLogin ? 'tipLogin' : 'tipRegister')} disabled={busy}>{site(isLogin ? 'authLoginBtn' : 'authRegisterBtn')}</button>
+          <button type="button" className="pi-btn" title={t(isLogin ? 'tipToRegister' : 'tipToLogin')} onClick={() => changeMode(isLogin ? 'register' : 'login')}>
             {t(isLogin ? 'register' : 'login')}
           </button>
           {!isLogin && <p className="pi-small">{t('noEmail')}</p>}
@@ -102,8 +102,8 @@ export default function LoginPanel({ onDone }) {
       )}
       {isLogin && (
         <div className="pi-social">
-          <button className="pi-btn" disabled>Google <small>{t('soon')}</small></button>
-          <button className="pi-btn" disabled>Discord <small>{t('soon')}</small></button>
+          <button className="pi-btn" title={`Google: ${t('soon')}`} disabled>Google <small>{t('soon')}</small></button>
+          <button className="pi-btn" title={`Discord: ${t('soon')}`} disabled>Discord <small>{t('soon')}</small></button>
         </div>
       )}
     </section>
