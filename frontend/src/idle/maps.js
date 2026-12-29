@@ -1,15 +1,9 @@
 // Arte gerada por scripts/palidle_map.py, palidle_biomes.py e, a da base, por palidle_base.py; para mudar o mapa, edite o script e rode de novo.
 import data from './map/maps.json'
+import { loadImage } from './loadImage'
 
 // Um par de imagens por ambiente: { './map/meadow.png': endereço, './map/meadow_props.png': endereço, ... }
 const FILES = import.meta.glob('./map/*.png', { eager: true, import: 'default' })
-
-async function loadImage(src) {
-  const img = new Image()
-  img.src = src
-  await img.decode()
-  return img
-}
 
 // hunt é o ambiente ou 'base'. Devolve { ground, sheet, props }; cada objeto já vem com o recorte e a posição na tela.
 export async function loadMap(hunt) {

@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { createEngine } from './engine'
@@ -11,12 +11,15 @@ import Welcome from './Welcome'
 import { useEngineClock } from './useEngineClock'
 import './palidle.css'
 
-function Notice({ text, action, onAction }) {
+const Admin = lazy(() => import('./Admin')) // só quem abre o painel baixa
+
+function Notice({ text, detail, action, onAction }) {
   const { t } = useIdleText()
   return (
     <main className="pl-page pi-start">
       <section className="pl-panel pi-starter" role="status">
         <p>{t(text)}</p>
+        {detail && <p>{detail}</p>}
         {action && <button className="pl-cta pl-cta-small pi-notice-btn" title={t(action)} onClick={onAction}>{t(action)}</button>}
       </section>
     </main>
@@ -26,6 +29,12 @@ function Notice({ text, action, onAction }) {
 function SessionEnded() {
   const { leave } = useLeave()
   return <Notice text="sessionEnded" action="backHome" onAction={leave} />
+}
+
+function Banned({ reason }) {
+  const { t } = useIdleText()
+  const { leave } = useLeave()
+  return <Notice text="banned" detail={reason && `${t('banReason')}: ${reason}`} action="backHome" onAction={leave} />
 }
 
 function Outdated() {
@@ -43,6 +52,7 @@ function Play({ store }) {
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
 
   useEngineClock(engine)
+  useEffect(() => store.listenGifts(engine.receive), [engine, store])
 
   useEffect(() => {
     const close = () => {
@@ -68,6 +78,8 @@ function Opened({ store, onReopen }) {
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
   if (status === 'taken') return <Notice text="openedElsewhere" action="playHere" onAction={onReopen} />
   if (status === 'outdated') return <Outdated />
+  if (status === 'banned') return <Banned reason={store.getBanReason()} />
+  if (status === 'reset') return <Notice text="accountReset" action="playHere" onAction={onReopen} />
   if (status === 'out') return <SessionEnded />
   return <Play store={store} />
 }
@@ -84,6 +96,7 @@ function Loader({ onReopen }) {
 
   if (error?.status === 401) return <SessionEnded />
   if (error?.code === 'outdated') return <Outdated />
+  if (error?.code === 'banned') return <Banned reason={error.reason} />
   if (error) return <Notice text="offline" action="tryAgain" onAction={onReopen} />
   return store ? <Opened store={store} onReopen={onReopen} /> : <Notice text="loading" />
 }
@@ -105,6 +118,7 @@ export default function PalidleApp() {
     <Routes>
       <Route index element={<Landing />} />
       <Route path="app" element={<RequireAccount>{(user) => <Game key={user.id} />}</RequireAccount>} />
+      <Route path="admin" element={<Suspense fallback={<Notice text="loading" />}><Admin /></Suspense>} />
       <Route path="*" element={<Navigate to="/idle" replace />} />
     </Routes>
   )

@@ -160,9 +160,16 @@ try {
 }
 
 // /idle (Palidle): progresso por conta, em banco próprio (backend/idle/). Mesmo isolamento do /learning.
+// O painel do admin (/idle/admin) tem entrada própria e só recebe daqui o nome e a data das contas.
+let idleBanOf = () => undefined;
 try {
-  const { createIdleRouter } = require('./idle/routes');
-  app.use('/api/idle', createIdleRouter(require('./idle/db')));
+  const { createIdleRouter, createBanCheck } = require('./idle/routes');
+  const { createIdleAdminRouter } = require('./idle/admin');
+  const { createAccounts } = require('./idle/accounts');
+  const idleDb = require('./idle/db');
+  app.use('/api/idle/admin', createIdleAdminRouter(idleDb, createAccounts(db)));
+  app.use('/api/idle', createIdleRouter(idleDb));
+  idleBanOf = createBanCheck(idleDb);
 } catch (err) {
   console.error('[idle] rota desativada:', err.message);
 }
@@ -4577,6 +4584,11 @@ io.on('connection', (socket) => {
     if (typeof text !== 'string') return;
     const trimmed = text.trim().slice(0, LOBBY_CHAT_MAX_LENGTH);
     if (!trimmed) return;
+    // O chat é o mesmo do /idle: quem foi suspenso lá também não escreve.
+    if (idleBanOf(playerId)) {
+      socket.emit('lobbyChat:error', { message: 'Sua conta está suspensa e não pode enviar mensagens.' });
+      return;
+    }
 
     const now = Date.now();
     const lastSent = lobbyChatLastSent.get(playerId) || 0;

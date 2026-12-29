@@ -13,13 +13,15 @@ let last = Promise.resolve() // a abertura espera o último envio, para nunca le
 
 function createStore(save, session) {
   let data = JSON.stringify(save)
-  let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou)
+  let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta)
+  let banReason = ''
+  let onGifts = null
   let dirty = false
   let sending = null
   let timer = null
   const listeners = new Set()
 
-  const ended = () => status === 'taken' || status === 'outdated' || status === 'out'
+  const ended = () => status !== 'ok' && status !== 'offline'
 
   function setStatus(next) {
     if (next === status) return
@@ -35,10 +37,14 @@ function createStore(save, session) {
     try {
       // keepalive: o envio termina mesmo se a aba estiver fechando.
       const body = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`
-      await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
+      const { gifts } = await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
       if (!ended()) setStatus('ok')
+      if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
     } catch (err) {
-      if (err.code === 'outdated') setStatus('outdated')
+      if (err.code === 'banned') {
+        banReason = err.reason
+        setStatus('banned')
+      } else if (err.code === 'outdated' || err.code === 'reset') setStatus(err.code)
       else if (err.status === 409) setStatus('taken')
       else if (err.status === 401) setStatus('out')
       else if (!ended()) {
@@ -76,6 +82,12 @@ function createStore(save, session) {
       if (status === 'offline') throw new Error('offline')
     },
     getStatus: () => status,
+    getBanReason: () => banReason,
+    // Presentes do admin chegam na resposta de cada gravação.
+    listenGifts(fn) {
+      onGifts = fn
+      return () => { onGifts = null }
+    },
     subscribe(fn) {
       listeners.add(fn)
       return () => listeners.delete(fn)

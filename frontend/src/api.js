@@ -23,6 +23,7 @@ export async function apiJson(path, options) {
     const err = new Error(data.error || 'request_failed');
     err.status = res.status;
     err.code = data.error;
+    err.reason = data.reason;
     throw err;
   }
   return data;

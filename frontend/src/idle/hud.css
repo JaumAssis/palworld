@@ -473,3 +473,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-tour-card .ph-tour-next { padding: 8px 14px; color: var(--ink); background: var(--sun); box-shadow: inset 0 -3px var(--gold); }
 .ph-tour-card .ph-tour-next:hover { background: #ffe07a; }
 .ph-tour-skip { margin-right: auto; padding: 6px 0; color: #b8cdf0; background: none; border: 0; cursor: pointer; }
+
+/* Presente do admin: por cima de qualquer outra janela */
+.ph-window-gift { z-index: 3; width: min(420px, 100% - 40px); }
+.ph-window-gift li { display: flex; align-items: center; gap: 10px; margin-top: 6px; }

@@ -9,6 +9,7 @@ import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Bar from './Bar'
 import Battles from './Battles'
 import ChatBox from './ChatBox'
+import GiftWindow from './GiftWindow'
 import Icon from './Icon'
 import Inventory, { Pals as Deposit } from './Inventory'
 import LangButton from './LangButton'
@@ -381,6 +382,7 @@ export default function Hud({ engine, game }) {
           <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} />
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} />
         </div>
+        {game.inbox.length > 0 && !touring && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
         {open && <Window key={open === 'palInfo' ? palId : open} id={open} palId={palId} engine={engine} game={game} onClose={close} />}
       </div>
     </main>

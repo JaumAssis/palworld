@@ -53,7 +53,7 @@ export const BODY_SECONDS = 30
 export const TEAM_MAX = 5 // contando o que está em campo
 export const BOX_MAX = 480
 
-export const CAPTURE_EVENTS = ['captured', 'stored', 'released', 'escaped']
+export const CAPTURE_EVENTS = ['captured', 'stored', 'released', 'escaped', 'gifted']
 export const AUTOMATIONS = ['auto', 'restock', 'autoPotion', 'restockPotion']
 
 const SAVE_KEY = 'palidle.save.v1'
@@ -90,11 +90,12 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // sempre um da equipe; caught conta as capturas por espécie, para a Palpédia e o bônus de ataque;
 // seen, quantos de cada espécie o jogador já viu de perto.
 // tower é quantos andares já venceu; bossAt, quando cada chefe volta a aceitar luta (em ms).
+// giftId é o último presente do admin que já entrou no progresso: ao vê-lo, o servidor tira da fila.
 // iv são os talentos do Pal e kind é 'lucky' ou não existe (balance.js).
 // No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
 const SEEN_RANGE = 360 // distância em que o selvagem já aparece na tela, mesmo em celular
 function newSave() {
-  return { active: null, hunt: HUNT_IDS[0], coins: 0, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: 10 }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0 }, defeated: 0, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, tower: 0, bossAt: {} }
+  return { active: null, hunt: HUNT_IDS[0], coins: 0, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: 10 }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0 }, defeated: 0, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, tower: 0, bossAt: {}, giftId: 0 }
 }
 
 // Antes havia um registro por espécie, com a conta de capturas. Vira um Pal com aquele nível e os
@@ -163,6 +164,7 @@ function loadSave(storage, now) {
   for (const id of BOOST_EFFECTS) save.boosts[id] = int(raw.boosts?.[id], 0, BOOST_MAX, 0)
   save.defeated = int(raw.defeated, 0, 1e9, 0)
   for (const key of AUTOMATIONS) save[key] = raw[key] === true
+  save.giftId = int(raw.giftId, 0, 1e12, 0)
   save.tower = int(raw.tower, 0, FLOORS.length, 0)
   for (const { key, wait } of [...BOSSES, ...FLOORS]) {
     // Nunca além de uma espera inteira: se o relógio do aparelho estava adiantado, o chefe não fica preso.
@@ -213,6 +215,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   let saveIn = 5
   let log = [] // mais recente no fim; só em memória
   let notices = { captures: 0, combat: 0 } // avisos desde que abriu; derrotas ficam de fora porque são constantes
+  let inbox = [] // presentes recebidos que a pessoa ainda não viu; só em memória
   let snapshot = null
   const listeners = new Set()
 
@@ -247,6 +250,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       bodies: freeBodies().map(({ id, species, kind, dead }) => ({ id, species, kind, left: dead })),
       log,
       notices,
+      inbox,
     }
     listeners.forEach((fn) => fn())
   }
@@ -612,23 +616,38 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     return Math.min(CATCH_MAX, (base || catchRate(species)) * start * SPHERES[sphere].strength * (save.boosts.capture > 0 ? CAPTURE_BOOST : 1))
   }
 
-  // O Pal passa a ser do jogador.
-  function keep({ species, level, iv, kind }) {
+  // Um item de presente: { kind, ... } (backend/idle/admin.js). O que o jogo não conhece é ignorado.
+  function receiveItem({ kind, id, amount, species, level, lucky }) {
+    if (kind === 'coins' || kind === 'doge') save[kind] = Math.min(1e12, save[kind] + amount)
+    else if (kind === 'sphere' && Object.hasOwn(SPHERES, id)) save.spheres[id] = Math.min(1e6, (save.spheres[id] ?? 0) + amount)
+    else if (kind === 'potion' && Object.hasOwn(POTIONS, id)) save.potions[id] = Math.min(1e6, (save.potions[id] ?? 0) + amount)
+    else if (kind === 'boost' && BOOST_EFFECTS.includes(id)) save.boosts[id] = Math.min(BOOST_MAX, save.boosts[id] + amount * 60)
+    else if (kind === 'pal' && Object.hasOwn(SPECIES, species)) {
+      const { iv, kind: look } = makeWild({ species, level, kind: lucky && SPECIES[species].floor[2] > 0 ? 'lucky' : undefined })
+      keep({ species, level, iv, kind: look, gift: true })
+    }
+  }
+
+  // Lugares que dá para abrir: vagas livres e os comuns da caixa, que saem para dar lugar a um presente ou Lucky.
+  const roomFor = (n) => TEAM_MAX - save.team.length + BOX_MAX - save.box.length + save.box.filter((p) => !p.kind && !p.kept).length >= n
+
+  // O Pal passa a ser do jogador. gift: veio do admin, então vai para a coleção e não se perde.
+  function keep({ species, level, iv, kind, gift }) {
     save.caught[species] = (save.caught[species] ?? 0) + 1
     save.seen[species] = Math.max(save.seen[species] ?? 0, 1)
-    const caught = { id: nextId++, species, level, xp: 0, iv, ...(kind === 'lucky' && { kind }) }
+    const caught = { id: nextId++, species, level, xp: 0, iv, ...(kind === 'lucky' && { kind }), ...(gift && { kept: true }) }
     caught.hp = maxHpOf(caught)
     if (save.team.length < TEAM_MAX) {
       save.team = bySlot([...save.team, { ...caught, slot: freeSlot(save.team) }])
-      say('captured', species)
+      say(gift ? 'gifted' : 'captured', species)
     } else if (save.box.length < BOX_MAX) {
       save.box = [...save.box, caught]
-      say('stored', species)
-    } else if (kind === 'lucky' && save.box.some((p) => !p.kind && !p.kept)) {
-      // Um Lucky não se perde por falta de espaço: sai da caixa o comum de nível mais baixo.
+      say(gift ? 'gifted' : 'stored', species)
+    } else if ((gift || kind === 'lucky') && save.box.some((p) => !p.kind && !p.kept)) {
+      // Um Lucky ou um presente não se perde por falta de espaço: sai da caixa o comum de nível mais baixo.
       const out = save.box.filter((p) => !p.kind && !p.kept).reduce((a, b) => (b.level < a.level ? b : a))
       save.box = [...save.box.filter((p) => p !== out), caught]
-      say('stored', species)
+      say(gift ? 'gifted' : 'stored', species)
     } else say('released', species) // depósito cheio: vale para a Palpédia e o bônus, mas o Pal não fica
   }
 
@@ -837,6 +856,23 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       healTeam()
       float({ x: BASE.bench.x, y: BASE.bench.y - 20 }, '+HP', '#7ee89a')
       commit()
+    },
+    // Presentes na ordem em que foram dados. Os que já entraram são pulados; se faltar lugar, esperam.
+    receive(gifts) {
+      if (!save.active) return
+      const before = save.giftId
+      for (const { id, items, note } of gifts) {
+        if (id <= save.giftId) continue
+        if (!roomFor(items.filter((item) => item.kind === 'pal').length)) break
+        items.forEach(receiveItem)
+        save.giftId = id
+        inbox = [...inbox, { id, items, note }]
+      }
+      if (save.giftId !== before) commit()
+    },
+    clearInbox() {
+      inbox = []
+      publish()
     },
     // Leva o Pal para outra vaga. Se ela estiver ocupada, os dois trocam de lugar.
     moveInTeam(id, slot) {

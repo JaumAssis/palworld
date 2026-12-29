@@ -1,0 +1,145 @@
+import { useState } from 'react'
+import { SPECIES, SPECIES_IDS } from './balance'
+import { BOOST_EFFECTS, POTION_IDS, SPHERE_IDS } from './engine'
+import { useAdminText } from './adminText'
+import { giftText } from './giftText'
+import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
+
+const KINDS = ['coins', 'doge', 'sphere', 'potion', 'boost', 'pal']
+const MAX = { coins: 1e9, doge: 1e9, sphere: 1e4, potion: 1e4, boost: 600, pal: 999 } // iguais aos de backend/idle/admin.js
+const ITEMS_MAX = 10
+const BY_NAME = [...SPECIES_IDS].sort((a, b) => PAL_NAMES[a].localeCompare(PAL_NAMES[b]))
+
+function Ban({ player, busy, onAct }) {
+  const { t, date } = useAdminText()
+  const [reason, setReason] = useState('')
+  if (player.ban) {
+    return (
+      <section className="pa-box">
+        <h3>{t('bannedState')}</h3>
+        <p>{t('bannedSince')} {date(player.ban.at)}{player.ban.reason && `: ${player.ban.reason}`}</p>
+        <button className="pi-btn" title={t('tipUnban')} disabled={busy} onClick={() => onAct('unban', {})}>{t('unban')}</button>
+      </section>
+    )
+  }
+  return (
+    <form className="pa-box" onSubmit={(e) => { e.preventDefault(); onAct('ban', { reason }) }}>
+      <h3>{t('ban')}</h3>
+      <p>{t('banNote')}</p>
+      <label>{t('reason')}<input value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} /></label>
+      <button className="pi-btn pa-danger" title={t('tipBan')} disabled={busy}>{t('ban')}</button>
+    </form>
+  )
+}
+
+function Reset({ player, busy, onAct }) {
+  const { t } = useAdminText()
+  const [confirm, setConfirm] = useState('')
+  return (
+    <form className="pa-box" onSubmit={(e) => { e.preventDefault(); onAct('reset', { confirm }) }}>
+      <h3>{t('reset')}</h3>
+      <p>{t('resetNote')}</p>
+      <label><span>{t('typeName')} <strong>{player.username}</strong></span><input value={confirm} maxLength={24} autoComplete="off" onChange={(e) => setConfirm(e.target.value)} /></label>
+      <button className="pi-btn pa-danger" title={t('tipReset')} disabled={busy || confirm !== player.username}>{t('reset')}</button>
+    </form>
+  )
+}
+
+function Gift({ busy, onAct }) {
+  const { t } = useAdminText()
+  const { t: game } = useIdleText()
+  const [kind, setKind] = useState('coins')
+  const [id, setId] = useState('')
+  const [amount, setAmount] = useState('100')
+  const [lucky, setLucky] = useState(false)
+  const [items, setItems] = useState([])
+  const [note, setNote] = useState('')
+  const options = {
+    sphere: SPHERE_IDS.map((one) => [one, SPHERE_NAMES[one]]),
+    potion: POTION_IDS.map((one) => [one, game(`potion_${one}`)]),
+    boost: BOOST_EFFECTS.map((one) => [one, game(`boost_${one}`)]),
+    pal: BY_NAME.map((one) => [one, PAL_NAMES[one]]),
+  }[kind]
+  const number = Number(amount)
+  const valid = Number.isInteger(number) && number >= 1 && number <= MAX[kind]
+  const canAdd = valid && items.length < ITEMS_MAX
+  const canLucky = kind === 'pal' && SPECIES[id]?.floor[2] > 0
+
+  function pickKind(next) {
+    setKind(next)
+    setId({ sphere: SPHERE_IDS[0], potion: POTION_IDS[0], boost: BOOST_EFFECTS[0], pal: BY_NAME[0] }[next] ?? '')
+    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1' }[next] ?? '10')
+  }
+
+  function add() {
+    const item = kind === 'pal' ? { kind, species: id, level: number, lucky: canLucky && lucky } : { kind, ...(options && { id }), amount: number }
+    setItems([...items, item])
+  }
+
+  // Enter na quantidade adiciona o item, em vez de mandar o presente pela metade.
+  function addOnEnter(e) {
+    if (e.key !== 'Enter') return
+    e.preventDefault()
+    if (canAdd) add()
+  }
+
+  async function submit(e) {
+    e.preventDefault()
+    if (await onAct('gifts', { items, note })) {
+      setItems([])
+      setNote('')
+    }
+  }
+
+  return (
+    <form className="pa-box pa-wide" onSubmit={submit}>
+      <h3>{t('give')}</h3>
+      <p>{t('giveNote')}</p>
+      <div className="pa-row">
+        <label>{t('what')}<select value={kind} onChange={(e) => pickKind(e.target.value)}>{KINDS.map((one) => <option key={one} value={one}>{t(`kind_${one}`)}</option>)}</select></label>
+        {options && <label>{t('which')}<select value={id} onChange={(e) => setId(e.target.value)}>{options.map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>}
+        <label>{t(kind === 'pal' ? 'level' : kind === 'boost' ? 'minutes' : 'amount')}<input type="number" min="1" max={MAX[kind]} value={amount} onChange={(e) => setAmount(e.target.value)} onKeyDown={addOnEnter} /></label>
+        {canLucky && <label className="pa-check"><input type="checkbox" checked={lucky} onChange={(e) => setLucky(e.target.checked)} />{t('lucky')}</label>}
+        <button type="button" className="pi-btn" title={t('tipAdd')} disabled={!canAdd} onClick={add}>{t('add')}</button>
+      </div>
+      {items.length > 0 && (
+        <ul className="pa-items">
+          {items.map((item, n) => <li key={n}>{giftText(item, game)} <button type="button" className="pi-btn pi-btn-small" title={`${t('tipRemove')}: ${giftText(item, game)}`} onClick={() => setItems(items.filter((_, i) => i !== n))}>{t('remove')}</button></li>)}
+        </ul>
+      )}
+      <label>{t('note')}<input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} /></label>
+      <button className="pi-btn pi-btn-main" title={t('tipSend')} disabled={busy || items.length === 0}>{t('send')}</button>
+    </form>
+  )
+}
+
+// Ficha de um jogador. onAct(ação, dados) devolve true quando dá certo.
+export default function AdminPlayer({ player, busy, onAct }) {
+  const { t, date } = useAdminText()
+  const { t: game } = useIdleText()
+  const facts = [
+    ['nick', player.nick || '-'], ['level', player.level ?? '-'], ['since', date(player.since)], ['lastSaved', date(player.lastSaved)],
+    ['coins', player.coins ?? 0], ['doge', player.doge ?? 0], ['defeated', player.defeated ?? 0], ['tower', player.tower ?? 0], ['pals', `${player.team ?? 0} + ${player.box ?? 0}`],
+  ]
+  return (
+    <>
+      <h2>{player.username} {player.banned === 1 && <em className="pa-tag">{t('bannedState')}</em>}</h2>
+      <dl className="pa-facts">{facts.map(([key, value]) => <div key={key}><dt>{t(key)}</dt><dd>{value}</dd></div>)}</dl>
+      <div className="pa-actions">
+        <Gift busy={busy} onAct={onAct} />
+        <Ban player={player} busy={busy} onAct={onAct} />
+        <Reset player={player} busy={busy} onAct={onAct} />
+        <section className="pa-box">
+          <h3>{t('gifts')}</h3>
+          {player.gifts.length === 0 && <p>{t('empty')}</p>}
+          <ul>{player.gifts.map((gift) => <li key={gift.id}><small>{date(gift.at)} · {t(gift.deliveredAt ? 'delivered' : 'waiting')}</small> {gift.items.map((item) => giftText(item, game)).join(', ')}{gift.note && ` ("${gift.note}")`}</li>)}</ul>
+        </section>
+        <section className="pa-box">
+          <h3>{t('log')}</h3>
+          {player.log.length === 0 && <p>{t('empty')}</p>}
+          <ul>{player.log.map((entry) => <li key={entry.id}><small>{date(entry.at)}</small> {entry.admin} {t(`act_${entry.action}`)}</li>)}</ul>
+        </section>
+      </div>
+    </>
+  )
+}

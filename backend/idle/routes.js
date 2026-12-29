@@ -5,6 +5,7 @@
 // formato e os limites. Não use este progresso para liberar nada que valha no resto do site.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
+const { prepareSchema, RESET_SESSION } = require('./schema');
 const crypto = require('crypto');
 
 const ID_RE = /^[a-zA-Z][a-zA-Z0-9_]{0,31}$/;
@@ -65,31 +66,44 @@ function cleanSave(raw) {
     tower: int(raw.tower, 0, 100), // andares vencidos
     bossAt: map(raw.bossAt, (n) => int(n, 0, 1e14)), // quando cada chefe volta
     seen: map(raw.seen, (n) => int(n, 0, 1e6)),
+    giftId: int(raw.giftId, 0, 1e12), // último presente que o jogo já entregou
     team: pals(raw.team, TEAM_MAX),
     box: pals(raw.box, BOX_MAX)
   };
 }
 
+// A conta está suspensa do Palidle? Também usado pelo chat, em server.js.
+const createBanCheck = (db) => {
+  prepareSchema(db);
+  const banOf = db.prepare('SELECT reason FROM idle_bans WHERE player_id = ?');
+  return (playerId) => banOf.get(playerId);
+};
+
 function createIdleRouter(db) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS idle_saves (
-      player_id INTEGER PRIMARY KEY,
-      session TEXT NOT NULL,      -- quem abriu o jogo por último; só essa aba grava
-      data TEXT,                  -- NULL até a primeira gravação
-      updated_at TEXT
-    )
-  `);
+  prepareSchema(db);
   const openStmt = db.prepare(`
     INSERT INTO idle_saves (player_id, session) VALUES (?, ?)
     ON CONFLICT(player_id) DO UPDATE SET session = excluded.session
     RETURNING data
   `);
   const saveStmt = db.prepare('UPDATE idle_saves SET data = ?, updated_at = CURRENT_TIMESTAMP WHERE player_id = ? AND session = ?');
+  const sessionOf = db.prepare('SELECT session FROM idle_saves WHERE player_id = ?').pluck();
+  const banOf = createBanCheck(db);
+  const giftsDone = db.prepare('UPDATE idle_gifts SET delivered_at = CURRENT_TIMESTAMP WHERE player_id = ? AND delivered_at IS NULL AND id <= ?');
+  const giftsWaiting = db.prepare('SELECT id, items, note FROM idle_gifts WHERE player_id = ? AND delivered_at IS NULL ORDER BY id LIMIT 20');
+  // O presente só sai da fila quando chega um progresso que já o contém, na mesma transação.
+  const saveAndConfirm = db.transaction((playerId, session, save) => {
+    if (!saveStmt.run(JSON.stringify(save), playerId, session).changes) return false;
+    giftsDone.run(playerId, save.giftId);
+    return true;
+  });
 
   const router = express.Router();
   router.use((req, res, next) => {
     if (!req.playerId) return res.status(401).json({ error: 'not_authenticated' });
     res.set('Cache-Control', 'no-store');
+    const ban = banOf(req.playerId);
+    if (ban) return res.status(403).json({ error: 'banned', reason: ban.reason });
     next();
   });
   // Por conta, e não por IP: várias pessoas podem jogar na mesma rede.
@@ -111,12 +125,13 @@ function createIdleRouter(db) {
     const { version, session, save } = req.body || {};
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
-    const { changes } = saveStmt.run(JSON.stringify(cleanSave(save)), req.playerId, session);
-    if (!changes) return res.status(409).json({ error: 'opened_elsewhere' });
-    res.json({ saved: true });
+    if (!saveAndConfirm(req.playerId, session, cleanSave(save))) {
+      return res.status(409).json({ error: sessionOf.get(req.playerId) === RESET_SESSION ? 'reset' : 'opened_elsewhere' });
+    }
+    res.json({ saved: true, gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })) });
   });
 
   return router;
 }
 
-module.exports = { createIdleRouter };
+module.exports = { createIdleRouter, createBanCheck };

@@ -1,8 +1,9 @@
+import { loadImage } from './loadImage'
 import { recolor } from './look'
 import { SPECIES } from './balance'
 import { SPHERE_IDS, TRAINERS } from './engine'
 
-// Servidos direto de todos/ pelo plugin palidleSprites (vite.config.js), só em desenvolvimento.
+// Servidos direto de todos/ pelo plugin palidleSprites (vite.config.js); no site, copiados no build.
 export const spriteUrl = (id) => `/__palidle/${id}.png`
 export const sphereUrl = (id) => spriteUrl(`${id}_sphere`)
 // Medidas das folhas: lado do quadro, linha do chão e quadros por segundo.
@@ -25,12 +26,7 @@ export function koFrame({ frame }, down) {
   return { sx: stars * frame, sy: frame }
 }
 
-async function load(id, url) {
-  const img = new Image()
-  img.src = url
-  await img.decode()
-  return [id, img]
-}
+const load = async (id, url) => [id, await loadImage(url)]
 
 function paint(img, trainer, look) {
   const canvas = document.createElement('canvas')
