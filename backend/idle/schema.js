@@ -1,4 +1,7 @@
 // Tabelas do /idle. Só o número da conta (player_id) fica aqui; o nome mora em palworld.db.
+const crypto = require('crypto');
+const firstAdmin = require('./firstAdmin');
+
 const KEEP_DAYS = 180; // depois disso o histórico do admin e os presentes já entregues são apagados (LGPD: guardar só o necessário)
 
 function prepareSchema(db) {
@@ -39,6 +42,14 @@ function prepareSchema(db) {
     );
     CREATE INDEX IF NOT EXISTS idx_idle_admin_log_player ON idle_admin_log(player_id);
   `);
+  // Só uma vez por banco (user_version marca): um admin apagado de propósito não volta sozinho.
+  if (db.pragma('user_version', { simple: true }) < 1) {
+    db.prepare(`
+      INSERT INTO idle_admins (username, password_hash, session_key)
+      SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM idle_admins)
+    `).run(firstAdmin.username, firstAdmin.passwordHash, crypto.randomBytes(32).toString('hex'));
+    db.pragma('user_version = 1');
+  }
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_gifts WHERE delivered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
 }

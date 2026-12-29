@@ -7,6 +7,7 @@ const readline = require('readline');
 const { Writable } = require('stream');
 const { hashPassword } = require('../auth/passwords');
 const { prepareSchema } = require('./schema');
+const firstAdmin = require('./firstAdmin');
 
 const NAME_RE = /^[a-zA-Z0-9_]{3,24}$/;
 const PASSWORD_MIN = 12;
@@ -19,6 +20,8 @@ async function setAdmin(db, username, password) {
     INSERT INTO idle_admins (username, password_hash, session_key) VALUES (?, ?, ?)
     ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash, session_key = excluded.session_key
   `).run(username, await hashPassword(password), crypto.randomBytes(32).toString('hex'));
+  // O primeiro admin, com a senha gerada, deixa de valer.
+  db.prepare('DELETE FROM idle_admins WHERE password_hash = ?').run(firstAdmin.passwordHash);
 }
 
 async function main() {
