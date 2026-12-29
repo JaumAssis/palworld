@@ -37,7 +37,7 @@ function LiveGame() {
   const wide = useSyncExternalStore(wideScreen.subscribe, wideScreen.get)
   useEngineClock(engine)
   // Tela larga: a ação fica à direita do texto. Tela estreita: acima dele.
-  return <SceneCanvas engine={engine} hunt={game.hunt} zoom={wide ? 3 : 2} focusX={wide ? 0.7 : 0.5} focusY={wide ? 0.55 : 0.3} interactive={false} />
+  return <SceneCanvas engine={engine} hunt={game.place} zoom={wide ? 3 : 2} focusX={wide ? 0.7 : 0.5} focusY={wide ? 0.55 : 0.3} interactive={false} />
 }
 
 function PlayButton({ onClick, small = false, children }) {
