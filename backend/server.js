@@ -66,8 +66,9 @@ app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
 app.use('/api', apiLimiter);
 // Outro site aberto no navegador da pessoa não pode agir em nome dela.
 app.use((req, res, next) => (fromHere(req) ? next() : res.status(403).json({ error: 'wrong_origin' })));
-app.use('/api/idle/save', express.json({ limit: '200kb' })); // o progresso do Palidle, com o depósito e a mochila cheios
-app.use(express.json());
+// O progresso do Palidle é grande, então só é lido mais abaixo, depois de saber que há alguém na conta.
+const readJson = express.json();
+app.use((req, res, next) => (req.path === '/api/idle/save' ? next() : readJson(req, res, next)));
 
 const db = new Database(path.join(__dirname, 'palworld.db'));
 // WAL evita fsync síncrono a cada escrita (o padrão 'delete' bloqueia a thread única do Node —
@@ -135,6 +136,10 @@ app.use((req, res, next) => {
   req.playerId = req.session.userId ? resolvePlayerId(req.session.userId) : null;
   next();
 });
+
+// Com 10 mil Pals no depósito, o progresso passa de 1 MB. O limite vale para o tamanho já descompactado.
+const readSave = express.json({ limit: '3mb' });
+app.use('/api/idle/save', (req, res, next) => (req.playerId ? readSave(req, res, next) : res.status(401).json({ error: 'not_authenticated' })));
 
 function requirePlayer(req, res, next) {
   if (!req.playerId) return res.status(401).json({ error: 'not_authenticated' });

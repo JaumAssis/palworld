@@ -1,29 +1,37 @@
-import { SPECIES } from './balance'
+import { getSettings, setSetting } from './preferences'
 import { playSound } from './sounds'
-import { known } from './social'
 
-// O PvP visto por esta página: a fila, a preparação e a luta. Quem junta os jogadores e dá os pontos é o servidor (backend/idle/queue.js).
-// socket pode ser null (sem servidor).
+// O PvP visto por esta página: a fila, a luta e o resultado. Quem junta os jogadores e dá os pontos é o servidor (backend/idle/queue.js).
+// Achou oponente, a luta começa na hora. socket pode ser null (sem servidor).
+//
+// Duas escolhas ficam nas configurações deste navegador: duelAuto (depois de cada partida, entrar na fila de novo sozinho) e duelScreen
+// (mostrar a luta; sem isso, só o resultado, em um aviso no celular do jogo).
 const ANSWER_TIME = 8000
-const ERRORS = { too_many_requests: 'tooFast', arena_empty: 'arena_empty', arena_not_ready: 'arena_not_ready', duel_gone: 'duelGone', duel_busy: 'duelBusy', banned: 'banned' }
+const REST = 20000 // entre uma partida e a próxima busca, na fila automática
+const RETRY = 30000 // depois de um erro, na fila automática
+const NEWS_TIME = 8000 // quanto o aviso do celular fica
+const LATE = 30000 // com a aba escondida, a luta não anda: passado este tempo além do fim, vira aviso
+const ERRORS = { too_many_requests: 'tooFast', arena_empty: 'arena_empty', arena_not_ready: 'arena_not_ready', duel_gone: 'duelGone', banned: 'banned' }
+const STOPS = ['arena_empty', 'banned'] // tentar de novo não resolveria
 
-const inGame = (pals) => pals.filter((pal) => Object.hasOwn(SPECIES, pal.species))
-
-export function createDuels(socket) {
+export function createDuels(socket, onSync) {
   const listeners = new Set()
-  // phase: idle, queue (procurando), match (preparação) ou fight (a luta, com o resultado). seconds: na fila, quanto já esperou; na
-  // preparação, quanto falta.
-  const FREE = { phase: 'idle', busy: false, seconds: 0, count: 0, match: null, fight: null }
-  let state = { ...FREE, message: null }
-  let clock = null
+  // phase: idle, queue (procurando, há seconds) ou fight (a luta na tela). result: a partida que acabou de passar na tela; news: a que foi sem
+  // tela. played conta as partidas, para a janela buscar o ranking de novo.
+  const FREE = { phase: 'idle', busy: false, seconds: 0, count: 0, fight: null }
+  let state = { ...FREE, message: null, result: null, news: null, played: 0 }
+  let ticking = null
+  let next = null // a próxima busca da fila automática
+  let late = null
+  let hide = null
+  let live = false
 
   function set(change) {
     state = { ...state, ...change }
-    const ticking = state.phase === 'queue' || state.phase === 'match'
-    if (ticking) clock ??= setInterval(() => set({ seconds: Math.max(0, state.seconds + (state.phase === 'queue' ? 1 : -1)) }), 1000)
+    if (state.phase === 'queue') ticking ??= setInterval(() => set({ seconds: state.seconds + 1 }), 1000)
     else {
-      clearInterval(clock)
-      clock = null
+      clearInterval(ticking)
+      ticking = null
     }
     listeners.forEach((fn) => fn())
   }
@@ -34,27 +42,71 @@ export function createDuels(socket) {
       socket.timeout(ANSWER_TIME).emit(`duel:${event}`, data, (err, answer) => resolve(err ? { error: 'offline' } : answer))
     })
   }
-  const textOf = ({ error }) => ERRORS[error] ?? 'offline'
 
-  function prepare(match) {
-    const { foe } = match
-    set({ ...FREE, phase: 'match', seconds: match.left, message: null, match: { ...match, foe: { ...known(foe), pals: inGame(foe.pals) } } })
+  function again(ms) {
+    clearTimeout(next)
+    if (live && getSettings().duelAuto) next = setTimeout(join, ms)
+  }
+
+  // O servidor luta com os Pals que estão gravados, então o progresso é gravado antes.
+  async function join() {
+    if (state.phase !== 'idle' || state.busy) return
+    clearTimeout(next)
+    set({ busy: true, message: null })
+    const answer = await Promise.resolve(onSync?.()).then(() => ask('join', { auto: getSettings().duelAuto }), () => ({ error: 'offline' }))
+    if (!live) return
+    if (answer.error) {
+      if (STOPS.includes(answer.error)) setSetting('duelAuto', false)
+      set({ busy: false, message: ERRORS[answer.error] ?? 'offline' })
+      again(RETRY)
+    } else if (state.busy) set({ ...FREE, phase: 'queue', count: answer.count }) // a partida pode ter chegado antes da resposta
+  }
+
+  function tell(news) {
+    clearTimeout(hide)
+    set({ ...FREE, news, played: state.played + 1 })
+    hide = setTimeout(() => set({ news: null }), NEWS_TIME)
+    again(REST)
+  }
+
+  // A luta passou inteira na tela: ela fecha, e vem o resultado.
+  function finish() {
+    if (state.phase !== 'fight') return
+    clearTimeout(late)
+    set({ ...FREE, result: state.fight, played: state.played + 1 })
+    again(REST)
   }
 
   const EVENTS = {
     async connect() {
-      const answer = await ask('here')
-      if (answer.match) prepare(answer.match)
-      else if (state.phase === 'match' || state.phase === 'queue') set({ ...FREE, message: 'duelGone' }) // a conexão caiu, e a vaga se perdeu
+      await ask('here')
+      if (state.phase === 'queue') set({ ...FREE, message: getSettings().duelAuto ? null : 'duelGone' }) // a conexão caiu, e a vaga se perdeu
+      again(1000)
     },
     'duel:count': ({ count }) => { if (state.phase === 'queue') set({ count }) },
-    'duel:match': (match) => {
-      prepare(match)
+    'duel:fight': (fight) => {
       playSound('friend')
+      if (!getSettings().duelScreen || document.hidden) {
+        tell(fight)
+        return
+      }
+      set({ ...FREE, phase: 'fight', message: null, result: null, fight })
+      clearTimeout(late)
+      late = setTimeout(() => { if (state.fight === fight) tell(fight) }, fight.setup.limit * 1000 + LATE)
     },
-    'duel:ready': ({ id }) => { if (state.match?.id === id) set({ match: { ...state.match, foe: { ...state.match.foe, ready: true } } }) },
-    'duel:fight': (fight) => set({ ...FREE, phase: 'fight', message: null, fight }),
-    'duel:off': ({ reason, queued, count, change }) => set({ ...FREE, phase: queued ? 'queue' : 'idle', count, message: reason, change }),
+    'duel:off': ({ reason }) => {
+      setSetting('duelAuto', false)
+      set({ ...FREE, message: reason })
+    },
+  }
+
+  function leave() {
+    clearTimeout(next)
+    setSetting('duelAuto', false)
+    if (state.phase === 'queue') {
+      ask('leave')
+      set({ ...FREE, message: null })
+    }
   }
 
   return {
@@ -66,37 +118,31 @@ export function createDuels(socket) {
     // Fica ouvindo o servidor. Devolve a função que para.
     connect() {
       if (!socket) return undefined
+      live = true
       for (const [event, fn] of Object.entries(EVENTS)) socket.on(event, fn)
       if (socket.connected) EVENTS.connect()
       return () => {
+        live = false
         for (const [event, fn] of Object.entries(EVENTS)) socket.off(event, fn)
         if (state.phase === 'queue') ask('leave')
+        ;[next, late, hide].forEach(clearTimeout)
         set({ ...FREE, message: null })
       }
     },
-    // onSync grava o progresso antes: o servidor luta com os Pals que estão gravados.
-    async join(onSync) {
-      if (state.phase !== 'idle' || state.busy) return
-      set({ busy: true, message: null })
-      const answer = await Promise.resolve(onSync?.()).then(() => ask('join'), () => ({ error: 'offline' }))
-      if (answer.error) set({ busy: false, message: textOf(answer) })
-      else if (state.phase === 'idle') set({ ...FREE, phase: 'queue', count: answer.count }) // a partida pode ter chegado antes da resposta
+    join,
+    // Sair da fila também desliga a automática: senão ela voltaria sozinha.
+    leave,
+    setAuto(on) {
+      if (!on) {
+        leave()
+        return
+      }
+      setSetting('duelAuto', true)
+      if (state.phase === 'queue') ask('join', { auto: true }) // já estava esperando: só avisa o servidor, sem perder a vez
+      else join()
     },
-    leave() {
-      if (state.phase !== 'queue') return
-      ask('leave')
-      set({ ...FREE, message: null })
-    },
-    // arena: { casa: id do Pal }, com os mesmos Pals da partida.
-    async ready(arena) {
-      const { match } = state
-      if (!match || match.ready || state.busy) return
-      set({ busy: true, message: null, match: { ...match, arena } })
-      const answer = await ask('ready', { arena })
-      if (state.match?.id !== match.id) return // a luta já começou
-      if (answer.error) set({ busy: false, message: textOf(answer) })
-      else set({ busy: false, match: { ...state.match, ready: true } })
-    },
-    close: () => { if (state.phase === 'fight') set({ ...FREE, message: null }) },
+    finish,
+    closeResult: () => set({ result: null }),
+    closeNews: () => set({ news: null }),
   }
 }

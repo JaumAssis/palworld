@@ -5,7 +5,6 @@ export const COLUMNS = 5
 export const ROWS = ['front', 'middle', 'back']
 export const CELLS = Array.from({ length: COLUMNS * ROWS.length }, (_, n) => `c${n}`) // da frente para trás, da esquerda para a direita
 export const ARENA_TEAM = 5
-export const PREP_SECONDS = 30 // para ver os Pals do oponente e arrumar o tabuleiro
 export const ARENA_TIME = 90
 export const ROW_BONUS = { front: { taken: 0.85 }, middle: {}, back: { cast: 1.1 } }
 export const rowOf = (cell) => ROWS[Math.floor(CELLS.indexOf(cell) / COLUMNS)]

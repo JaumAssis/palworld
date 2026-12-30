@@ -48,9 +48,11 @@ import Raid from './Raid'
 import Room, { RoomFoe } from './Room'
 import { createParty } from './party'
 import { createDuels } from './duels'
+import DuelResult, { DuelNews } from './DuelResult'
 import Market from './Market'
 import { createMarket } from './marketDeals'
 import Resources from './Resources'
+import Storage from './Storage'
 import { stopwatch } from './clock'
 import Crafting from './Crafting'
 import Incubator from './Incubator'
@@ -359,7 +361,7 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, room: Room }
 
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
 const PASSAGE = { shop: 'market', market: 'shop' }
@@ -439,15 +441,16 @@ function GuardAlert({ onOpen, onLater }) {
   )
 }
 
-// A fila do PvP anda mesmo com a janela fechada.
-function QueueBar({ duel: { seconds, count }, onOpen, onLeave }) {
+// A fila do PvP anda mesmo com a janela fechada. Na automática, que fica sempre ligada, a barra é pequena.
+function QueueBar({ duel: { phase, seconds, count }, auto, onOpen, onLeave }) {
   const { t } = useIdleText()
+  const searching = phase === 'queue'
   return (
-    <div className="ph-panel ph-queue" role="status">
-      <Icon name="pvp" size={36} />
-      <span>{t('searching')} <b>{stopwatch(seconds)}</b><small>{t('inQueue')}: {count}</small></span>
+    <div className={`ph-panel ph-queue${auto ? ' ph-queue-auto' : ''}`} role="status">
+      <Icon name="pvp" size={auto ? 24 : 36} />
+      <span>{t(auto ? 'autoQueue' : 'searching')} {searching && <b>{stopwatch(seconds)}</b>}{!auto && <small>{t('inQueue')}: {count}</small>}</span>
       <button className="ph-btn" title={t('tip_pvp')} onClick={onOpen}>{t('openQueue')}</button>
-      <button className="ph-btn" title={t('tipLeaveQueue')} onClick={onLeave}>{t('leaveQueue')}</button>
+      <button className="ph-btn" title={t(auto ? 'tipStopAuto' : 'tipLeaveQueue')} onClick={onLeave}>{t(auto ? 'turnOff' : 'leaveQueue')}</button>
     </div>
   )
 }
@@ -490,15 +493,22 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   }, [turn, setOpen])
   const [close] = useState(() => () => setOpen(null))
   const [openGuild] = useState(() => () => setOpen('guild'))
-  // Achou oponente: o PvP abre sozinho, em qualquer tela.
+  const [popped, setPopped] = useState(false) // a janela do PvP abriu sozinha, só para a luta
+  // Achou oponente: a luta abre em qualquer tela e, no fim, dá lugar ao resultado.
   if (phase !== duel.phase) {
     setPhase(duel.phase)
-    if (duel.phase === 'match' || duel.phase === 'fight') setOpen('pvp')
+    if (duel.phase === 'fight') {
+      setPopped(open !== 'pvp')
+      setOpen('pvp')
+    } else if (phase === 'fight' && popped) {
+      setPopped(false)
+      if (open === 'pvp') setOpen(null)
+    }
   }
   // Mutado, nem o celular nem a aba Avisos mostram novidades da caçada.
   const [muted, toggleMuted] = useStoredFlag('palidle.muted.v1')
   const touring = !game.tour
-  const { immersive, daylight, darkPanels, hotkeys, size } = useSettings()
+  const { immersive, daylight, darkPanels, hotkeys, size, duelAuto } = useSettings()
   const auto = useAutoSize()
   const alone = immersive && !touring // só o mapa na tela
 
@@ -524,6 +534,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   }
   const openDeposit = () => setOpen('deposit')
   const openResources = () => setOpen('resources')
+  const openStorage = () => setOpen('storage')
   const openCrafting = () => setOpen('crafting')
   const openIncubator = () => setOpen('incubator')
 
@@ -543,7 +554,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
     <main className={['ph-hud', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
       <TopBar game={game} open={open} people={people} onOpen={setOpen} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
       <div className="ph-stage">
-        <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
+        <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onStorage={openStorage} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
           <nav className="ph-dock" data-tour="menu">
             {MENU.map(([id, icon, size = 30]) => (
               <button
@@ -565,15 +576,17 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
           <Pals engine={engine} game={game} onInfo={openPal} />
         </div>
         <div className="ph-col ph-right" data-tour="phone">
-          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} />
+          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} duelNews={duel.news} />
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} />
         </div>
         {alone && <button className="ph-btn ph-leave-immersive" title={t('leaveImmersive')} onClick={() => setSetting('immersive', false)}>{t('leaveImmersive')}</button>}
-        {game.victory && !touring && !watching && <VictoryWindow key={game.victory.id} victory={game.victory} onClose={engine.closeVictory} />}
-        {game.inbox.length > 0 && !game.victory && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
+        {game.victory && !touring && !watching && !duel.result && <VictoryWindow key={game.victory.id} victory={game.victory} onClose={engine.closeVictory} />}
+        {game.inbox.length > 0 && !game.victory && !duel.result && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
         {!touring && <PartyNews party={party} state={lobby} />}
-        {duel.phase === 'queue' && open !== 'pvp' && !touring && <QueueBar duel={duel} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
-        {game.unguarded && duel.phase !== 'queue' && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
+        {alone && duel.news && <DuelNews news={duel.news} onOpen={() => setOpen('pvp')} />}
+        {duel.result && !touring && <DuelResult fight={duel.result} onClose={duels.closeResult} />}
+        {(duel.phase === 'queue' || (duelAuto && duel.phase === 'idle' && arena)) && open !== 'pvp' && !touring && <QueueBar duel={duel} auto={duelAuto} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
+        {game.unguarded && (duel.phase !== 'queue' || duelAuto) && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
         {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} onClose={close} />}
         {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}

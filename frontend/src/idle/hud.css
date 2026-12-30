@@ -264,7 +264,11 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-pad .ph-pad-held { background: #2859b4; box-shadow: inset 0 3px var(--deep); }
 .ph-anchor { position: absolute; top: 0; left: 0; width: 0; height: 0; line-height: 1.35; }
 .ph-station { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; }
-.ph-station:active:not(:disabled) { transform: translate(-50%, calc(1px - 100%)); }
+.ph-btn.ph-station:active:not(:disabled) { transform: translate(-50%, calc(1px - 100%)); }
+/* O botão de melhorar fica por fora: o principal continua no meio do baú ou do armário, sem encostar no vizinho. */
+.ph-station > .ph-station-up { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; width: 40px; padding: 0; }
+.ph-station-left > .ph-station-up { right: calc(100% + 4px); }
+.ph-station-right > .ph-station-up { left: calc(100% + 4px); }
 .ph-skills { display: flex; flex: 1 0 100%; order: 1; justify-content: center; gap: 8px; pointer-events: none; }
 .ph-skill { position: relative; display: flex; align-items: center; gap: 6px; max-width: 180px; padding: 5px 8px; overflow: hidden; color: var(--soft); background: var(--deep); border: 2px solid var(--ink); font: 700 13px var(--sans); cursor: pointer; pointer-events: auto; }
 .ph-skill::after { content: ''; position: absolute; bottom: 0; left: 0; width: var(--wait); height: 3px; background: var(--soft); }
@@ -669,6 +673,8 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-session dt { color: var(--soft); }
 .ph-session dd { display: flex; gap: 10px; margin: 0; font-variant-numeric: tabular-nums; }
 .ph-eco-base .ph-station { position: static; transform: none; }
+.ph-eco-base div.ph-station { display: flex; gap: 4px; }
+.ph-eco-base .ph-station > .ph-station-up { position: static; }
 .ph-hud.ph-ultra { display: grid; align-content: center; justify-items: stretch; gap: 12px; width: min(460px, 100%); height: auto; min-height: 100dvh; margin: 0 auto; padding: 20px; background: #000; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); }
 .ph-ultra h1 { margin: 0; color: var(--gold-light); font: 700 20px/1.3 var(--sans); letter-spacing: 0; }
 
@@ -699,7 +705,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 @keyframes ph-win-open { from { opacity: 0; scale: 0.8; } }
 @keyframes ph-win-item { from { opacity: 0; translate: 0 10px; } }
 @media (prefers-reduced-motion: reduce) {
-  .ph-victory, .ph-win-loot li, .ph-win-foe::before { animation: none; }
+  .ph-duel-result, .ph-duel-news, .ph-victory, .ph-win-loot li, .ph-win-foe::before { animation: none; }
 }
 
 /* Equipamento e recursos */
@@ -956,6 +962,12 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-fort { display: grid; align-content: start; gap: 6px; }
 .ph-fort strong { display: flex; justify-content: space-between; gap: 8px; }
 .ph-fort > .ph-btn { justify-self: end; margin-top: auto; }
+.ph-space-name { display: flex; align-items: center; gap: 8px; }
+.ph-space-sizes { display: flex; align-items: center; gap: 10px; font-size: 22px; }
+.ph-space-to { display: grid; transform: rotate(90deg); }
+.ph-space-next { color: #7ee89a; }
+.ph-more { display: block; margin: 8px auto 0; }
+.ph-slot-full strong { color: #ff9a9a; }
 .ph-raids { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ph-raids li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-left: 4px solid #ff6b5b; }
 .ph-raids .ph-raid-good { border-left-color: #5ee06a; }
@@ -1062,14 +1074,24 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-duels li > span { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
 .ph-duels li > b:last-child { font-size: 16px; font-variant-numeric: tabular-nums; }
 
-.ph-versus { display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); align-items: stretch; gap: 12px; }
-.ph-versus .ph-rival { gap: 8px; padding: 12px; background: linear-gradient(color-mix(in srgb, var(--tier) 26%, var(--well)), var(--well) 70%); border-color: var(--tier); }
-.ph-versus .ph-rival strong { font-size: 18px; }
-.ph-versus-clock { display: grid; align-content: center; justify-items: center; gap: 6px; text-align: center; }
-.ph-versus-clock > strong { color: var(--gold-light); font-size: 16px; line-height: 1.2; }
-.ph-versus-clock > b { font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
-.ph-versus-clock .ph-duel-life { width: 100%; }
-.ph-versus-clock .ph-duel-life b { background: var(--sun); transition: width 1s linear; }
+.ph-seek-options { display: grid; gap: 8px; width: 100%; margin-top: 4px; padding-top: 10px; border-top: 2px dashed #37589c; }
+.ph-seek-options > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.ph-seek-options > div > span { flex: 1 1 100px; font-size: 13px; font-weight: 700; text-align: left; }
+.ph-seek-options .ph-btn { padding: 4px 9px; font-size: 13px; }
+.ph-board [data-pal] { cursor: grab; touch-action: none; user-select: none; }
+.ph-dragging .ph-board [data-pal] { cursor: grabbing; }
+.ph-board button[data-over] { background: rgba(255, 210, 63, 0.4); border-color: var(--sun); }
+.ph-choose .ph-market-tools { margin-bottom: 8px; }
+.ph-slot-at { color: var(--sun); }
+/* O resultado de uma partida: a luta já fechou. */
+.ph-window.ph-duel-result { padding: 0; animation: ph-win-open 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.ph-duel-result .ph-outcome { width: 100%; }
+/* Partida sem tela: o aviso sobe na parte de baixo do celular. */
+.ph-duel-news { position: absolute; right: 8px; bottom: 36px; left: 8px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 9px 10px; color: var(--cream); background: #5a1c2c; border: 2px solid #ff6b5b; box-shadow: 0 4px 0 rgba(6, 12, 30, 0.45); font: 600 14px/1.25 var(--sans); text-align: left; cursor: pointer; animation: ph-win-item 0.3s ease-out backwards; }
+.ph-duel-news-won { background: #1d5a38; border-color: #5ee06a; }
+.ph-duel-news span { min-width: 0; overflow-wrap: anywhere; }
+.ph-duel-news b { display: block; font-size: 17px; }
+.ph-immersive .ph-duel-news { right: auto; bottom: 90px; left: 50%; width: 280px; margin-left: -140px; }
 .ph-outcome { display: grid; justify-items: center; gap: 6px; width: min(460px, 100%); padding: 16px 24px; background: linear-gradient(#4a1626, var(--well) 70%); border: 2px solid #ff6b5b; }
 .ph-outcome-won { background: linear-gradient(#1d5a38, var(--well) 70%); border-color: #5ee06a; }
 .ph-outcome > strong { color: var(--tier); font-size: 26px; line-height: 1; }
@@ -1079,8 +1101,6 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-pvp { grid-template-columns: minmax(0, 1fr); }
 }
 @container (max-width: 640px) {
-  .ph-versus { grid-template-columns: minmax(0, 1fr); }
-  .ph-versus-clock { order: -1; }
   .ph-squad .ph-lineup { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); }
   .ph-standing { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .ph-standing > div { width: 100%; text-align: center; }
@@ -1093,10 +1113,12 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-emblem::before, .ph-radar-dot::before, .ph-radar-dot::after { animation: none; }
 }
 .ph-person-rank { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
-.ph-board button:disabled { cursor: default; }
 .ph-ranking li { align-items: center; }
 .ph-queue { position: absolute; top: 90px; left: 50%; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: min(460px, 100% - 2 * var(--side) - 40px); transform: translateX(-50%); }
 .ph-queue span { flex: 1 1 160px; }
+.ph-queue.ph-queue-auto { gap: 6px; width: auto; max-width: calc(100% - 2 * var(--side) - 40px); padding: 4px 8px; font-size: 13px; }
+.ph-queue-auto span { flex: none; }
+.ph-queue-auto .ph-btn { padding: 2px 8px; font-size: 12px; }
 .ph-queue small { display: block; color: var(--soft); }
 @media (max-width: 1100px) {
   .ph-queue { position: fixed; top: 20px; width: min(460px, 100% - 40px); }

@@ -72,12 +72,13 @@ export function DuelCanvas({ kind, setup, mine = 0, speed = 0, skip = false, lab
 }
 
 // Uma luta que o servidor já decidiu, mostrada do começo. names: [quem ataca, quem se defende]; na Invasão a base fica à esquerda.
-// mine: o lado de quem está olhando. children: o resultado.
-export default function Duel({ kind, setup, names, mine = 0, onWatch, children }) {
+// mine: o lado de quem está olhando. children: o resultado, embaixo da luta; com onOver, quem usa é que o mostra.
+export default function Duel({ kind, setup, names, mine = 0, onWatch, onOver, children }) {
   const { t } = useIdleText()
   const [speed, setSpeed] = useState(1)
   const [over, setOver] = useState(false)
   const [now, setNow] = useState({ left: setup.limit, life: [100, 100] })
+  const end = () => (onOver ? onOver() : setOver(true))
   // Enquanto a luta passa, os presentes esperam: um deles contaria o final.
   useEffect(() => {
     onWatch(true)
@@ -94,13 +95,13 @@ export default function Duel({ kind, setup, names, mine = 0, onWatch, children }
         ))}
         <span>{t('timeLeft')} <b>{now.left} s</b></span>
       </div>
-      <DuelCanvas kind={kind} setup={setup} mine={mine} speed={speed} skip={over} label={`${names[0]} × ${names[1]}`} onTick={setNow} onEnd={() => setOver(true)} />
+      <DuelCanvas kind={kind} setup={setup} mine={mine} speed={speed} skip={over} label={`${names[0]} × ${names[1]}`} onTick={setNow} onEnd={end} />
       {over
         ? <div className="ph-card ph-duel-end" role="status">{children}</div>
         : (
           <div className="ph-room-go">
             {SPEEDS.map((n) => <button key={n} className="ph-btn" aria-pressed={speed === n} title={`${t('tipSpeed')}: ${n}×`} onClick={() => setSpeed(n)}>{n}×</button>)}
-            <button className="ph-btn" title={t('tipSkipFight')} onClick={() => setOver(true)}>{t('skip')}</button>
+            <button className="ph-btn" title={t('tipSkipFight')} onClick={end}>{t('skip')}</button>
           </div>
         )}
     </div>

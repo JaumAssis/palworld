@@ -208,5 +208,7 @@ function prepareSchema(db) {
 
 // O valor de session de uma conta reiniciada: nenhuma aba tem esse, então a que estava aberta para de gravar.
 const RESET_SESSION = 'reset';
+// E o de uma conta que o admin mudou: a aba aberta também para, para não gravar o progresso de antes por cima.
+const CHANGED_SESSION = 'changed';
 
-module.exports = { prepareSchema, RESET_SESSION };
+module.exports = { prepareSchema, RESET_SESSION, CHANGED_SESSION };

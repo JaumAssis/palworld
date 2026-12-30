@@ -5,7 +5,7 @@
 // guard.js recusa o que ninguém conseguiria ganhar desde a gravação anterior.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const { prepareSchema, RESET_SESSION } = require('./schema');
+const { prepareSchema, RESET_SESSION, CHANGED_SESSION } = require('./schema');
 const { createFriendsRouter } = require('./friends');
 const { createRanking } = require('./ranking');
 const { createSupportRouter } = require('./support');
@@ -20,7 +20,7 @@ const ID_RE = /^[a-zA-Z][a-zA-Z0-9_]{0,31}$/;
 const MAX_ENTRIES = 400; // espécies na Palpédia
 const MAX_GEAR = 1200; // peças de equipamento diferentes, contando a raridade
 const TEAM_MAX = 5;
-const BOX_MAX = 480;
+const BOX_MAX = 10000; // igual ao BOX_TOP de frontend/src/idle/storageRules.js; quanto cabe em cada nível, guard.js confere
 const DEPTH = 100; // andares das Masmorras; igual ao de frontend/src/idle/dungeonRules.js
 const EGG_KINDS = 40; // ovos diferentes
 const NEST_MAX = 4; // vagas da incubadora; igual ao de frontend/src/idle/eggRules.js
@@ -113,12 +113,27 @@ function cleanSave(raw) {
     arena: map(raw.arena, (n) => int(n, 0, 1e9), CELLS), // PvP: casa do tabuleiro -> id do Pal
     guard: map(raw.guard, (n) => int(n, 0, 1e9), 5), // Invasão: posto da base -> id do Pal
     fort: map(raw.fort, (n) => int(n, 0, 10), 3), // nível do muro, da torre e do cofre
+    space: map(raw.space, (n) => int(n, 0, 20), 2), // nível do depósito e do armário
     thief: int(raw.thief, 0, 1e14), // até quando vale o debuff Ladrão
     title: id(raw.title) ?? '',
     giftId: int(raw.giftId, 0, 1e12), // último presente que o jogo já entregou
     team: pals(raw.team, TEAM_MAX),
     box: pals(raw.box, BOX_MAX)
   };
+}
+
+// Com muitos Pals guardados, o jogo manda só o que mudou no depósito desde a última gravação aceita: put, os novos e os mudados; out, os
+// ids que saíram; count, quantos ficam. Devolve a lista inteira, ou null se ela não bater: aí o jogo manda tudo.
+function mergeBox(before, { put, out, count }) {
+  const gone = new Set(Array.isArray(out) ? out.slice(0, BOX_MAX) : []);
+  const changed = new Map(pals(put, BOX_MAX).map((pal) => [pal.id, pal]));
+  const box = before.filter((pal) => !gone.has(pal.id)).map((pal) => {
+    const next = changed.get(pal.id) ?? pal;
+    changed.delete(pal.id);
+    return next;
+  });
+  box.push(...changed.values());
+  return box.length === count && count <= BOX_MAX ? box : null;
 }
 
 // A conta está suspensa do Palidle? Também usado pelo chat, em server.js.
@@ -143,10 +158,14 @@ function createIdleRouter(db, guard = createGuard(db)) {
   // O presente só sai da fila quando chega um progresso que já o contém, na mesma transação.
   const savedRow = db.prepare("SELECT session, data, CAST(strftime('%s', updated_at) AS INTEGER) * 1000 AS savedAt FROM idle_saves WHERE player_id = ?");
   // Devolve o progresso gravado, ou o erro. A sessão vem antes da conferência: uma aba antiga não é trapaça.
-  const saveAndConfirm = db.transaction((playerId, session, save) => {
+  const saveAndConfirm = db.transaction((playerId, session, save, changes) => {
     const row = savedRow.get(playerId);
-    if (!row || row.session !== session) return { error: row?.session === RESET_SESSION ? 'reset' : 'opened_elsewhere' };
+    if (!row || row.session !== session) return { error: [RESET_SESSION, CHANGED_SESSION].includes(row?.session) ? row.session : 'opened_elsewhere' };
     const before = row.data && JSON.parse(row.data);
+    if (changes) {
+      save.box = mergeBox(before?.box ?? [], changes);
+      if (!save.box) return { error: 'resync' };
+    }
     const checked = guard.check(playerId, before, save, row.savedAt);
     if (checked.refused) return { error: 'refused' };
     saveStmt.run(JSON.stringify(checked.save), playerId, session);
@@ -246,16 +265,17 @@ function createIdleRouter(db, guard = createGuard(db)) {
   router.use('/market', createMarket(db));
 
   router.put('/save', (req, res) => {
-    const { version, session, save } = req.body || {};
+    const { version, session, save, box } = req.body || {};
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
     const clean = { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' };
-    const { error, save: saved, before } = saveAndConfirm(req.playerId, session, clean);
+    const { error, save: saved, before } = saveAndConfirm(req.playerId, session, clean, isObject(box) ? box : null);
     if (error) return res.status(409).json({ error });
     lastSeen.set(req.playerId, Date.now());
     arena.note(req.playerId, saved, before);
     res.json({
       saved: true,
+      parts: true, // aceita só as mudanças do depósito (mergeBox); um servidor antigo não diz isto, e o jogo manda tudo
       online: onlineCount(),
       gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela

@@ -7,24 +7,24 @@ const DOWN = { name: false, level: true, type: false, attack: true }
 export const SORTS = Object.keys(DOWN)
 const KEY = 'palidle.boxSort.v1'
 
-function load() {
+function load(key) {
   try {
-    const [by, turned] = localStorage.getItem(KEY)?.split(',') ?? []
+    const [by, turned] = localStorage.getItem(key)?.split(',') ?? []
     return SORTS.includes(by) ? { by, turned: turned === '1' } : null
   } catch {
     return null // armazenamento bloqueado
   }
 }
 
-// Ordem da caixa, lembrada neste navegador. null = ordem de captura.
-export function usePalSort() {
-  const [sort, setSort] = useState(load)
-  // Primeiro clique ordena, o segundo inverte e o terceiro volta para a ordem de captura.
+// Ordem de uma lista de Pals, lembrada neste navegador pela chave. null = a ordem de sempre dela (na caixa, a de captura).
+export function usePalSort(key = KEY) {
+  const [sort, setSort] = useState(() => load(key))
+  // Primeiro clique ordena, o segundo inverte e o terceiro volta para a de sempre.
   function choose(by) {
     const next = sort?.by !== by ? { by, turned: false } : sort.turned ? null : { by, turned: true }
     setSort(next)
     try {
-      localStorage.setItem(KEY, next ? `${next.by},${next.turned ? 1 : 0}` : '')
+      localStorage.setItem(key, next ? `${next.by},${next.turned ? 1 : 0}` : '')
     } catch {
       // Sem armazenamento, a escolha vale só até fechar a janela.
     }

@@ -1,10 +1,13 @@
-import { useState } from 'react'
-import { ARENA_TEAM, CELLS, COLUMNS, PREP_SECONDS, RANKS, ROWS, boardOf, lossPoints, rankOf, rowOf, winPoints } from './arenaRules'
+import { useCallback, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ARENA_TEAM, AUTO_CELLS, CELLS, COLUMNS, RANKS, ROWS, boardOf, lossPoints, rankOf, rowOf, winPoints } from './arenaRules'
 import { SPECIES, talentsOf } from './balance'
 import { powerOf, totalPower } from './duelRules'
 import { stopwatch } from './clock'
+import { setSetting, useSettings } from './preferences'
 import { loadArena } from './social'
 import { palName, talentText, useIdleText } from './strings'
+import { usePalDrag } from './usePalDrag'
 import { useServer } from './useServer'
 import boardUrl from './raid/board.png'
 import Duel from './Duel'
@@ -12,16 +15,15 @@ import Elements from './Elements'
 import Icon from './Icon'
 import PalPicker, { Power } from './PalPicker'
 import PalSprite from './PalSprite'
-import { PalRow, Person } from './People'
-import PixelText from './PixelText'
+import { Emblem, Progress } from './Tier'
 import TierIcon from './TierIcon'
 
 // A parte de baixo de board.png, com as casas de quem joga por cima (as medidas são as de duelDraw.js).
 const HEIGHT = 184
 const placeOf = (n) => ({ left: `${((50 + 76 * (n % COLUMNS)) / 480) * 100}%`, top: `${((28 + 42 * Math.floor(n / COLUMNS)) / HEIGHT) * 100}%`, width: `${(76 / 480) * 100}%`, height: `${(42 / HEIGHT) * 100}%` })
 
-// at: Map de casa -> Pal. spot: a casa escolhida.
-function Board({ at, spot, disabled, onCell }) {
+// at: Map de casa -> Pal. spot: a casa escolhida; over: a que está embaixo do Pal arrastado.
+function Board({ at, spot, over, onCell }) {
   const { t } = useIdleText()
   return (
     <div className="ph-formation">
@@ -33,7 +35,7 @@ function Board({ at, spot, disabled, onCell }) {
           const pal = at.get(cell)
           const label = `${t(`row_${rowOf(cell)}`)}, ${(n % COLUMNS) + 1}: ${pal ? `${palName(pal)} ${t('level')} ${pal.level}` : t('freeCell')}`
           return (
-            <button key={cell} style={placeOf(n)} disabled={disabled} aria-pressed={spot === cell} title={label} aria-label={label} onClick={() => onCell(cell)}>
+            <button key={cell} style={placeOf(n)} data-drop={cell} data-over={over === cell || undefined} data-pal={pal?.id} data-from={pal && 'board'} aria-pressed={spot === cell} title={label} aria-label={label} onClick={() => onCell(cell)}>
               {pal ? <PalSprite id={pal.species} kind={pal.kind} size={64} /> : <Icon name="plus" size={16} />}
             </button>
           )
@@ -61,130 +63,62 @@ function PalCard({ pal, cell, caught }) {
   )
 }
 
-function Formation({ engine, game, locked }) {
+function Formation({ engine, game }) {
   const { t } = useIdleText()
   const [spot, setSpot] = useState(null)
+  const [editing, setEditing] = useState(false) // a lista fica aberta, para montar o time inteiro
   const team = boardOf(game)
   const at = new Map(team)
+  const placeOfPal = Object.fromEntries(team.map(([cell, pal]) => [pal.id, cell]))
   const rowName = (cell) => t(`row_${rowOf(cell)}`)
   const used = Object.fromEntries(team.map(([cell, pal]) => [pal.id, rowName(cell)]))
-  const chosen = locked ? null : spot
+  const free = [...AUTO_CELLS, ...CELLS].find((cell) => !at.has(cell))
+  const { drag, grabInside } = usePalDrag((pal, from, over) => {
+    if (!CELLS.includes(over)) return
+    if (placeOfPal[pal.id]) engine.swapPlace('arena', placeOfPal[pal.id], over)
+    else engine.place('arena', over, pal.id)
+  })
+  function close() {
+    setSpot(null)
+    setEditing(false)
+  }
+  // Com uma casa escolhida, o Pal vai para ela. Sem casa, entra na primeira livre ou, se já está no time, sai.
+  function pick(id) {
+    if (spot) engine.place('arena', spot, id)
+    else if (placeOfPal[id]) engine.place('arena', placeOfPal[id])
+    else engine.place('arena', free, id)
+    setSpot(null)
+  }
   return (
-    <section className="ph-card ph-squad">
+    <section className={`ph-card ph-squad${drag ? ' ph-dragging' : ''}`} {...grabInside((id) => [...game.team, ...game.box].find((pal) => pal.id === id))}>
       <header className="ph-pvp-head">
         <h3>{t('yourFormation')} <small>{team.length}/{ARENA_TEAM}</small></h3>
         <span title={t('powerHint')}><small>{t('combatPower')}</small><Power value={totalPower(game, team.map(([, pal]) => pal))} /></span>
-        <button className="ph-btn" disabled={locked} title={t('tipAutoFill')} onClick={() => { setSpot(null); engine.autoPlace('arena') }}>{t('autoFill')}</button>
+        <button className="ph-btn" aria-pressed={editing} title={t('tipEditTeam')} onClick={() => (editing ? close() : setEditing(true))}>{t(editing ? 'editDone' : 'editTeam')}</button>
+        <button className="ph-btn" title={t('tipAutoFill')} onClick={() => { setSpot(null); engine.autoPlace('arena') }}>{t('autoFill')}</button>
       </header>
-      <Board at={at} spot={chosen} disabled={locked} onCell={(cell) => setSpot(spot === cell ? null : cell)} />
-      {chosen && (
+      <Board at={at} spot={spot} over={drag?.over} onCell={(cell) => setSpot(spot === cell ? null : cell)} />
+      {team.length > 0 && <p className="ph-note">{t('boardHint')}</p>}
+      {(spot || editing) && (
         <PalPicker
-          key={chosen} game={game} title={`${t('choosePal')}: ${rowName(chosen)}`} taken={at.get(chosen)?.id} used={used} full={team.length >= ARENA_TEAM && !at.has(chosen)}
-          onPick={(id) => { engine.place('arena', chosen, id); setSpot(null) }}
-          onClear={() => { engine.place('arena', chosen); setSpot(null) }}
-          onClose={() => setSpot(null)}
+          key={editing ? 'edit' : spot} game={game} title={spot ? `${t('choosePal')}: ${rowName(spot)}` : t('editTeam')} note={editing && !spot ? t('editHint') : null}
+          taken={at.get(spot)?.id} used={used} full={team.length >= ARENA_TEAM && !at.has(spot)} draggable
+          onPick={pick}
+          onClear={() => { engine.place('arena', spot); setSpot(null) }}
+          onClose={close}
         />
       )}
       <ul className="ph-lineup">
         {team.map(([cell, pal]) => <PalCard key={cell} pal={pal} cell={cell} caught={game.caught[pal.species]} />)}
         {Array.from({ length: ARENA_TEAM - team.length }, (_, n) => <li key={n} className="ph-lineup-free"><Icon name="plus" size={16} /><small>{t('freeCell')}</small></li>)}
       </ul>
+      {/* Fora da janela, que tem transform: dentro dela, a posição fixa sairia do lugar do mouse. */}
+      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}
     </section>
   )
 }
 
-// Um dos lados da partida que vai começar.
-function Side({ who, pals, ready, note }) {
-  const { t, num } = useIdleText()
-  const tier = rankOf(who.rating)
-  return (
-    <article className="ph-card ph-rival" data-tier={RANKS[tier].id}>
-      <Person who={who}><span className="ph-person-rank"><TierIcon tier={tier} size={24} />{num(who.rating)} {t('points')} <Power value={who.power} /></span></Person>
-      <PalRow pals={pals} />
-      <small className={ready ? 'ph-friend-ok' : undefined}>{note}</small>
-    </article>
-  )
-}
-
-// O oponente apareceu: os dois veem os Pals um do outro e arrumam os seus antes de o tempo acabar.
-function Prepare({ duels, me, state: { match, seconds, busy, message } }) {
-  const { t } = useIdleText()
-  const [arena, setArena] = useState(match.arena)
-  const [spot, setSpot] = useState(null)
-  const pals = new Map(match.pals.map((pal) => [pal.id, pal]))
-  const at = new Map(Object.entries(arena).map(([cell, id]) => [cell, pals.get(id)]))
-  // Primeiro clique escolhe o Pal; o segundo, a casa. Se houver outro lá, os dois trocam.
-  function choose(cell) {
-    if (spot === null) {
-      if (arena[cell] !== undefined) setSpot(cell)
-      return
-    }
-    const next = { ...arena }
-    delete next[spot]
-    delete next[cell]
-    if (cell !== spot && arena[cell] !== undefined) next[spot] = arena[cell]
-    next[cell] = arena[spot]
-    setArena(next)
-    setSpot(null)
-  }
-  const { foe } = match
-  return (
-    <>
-      <div className="ph-versus">
-        <Side who={me} pals={match.pals} ready={match.ready} note={t(match.ready ? 'foeReady' : 'foeThinking')} />
-        <div className="ph-versus-clock">
-          <strong role="status">{t('matchFound')}</strong>
-          <b className={seconds <= 10 ? 'ph-pain' : undefined}>{seconds}</b>
-          <span className="ph-duel-life" aria-hidden="true"><b style={{ width: `${Math.min(100, (seconds / PREP_SECONDS) * 100)}%` }} /></span>
-        </div>
-        <Side who={foe} pals={foe.pals} ready={foe.ready} note={t(foe.ready ? 'foeReady' : 'foeThinking')} />
-      </div>
-      <h3 className="ph-group">{t('yourFormation')}</h3>
-      <p className="ph-note">{t(match.ready ? 'waitingFoe' : spot ? 'moveWhere' : 'moveWho')}</p>
-      <Board at={at} spot={spot} disabled={match.ready || busy} onCell={choose} />
-      {message && <p className="ph-chat-error" role="alert">{t(message)}</p>}
-      <div className="ph-room-go">
-        <button className="ph-btn ph-descend" disabled={match.ready || busy} title={t('tipDuelReady')} onClick={() => duels.ready(arena)}><Icon name="swords" size={24} />{t(match.ready ? 'waitingFoe' : 'duelReady')}</button>
-      </div>
-      <p className="ph-note">{t('awayWarning')}</p>
-    </>
-  )
-}
-
 const signed = (n) => (n > 0 ? `+${n}` : String(n))
-
-// O emblema de um tier, grande, com raios na cor dele.
-const Emblem = ({ tier }) => <span className="ph-emblem" data-tier={RANKS[tier].id}><TierIcon tier={tier} size={144} /></span>
-
-function Result({ fight: { won, change, rating, counts } }) {
-  const { t } = useIdleText()
-  const [before, now] = [rankOf(rating - change), rankOf(rating)]
-  return (
-    <div className={`ph-outcome${won ? ' ph-outcome-won' : ''}`} data-tier={RANKS[now].id}>
-      <PixelText>{t(won ? 'duelWon' : 'duelLost')}</PixelText>
-      <Emblem tier={now} />
-      <strong>{t(`rank_${RANKS[now].id}`)}</strong>
-      <p><b className={change < 0 ? 'ph-pain' : 'ph-friend-ok'}>{signed(change)}</b> {t('points')}</p>
-      <Progress rating={rating} />
-      {now !== before && <p className="ph-outcome-tier">{t(now > before ? 'rankUp' : 'rankDown')}</p>}
-      {!counts && <p className="ph-note">{t('duelNoPoints')}</p>}
-    </div>
-  )
-}
-
-// Quanto falta para o próximo tier.
-function Progress({ rating }) {
-  const { t, num } = useIdleText()
-  const tier = rankOf(rating)
-  const { at } = RANKS[tier]
-  const next = RANKS[tier + 1]
-  return (
-    <div className="ph-progress">
-      <span className="ph-duel-life" role="img" aria-label={`${num(rating)} ${t('points')}`}><b style={{ width: `${next ? ((rating - at) / (next.at - at)) * 100 : 100}%` }} /></span>
-      <small><b>{num(rating)}{next && ` / ${num(next.at)}`}</b>{next && <span>{t('toNextRank').replace('{n}', num(next.at - rating)).replace('{tier}', t(`rank_${next.id}`))}</span>}</small>
-    </div>
-  )
-}
 
 const winRate = (wins, losses) => (wins + losses > 0 ? `${Math.round((wins / (wins + losses)) * 100)}%` : '–')
 
@@ -263,13 +197,34 @@ function LastDuels({ duels }) {
   )
 }
 
-// O botão de procurar, ou há quanto tempo está procurando.
-function Search({ duels, duel: { phase, message, busy, seconds, count, change }, rating, empty, onSync }) {
+// O que acontece quando a fila acha alguém, e se ela continua sozinha depois.
+function QueueOptions({ duels, empty }) {
   const { t } = useIdleText()
+  const { duelAuto, duelScreen } = useSettings()
+  return (
+    <div className="ph-seek-options">
+      <div>
+        <span>{t('autoQueue')}</span>
+        <button className="ph-switch" role="switch" aria-checked={duelAuto} aria-label={t('autoQueue')} disabled={empty && !duelAuto} title={t(empty && !duelAuto ? 'arena_empty' : 'tipAutoQueue')} onClick={() => duels.setAuto(!duelAuto)}><i />{t(duelAuto ? 'on' : 'off')}</button>
+      </div>
+      <div role="group" aria-label={t('whenFound')}>
+        <span>{t('whenFound')}</span>
+        <button className="ph-btn" aria-pressed={duelScreen} title={t('tipWithScreen')} onClick={() => setSetting('duelScreen', true)}>{t('withScreen')}</button>
+        <button className="ph-btn" aria-pressed={!duelScreen} title={t('tipNoScreen')} onClick={() => setSetting('duelScreen', false)}>{t('noScreen')}</button>
+      </div>
+    </div>
+  )
+}
+
+// O botão de procurar, ou há quanto tempo está procurando.
+function Search({ duels, duel: { phase, message, busy, seconds, count, news }, rating, empty }) {
+  const { t } = useIdleText()
+  const { duelAuto } = useSettings()
   const queued = phase === 'queue'
   return (
     <section className={`ph-card ph-seek${queued ? ' ph-seek-on' : ''}`}>
-      {message && <p className="ph-chat-error" role="alert">{t(message)}{change < 0 && ` (${change} ${t('points')})`}</p>}
+      {message && <p className="ph-chat-error" role="alert">{t(message)}</p>}
+      {news && <p className={news.won ? 'ph-friend-ok' : 'ph-pain'}>{t(news.won ? 'wonAgainst' : 'lostAgainst')} {news.foe}: {signed(news.change)} {t('points')}</p>}
       {queued ? (
         <>
           <span className="ph-radar-dot" aria-hidden="true"><Icon name="swords" size={36} /></span>
@@ -281,45 +236,44 @@ function Search({ duels, duel: { phase, message, busy, seconds, count, change },
         </>
       ) : (
         <>
-          <button className="ph-btn ph-find" disabled={busy || empty} title={t(empty ? 'arena_empty' : 'tipFindMatch')} onClick={() => duels.join(onSync)}><Icon name="swords" size={36} />{t('findMatch')}</button>
+          <button className="ph-btn ph-find" disabled={busy || empty} title={t(empty ? 'arena_empty' : 'tipFindMatch')} onClick={duels.join}><Icon name="swords" size={36} />{t('findMatch')}</button>
           {empty && <small role="status">{t('arena_empty')}</small>}
+          {duelAuto && !empty && <small role="status">{t('autoWaiting')}</small>}
           {rating !== undefined && <p className="ph-stakes" title={t('stakesHint')}><span>{t('duelWon')} <b className="ph-friend-ok">{signed(winPoints(rating, rating))}</b></span><span>{t('duelLost')} <b className="ph-pain">{signed(-Math.min(rating, lossPoints(rating, rating)))}</b></span></p>}
           <small>{t('arenaRules')}</small>
         </>
       )}
+      <QueueOptions duels={duels} empty={empty} />
     </section>
   )
 }
 
-// Janela do PvP. duels: a fila e a partida (duels.js), que continuam mesmo com a janela fechada.
-export default function Arena({ engine, game, onSync, onWatch, duels, duel }) {
+// Depois de cada partida, a tabela e as últimas partidas são buscadas de novo.
+function useArena(played) {
+  const load = useCallback(() => (played >= 0 ? loadArena() : null), [played])
+  return useServer(load)
+}
+
+// Janela do PvP. duels: a fila e a luta (duels.js), que continuam mesmo com a janela fechada.
+export default function Arena({ engine, game, onWatch, duels, duel }) {
   const { t } = useIdleText()
-  const { data, error, reload } = useServer(loadArena)
+  const { data, error, reload } = useArena(duel.played)
   const team = boardOf(game)
   const { phase, fight } = duel
   const mine = game.nick || t('you')
 
-  if (phase === 'match') {
-    const me = { nick: mine, level: game.level, trainer: game.trainer, look: game.look, rating: data?.rating ?? 0, power: totalPower(game, team.map(([, pal]) => pal)) }
-    return <Prepare key={duel.match.id} duels={duels} me={me} state={duel} />
-  }
   if (phase === 'fight') {
-    return (
-      <Duel key={fight.setup.seed} kind="arena" setup={fight.setup} mine={fight.side} names={fight.side === 0 ? [mine, fight.foe] : [fight.foe, mine]} onWatch={onWatch}>
-        <Result fight={fight} />
-        <button className="ph-btn" autoFocus title={t('back')} onClick={() => { duels.close(); reload() }}>{t('back')}</button>
-      </Duel>
-    )
+    return <Duel key={fight.setup.seed} kind="arena" setup={fight.setup} mine={fight.side} names={fight.side === 0 ? [mine, fight.foe] : [fight.foe, mine]} onWatch={onWatch} onOver={duels.finish} />
   }
   return (
     <div className="ph-pvp">
       <div>
         {data ? <Standing data={data} /> : !error && <p>{t('loading')}</p>}
         {error && <p className="ph-chat-error" role="alert">{t(error)}</p>}
-        <Formation engine={engine} game={game} locked={phase === 'queue'} />
+        <Formation engine={engine} game={game} />
       </div>
       <div>
-        <Search duels={duels} duel={duel} rating={data?.rating} empty={team.length === 0} onSync={onSync} />
+        <Search duels={duels} duel={duel} rating={data?.rating} empty={team.length === 0} />
         {data && <Ranking data={data} nick={mine} onReload={reload} />}
         {data && <LastDuels duels={data.duels} />}
         <p className="ph-note">{t('arenaPrivacy')}</p>

@@ -1,10 +1,11 @@
 import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NEST_MAX } from './eggRules'
-import { BOX_MAX, POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
+import { POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import { HEADS_MIN, canOffer } from './sacrificeRules'
 import { offersOf } from './statueRules'
+import { spaceOf } from './storageRules'
 import { statLine } from './gearText'
 import { BLESSINGS } from './blessRules'
 import Bless from './Bless'
@@ -13,14 +14,16 @@ import Stars from './Stars'
 import CardStats from './CardStats'
 import Icon from './Icon'
 import Incubator from './Incubator'
+import Paged from './Paged'
 import PalSprite from './PalSprite'
 import Resources from './Resources'
 import Sacrifice from './Sacrifice'
 import SellPals from './SellPals'
+import SortButtons from './SortButtons'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 import { usePalDrag } from './usePalDrag'
-import { SORTS, isDown, sortPals, typeOf, usePalSort } from './usePalSort'
+import { sortPals, typeOf, usePalSort } from './usePalSort'
 // Arte gerada por scripts/palidle_bag.py; para mudar, edite o script e rode de novo.
 import anubisArt from './bag/anubis.png' // de palidle_statues.py
 import blessArt from './bag/bless.png'
@@ -115,18 +118,22 @@ const Stored = memo(function Stored({ box, kept, sort, caught, teamFull, onInfo,
   if (pals.length === 0) return <p className="ph-card">{t(kept ? 'emptyCollection' : 'emptyBox')}</p>
   const counts = JSON.parse(caught)
   return (
-    <div className="ph-slots">
-      {sortPals(pals, sort, counts, t).map((pal) => (
-        <PalSlot key={pal.id} pal={pal} caught={counts} note={sort?.by === 'type' && typeOf(pal, t)} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
-      ))}
-    </div>
+    <Paged key={`${kept} ${sort?.by} ${sort?.turned}`} list={sortPals(pals, sort, counts, t)}>
+      {(part) => (
+        <div className="ph-slots">
+          {part.map((pal) => (
+            <PalSlot key={pal.id} pal={pal} caught={counts} note={sort?.by === 'type' && typeOf(pal, t)} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
+          ))}
+        </div>
+      )}
+    </Paged>
   )
 })
 
 // As 5 vagas do time, sempre à vista em cima do depósito. Cada uma recebe um Pal arrastado.
 function TeamStrip({ engine, game, over, onInfo }) {
   const { t } = useIdleText()
-  const noRoom = game.box.length >= BOX_MAX
+  const noRoom = game.box.length >= spaceOf(game, 'box')
   return (
     <section className="ph-strip">
       <h3 className="ph-group">{t('squad')} ({game.team.length}/{TEAM_MAX})</h3>
@@ -152,28 +159,10 @@ function TeamStrip({ engine, game, over, onInfo }) {
   )
 }
 
-function SortButtons({ sort, onChoose }) {
-  const { t } = useIdleText()
-  return (
-    <div className="ph-sorts" role="group" aria-label={t('sortBy')}>
-      <span>{t('sortBy')}:</span>
-      {SORTS.map((by) => {
-        const on = sort?.by === by
-        const next = !on ? 'tipSort' : sort.turned ? 'tipSortOff' : 'tipSortTurn'
-        return (
-          <button key={by} className={on && isDown(sort) ? 'ph-btn ph-sort-down' : 'ph-btn'} title={`${t(`sort_${by}`)}: ${t(next)}`} aria-pressed={on} onClick={() => onChoose(by)}>
-            {t(`sort_${by}`)}{on && <Icon name="arrow" size={12} alt={t(isDown(sort) ? 'sortDown' : 'sortUp')} />}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 // O depósito em duas partes: a caixa e a coleção, da qual a equipe faz parte. Aberto pelo Inventário (locked), não
 // deixa mexer no time; pelo baú da base, mostra as vagas dele para arrastar ou usar os botões.
 export function Pals({ engine, game, market, locked = false, onInfo }) {
-  const { t } = useIdleText()
+  const { t, num } = useIdleText()
   const { team, box } = game
   const [shelf, setShelf] = useState('boxed')
   const [selling, setSelling] = useState(false)
@@ -204,7 +193,7 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
       <div className="ph-tabs ph-shelves">
         {['boxed', 'collection'].map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === shelf} onClick={() => setShelf(id)}>{t(id)} ({count[id]})</button>)}
       </div>
-      <p>{t(`${shelf}Hint`)} {!locked && `${t('dragHint')} `}{t('depositCount')}: {box.length}/{BOX_MAX}.</p>
+      <p>{t(`${shelf}Hint`)} {!locked && `${t('dragHint')} `}{t('depositCount')}: {num(box.length)}/{num(spaceOf(game, 'box'))}.{box.length >= spaceOf(game, 'box') && ` ${t('boxFull')}`}</p>
       {locked && shelf === 'collection' && (
         <>
           <h3 className="ph-group">{t('squad')}</h3>

@@ -3,6 +3,7 @@ import { MATERIALS } from './gear/gear'
 import { powerOf, totalPower } from './duelRules'
 import { FORT, FORT_MAX, POSTS, RAID_DAILY, RAID_LEVEL, SHIELD_HOURS, STEAL, THIEF, TIERS, canUpgrade, fortCost, fortLevel, guardOf, postKind, raidSetup, tierOf, towerBonus, vaultSafe, wallBonus } from './raidRules'
 import { duration } from './duration'
+import { spaceOf } from './storageRules'
 import { invade, loadRaid } from './social'
 import { palName, useIdleText } from './strings'
 import { useServer } from './useServer'
@@ -30,8 +31,10 @@ function Upgrade({ engine, game, id }) {
   const { t, num } = useIdleText()
   const level = fortLevel(game, id)
   const cost = fortCost(id, level)
-  const ready = canUpgrade(game, id) && game.level >= RAID_LEVEL
-  const why = !cost ? 'max' : game.level < RAID_LEVEL ? 'raid_closed' : ready ? null : 'fortMissing'
+  const closed = game.level < RAID_LEVEL
+  const ready = canUpgrade(game, id) && !closed
+  const tooSmall = cost && Object.values(cost.needs).some((n) => n > spaceOf(game, 'mats')) // pede mais do que cabe no armário
+  const why = !cost ? 'max' : closed ? 'fortClosed' : ready ? null : tooSmall ? 'fortCabinet' : 'fortMissing'
   return (
     <article className="ph-card ph-fort">
       <strong>{t(`fort_${id}`)}<small>{t('level')} {level}/{FORT_MAX}</small></strong>
@@ -45,7 +48,8 @@ function Upgrade({ engine, game, id }) {
           ))}
         </ul>
       )}
-      <button className="ph-btn" disabled={!ready} title={why ? t(why) : `${t('upgrade')}: ${t(`fort_${id}`)}`} onClick={() => engine.upgradeFort(id)}>{t(cost ? 'upgrade' : 'max')}</button>
+      {cost && why && <p className="ph-note" role="status">{t(why).replace('{n}', RAID_LEVEL)}</p>}
+      <button className="ph-btn" disabled={!ready} title={why ? t(why).replace('{n}', RAID_LEVEL) : `${t('upgrade')}: ${t(`fort_${id}`)}`} onClick={() => engine.upgradeFort(id)}>{t(cost ? 'upgrade' : 'max')}</button>
     </article>
   )
 }

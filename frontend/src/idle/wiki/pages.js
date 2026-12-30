@@ -8,7 +8,7 @@ export const GROUPS = [
   { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money'] },
   { id: 'battles', pages: ['boss', 'tower', 'leaders', 'dungeon', 'party', 'pvp', 'raid'] },
   { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles'] },
-  { id: 'more', pages: ['base', 'friends', 'guild', 'settings', 'account', 'soon'] },
+  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'account', 'soon'] },
 ]
 
 export const PAGES = {
@@ -421,7 +421,7 @@ Two Pals of the same species and level can be quite different. That is why captu
 - Colocar ou tirar do time: só no **baú da [[base|Base]]**.
 ## Caixa
 - Com o time cheio, os próximos Pals capturados vão para a caixa. Ela fica no Inventário, em Pals.
-- Caixa e coleção juntas guardam até **{box}**.
+- Caixa e coleção juntas guardam **{box}**, e até **{boxTop}** com as [[storage|melhorias]].
 - Dá para ordenar por nome, nível, tipo ou ataque.
 - Com tudo cheio, a captura conta para as [[talents|medalhas]], mas o Pal é solto.
 ## Coleção
@@ -435,7 +435,7 @@ Two Pals of the same species and level can be quite different. That is why captu
 - Adding to or removing from the team: only at the **chest in the [[base|Base]]**.
 ## Box
 - With a full team, the next captured Pals go to the box. It is in the Inventory, under Pals.
-- Box and collection together hold up to **{box}**.
+- Box and collection together hold **{box}**, and up to **{boxTop}** with [[storage|upgrades]].
 - You can sort by name, level, type or attack.
 - When everything is full, the capture counts for the [[talents|medals]], but the Pal is released.
 ## Collection
@@ -810,11 +810,14 @@ Only people in the room see your nickname, level, character and Pal in the field
     pt: ['PvP', `
 Partidas ao vivo contra outra pessoa que está jogando agora, **sempre valendo pontos**. Um time de {arenaTeam} de cada lado, em um tabuleiro. Fica no celular, em Batalhas.
 ## Como jogar
-1. Clique em uma casa do tabuleiro e escolha um Pal, **de qualquer lugar: do time, da caixa ou da coleção**. Vão até {arenaTeam}.
+1. Clique em uma casa do tabuleiro e escolha um Pal, **de qualquer lugar: do time, da caixa ou da coleção**. Vão até {arenaTeam}. O botão "Editar time" abre a lista para montar tudo de uma vez, com busca e ordem, e dá para arrastar os Pals de uma casa para outra.
 2. Aperte "Procurar partida". A fila procura quem tem pontos parecidos e, com o tempo, aceita qualquer um. Dá para fechar a janela e continuar caçando.
-3. Quando o oponente aparecer, vocês veem os Pals um do outro. Você tem {prepTime} segundos para mudar os seus de casa e avisar que está pronto.
+3. Quando o oponente aparecer, a luta começa na hora. Até lá, dá para mudar o time.
 4. A luta é automática e termina em até {arenaTime} segundos. Se ninguém cair, ganha quem tiver mais vida.
-**Não avisou que estava pronto? Conta como derrota.** O oponente volta para a fila sem perder nada.
+## Fila automática
+Ligada, ela procura outra partida sozinha depois de cada uma, enquanto o jogo estiver aberto. Contra quem já lutou com você todas as que valem pontos no dia, ela espera outra pessoa.
+- **Ver a luta:** ela abre na tela e, no fim, aparece o resultado.
+- **Sem tela:** você continua caçando, e um aviso no celular diz se ganhou ou perdeu, e quantos pontos.
 ## O tabuleiro
 - **Frente:** recebe {frontCut}% menos dano. Boa para quem aguenta.
 - **Meio:** sem bônus.
@@ -828,16 +831,19 @@ Partidas ao vivo contra outra pessoa que está jogando agora, **sempre valendo p
 ## Poder de combate
 Um número por Pal, que junta vida, defesa, ataque, velocidade e golpes. Está na ficha dele. **Nível**, [[talents|talentos e medalhas]], ser Lucky e os [[moves|golpes]] em uso contam. Equipamento, estátuas e boosts **não** contam.
 ## Quem vê o quê
-O ranking mostra o seu nickname, os seus pontos, as vitórias e as derrotas. O oponente vê também o nível, o personagem, o poder e os Pals do tabuleiro.
+O ranking mostra o seu nickname, os seus pontos, as vitórias e as derrotas. O oponente vê também os Pals do tabuleiro, na luta.
 A lista das últimas partidas é só sua. Ela guarda o nickname do oponente, o resultado e os pontos, e some depois de {historyDays} dias.`],
     en: ['PvP', `
 Live matches against another person who is playing right now, **always for points**. A team of {arenaTeam} on each side, on a board. It is on the phone, under Battles.
 ## How to play
-1. Click a cell on the board and choose a Pal, **from anywhere: the team, the box or the collection**. Up to {arenaTeam} go.
+1. Click a cell on the board and choose a Pal, **from anywhere: the team, the box or the collection**. Up to {arenaTeam} go. The "Edit team" button opens the list to build it all at once, with search and sorting, and you can drag the Pals from one cell to another.
 2. Press "Find a match". The queue looks for someone with similar points and, as time passes, accepts anyone. You can close the window and keep hunting.
-3. When the opponent shows up, you see each other's Pals. You have {prepTime} seconds to move yours around and say you are ready.
+3. When the opponent shows up, the fight starts right away. Until then, you can change the team.
 4. The fight is automatic and ends within {arenaTime} seconds. If nobody falls, whoever has more health left wins.
-**Did not say you were ready? It counts as a defeat.** The opponent goes back to the queue and loses nothing.
+## Auto queue
+When on, it looks for another match on its own after each one, while the game is open. Against someone who already fought you all the matches that count that day, it waits for another person.
+- **Watch the fight:** it opens on the screen and, at the end, the result shows up.
+- **No screen:** you keep hunting, and a notice on the phone says if you won or lost, and how many points.
 ## The board
 - **Front:** takes {frontCut}% less damage. Good for tough Pals.
 - **Middle:** no bonus.
@@ -851,7 +857,7 @@ Live matches against another person who is playing right now, **always for point
 ## Combat power
 One number per Pal, joining health, defense, attack, speed and moves. It is on its sheet. **Level**, [[talents|talents and medals]], being Lucky and the [[moves|moves]] in use count. Equipment, statues and boosts do **not** count.
 ## Who sees what
-The ranking shows your nickname, points, wins and losses. Your opponent also sees your level, character, power and the Pals on the board.
+The ranking shows your nickname, points, wins and losses. Your opponent also sees the Pals on the board, in the fight.
 The list of latest matches is only yours. It keeps the opponent's nickname, the result and the points, and is gone after {historyDays} days.`],
   },
   raid: {
@@ -865,7 +871,7 @@ São {raidPosts} postos. Pode ser qualquer Pal do time ou da caixa, e ele contin
 - **Patrulha:** um Pal. Vai ao encontro dos invasores e os deixa {patrolSlow}% mais lentos enquanto está de pé.
 Se a defesa aguentar {defenseTime} segundos, ela vence.
 ## Melhorias da base
-Pagas com moedas e [[materials|materiais]], até o nível {fortMax}.
+Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], até o nível {fortMax}. As mais altas pedem mais do que cabe no armário do começo: [[storage|melhore o armário]] antes.
 - **Muro:** cada nível dá mais {wallEach}% de vida. O de madeira sofre mais com Fogo; o de pedra, com Terra; o de metal, com Elétrico.
 - **Torre:** cada nível dá mais {towerEach}% de dano a quem está nas torres.
 - **Cofre:** cada nível guarda {vaultEach}% do que seria roubado.
@@ -891,7 +897,7 @@ There are {raidPosts} posts. It can be any Pal from the team or the box, and it 
 - **Patrol:** one Pal. It goes out to meet the raiders and makes them {patrolSlow}% slower while it stands.
 If the defense holds for {defenseTime} seconds, it wins.
 ## Base upgrades
-Paid with coins and [[materials|materials]], up to level {fortMax}.
+They open at level {raidLevel}. Paid with coins and [[materials|materials]], up to level {fortMax}. The higher ones ask for more than the starting cabinet holds: [[storage|upgrade the cabinet]] first.
 - **Wall:** each level gives {wallEach}% more health. Wood suffers more from Fire; stone, from Ground; metal, from Electric.
 - **Tower:** each level gives {towerEach}% more damage to whoever is on the towers.
 - **Vault:** each level keeps {vaultEach}% of what would be stolen.
@@ -1034,6 +1040,7 @@ São {materials} materiais. Eles vêm sozinhos para o **armário de Recursos**, 
 - Selvagens comuns deixam às vezes. Lucky, Predadores e chefes deixam bem mais.
 - Peças com "chance de achar itens" ajudam aqui também.
 - Dá para vender, mas veja antes se uma receita não vai precisar.
+- O armário tem limite por material. Veja [[storage|Armazenamento]].
 - Também pagam as melhorias da base, e uma [[raid|Invasão]] pode levar uma parte.
 @materials`],
     en: ['All materials', `
@@ -1041,6 +1048,7 @@ There are {materials} materials. They go by themselves to the **Resources cabine
 - Common wild Pals leave them sometimes. Lucky ones, Predators and bosses leave them far more often.
 - Pieces with "chance to find items" help here too.
 - You can sell them, but check first if a recipe will need them.
+- The cabinet has a limit per material. See [[storage|Storage space]].
 - They also pay for the base upgrades, and a [[raid|Raid]] can take part of them.
 @materials`],
   },
@@ -1092,6 +1100,7 @@ O botão Base, no menu, leva você até lá. Não há selvagens, então ninguém
 - **Bancada de medicina:** cura o time todo, de graça.
 - **Baú:** o depósito. É o **único lugar** para colocar ou tirar Pals do time.
 - **Armário:** os seus [[materials|Recursos]].
+- **Seta verde** ao lado do baú e do armário: aumenta o espaço deles. Veja [[storage|Armazenamento]].
 - **Bancada de Criação:** faz peças e materiais. Veja [[crafting|Criação]].
 - **Incubadora:** choca os seus ovos. Veja [[incubator|Ovos e Incubadora]].
 Clique em cada coisa para abrir, de qualquer distância. Para passear, use as setas da tela ou do teclado.
@@ -1102,11 +1111,28 @@ The Base button, in the menu, takes you there. There are no wild Pals, so nobody
 - **Medicine bench:** heals the whole team, for free.
 - **Chest:** the storage. It is the **only place** to add or remove Pals from the team.
 - **Cabinet:** your [[materials|Resources]].
+- **Green arrow** next to the chest and the cabinet: makes them bigger. See [[storage|Storage space]].
 - **Crafting bench:** makes pieces and materials. See [[crafting|Crafting]].
 - **Incubator:** hatches your eggs. See [[incubator|Eggs and Incubator]].
 Click each thing to open it, from any distance. To walk around, use the arrows on the screen or keyboard.
 Click the button again to go back to the hunt. This is also where you enter the [[dungeon|Dungeons]] from.
 From level {raidLevel} on, other players can raid it. See [[raid|Raid]].`],
+  },
+  storage: {
+    pt: ['Armazenamento', `
+Na [[base|Base]], a seta verde ao lado do baú e do armário abre as melhorias de espaço. Elas custam moedas e [[materials|materiais]], e valem para sempre.
+- **Depósito:** começa com {box} Pals, contando caixa e coleção, e chega a {boxTop} no nível {spaceBox}.
+- **Armário:** começa com {cabinet} unidades de cada material. No nível {spaceMats}, não tem mais limite.
+- Com o armário cheio de um material, os derrotados não deixam mais dele e a bancada não faz mais. Prêmios, presentes e saques entram mesmo assim.
+- Nada do que você já guardou se perde.
+@storage`],
+    en: ['Storage space', `
+In the [[base|Base]], the green arrow next to the chest and the cabinet opens the space upgrades. They cost coins and [[materials|materials]], and last forever.
+- **Storage:** starts with {box} Pals, counting box and collection, and reaches {boxTop} at level {spaceBox}.
+- **Cabinet:** starts with {cabinet} units of each material. At level {spaceMats}, it has no limit anymore.
+- With the cabinet full of a material, defeated Pals leave no more of it and the bench makes no more. Prizes, gifts and loot still go in.
+- Nothing you already stored is ever lost.
+@storage`],
   },
   friends: {
     pt: ['Amigos e chat', `

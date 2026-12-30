@@ -29,13 +29,14 @@ export const wallBonus = (level) => 1 + WALL_EACH * level
 export const towerBonus = (level) => 1 + TOWER_EACH * level
 export const vaultSafe = (level) => VAULT_EACH * level // parte do que seria roubado que o cofre guarda
 
-// O que cada nível custa. Os materiais mudam com o nível: madeira, pedra e, no fim, metal.
+// O que cada nível custa. Os materiais mudam com o nível: madeira, pedra e, no fim, metal. Caçando sem parar caem perto de 150 madeiras e
+// 150 pedras por hora, e no nível 50 entram uns 170 mil de moedas: o primeiro nível leva umas 4 horas, e cada um demora mais que o anterior.
 const COSTS = {
-  wall: [{ wood: 150 }, { wood: 300 }, { wood: 600, nail: 60 }, { stone: 800 }, { stone: 1200, cement: 60 }, { stone: 1800, cement: 120 }, { stone: 2600, cement: 200 }, { ingot: 300, cement: 300 }, { refined_ingot: 400 }, { plasteel: 300 }],
-  tower: [{ wood: 120, fiber: 60 }, { wood: 250, fiber: 120 }, { wood: 500, nail: 80 }, { stone: 700, wood: 300 }, { stone: 1000, wood: 500 }, { stone: 1500, gunpowder: 60 }, { stone: 2200, gunpowder: 120 }, { ingot: 250, gunpowder: 200 }, { refined_ingot: 350, polymer: 60 }, { plasteel: 250, polymer: 120 }],
-  vault: [{ wood: 200, nail: 30 }, { wood: 400, nail: 60 }, { wood: 700, nail: 120 }, { stone: 900, ingot: 60 }, { stone: 1300, ingot: 100 }, { stone: 1900, ingot: 160 }, { stone: 2800, ingot: 250 }, { ingot: 400, cement: 200 }, { refined_ingot: 450 }, { plasteel: 350 }],
+  wall: [{ wood: 600 }, { wood: 1000, nail: 100 }, { wood: 1400, nail: 200 }, { stone: 1500, cement: 60 }, { stone: 2000, cement: 120 }, { stone: 2600, cement: 200 }, { stone: 3500, cement: 300 }, { ingot: 500, cement: 450 }, { refined_ingot: 600 }, { plasteel: 450 }],
+  tower: [{ wood: 500, fiber: 250 }, { wood: 900, fiber: 500 }, { wood: 1300, nail: 150 }, { stone: 1300, wood: 600 }, { stone: 1700, wood: 900 }, { stone: 2200, gunpowder: 120 }, { stone: 3000, gunpowder: 200 }, { ingot: 400, gunpowder: 300 }, { refined_ingot: 500, polymer: 100 }, { plasteel: 400, polymer: 180 }],
+  vault: [{ wood: 700, nail: 100 }, { wood: 1100, nail: 180 }, { wood: 1500, nail: 280 }, { stone: 1500, ingot: 100 }, { stone: 2000, ingot: 160 }, { stone: 2700, ingot: 240 }, { stone: 3500, ingot: 350 }, { ingot: 600, cement: 350 }, { refined_ingot: 650 }, { plasteel: 500 }],
 }
-const COINS = [2000, 5000, 12000, 25000, 50000, 90000, 150000, 250000, 400000, 700000]
+const COINS = [50000, 100000, 200000, 350000, 600000, 1000000, 1600000, 2500000, 4000000, 7000000]
 // { needs, coins } do próximo nível, ou null no máximo.
 export const fortCost = (id, level) => (level >= FORT_MAX ? null : { needs: COSTS[id][level], coins: COINS[level] })
 export const fortLevel = (save, id) => Math.min(FORT_MAX, Math.max(0, Math.floor(save.fort?.[id] ?? 0)))

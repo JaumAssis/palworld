@@ -9,6 +9,7 @@ const DEFAULTS = {
   immersive: false, seeThrough: true, daylight: true, hotkeys: true,
   size: 'auto', skillBar: true, mapNotices: true, darkPanels: false,
   light: false, eco: false, ultra: false,
+  duelAuto: false, duelScreen: true, // PvP: ficar sempre na fila, e mostrar a luta (duels.js)
 }
 
 // Só passa o que existe e tem um valor conhecido.

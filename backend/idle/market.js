@@ -10,7 +10,7 @@ const express = require('express');
 
 const DAY = 24 * 60 * 60 * 1000;
 const SHOWN = 300; // anúncios mais novos que a tela recebe
-const PALS_AT_ONCE = 480; // a caixa inteira
+const PALS_AT_ONCE = 10000; // a caixa inteira
 
 const fail = (status, code) => { throw Object.assign(new Error(code), { status, code }); };
 
@@ -59,7 +59,7 @@ function createMarket(db) {
     const sold = save.box.filter((pal) => ids.has(pal.id) && rules.canSell(pal));
     if (sold.length === 0 || sold.length !== ids.size) fail(409, 'market_pal');
     const coins = sold.reduce((sum, pal) => sum + rules.valueOf(pal), 0);
-    save.box = save.box.filter((pal) => !sold.includes(pal));
+    save.box = save.box.filter((pal) => !ids.has(pal.id));
     save.coins = Math.min(1e12, save.coins + coins);
     setData.run(JSON.stringify(save), me);
     return { coins };

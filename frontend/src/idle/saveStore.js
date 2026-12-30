@@ -7,8 +7,24 @@ import { apiJson } from '../api'
 const SAVE_VERSION = 3
 const SEND_AFTER = 1000
 const RETRY_AFTER = 5000
+const PAL_WAIT = 0.4 // ms a mais entre os envios por Pal no depósito: conferir 10 mil dá trabalho ao servidor
+const ZIP_FROM = 60000 // daqui em diante o envio vai compactado; o servidor recusa acima de 1 MB
 const TRADE_TIME = 10000 // quanto esperar a resposta de um negócio no mercado
 const KEEPALIVE_MAX = 60000 // o navegador recusa keepalive acima de 64 KB
+
+// O que mudou no depósito desde before. As listas trocam o objeto do Pal que muda, então basta comparar as referências.
+function boxChanges(before, box) {
+  const old = new Map(before.map((pal) => [pal.id, pal]))
+  const put = box.filter((pal) => old.get(pal.id) !== pal)
+  box.forEach((pal) => old.delete(pal.id))
+  return { put, out: [...old.keys()], count: box.length }
+}
+
+async function packed(text) {
+  if (text.length < ZIP_FROM || typeof CompressionStream === 'undefined') return { body: text }
+  const body = await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+  return { body, headers: { 'Content-Encoding': 'gzip' } }
+}
 
 let last = Promise.resolve() // a abertura espera o último envio, para nunca ler progresso velho
 
@@ -17,11 +33,13 @@ const NO_GUILD = { guild: null, news: 0 }
 function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
   let data = JSON.stringify(save)
   let needsNick = !nick && (save?.active ?? null) !== null // já joga, mas está sem nickname: escolhe antes de abrir o jogo
+  let box = null // o depósito como o motor o tem; null antes da primeira gravação
+  let savedBox = null // o que o servidor já tem; null quando é preciso mandar tudo
   let requests = 0 // convites de amizade esperando resposta
   let online = first // quantas pessoas estão com o jogo aberto
   let guild = firstGuild // { guild: { id, name, tag, emblem, level } ou null, news: convites, pedidos e prêmios esperando }
   let answers = 0 // respostas do suporte ainda não lidas
-  let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta) | refused (o servidor não aceitou o que foi ganho; vale o último progresso aceito)
+  let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta) | changed (o admin mudou um nível) | refused (o servidor não aceitou o que foi ganho; vale o último progresso aceito)
   let banReason = ''
   let onGifts = null
   let dirty = false
@@ -62,15 +80,22 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
     listeners.forEach((fn) => fn())
   }
 
+  const wait = () => SEND_AFTER + (box?.length ?? 0) * PAL_WAIT
+  const withoutBox = () => `${data.slice(0, data.lastIndexOf(',"box":['))}}`
+
   function schedule(ms) {
     timer ??= setTimeout(send, ms)
   }
 
   async function request() {
+    const sent = box
     try {
+      const head = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)}`
+      const text = savedBox && sent ? `${head},"save":${withoutBox()},"box":${JSON.stringify(boxChanges(savedBox, sent))}}` : `${head},"save":${data}}`
+      const { body, headers } = text.length < ZIP_FROM ? { body: text } : await packed(text)
       // keepalive: o envio termina mesmo se a aba estiver fechando.
-      const body = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`
-      const { gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild } = await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
+      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
+      savedBox = parts ? sent : null
       if (!ended()) setStatus('ok')
       setRequests(waiting)
       setAnswers(replies)
@@ -78,10 +103,13 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
       setOnline(people)
       if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
     } catch (err) {
-      if (err.code === 'banned') {
+      if (err.code === 'resync') { // as mudanças não bateram com o que está lá: manda o depósito inteiro
+        savedBox = null
+        dirty = true
+      } else if (err.code === 'banned') {
         banReason = err.reason
         setStatus('banned')
-      } else if (['outdated', 'reset', 'refused'].includes(err.code)) setStatus(err.code)
+      } else if (['outdated', 'reset', 'changed', 'refused'].includes(err.code)) setStatus(err.code)
       else if (err.status === 409) setStatus('taken')
       else if (err.status === 401) setStatus('out')
       else if (!ended()) {
@@ -98,7 +126,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
     dirty = false
     const current = request().then(() => {
       if (sending === current) sending = null
-      if (dirty && !ended()) schedule(status === 'offline' ? RETRY_AFTER : SEND_AFTER)
+      if (dirty && !ended()) schedule(status === 'offline' ? RETRY_AFTER : wait())
     })
     sending = current
     last = current
@@ -107,10 +135,12 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
 
   return {
     getItem: () => data,
-    setItem(_key, value) {
+    // pals é a lista do depósito, que também está em value; "box" é sempre o último campo (engine.js, saveText).
+    setItem(_key, value, pals = null) {
       data = value
+      box = pals
       dirty = true
-      if (!ended() && !sending) schedule(SEND_AFTER)
+      if (!ended() && !sending) schedule(wait())
     },
     send,
     // Antes de sair da conta: só segue quando o progresso estiver salvo.

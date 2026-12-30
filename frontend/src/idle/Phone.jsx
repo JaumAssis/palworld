@@ -3,6 +3,7 @@ import { AUTOMATIONS, CAPTURE_EVENTS, POTION_AT, POTION_IDS, RESTOCK_MAX } from 
 import { PAL_NAMES, useIdleText } from './strings'
 import Badge from './Badge'
 import EventList from './EventList'
+import { DuelNews } from './DuelResult'
 import Icon from './Icon'
 import PixelText from './PixelText'
 import PotionIcon from './PotionIcon'
@@ -163,7 +164,7 @@ const APPS = {
 }
 const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)
 
-export default function Phone({ engine, game, muted, onMute, onWindow }) {
+export default function Phone({ engine, game, muted, onMute, onWindow, duelNews }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const [tab, setTab] = useState(TABS[0])
@@ -241,6 +242,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow }) {
           )}
         </div>
       )}
+      {duelNews && <DuelNews news={duelNews} onOpen={() => onWindow('pvp')} />}
       <button className="ph-home-bar" title={t('phoneHome')} onClick={goHome} aria-label={t('phoneHome')} disabled={!Content}><span /></button>
     </section>
   )

@@ -8,7 +8,7 @@
 // Isto não prova que a pessoa jogou: um robô no ritmo máximo passa. Só impede o que ninguém conseguiria.
 const { prepareSchema } = require('./schema');
 
-const RULES = ['balance', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'titleRules', 'engine', 'gear/gear', 'gear/recipes'];
+const RULES = ['balance', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 const HOUR = 60 * 60 * 1000;
@@ -118,7 +118,7 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: 0, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: 10 }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, fort: {}, team: [], box: [] });
+  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: 0, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: 10 }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, fort: {}, space: {}, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
@@ -494,6 +494,16 @@ function createGuard(db) {
         for (const [mat, n] of Object.entries(cost.needs)) add(base, mat, n);
       }
     }
+    for (const id of r.SPACES) {
+      if (count(next.space, id) > r.spaceTop(id)) refuse('space');
+      for (let level = count(prev.space, id); level < count(next.space, id); level++) {
+        const cost = r.spaceCost(id, level);
+        spentCoins += cost.coins;
+        for (const [mat, n] of Object.entries(cost.needs)) add(base, mat, n);
+      }
+    }
+    // Quem já tinha mais do que cabe não perde nada, só não guarda outro.
+    if (next.box.length > Math.max(prev.box.length, r.spaceOf(next, 'box'))) refuse('space', `${next.box.length} Pals`);
     // made: quais ganhos são tratados como feitos na bancada. Devolve o saldo que sobra, ou null se não couber.
     // mixed: do que a bancada também faz, primeiro conta como achado o que couber.
     function settle(made, mixed = false) {

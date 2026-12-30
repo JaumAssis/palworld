@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SPECIES, SPECIES_IDS } from './balance'
+import { LEVEL_MAX, SPECIES, SPECIES_IDS } from './balance'
 import { BOOST_EFFECTS, POTION_COSTS, SPHERE_IDS } from './engine'
 import { EGG_KEYS } from './eggRules'
 import { eggName } from './gearText'
@@ -8,7 +8,7 @@ import { giftText } from './giftText'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
 const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'egg', 'pal']
-const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, pal: 99999 } // iguais aos de backend/idle/admin.js
+const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, pal: LEVEL_MAX } // iguais aos de backend/idle/admin.js
 const ITEMS_MAX = 10
 const BY_NAME = [...SPECIES_IDS].sort((a, b) => PAL_NAMES[a].localeCompare(PAL_NAMES[b]))
 
@@ -31,6 +31,34 @@ function Ban({ player, busy, onAct }) {
       <label>{t('reason')}<input value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} /></label>
       <button className="pi-btn pa-danger" title={t('tipBan')} disabled={busy}>{t('ban')}</button>
     </form>
+  )
+}
+
+// Um nível para escrever e o botão que o muda. name: de quem é.
+function LevelRow({ name, level, busy, onSet }) {
+  const { t } = useAdminText()
+  const [value, setValue] = useState(String(level))
+  const number = Number(value)
+  const valid = Number.isInteger(number) && number >= 1 && number <= LEVEL_MAX && number !== level
+  return (
+    <form className="pa-row" onSubmit={(e) => { e.preventDefault(); if (valid) onSet(number) }}>
+      <label>{name}<input type="number" min="1" max={LEVEL_MAX} value={value} onChange={(e) => setValue(e.target.value)} /></label>
+      <button className="pi-btn" title={`${t('tipSetLevel')}: ${name}`} disabled={busy || !valid}>{t('setLevel')}</button>
+    </form>
+  )
+}
+
+function Levels({ player, busy, onAct }) {
+  const { t } = useAdminText()
+  return (
+    <section className="pa-box">
+      <h3>{t('levels')}</h3>
+      <p>{t('levelsNote')}</p>
+      <LevelRow key={player.level} name={t('playerLevel')} level={player.level} busy={busy} onSet={(level) => onAct('level', { level })} />
+      {player.squad.map(({ id, species, level, lucky }) => (
+        <LevelRow key={`${id} ${level}`} name={`${PAL_NAMES[species] ?? species}${lucky ? ' Lucky' : ''}`} level={level} busy={busy} onSet={(next) => onAct('pal', { pal: id, species, level: next })} />
+      ))}
+    </section>
   )
 }
 
@@ -145,6 +173,7 @@ export default function AdminPlayer({ player, busy, onAct }) {
       <dl className="pa-facts">{facts.map(([key, value]) => <div key={key}><dt>{t(key)}</dt><dd>{value}</dd></div>)}</dl>
       <div className="pa-actions">
         <Gift busy={busy} onAct={onAct} />
+        {player.squad.length > 0 && <Levels player={player} busy={busy} onAct={onAct} />}
         <Ban player={player} busy={busy} onAct={onAct} />
         <Reset player={player} busy={busy} onAct={onAct} />
         {player.guild && <Guild guild={player.guild} busy={busy} onAct={onAct} />}

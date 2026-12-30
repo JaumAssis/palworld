@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { MOVE_SLOTS, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentBonus, talentsOf, variantsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
-import { BOX_MAX, TEAM_MAX } from './engine'
+import { TEAM_MAX } from './engine'
 import { powerOf } from './duelRules'
 import { bornOf, valueOf } from './marketRules'
 import { Coins, Quality } from './SellPals'
 import { lifeOf } from './gearRules'
+import { spaceOf } from './storageRules'
 import { PAL_NAMES, palName, useIdleText } from './strings'
 import { LEARNS, MOVES } from './moves'
 import Bar from './Bar'
@@ -167,7 +168,7 @@ export default function PalInfo({ engine, game, palId, teamLocked, onZoom, start
   const sheet = info.pals[pal.species]
   const Content = TABS[tab]
   const active = pal.id === game.active
-  const noRoom = game.box.length >= BOX_MAX
+  const noRoom = game.box.length >= spaceOf(game, 'box')
   const full = game.team.length >= TEAM_MAX
   const fieldHint = t(active ? 'inField' : pal.hp > 0 ? 'swapHint' : 'swapFainted')
   return (

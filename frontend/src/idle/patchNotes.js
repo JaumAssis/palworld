@@ -4,6 +4,12 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-30',
     pt: [
+      'Invasão: as melhorias da base ficaram mais caras, e a tela agora diz o que falta, como o nível 50 para começar. Quem já melhorou fica com o que tem.',
+      'PvP: ligue a fila automática para procurar partida atrás de partida, e escolha se quer ver a luta ou só receber o resultado no celular.',
+      'PvP: achou oponente, a luta começa na hora, sem preparação. No fim, a luta fecha e o resultado aparece em uma janela só dele.',
+      'PvP: o botão Editar time monta a equipe inteira de uma vez, com busca por nome e ordem por nível, ataque, tipo ou nome. E dá para arrastar os Pals no tabuleiro.',
+      'Armazenamento: o depósito agora guarda 500 Pals, e o armário, 1.500 de cada recurso. Na Base, a seta verde ao lado de cada um abre as melhorias: o depósito chega a 10.000, e o armário, a ficar sem limite. O que você já tinha continua seu.',
+      'Correção: nas lutas com amigos, os Pals deles não apareciam. Agora aparecem, e nunca atrás do chefe.',
       'Inventário: a aba Itens agora mostra também os recursos que você tem.',
       'Bless: a bênção vale 24 horas e não soma mais tempo. Reze de novo a cada dia.',
       'Correção: em alguns casos, capturar um chefe do Boss ou da Torre fazia o jogo voltar atrás, e o Pal se perdia. Agora ele fica com você.',
@@ -39,6 +45,12 @@ export const PATCH_NOTES = [
       'Títulos: escolha um dos que ganhou nas Masmorras, na janela de equipamento, e ele aparece em cima do seu personagem.',
     ],
     en: [
+      'Raid: base upgrades now cost more, and the screen says what is missing, such as level 50 to start. Whoever already upgraded keeps what they have.',
+      'PvP: turn on the auto queue to look for match after match, and choose between watching the fight or just getting the result on the phone.',
+      'PvP: once an opponent is found, the fight starts right away, with no setup time. At the end, the fight closes and the result shows up in its own window.',
+      'PvP: the Edit team button builds the whole team at once, with search by name and sorting by level, attack, type or name. And you can drag the Pals on the board.',
+      'Storage space: the storage now holds 500 Pals, and the cabinet, 1,500 of each resource. At the Base, the green arrow next to each one opens the upgrades: the storage can reach 10,000, and the cabinet can end up with no limit. What you already had is still yours.',
+      'Fix: in fights with friends, their Pals did not show up. Now they do, and never behind the boss.',
       'Inventory: the Items tab now also shows the resources you have.',
       'Bless: a blessing lasts 24 hours and no longer adds up time. Pray again each day.',
       'Fix: in some cases, capturing a Boss or Tower boss made the game go back, and the Pal was lost. Now it stays with you.',

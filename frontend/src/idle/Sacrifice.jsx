@@ -3,6 +3,7 @@ import { MATERIALS } from './gear/gear'
 import { BUTCHER, FRIGHT, HEADS_MAX, HEADS_MIN, ITEMS_EACH, OUTCOMES, PAUSE_MS, RITUAL_HOURS, SPIN_MS, canOffer, itemsFrom, oddsOf } from './sacrificeRules'
 import { PAL_NAMES, talentText, useIdleText } from './strings'
 import ItemIcon from './ItemIcon'
+import Paged from './Paged'
 import PalSprite from './PalSprite'
 import Wheel from './Wheel'
 
@@ -28,8 +29,8 @@ const Species = memo(function Species({ groups, onChoose }) {
 const Heads = memo(function Heads({ pals, picked, onToggle }) {
   const { t } = useIdleText()
   return (
-    <div className="ph-slots">
-      {pals.map((pal) => {
+    <Paged list={pals}>{(part) => <div className="ph-slots">
+      {part.map((pal) => {
         const on = picked.includes(pal.id)
         const full = !on && picked.length >= HEADS_MAX
         return (
@@ -40,7 +41,7 @@ const Heads = memo(function Heads({ pals, picked, onToggle }) {
           </button>
         )
       })}
-    </div>
+    </div>}</Paged>
   )
 })
 

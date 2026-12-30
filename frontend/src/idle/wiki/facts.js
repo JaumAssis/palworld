@@ -4,7 +4,7 @@ import { BASE_LOCK, BODY_SECONDS, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, POTION_
 import { CHEST_KILLS, DEPTH, GOALS, PAIR_FROM, TITLES, costOf, levelAt, needOn } from '../dungeonRules'
 import { KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
 import { PARTY_MAX } from '../partyRules'
-import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, PREP_SECONDS, ROW_BONUS } from '../arenaRules'
+import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, ROW_BONUS } from '../arenaRules'
 import { FIRST_SHIELD_HOURS, FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, RANGE, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
 import { FEELS, LOSS, PROTECTION } from '../climate'
 import { DAILY, DAILY_COUNT, DAILY_TOKENS, WEEKLY } from '../missionRules'
@@ -14,6 +14,7 @@ import { ASK_DAYS, CATCHES_POINT, COINS_POINT, DONATE_DAY, GOALS as GUILD_GOALS,
 import { LEVEL_OVER, LISTINGS_MAX, LISTING_DAYS, LUCKY_WORTH } from '../marketRules'
 import { BUTCHER, FRIGHT, HEADS_MAX, HEADS_MIN, ITEMS_EACH, RITUAL_HOURS } from '../sacrificeRules'
 import { EFFIGY_CHANCE, MIMOG_AT, RARE_CHANCE } from '../statueRules'
+import { BOX_TOP, SPACE } from '../storageRules'
 import { GEAR, MATERIALS } from '../gear/gear'
 import { MADE, RECIPES } from '../gear/recipes'
 import { MOVES } from '../moves'
@@ -28,7 +29,7 @@ const weeklyTokens = WEEKLY.flatMap(({ items }) => items).filter(({ kind }) => k
 // Os números que os textos citam como {nome}. Saem das regras do jogo, então a wiki muda junto com elas.
 export const FACTS = {
   pals: SPECIES_IDS.length, areas: HUNT_IDS.length, lastLevel: HUNTS[LAST_HUNT].minLevel, moves: Object.keys(MOVES).length, moveSlots: MOVE_SLOTS,
-  team: TEAM_MAX, box: BOX_MAX, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
+  team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, cabinet: SPACE.mats[0], spaceBox: SPACE.box.length, spaceMats: SPACE.mats.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
   strong: percent(typeMult(['fire'], ['grass']) - 1), weak: percent(1 - typeMult(['grass'], ['fire'])),
   catchMax: percent(CATCH_MAX), newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
   luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
@@ -45,7 +46,7 @@ export const FACTS = {
   floorTime: FLOORS[0].seconds / 60, floorWait: FLOORS[0].wait / HOUR, floorCatch: percent(FLOORS[0].catch), caveBoss: levelAt(10), firstPals: needOn(0, 1), lastPals: needOn(0, 9),
   bosses: BOSSES.length, bossLevel: Math.min(...BOSSES.map(({ level }) => level)), floors: FLOORS.length, towerLevel: FLOORS[0].level, firstClear: FIRST_CLEAR,
   partyMax: PARTY_MAX, partyFriends: PARTY_MAX - 1,
-  arenaTeam: ARENA_TEAM, arenaTime: ARENA_TIME, frontCut: percent(1 - ROW_BONUS.front.taken), backBonus: percent(ROW_BONUS.back.cast - 1), pointsLow: POINTS.low, pointsHigh: POINTS.high, prepTime: PREP_SECONDS, duelRepeats: DUEL_REPEATS,
+  arenaTeam: ARENA_TEAM, arenaTime: ARENA_TIME, frontCut: percent(1 - ROW_BONUS.front.taken), backBonus: percent(ROW_BONUS.back.cast - 1), pointsLow: POINTS.low, pointsHigh: POINTS.high, duelRepeats: DUEL_REPEATS,
   raidLevel: RAID_LEVEL, raidPosts: POSTS.length, raidDaily: RAID_DAILY, defenseTime: RAID_TIME, steal: percent(STEAL), thiefLoss: THIEF.loss, thiefHours: THIEF.hours, firstShield: FIRST_SHIELD_HOURS, shieldHours: SHIELD_HOURS,
   guardCut: percent(1 - GUARD_TAKEN), patrolSlow: percent(1 - PATROL_SLOW), fortMax: FORT_MAX, wallEach: percent(wallBonus(1) - 1), towerEach: percent(towerBonus(1) - 1), vaultEach: percent(vaultSafe(1)), rangeLow: percent(RANGE[0]), rangeHigh: percent(RANGE[1]), revengeDays: REVENGE_DAYS, historyDays: HISTORY_DAYS,
   leaders: LEADERS.length, keys: KEYS, leaderLevel: LEADERS[0].levels[0], leaderWait: LEADER_FOES[0][0].wait / HOUR, orderEvery: ORDER.every, orderFury: ORDER.fury, orderWarning: ORDER.warning, orderPower: ORDER.power, orderDodge: percent(1 - ORDER.dodge),

@@ -56,13 +56,13 @@ function Play({ store }) {
   const { t } = useIdleText()
   const [engine] = useState(() => createEngine({ storage: store }))
   const [party] = useState(() => createParty(engine, socket))
-  const [duels] = useState(() => createDuels(socket))
   const [guilds] = useState(() => createGuild(engine, store, socket))
   const [market] = useState(() => createMarket(engine, store))
   const [beforeLeave] = useState(() => () => {
     engine.persist()
     return store.flush()
   })
+  const [duels] = useState(() => createDuels(socket, beforeLeave))
   const game = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
   const requests = useSyncExternalStore(store.subscribe, store.getRequests)
@@ -70,9 +70,9 @@ function Play({ store }) {
   const people = useSyncExternalStore(store.subscribe, store.getOnline)
   const guild = useSyncExternalStore(store.subscribe, store.getGuild)
   const answers = useSyncExternalStore(store.subscribe, store.getAnswers)
-  const { eco, ultra } = useSettings()
+  const { eco, ultra, duelScreen } = useSettings()
   const { phase } = useSyncExternalStore(duels.subscribe, duels.getSnapshot)
-  const resting = ultra && game.active && game.tour && phase === 'idle' // sem as telas, ninguém veria o oponente chegar
+  const resting = ultra && game.active && game.tour && phase !== 'fight' && (phase === 'idle' || !duelScreen) // sem as telas, ninguém veria a luta
 
   // Sem o mapa, a tela não precisa mudar 20 vezes por segundo.
   useEngineClock(engine, resting ? 10000 : eco ? 250 : 50)
@@ -113,6 +113,7 @@ function Opened({ store, onReopen }) {
   if (status === 'outdated') return <Outdated />
   if (status === 'banned') return <Banned reason={store.getBanReason()} />
   if (status === 'reset') return <Notice text="accountReset" action="playHere" onAction={onReopen} />
+  if (status === 'changed') return <Notice text="accountChanged" action="keepPlaying" onAction={onReopen} />
   if (status === 'refused') return <Notice text="progressRefused" action="keepPlaying" onAction={onReopen} />
   if (status === 'out') return <SessionEnded />
   return needsNick ? <NickGate onDone={store.setNick} /> : <Play store={store} />

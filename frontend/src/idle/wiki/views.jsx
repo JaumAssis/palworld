@@ -19,6 +19,7 @@ import { KINDS, RARITIES } from '../gearRules'
 import { MOVES } from '../moves'
 import { RANKS, lossPoints, winPoints } from '../arenaRules'
 import { FORT, FORT_MAX, fortCost } from '../raidRules'
+import { SPACE, SPACES, spaceCost } from '../storageRules'
 import { giftText } from '../giftText'
 import { SPHERE_NAMES } from '../strings'
 import EffigyIcon from '../EffigyIcon'
@@ -217,6 +218,22 @@ export function EffigyTable() {
       })}
     />
   )
+}
+
+export function StorageTable() {
+  const { t, num } = useWikiText()
+  return SPACES.map((id) => (
+    <section key={id}>
+      <h3>{t(`space_${id}`)}</h3>
+      <Table
+        head={[t('level'), t('wk_fits'), t('coins'), t('wk_needs')]}
+        rows={SPACE[id].map((size, n) => {
+          const cost = n > 0 && spaceCost(id, n - 1)
+          return { key: size, cells: [n + 1, Number.isFinite(size) ? num(size) : t('noLimit'), cost ? num(cost.coins) : '–', cost ? <Needs key="n" needs={cost.needs} /> : '–'] }
+        })}
+      />
+    </section>
+  ))
 }
 
 export function ShopTable() {

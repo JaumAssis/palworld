@@ -110,7 +110,8 @@ function resize(img, scale) {
 }
 
 // kind: normal, lucky, predator ou ko (desmaiado). Devolve null enquanto a imagem não chega.
-export function palSheet(species, kind = 'normal') {
+export function palSheet(species, look) {
+  const kind = look ?? 'normal' // o Pal de um amigo vem com null quando é comum
   const key = kind === 'normal' ? species : `${species}_${kind}`
   const kept = sheets.get(key)
   if (kept) {

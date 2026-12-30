@@ -4,6 +4,7 @@ import { QUALITIES, averageOf, bornOf, canSell, qualityOf, valueOf } from './mar
 import { errorText } from './social'
 import { palName, talentText, useIdleText } from './strings'
 import Icon from './Icon'
+import Paged from './Paged'
 import PalSprite from './PalSprite'
 
 export function Quality({ pal }) {
@@ -21,8 +22,8 @@ export function Coins({ value, kind = 'coin' }) {
 export const PalCards = memo(function PalCards({ pals, picked, hint, onToggle }) {
   const { t } = useIdleText()
   return (
-    <div className="ph-slots ph-market-pals">
-      {pals.map((pal) => (
+    <Paged list={pals}>{(part) => <div className="ph-slots ph-market-pals">
+      {part.map((pal) => (
         <button key={pal.id} className={`ph-slot ph-slot-pal${pal.kind ? ' ph-lucky' : ''}`} aria-pressed={picked.includes(pal.id)} title={`${palName(pal)}: ${t(hint)}. ${talentText(pal, t)}`} onClick={() => onToggle(pal.id)}>
           <PalSprite id={pal.species} kind={pal.kind} />
           <strong>{t('level')} {pal.level}</strong>
@@ -32,7 +33,7 @@ export const PalCards = memo(function PalCards({ pals, picked, hint, onToggle })
           <Coins value={valueOf(pal)} />
         </button>
       ))}
-    </div>
+    </div>}</Paged>
   )
 })
 
@@ -44,7 +45,7 @@ export default function SellPals({ game: { box }, market, onSold }) {
   const [busy, setBusy] = useState(false)
   const [news, setNews] = useState(null) // { text } ou { error }
   const pals = useMemo(() => box.filter(canSell).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box])
-  const picked = useMemo(() => pals.filter(({ id }) => chosen.includes(id)), [pals, chosen]) // um escolhido pode ter saído da caixa
+  const picked = useMemo(() => { const ids = new Set(chosen); return pals.filter(({ id }) => ids.has(id)) }, [pals, chosen]) // um escolhido pode ter saído da caixa
   const ids = useMemo(() => picked.map(({ id }) => id), [picked])
   const total = picked.reduce((sum, pal) => sum + valueOf(pal), 0)
 

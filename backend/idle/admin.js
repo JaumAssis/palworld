@@ -2,7 +2,7 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { verifyPassword, unusableHash } = require('../auth/passwords');
-const { prepareSchema, RESET_SESSION } = require('./schema');
+const { prepareSchema, RESET_SESSION, CHANGED_SESSION } = require('./schema');
 const { createLeave } = require('./guilds');
 const { cleanText, TEXT_MAX } = require('./support');
 
@@ -11,6 +11,7 @@ const PAGE = 20;
 const HISTORY = 20;
 const TICKETS = 30; // pedidos de suporte por vez
 const NOTE_MAX = 200;
+const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
 const ITEMS_MAX = 10;
 const ID_RE = /^[a-z][a-z_]{0,31}$/;
 
@@ -28,7 +29,7 @@ function cleanItem(raw) {
   if (kind === 'sphere' || kind === 'potion') return isId(id) && whole(amount, 1e4) ? { kind, id, amount } : null;
   if (kind === 'egg') return isId(id) && whole(amount, 100) ? { kind, id, amount } : null;
   if (kind === 'boost') return ['playerXp', 'palXp', 'capture'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
-  if (kind === 'pal') return isId(species) && whole(level, 99999) ? { kind, species, level, lucky: raw.lucky === true } : null;
+  if (kind === 'pal') return isId(species) && whole(level, LEVEL_MAX) ? { kind, species, level, lucky: raw.lucky === true } : null;
   return null;
 }
 
@@ -58,7 +59,13 @@ function createIdleAdminRouter(db, accounts) {
   const removeBan = db.prepare('DELETE FROM idle_bans WHERE player_id = ?');
   const addGift = db.prepare('INSERT INTO idle_gifts (player_id, items, note) VALUES (?, ?, ?)');
   const clearSave = db.prepare('UPDATE idle_saves SET data = NULL, updated_at = NULL, session = ? WHERE player_id = ?');
-  const cancelGifts = db.prepare('DELETE FROM idle_gifts WHERE player_id = ? AND delivered_at IS NULL');
+  const saveOf = db.prepare('SELECT data FROM idle_saves WHERE player_id = ?').pluck();
+  const setSave = db.prepare('UPDATE idle_saves SET data = ?, session = ? WHERE player_id = ?');
+  const clearNick = db.prepare('DELETE FROM idle_nicks WHERE player_id = ?');
+  const clearFriends = db.prepare('DELETE FROM idle_friends WHERE from_id = @id OR to_id = @id');
+  const clearGifts = db.prepare('DELETE FROM idle_gifts WHERE player_id = ?');
+  const clearTickets = db.prepare('DELETE FROM idle_tickets WHERE player_id = ?');
+  const clearMember = db.prepare('DELETE FROM idle_guild_people WHERE player_id = ?');
 
   const clearArena = db.prepare('DELETE FROM idle_arena WHERE player_id = ?');
   const clearRaids = db.prepare('DELETE FROM idle_raids WHERE from_id = @id OR to_id = @id');
@@ -165,8 +172,11 @@ function createIdleAdminRouter(db, accounts) {
     next();
   });
 
+  const squadOf = (id) => (JSON.parse(saveOf.get(id) ?? 'null')?.team ?? []).map(({ id: pal, species, level, kind }) => ({ id: pal, species, level, lucky: kind === 'lucky' }));
+
   const profile = ({ id, username, since }) => ({
     id, username, since, ...summary.get(id), ...details.get(id),
+    squad: squadOf(id),
     ban: banOf.get(id) ?? null,
     guild: guildOf.get(id) ?? null,
     refused: guardOf.get(id) ?? null, // gravações que guard.js recusou
@@ -195,20 +205,56 @@ function createIdleAdminRouter(db, accounts) {
     act(req, res, 'unban', () => removeBan.run(req.target.id));
   });
 
-  // Apaga o progresso do Palidle e os presentes ainda não recebidos. A conta e a senha continuam.
+  // Muda o progresso gravado. A sessão muda junto: se o jogo estiver aberto, a aba para e pede para continuar, já com a mudança; sem isso, a
+  // próxima gravação dela desfaria tudo. change devolve false quando não há o que mudar.
+  function edit(req, res, action, change) {
+    const save = JSON.parse(saveOf.get(req.target.id) ?? 'null');
+    if (!save?.active || !change(save)) return res.status(409).json({ error: 'not_there' });
+    act(req, res, action, () => setSave.run(JSON.stringify(save), CHANGED_SESSION, req.target.id));
+  }
+
+  router.post('/players/:id/level', (req, res) => {
+    const level = isObject(req.body) ? req.body.level : 0;
+    if (!whole(level, LEVEL_MAX)) return res.status(400).json({ error: 'invalid_level' });
+    edit(req, res, 'level', (save) => {
+      Object.assign(save, { level, xp: 0 });
+      return true;
+    });
+  });
+
+  // Um Pal do time. A espécie vem junto porque os ids mudam quando o jogo é aberto: assim nunca se muda o Pal errado.
+  router.post('/players/:id/pal', (req, res) => {
+    const { level, pal: palId, species } = isObject(req.body) ? req.body : {};
+    if (!whole(level, LEVEL_MAX)) return res.status(400).json({ error: 'invalid_level' });
+    edit(req, res, 'pal', (save) => {
+      const pal = (save.team ?? []).find((one) => one.id === palId && one.species === species);
+      if (!pal) return false;
+      Object.assign(pal, { level, xp: 0 });
+      if (pal.born > level) pal.born = level;
+      delete pal.hp; // sem ele, o jogo entende vida cheia
+      return true;
+    });
+  });
+
+  // A conta volta a ser como na primeira vez no Palidle: a pessoa escolhe nickname, personagem e primeiro Pal de novo. Sai tudo o que é do
+  // jogo: nickname, amigos, rankings, histórico, pedidos de suporte. Ficam o login, uma suspensão e o registro do que os admins fizeram.
   // Não tem volta, então o nome da conta precisa vir junto.
   router.post('/players/:id/reset', (req, res) => {
     if (!isObject(req.body) || req.body.confirm !== req.target.username) return res.status(400).json({ error: 'confirm_mismatch' });
     act(req, res, 'reset', () => {
       clearSave.run(RESET_SESSION, req.target.id);
-      cancelGifts.run(req.target.id);
+      clearGifts.run(req.target.id);
+      clearTickets.run(req.target.id);
       clearArena.run(req.target.id);
       clearGuard.run(req.target.id);
       clearRaids.run({ id: req.target.id });
       clearDuels.run({ id: req.target.id });
       clearMarket.run(req.target.id);
       clearAsks.run(req.target.id);
-      leaveGuild(req.target.id);
+      leaveGuild(req.target.id); // antes de apagar a linha, para a guilda ganhar outro líder
+      clearMember.run(req.target.id);
+      clearFriends.run({ id: req.target.id });
+      clearNick.run(req.target.id);
     });
   });
 

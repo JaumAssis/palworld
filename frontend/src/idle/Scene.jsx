@@ -25,20 +25,23 @@ const OVER_CRAFTER = over(BASE.crafter, 76)
 const OVER_INCUBATOR = over(BASE.incubator, 84)
 
 // Ficam em cima das bancadas, do baú, do armário e da incubadora.
-function Stations({ engine, team, eggsReady, onDeposit, onResources, onCrafting, onIncubator }) {
+function Stations({ engine, team, eggsReady, onDeposit, onResources, onStorage, onCrafting, onIncubator }) {
   const { t } = useIdleText()
   const full = team.every((p) => p.hp >= p.maxHp)
+  const upgrade = <button className="ph-btn ph-station-up" title={t('tipSpace')} aria-label={t('tipSpace')} onClick={onStorage}><Icon name="upgrade" /></button>
   return (
     <>
-      <button className="ph-btn ph-station" style={OVER_CHEST} title={t('openDepositHint')} onClick={onDeposit}>
-        <Icon name="chest" />{t('openDeposit')}
-      </button>
+      <div className="ph-station ph-station-left" style={OVER_CHEST}>
+        {upgrade}
+        <button className="ph-btn" title={t('openDepositHint')} onClick={onDeposit}><Icon name="chest" />{t('openDeposit')}</button>
+      </div>
       <button className="ph-btn ph-station" style={OVER_BENCH} disabled={full} title={t(full ? 'teamHealed' : 'healTeamHint')} onClick={engine.healAtBench}>
         <Icon name="cross" />{t(full ? 'teamHealed' : 'healTeam')}
       </button>
-      <button className="ph-btn ph-station" style={OVER_CABINET} title={t('tipResources')} onClick={onResources}>
-        <Icon name="cabinet" />{t('resources')}
-      </button>
+      <div className="ph-station ph-station-right" style={OVER_CABINET}>
+        <button className="ph-btn" title={t('tipResources')} onClick={onResources}><Icon name="cabinet" />{t('resources')}</button>
+        {upgrade}
+      </div>
       <button className="ph-btn ph-station" style={OVER_CRAFTER} title={t('tipCrafting')} onClick={onCrafting}>
         <Icon name="craft" />{t('crafting')}
       </button>
@@ -49,14 +52,14 @@ function Stations({ engine, team, eggsReady, onDeposit, onResources, onCrafting,
   )
 }
 
-export default function Scene({ engine, game, onDeposit, onResources, onCrafting, onIncubator, onSkills, children }) {
+export default function Scene({ engine, game, onDeposit, onResources, onStorage, onCrafting, onIncubator, onSkills, children }) {
   const { t } = useIdleText()
   const { eco, skillBar, mapNotices } = useSettings()
   const [zoom, setZoom] = useState(1)
   const [lo, hi] = HUNTS[game.hunt].levels
   const { base, battle, dungeon: { run } } = game
   const empty = !game.spheres[game.sphere]
-  const stations = base && <Stations engine={engine} team={game.team} eggsReady={game.eggsReady} onDeposit={onDeposit} onResources={onResources} onCrafting={onCrafting} onIncubator={onIncubator} />
+  const stations = base && <Stations engine={engine} team={game.team} eggsReady={game.eggsReady} onDeposit={onDeposit} onResources={onResources} onStorage={onStorage} onCrafting={onCrafting} onIncubator={onIncubator} />
   return (
     <section className="ph-scene">
       {eco ? <Economy game={game}>{stations}</Economy> : <SceneCanvas engine={engine} hunt={game.place} zoom={ZOOMS[zoom]}>{stations}</SceneCanvas>}

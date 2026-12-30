@@ -38,7 +38,7 @@ export function eggName(key, t) {
   return `${t(`egg_${type}`)}${rare ? ` (${t('eggIsRare')})` : ''}`
 }
 
-const NAMED = { gearFound: gearName, eggFound: eggName, effigyFound: (id, t) => t(`effigy_${id}`), sac_items: ([amount, id], t) => `${amount}x ${t(`item_${id}`)}` }
+const NAMED = { gearFound: gearName, eggFound: eggName, matFull: (id, t) => t(`item_${id}`), effigyFound: (id, t) => t(`effigy_${id}`), sac_items: ([amount, id], t) => `${amount}x ${t(`item_${id}`)}` }
 export const eventValue = ({ key, value }, t) => NAMED[key]?.(value, t) ?? value
 
 const LABELS = { atk: 'gearAtk', def: 'gearDef', hp: 'gearHp', coins: 'gearCoins', loot: 'gearLoot', catch: 'gearCatch' }
