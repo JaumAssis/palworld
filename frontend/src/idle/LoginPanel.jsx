@@ -1,10 +1,15 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { API_URL, apiJson } from '../api'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { refreshSocket } from './session'
 import { useIdleText } from './strings'
+import SocialFinish from './SocialFinish'
 
+const SOCIAL = { google: 'Google', discord: 'Discord' }
+// O que o servidor põe em ?entrar= quando a volta do Google ou do Discord não deu certo.
+const PROBLEMS = { erro: 'socialFailed', cancelado: 'socialCanceled', muitas: 'socialTooMany' }
 
 // Mesma conta do resto do site (cookie de sessão do backend). A senha só passa pelo formulário:
 // nada é guardado no navegador.
@@ -20,6 +25,15 @@ export default function LoginPanel({ onDone }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirming, setConfirming] = useState(false)
+  const [params] = useSearchParams()
+  const back = params.get('entrar')
+  const [social, setSocial] = useState(null) // { providers, waiting }
+
+  useEffect(() => {
+    let gone = false
+    apiJson('/api/auth/social').catch(() => ({ providers: [], waiting: null })).then((data) => { if (!gone) setSocial(data) })
+    return () => { gone = true }
+  }, [])
 
   const message = (err) => (err.code ? site(`authError_${err.code}`) : t('offline'))
 
@@ -55,7 +69,7 @@ export default function LoginPanel({ onDone }) {
     setConfirming(false)
   }
 
-  if (loading) return <section className="pi-login" aria-busy="true"><h2 className="pi-login-title">{t('login')}</h2></section>
+  if (loading || (back === 'novo' && !social)) return <section className="pi-login" aria-busy="true"><h2 className="pi-login-title">{t('login')}</h2></section>
 
   if (user) {
     return (
@@ -69,7 +83,12 @@ export default function LoginPanel({ onDone }) {
     )
   }
 
+  if (social?.waiting && back === 'novo') {
+    return <SocialFinish name={SOCIAL[social.waiting]} onDone={() => { refreshSocket(); navigate('/idle/app'); onDone() }} onExpired={() => setSocial({ ...social, waiting: null })} />
+  }
+
   const isLogin = mode === 'login'
+  const problem = back === 'novo' ? 'socialExpired' : PROBLEMS[back]
   return (
     <section className="pi-login">
       <h2 className="pi-login-title">{t(isLogin ? 'login' : 'register')}</h2>
@@ -92,7 +111,7 @@ export default function LoginPanel({ onDone }) {
               <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required />
             </label>
           )}
-          {error && <p className="pi-error" role="alert">{error}</p>}
+          {(error || problem) && <p className="pi-error" role="alert">{error || t(problem)}</p>}
           <button className="pi-btn pi-btn-main" title={t(isLogin ? 'tipLogin' : 'tipRegister')} disabled={busy}>{site(isLogin ? 'authLoginBtn' : 'authRegisterBtn')}</button>
           <button type="button" className="pi-btn" title={t(isLogin ? 'tipToRegister' : 'tipToLogin')} onClick={() => changeMode(isLogin ? 'register' : 'login')}>
             {t(isLogin ? 'register' : 'login')}
@@ -100,11 +119,15 @@ export default function LoginPanel({ onDone }) {
           {!isLogin && <p className="pi-small">{t('noEmail')}</p>}
         </form>
       )}
-      {isLogin && (
-        <div className="pi-social">
-          <button className="pi-btn" title={`Google: ${t('soon')}`} disabled>Google <small>{t('soon')}</small></button>
-          <button className="pi-btn" title={`Discord: ${t('soon')}`} disabled>Discord <small>{t('soon')}</small></button>
-        </div>
+      {!confirming && (
+        <>
+          <div className="pi-social">
+            {Object.entries(SOCIAL).map(([id, name]) => (social?.providers.includes(id)
+              ? <a key={id} className="pi-btn" href={`${API_URL}/api/auth/social/${id}/start`} title={t('socialEnter').replace('{name}', name)}>{name}</a>
+              : <button key={id} type="button" className="pi-btn" title={`${name}: ${t('soon')}`} disabled>{name} <small>{t('soon')}</small></button>))}
+          </div>
+          {social?.providers.length > 0 && <p className="pi-small">{t('socialNote')}</p>}
+        </>
       )}
     </section>
   )

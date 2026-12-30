@@ -7,7 +7,6 @@ export const RAID_TIME = 120
 export const STEAL = 0.2 // parte de cada material que o invasor leva
 export const THIEF = { hours: 2, loss: 10 } // quem perde a invasão: % a menos de itens
 export const SHIELD_HOURS = 8 // depois de roubada, a base descansa
-export const FIRST_SHIELD_HOURS = 24 // ao chegar em RAID_LEVEL
 export const RANGE = [0.75, 1.5] // só bases com um poder nesta faixa do seu
 export const REVENGE_DAYS = 3
 export const HISTORY_DAYS = 30

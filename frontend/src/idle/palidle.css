@@ -81,6 +81,7 @@
 .pi-login .pi-error { color: #ffa08c; font-weight: bold; }
 .pi-small { font-size: 0.85em; }
 .pi-social { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pi-social .pi-btn { text-align: center; }
 
 /* Escolha do personagem e do primeiro Pal */
 .pi-start { position: relative; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 24px 16px; background: #4a9a54; }

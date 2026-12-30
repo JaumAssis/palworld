@@ -4,6 +4,7 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-30',
     pt: [
+      'Invasão: acabou o escudo de 24 horas de quem chega ao nível 50. Dali em diante a base já pode ser invadida, então monte a defesa antes.',
       'Invasão: as melhorias da base ficaram mais caras, e a tela agora diz o que falta, como o nível 50 para começar. Quem já melhorou fica com o que tem.',
       'PvP: ligue a fila automática para procurar partida atrás de partida, e escolha se quer ver a luta ou só receber o resultado no celular.',
       'PvP: achou oponente, a luta começa na hora, sem preparação. No fim, a luta fecha e o resultado aparece em uma janela só dele.',
@@ -45,6 +46,7 @@ export const PATCH_NOTES = [
       'Títulos: escolha um dos que ganhou nas Masmorras, na janela de equipamento, e ele aparece em cima do seu personagem.',
     ],
     en: [
+      'Raid: the 24-hour shield for reaching level 50 is gone. From then on your base can be raided, so set up the defense before.',
       'Raid: base upgrades now cost more, and the screen says what is missing, such as level 50 to start. Whoever already upgraded keeps what they have.',
       'PvP: turn on the auto queue to look for match after match, and choose between watching the fight or just getting the result on the phone.',
       'PvP: once an opponent is found, the fight starts right away, with no setup time. At the end, the fight closes and the result shows up in its own window.',

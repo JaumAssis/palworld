@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { RANKS } from './arenaRules'
 import { BOSSES, HUNT_IDS, SPECIES_IDS } from './balance'
@@ -125,7 +125,13 @@ export default function Landing() {
   const { t } = useIdleText()
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [asking, setAsking] = useState(false)
+  // Quem volta do Google ou do Discord chega com ?entrar=, e o quadro já abre.
+  const [params] = useSearchParams()
+  const [asking, setAsking] = useState(() => params.has('entrar'))
+  const close = () => {
+    setAsking(false)
+    if (params.has('entrar')) navigate('/idle', { replace: true })
+  }
   // Quem já entrou vai direto para o jogo; os demais veem o quadro de login.
   const play = () => (user ? navigate('/idle/app') : setAsking(true))
   const steps = [
@@ -283,7 +289,7 @@ export default function Landing() {
         </section>
       </main>
       <footer className="pl-foot"><p>{t('ld_footer')}</p><p>{t('ld_privacy')}</p></footer>
-      {asking && <LoginDialog onClose={() => setAsking(false)} />}
+      {asking && <LoginDialog onClose={close} />}
     </div>
   )
 }

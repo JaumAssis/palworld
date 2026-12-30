@@ -5,7 +5,7 @@ import { CHEST_KILLS, DEPTH, GOALS, PAIR_FROM, TITLES, costOf, levelAt, needOn }
 import { KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
 import { PARTY_MAX } from '../partyRules'
 import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, ROW_BONUS } from '../arenaRules'
-import { FIRST_SHIELD_HOURS, FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, RANGE, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
+import { FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, RANGE, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
 import { FEELS, LOSS, PROTECTION } from '../climate'
 import { DAILY, DAILY_COUNT, DAILY_TOKENS, WEEKLY } from '../missionRules'
 import { EGG_TALENT, HATCH_HOURS, NEST_MAX, RARE_FROM, WILD_EGG, WILD_RARE } from '../eggRules'
@@ -47,7 +47,7 @@ export const FACTS = {
   bosses: BOSSES.length, bossLevel: Math.min(...BOSSES.map(({ level }) => level)), floors: FLOORS.length, towerLevel: FLOORS[0].level, firstClear: FIRST_CLEAR,
   partyMax: PARTY_MAX, partyFriends: PARTY_MAX - 1,
   arenaTeam: ARENA_TEAM, arenaTime: ARENA_TIME, frontCut: percent(1 - ROW_BONUS.front.taken), backBonus: percent(ROW_BONUS.back.cast - 1), pointsLow: POINTS.low, pointsHigh: POINTS.high, duelRepeats: DUEL_REPEATS,
-  raidLevel: RAID_LEVEL, raidPosts: POSTS.length, raidDaily: RAID_DAILY, defenseTime: RAID_TIME, steal: percent(STEAL), thiefLoss: THIEF.loss, thiefHours: THIEF.hours, firstShield: FIRST_SHIELD_HOURS, shieldHours: SHIELD_HOURS,
+  raidLevel: RAID_LEVEL, raidPosts: POSTS.length, raidDaily: RAID_DAILY, defenseTime: RAID_TIME, steal: percent(STEAL), thiefLoss: THIEF.loss, thiefHours: THIEF.hours, shieldHours: SHIELD_HOURS,
   guardCut: percent(1 - GUARD_TAKEN), patrolSlow: percent(1 - PATROL_SLOW), fortMax: FORT_MAX, wallEach: percent(wallBonus(1) - 1), towerEach: percent(towerBonus(1) - 1), vaultEach: percent(vaultSafe(1)), rangeLow: percent(RANGE[0]), rangeHigh: percent(RANGE[1]), revengeDays: REVENGE_DAYS, historyDays: HISTORY_DAYS,
   leaders: LEADERS.length, keys: KEYS, leaderLevel: LEADERS[0].levels[0], leaderWait: LEADER_FOES[0][0].wait / HOUR, orderEvery: ORDER.every, orderFury: ORDER.fury, orderWarning: ORDER.warning, orderPower: ORDER.power, orderDodge: percent(1 - ORDER.dodge),
   depth: DEPTH, costMin: costOf(GOALS[0]), costMax: costOf(DEPTH), pairFrom: PAIR_FROM, chestKills: CHEST_KILLS, firstTitle: TITLES[0].at,

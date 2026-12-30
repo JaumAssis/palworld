@@ -863,7 +863,7 @@ The list of latest matches is only yours. It keeps the opponent's nickname, the 
   raid: {
     pt: ['Invasão', `
 Coloque Pals para defender a sua base e invada a dos outros para levar materiais. Fica no celular, em Batalhas, e abre no **nível {raidLevel}**. Antes disso, ninguém invade você.
-**A partir do nível {raidLevel} a sua base pode ser invadida, com ou sem defesa.** Você ganha um escudo de {firstShield} horas para se preparar.
+**A partir do nível {raidLevel} a sua base pode ser invadida, com ou sem defesa.** Isso vale na hora em que você chega nele, então monte a defesa antes: a aba Defesa já funciona em qualquer nível.
 ## Defender
 São {raidPosts} postos. Pode ser qualquer Pal do time ou da caixa, e ele continua caçando com você.
 - **Muralha:** dois Pals. Recebem {guardCut}% menos dano, e a vida e a defesa deles deixam o muro mais forte.
@@ -889,7 +889,7 @@ Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], at
 Quem procura bases pode ver o seu nickname, nível, personagem, poder, os Pals da defesa, os níveis do muro e da torre e quantos materiais dá para levar. O histórico fica guardado por {historyDays} dias.`],
     en: ['Raid', `
 Place Pals to defend your base and raid others to take materials. It is on the phone, under Battles, and opens at **level {raidLevel}**. Before that, nobody raids you.
-**From level {raidLevel} on your base can be raided, with or without a defense.** You get a {firstShield}-hour shield to prepare.
+**From level {raidLevel} on your base can be raided, with or without a defense.** It counts from the moment you reach it, so set up the defense before: the Defense tab already works at any level.
 ## Defending
 There are {raidPosts} posts. It can be any Pal from the team or the box, and it keeps hunting with you.
 - **Wall:** two Pals. They take {guardCut}% less damage, and their health and defense make the wall stronger.
@@ -1232,6 +1232,7 @@ It is in the **Guild** tab of the chat. Only members read it, and messages are g
 - O servidor confere cada avanço. O que não caberia no tempo jogado é recusado, e o jogo volta ao progresso salvo logo antes. Se acontecer sem motivo, confira a data e a hora do aparelho e fale com o Suporte.
 ## O que o Palidle guarda de você
 - O **usuário**, a **senha** (embaralhada, ninguém consegue ler) e o **nickname**. Ele não pede e-mail, nome real nem telefone.
+- Se você entra com o **Google** ou o **Discord**: o número da sua conta de lá, só para reconhecer você. O Discord também manda o nome e a foto, que são descartados na hora. Nesse caso, não há senha nossa.
 - O seu progresso no jogo, os seus amigos e os convites.
 - Quantos avanços o servidor recusou, e o último motivo.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
@@ -1252,6 +1253,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 ## Cuide da conta
 - Use uma senha que você não usa em outro lugar.
 - Nunca passe a senha para ninguém. O suporte nunca pede.
+- Se você só entra com o Google ou o Discord, cuide bem daquela conta: é ela que abre esta.
 - Em um computador de outra pessoa, saia pela porta, no alto da tela.`],
     en: ['Account and privacy', `
 ## Progress
@@ -1260,6 +1262,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - The server checks every gain. What would not fit the time played is refused, and the game goes back to what was saved just before. If it happens for no reason, check the date and time on your device and contact Support.
 ## What Palidle keeps about you
 - Your **username**, your **password** (scrambled, nobody can read it) and your **nickname**. It does not ask for e-mail, real name or phone.
+- If you log in with **Google** or **Discord**: the number of your account there, only to recognize you. Discord also sends the name and picture, which are thrown away at once. In that case there is no password of ours.
 - Your progress in the game, your friends and the invites.
 - How many gains the server refused, and the last reason.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
@@ -1280,6 +1283,7 @@ Under the LGPD, the Brazilian data law, you can ask to see, correct or delete yo
 ## Take care of your account
 - Use a password you do not use anywhere else.
 - Never give your password to anyone. Support never asks for it.
+- If you only log in with Google or Discord, take good care of that account: it is what opens this one.
 - On someone else's computer, log out with the door at the top of the screen.`],
   },
   soon: {

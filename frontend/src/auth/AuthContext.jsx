@@ -26,13 +26,20 @@ export function AuthProvider({ children }) {
     return data.user
   }, [])
 
+  // Termina a primeira entrada com o Google ou o Discord: 'new' cria uma conta, 'link' liga a uma que já existe.
+  const finishSocial = useCallback(async (how, body) => {
+    const data = await apiJson(`/api/auth/social/${how}`, { method: 'POST', body: JSON.stringify(body) })
+    setUser(data.user)
+    return data.user
+  }, [])
+
   const logout = useCallback(async () => {
     await apiJson('/api/auth/logout', { method: 'POST' })
     setUser(null)
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, finishSocial, logout }}>
       {children}
     </AuthContext.Provider>
   )

@@ -41,6 +41,11 @@ function createArena(db, banOf) {
     AND a.level >= @open AND a.shield <= @now AND MAX(a.team, a.guard) BETWEEN @low AND @high
     AND NOT EXISTS (SELECT 1 FROM idle_raids r WHERE r.from_id = @me AND r.to_id = a.player_id AND r.day = @day)
     ORDER BY RANDOM() LIMIT ${TARGETS}`);
+  // Só tem escudo quem foi roubado há pouco. Tira o que sobrou do antigo escudo de quem chegava ao nível das invasões.
+  ready.then(() => {
+    const now = Date.now();
+    db.prepare('UPDATE idle_arena SET shield = 0 WHERE shield > @now AND NOT EXISTS (SELECT 1 FROM idle_raids r WHERE r.to_id = idle_arena.player_id AND r.won = 1 AND r.at > @since)').run({ now, since: now - rules.SHIELD_HOURS * HOUR });
+  }, () => {});
   const useRaid = db.prepare('UPDATE idle_arena SET day = @day, raids = CASE WHEN day = @day THEN raids ELSE 0 END + 1 WHERE player_id = @me');
   const setThief = db.prepare('UPDATE idle_arena SET thief = ? WHERE player_id = ?');
   const setShield = db.prepare('UPDATE idle_arena SET shield = ? WHERE player_id = ?');
@@ -67,11 +72,10 @@ function createArena(db, banOf) {
     const now = Date.now();
     const row = rowOf.get(id);
     if (row?.thief > now && before?.thief > now && before.thief >= row.thief - 60000 && !save.thief) setThief.run(0, id);
-    const { guardOf, totalPower, RAID_LEVEL, FIRST_SHIELD_HOURS } = rules;
+    const { guardOf, totalPower, RAID_LEVEL } = rules;
     const team = save.team.filter((pal) => pal.species && Object.hasOwn(rules.SPECIES, pal.species));
     const power = (list) => totalPower(save, list.map(([, pal]) => pal));
     const next = { id, now, level: save.level, team: totalPower(save, team), guard: power(guardOf(save)), shield: row?.shield ?? 0 };
-    if (save.level >= RAID_LEVEL && !(row?.level >= RAID_LEVEL)) next.shield = now + FIRST_SHIELD_HOURS * HOUR; // tempo de montar a defesa
     if (!row) addRow.run(next);
     else if (now - row.seen > TOUCH_MS || ['level', 'team', 'guard'].some((key) => row[key] !== next[key])) setRow.run(next);
   }
