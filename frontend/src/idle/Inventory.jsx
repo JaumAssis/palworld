@@ -14,6 +14,7 @@ import CardStats from './CardStats'
 import Icon from './Icon'
 import Incubator from './Incubator'
 import PalSprite from './PalSprite'
+import Resources from './Resources'
 import Sacrifice from './Sacrifice'
 import SellPals from './SellPals'
 import PotionIcon from './PotionIcon'
@@ -28,12 +29,12 @@ import incubatorArt from './bag/hatchery.png'
 import itemsArt from './bag/items.png'
 import sacrificeArt from './bag/sacrifice.png'
 
-function Items({ engine, game, spheres, potions }) {
+function Items({ engine, game, spheres, potions, stocked }) {
   const { t } = useIdleText()
   const [cured, setCured] = useState(null) // o debuff que a última Poção dos pecados tirou
   const heals = potions.filter((id) => POTION_IDS.includes(id))
   const clean = game.debuffs.length === 0
-  if (spheres.length + potions.length === 0 && !cured) return <p>{t('emptyBag')}</p>
+  if (spheres.length + potions.length === 0 && !stocked && !cured) return <p>{t('emptyBag')}</p>
   const blocked = game.dungeon.run ? 'noPotionHere' : game.fainted ? 'potionFainted' : game.hp >= game.maxHp && 'potionFull'
   return (
     <>
@@ -63,6 +64,13 @@ function Items({ engine, game, spheres, potions }) {
             <strong>{game.potions[SIN_POTION]}</strong>
           </button>
         </div>
+      )}
+      {stocked && (
+        <>
+          <h3 className="ph-group">{t('resources')}</h3>
+          <p>{t('stockHint')}</p>
+          <Resources engine={engine} game={game} owned />
+        </>
       )}
     </>
   )
@@ -243,13 +251,14 @@ export default function Inventory({ engine, game, market, onInfo }) {
   const [open, setOpen] = useState(null)
   const spheres = SPHERE_IDS.filter((id) => game.spheres[id] > 0)
   const potions = Object.keys(POTION_COSTS).filter((id) => game.potions[id] > 0)
-  const itemCount = game.sphereCount + potions.reduce((sum, id) => sum + game.potions[id], 0)
+  const stock = Object.values(game.mats).reduce((sum, n) => sum + n, 0)
+  const itemCount = game.sphereCount + stock + potions.reduce((sum, id) => sum + game.potions[id], 0)
 
   if (open) {
     return (
       <>
         <button className="ph-btn ph-bag-back" title={t('tipBackBag')} onClick={() => setOpen(null)}>‹ {t('inventory')}</button>
-        {open === 'items' && <Items engine={engine} game={game} spheres={spheres} potions={potions} />}
+        {open === 'items' && <Items engine={engine} game={game} spheres={spheres} potions={potions} stocked={stock > 0} />}
         {open === 'incubator' && <Incubator engine={engine} game={game} />}
         {open === 'bless' && <Bless engine={engine} game={game} />}
         {open === 'sacrifice' && <Sacrifice engine={engine} game={game} />}

@@ -103,7 +103,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Base:** cura o time e abre o depósito, o armário, a incubadora e a bancada. Veja [[base|Base]].
 - **Palpédia:** os Pals que você já viu e capturou.
 - **Mapa:** troca de área.
-- **Inventário:** as suas esferas e poções, a caixa, a coleção, a incubadora, o Sacrifício, o Bless e a estátua de Anubis.
+- **Inventário:** as suas esferas, poções e [[materials|recursos]], a caixa, a coleção, a incubadora, o Sacrifício, o Bless e a estátua de Anubis.
 - **Wiki:** esta aqui.
 ## À direita: o celular
 - **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]] e [[raid|Invasão]].
@@ -128,7 +128,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Base:** heals the team and opens the storage, the cabinet, the incubator and the bench. See [[base|Base]].
 - **Palpedia:** the Pals you have seen and caught.
 - **Map:** changes areas.
-- **Inventory:** your spheres and potions, the box, the collection, the incubator, the Sacrifice, the Bless and the Anubis statue.
+- **Inventory:** your spheres, potions and [[materials|resources]], the box, the collection, the incubator, the Sacrifice, the Bless and the Anubis statue.
 - **Wiki:** this one.
 ## On the right: the phone
 - **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]] and [[raid|Raid]] are inside Battles.
@@ -262,7 +262,7 @@ There are {moves}. Click one to see who learns it. Many names only exist in Port
   },
   catch: {
     pt: ['Captura', `
-Um Pal derrotado fica {body} segundos no chão. Nesse tempo você pode jogar **uma** esfera nele. Se falhar, ele foge.
+Um Pal derrotado fica {body} segundos no chão. Nesse tempo você pode jogar **uma** esfera nele. Ela gira no chão por um instante: se soltar **estrelinhas**, você capturou; se **quebrar ao meio**, ele fugiu.
 ## O que muda a chance
 - A **raridade** da espécie, de 1 a 10 ou mais: quanto maior, mais difícil.
 - A **esfera**: as melhores multiplicam a chance.
@@ -275,7 +275,7 @@ Um Pal derrotado fica {body} segundos no chão. Nesse tempo você pode jogar **u
 ## Chefes
 Os lendários do Boss e os da Torre têm uma chance própria, que a esfera também multiplica. Veja [[boss|Boss]] e [[tower|Torre]].`],
     en: ['Capturing', `
-A defeated Pal stays on the ground for {body} seconds. In that time you can throw **one** sphere at it. If it fails, the Pal runs away.
+A defeated Pal stays on the ground for {body} seconds. In that time you can throw **one** sphere at it. It spins on the ground for a moment: if it lets out **little stars**, you captured it; if it **breaks in half**, the Pal ran away.
 ## What changes the chance
 - The **rarity** of the species, from 1 to 10 or more: the higher, the harder.
 - The **sphere**: better ones multiply the chance.
@@ -543,7 +543,7 @@ A **estátua de Jetragon**, no Inventário, dá uma bênção: um bônus para to
 - A bênção vale {blessHours} horas. O tempo passa mesmo com o jogo fechado.
 - O primeiro sorteio de cada dia é **grátis**. O dia vira à meia-noite de Brasília. Depois dele, cada sorteio custa {blessCost} [[money|Dogecoins]].
 - Só uma bênção vale por vez. A nova troca a anterior, mesmo que seja pior.
-- Se vier uma **igual**, com as mesmas estrelas, o tempo soma, até {blessMax} dias.
+- O tempo **não soma**, nem se vier uma igual: reze de novo a cada dia.
 - Ela soma com o [[equipment|equipamento]] e com as [[effigies|efígies]].
 @bless`],
     en: ['Bless', `
@@ -552,7 +552,7 @@ The **Jetragon statue**, in the Inventory, gives a blessing: a bonus for all you
 - A blessing lasts {blessHours} hours. Time runs even with the game closed.
 - The first draw of each day is **free**. The day changes at midnight in Brasília. After that, each draw costs {blessCost} [[money|Dogecoins]].
 - Only one blessing counts at a time. The new one replaces the old, even if it is worse.
-- If the **same** one comes, with the same stars, the time adds up, to {blessMax} days at most.
+- Time does **not** add up, even if the same one comes: pray again each day.
 - It adds up with your [[equipment|equipment]] and the [[effigies|effigies]].
 @bless`],
   },
@@ -614,7 +614,7 @@ Effigies are small Pal statues. Offer them to the **Anubis statue**, in the Inve
     pt: ['Loja', `
 A Loja fica no celular. Tudo é pago com moedas do jogo.
 - As esferas vêm em pacotes de {pack}.
-- **Boosts** duram {boostTime} minutos. Comprar de novo soma tempo, até {boostMax} horas. O tempo só passa durante a caçada: na Base e com o jogo fechado, ele para.
+- **Boosts** duram {boostTime} minutos. Comprar de novo soma tempo, sem limite, e o efeito continua o mesmo. O tempo só passa durante a caçada: na Base e com o jogo fechado, ele para.
 - Poções de cura são para o Pal em campo, e não valem nas Masmorras.
 - A **Poção dos pecados** custa {sinCost} moedas e não cura: ela tira um debuff de tempo, **sorteado**, com tudo o que ele acumulou. Os debuffs de tempo são os Pals espantados, do [[sacrifice|Sacrifício]], e o Ladrão, da [[raid|Invasão]]. O frio e o calor não contam, porque passam ao sair do lugar. Ela fica no Inventário, em Itens.
 @shop
@@ -626,7 +626,7 @@ A bandeira no alto da janela da Loja esconde o [[market|Mercado Clandestino]].`]
     en: ['Shop', `
 The Shop is on the phone. Everything is paid with in-game coins.
 - Spheres come in packs of {pack}.
-- **Boosts** last {boostTime} minutes. Buying again adds time, up to {boostMax} hours. Time only runs during the hunt: in the Base and with the game closed, it stops.
+- **Boosts** last {boostTime} minutes. Buying again adds time, with no limit, and the effect stays the same. Time only runs during the hunt: in the Base and with the game closed, it stops.
 - Healing potions are for the Pal in the field, and do not work in the Dungeons.
 - The **Potion of Sins** costs {sinCost} coins and does not heal: it removes a **random** timed debuff, with all the time it had added up. Timed debuffs are the scared Pals, from the [[sacrifice|Sacrifice]], and the Thief, from the [[raid|Raid]]. Cold and heat do not count, because they go away when you leave the place. It is in the Inventory, under Items.
 @shop
@@ -731,6 +731,7 @@ São {bosses} chefes, no celular, em Batalhas. Cada luta gasta **1 ficha**, ganh
 - Ele bate mais forte em Pals de nível menor: com metade do nível dele, o dobro do dano. O limite é 4 vezes.
 - O time todo luta. Poções valem.
 - Se todos desmaiam ou o tempo acaba, vocês voltam para a Base.
+- No fim, uma janela mostra o que você ganhou, enquanto a caçada continua atrás dela.
 - Todo chefe deixa materiais raros, e tem {bossOdds}% de chance de deixar uma peça, se ele tiver alguma.
 ## Lendários
 {legendTime} minutos de luta. Depois da vitória, jogue uma esfera: a chance de base é {legendCatch}%. Voltam depois de {legendWait} horas.
@@ -743,6 +744,7 @@ There are {bosses} bosses, on the phone, under Battles. Each fight costs **1 tok
 - It hits harder on lower-level Pals: at half its level, double damage. The limit is 4 times.
 - The whole team fights. Potions work.
 - If all of them faint or time runs out, you go back to the Base.
+- At the end, a window shows what you got, while the hunt goes on behind it.
 - Every boss leaves rare materials, and has a {bossOdds}% chance to leave a piece, if it has any.
 ## Legendaries
 A {legendTime}-minute fight. After winning, throw a sphere: the base chance is {legendCatch}%. They return after {legendWait} hours.
@@ -1028,14 +1030,14 @@ There are {pieces} pieces, or {variants} counting each rarity. Click one to see 
   },
   materials: {
     pt: ['Todos os materiais', `
-São {materials} materiais. Eles vêm sozinhos para o **armário de Recursos**, na [[base|Base]]. Clique em um para ver quem o deixa e o que se faz com ele.
+São {materials} materiais. Eles vêm sozinhos para o **armário de Recursos**, na [[base|Base]], e os que você tem também aparecem no Inventário, em Itens. Clique em um para ver quem o deixa e o que se faz com ele.
 - Selvagens comuns deixam às vezes. Lucky, Predadores e chefes deixam bem mais.
 - Peças com "chance de achar itens" ajudam aqui também.
 - Dá para vender, mas veja antes se uma receita não vai precisar.
 - Também pagam as melhorias da base, e uma [[raid|Invasão]] pode levar uma parte.
 @materials`],
     en: ['All materials', `
-There are {materials} materials. They go by themselves to the **Resources cabinet**, in the [[base|Base]]. Click one to see who leaves it and what it makes.
+There are {materials} materials. They go by themselves to the **Resources cabinet**, in the [[base|Base]], and the ones you have also show up in the Inventory, under Items. Click one to see who leaves it and what it makes.
 - Common wild Pals leave them sometimes. Lucky ones, Predators and bosses leave them far more often.
 - Pieces with "chance to find items" help here too.
 - You can sell them, but check first if a recipe will need them.

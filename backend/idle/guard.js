@@ -271,6 +271,7 @@ function createGuard(db) {
     // ---- Chefes, Torre e Líderes. Uma vitória aparece quando a espera do chefe recomeça.
     const wins = [];
     ledger.wins ??= {};
+    ledger.prey ??= {}; // chefes vencidos que ainda podem ser capturados: a esfera costuma cair depois da gravação da vitória
     for (const [key, until] of Object.entries(next.bossAt)) {
       if (until <= count(prev.bossAt, key) + 60 * 1000) continue;
       const foe = foes.get(key);
@@ -287,9 +288,16 @@ function createGuard(db) {
       if (foe.leader === undefined) {
         bossDrops(foe.species);
         grant.pieces.push((from_) => from_.boss?.includes(key));
-        grant.pals.push({ fits: (one) => one === foe.species, level: foe.catch ? foe.level : 1 });
-        grant.caught += 1;
+        if (foe.catch) ledger.prey[key] = true; // uma vitória, uma captura
+        else {
+          grant.pals.push({ fits: (one) => one === foe.species, level: 1 });
+          grant.caught += 1;
+        }
       } else if (first) reward(foe.prizes, next.level);
+    }
+    for (const key of Object.keys(ledger.prey)) {
+      const { species, level } = foes.get(key);
+      grant.pals.push({ fits: (one) => one === species, level, prey: key });
     }
     for (let floor = prev.tower + 1; floor <= next.tower; floor++) if (!wins.some((foe) => foe.floor === floor)) refuse('boss');
     r.LEADERS.forEach(({ id: leader }, n) => {
@@ -430,15 +438,11 @@ function createGuard(db) {
     let spentDoge = 0;
     const { bless } = next;
     if (bless.tier > 0 && (bless.until > prev.bless.until + 60 * 1000 || bless.tier !== prev.bless.tier || bless.stat !== prev.bless.stat)) {
-      if (bless.until > now + r.BLESS_MAX_DAYS * 24 * HOUR + SKEW_MS || bless.day > lastDay) refuse('bless');
-      // Uma igual soma o tempo: quantos sorteios, no mínimo, dão esse prazo.
-      const from = bless.tier === prev.bless.tier && bless.stat === prev.bless.stat ? Math.max(prev.bless.until, now) : now;
-      const draws = Math.max(1, Math.ceil((bless.until - SKEW_MS - from) / (r.BLESS_HOURS * HOUR)));
-      spentDoge += (draws - 1) * r.BLESS_COST;
+      if (bless.until > now + r.BLESS_MS + SKEW_MS || bless.day > lastDay) refuse('bless');
       if (bless.day > (ledger.bless ?? prev.bless.day)) ledger.bless = bless.day;
       else spentDoge += r.BLESS_COST;
-      take('bless4', 0.16, bless.tier >= 4 ? draws : 0, 'bless');
-      take('bless5', 0.04, bless.tier >= 5 ? draws : 0, 'bless');
+      take('bless4', 0.16, bless.tier >= 4 ? 1 : 0, 'bless');
+      take('bless5', 0.04, bless.tier >= 5 ? 1 : 0, 'bless');
     }
     for (let n = prev.nests.length; n < next.nests.length; n++) spentDoge += r.NEST_COSTS[n];
     if (next.nests.length < prev.nests.length) refuse('nest');
@@ -679,6 +683,10 @@ function createGuard(db) {
       sources.sort((a, b) => a.level - b.level);
       const source = sources.find((one) => one.level >= pal.level) ?? sources.at(-1);
       if (!source.wild) grant.pals.splice(grant.pals.indexOf(source), 1);
+      if (source.prey) {
+        delete ledger.prey[source.prey];
+        grant.caught += 1;
+      }
       pal.born = Math.min(pal.born ?? pal.level, source.level); // é o que o mercador paga
       if (lucky && source.wild) luckies += 1;
       gained += between(source.level, 0, pal);
@@ -687,6 +695,13 @@ function createGuard(db) {
     for (const pal of palsIn(next)) if (!old_.has(pal.id) && !bought.has(pal.id)) add(newOnes, pal.species, 1);
     for (const [species, n] of Object.entries(newOnes)) if (n > count(caught, species)) refuse('pals', `${n} ${species}, ${count(caught, species)} capturados`);
     for (const species of Object.keys(caught)) if (!wild.has(species) && !r.STARTERS.includes(species) && !newOnes[species] && !grant.pals.some((one) => one.fits(species))) refuse('pals', `${species} fora da área`);
+    // Com o depósito cheio, o chefe capturado conta, mas é solto.
+    for (const key of Object.keys(ledger.prey)) {
+      const { species } = foes.get(key);
+      if (wild.has(species) || !(count(caught, species) > count(newOnes, species))) continue;
+      delete ledger.prey[key];
+      grant.caught += 1;
+    }
     take('caught', fielded * r.CATCH_MAX * 1.1, sum(Object.values(caught)) - grant.caught, 'pals');
     take('lucky', fielded * r.LUCKY.chance * LUCK, luckies, 'lucky');
     take('pal', fielded * LUMPS + extra.xp / bestXp(next.level), gained / (bestXp(next.level) * boosted('palXp') * (1 + r.SHARED_XP * reserves)), 'palLevel');

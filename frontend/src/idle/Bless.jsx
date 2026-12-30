@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BLESSINGS, BLESS_COST, BLESS_HOURS, BLESS_MAX_DAYS, TIER_MAX, TIER_ODDS } from './blessRules'
+import { BLESSINGS, BLESS_COST, BLESS_HOURS, TIER_MAX, TIER_ODDS } from './blessRules'
 import { statLine } from './gearText'
 import { span } from './clock'
 import { useIdleText } from './strings'
@@ -81,7 +81,7 @@ export default function Bless({ engine, game }) {
           <tbody>{Object.entries(BLESSINGS).map(([id, values]) => <tr key={id}><th scope="row">{t(`buff_${id}`)}</th>{values.map((value, n) => <td key={n} className={lit.stat === id && lit.tier === n + 1 ? 'ph-blessed' : undefined}>+{value}%</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p className="ph-card">{t('blessNote').replace('{hours}', BLESS_HOURS).replace('{cost}', BLESS_COST).replace('{days}', BLESS_MAX_DAYS)}</p>
+      <p className="ph-card">{t('blessNote').replace('{hours}', BLESS_HOURS).replace('{cost}', BLESS_COST)}</p>
     </div>
   )
 }

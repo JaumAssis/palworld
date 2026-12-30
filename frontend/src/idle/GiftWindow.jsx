@@ -9,7 +9,7 @@ const DEALS = ['bought', 'sold', 'unsold'] // do Mercado Clandestino: value é a
 // Presentes que o admin mandou, o que as invasões mudaram, prêmios de missões que ficaram sem resgatar e o fim de uma descida nas Masmorras (noteKey). Já estão com a pessoa quando a janela abre: ela só mostra.
 export default function GiftWindow({ gifts, onClose }) {
   const { t } = useIdleText()
-  const title = t(gifts.every(({ noteKey }) => noteKey?.startsWith('dungeon')) ? 'dungeon' : gifts.every(({ noteKey }) => noteKey === 'leaderPrizes') ? 'leaders' : gifts.every(({ noteKey }) => RAIDS.includes(noteKey)) ? 'raid' : gifts.every(({ noteKey }) => DEALS.includes(noteKey)) ? 'market' : gifts.every(({ noteKey }) => noteKey === 'guildPrize') ? 'guild' : 'giftTitle')
+  const title = t(gifts.every(({ noteKey }) => noteKey?.startsWith('dungeon')) ? 'dungeon'  : gifts.every(({ noteKey }) => RAIDS.includes(noteKey)) ? 'raid' : gifts.every(({ noteKey }) => DEALS.includes(noteKey)) ? 'market' : gifts.every(({ noteKey }) => noteKey === 'guildPrize') ? 'guild' : 'giftTitle')
   const full = gifts.some(({ items }) => items.some(({ kind }) => kind !== 'stolen' && kind !== 'thief'))
   return (
     <div className="ph-panel ph-window ph-window-gift" role="dialog" aria-label={title}>

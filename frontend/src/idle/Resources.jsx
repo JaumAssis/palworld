@@ -8,12 +8,12 @@ import ItemIcon from './ItemIcon'
 
 const IDS = Object.keys(MATERIALS).sort((a, b) => MATERIALS[a].rarity - MATERIALS[b].rarity || MATERIALS[a].price - MATERIALS[b].price)
 
-// Todos os materiais; os que a pessoa ainda não tem ficam apagados. memo: ver Bag, em Equipment.jsx.
-const Shelf = memo(function Shelf({ mats, chosen, onChoose }) {
+// Todos os materiais, com os que a pessoa ainda não tem apagados; com owned, só os que ela tem. memo: ver Bag, em Equipment.jsx.
+const Shelf = memo(function Shelf({ mats, owned, chosen, onChoose }) {
   const { t, num } = useIdleText()
   return (
     <div className="ph-slots ph-bag-gear">
-      {IDS.map((id) => (
+      {(owned ? IDS.filter((id) => mats[id] > 0) : IDS).map((id) => (
         <button key={id} className={`ph-slot ph-rare-${MATERIALS[id].rarity}${mats[id] ? '' : ' ph-missing'}`} aria-pressed={id === chosen} title={`${t(`item_${id}`)}: ${mats[id] ?? 0}`} onClick={() => onChoose(id)}>
           <ItemIcon id={id} icon={MATERIALS[id].icon} />
           <strong>{num(mats[id] ?? 0)}</strong>
@@ -23,15 +23,15 @@ const Shelf = memo(function Shelf({ mats, chosen, onChoose }) {
   )
 })
 
-// O armário da base: o que os Pals deixam ao cair.
-export default function Resources({ engine, game }) {
+// O armário da base: o que os Pals deixam ao cair. owned: só o que há em estoque, para o Inventário.
+export default function Resources({ engine, game, owned = false }) {
   const { t, num } = useIdleText()
   const [chosen, choose] = useState(null)
-  const item = chosen && MATERIALS[chosen]
   const count = game.mats[chosen] ?? 0
+  const item = chosen && (count > 0 || !owned) && MATERIALS[chosen]
   return (
     <>
-      <p className="ph-card">{t('resourcesNote')}</p>
+      {!owned && <p className="ph-card">{t('resourcesNote')}</p>}
       {item && (
         <section className={`ph-card ph-gear-detail ph-rare-${item.rarity}`} aria-live="polite">
           <ItemIcon id={chosen} icon={item.icon} size={96} />
@@ -49,7 +49,7 @@ export default function Resources({ engine, game }) {
           </div>
         </section>
       )}
-      <Shelf mats={game.mats} chosen={chosen} onChoose={choose} />
+      <Shelf mats={game.mats} owned={owned} chosen={chosen} onChoose={choose} />
     </>
   )
 }

@@ -68,7 +68,7 @@ function cleanSave(raw) {
     xp: int(raw.xp, 0, XP_MAX),
     coins: int(raw.coins, 0, 1e12),
     doge: int(raw.doge, 0, 1e12),
-    boosts: map(raw.boosts, (n) => int(n, 0, 36000)), // segundos que restam, até 10 horas
+    boosts: map(raw.boosts, (n) => int(n, 0, 1e12)), // segundos que restam, sem limite
     defeated: int(raw.defeated, 0, 1e9),
     auto: raw.auto === true,
     restock: raw.restock === true,

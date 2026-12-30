@@ -4,8 +4,8 @@ import { loadMap } from './maps'
 import { darkness } from './balance'
 import { getSettings } from './preferences'
 import { DUNGEON_IDS } from './dungeonRules'
-import { SPHERE_FRAME, TRAINER_SHEET, loadSprites, palSheet, trainerSheet } from './sprites'
-import { HEAD, drawActor, drawBar, drawBlast, drawFainted, drawText, topOf } from './drawing'
+import { TRAINER_SHEET, loadSprites, palSheet, trainerSheet } from './sprites'
+import { HEAD, drawActor, drawBar, drawBlast, drawBurst, drawFainted, drawText, drawThrow, topOf } from './drawing'
 import { ICONS } from './gear/gear'
 import { LEADERS } from './leaderRules'
 import { useIdleText } from './strings'
@@ -32,12 +32,6 @@ function drawSwap(ctx, hero, trainer, species, kind, now) {
   ctx.globalAlpha = entering
   if (entering > 0) run(species, kind, trainer, hero, entering)
   ctx.globalAlpha = 1
-}
-
-// Esfera arremessada: sempre no primeiro quadro, sem girar.
-function drawSphere(ctx, sheet, x, y) {
-  const size = SPHERE_FRAME / 2
-  ctx.drawImage(sheet, 0, 0, SPHERE_FRAME, SPHERE_FRAME, x - size / 2, y - size / 2, size, size)
 }
 
 const worldOf = (place) => (place === 'base' ? BASE : WORLD)
@@ -68,7 +62,7 @@ const leaderById = (id) => LEADERS.find((leader) => leader.id === id)
 
 // titleOf: o texto de um título, na língua do jogo.
 function draw(ctx, images, map, scene, now, focus, titleOf) {
-  const { hero, trainer, avatar, look, title, leader: rival, wilds, throws, floats, blasts, active, kind, maxHp, allies = [] } = scene
+  const { hero, trainer, avatar, look, title, leader: rival, wilds, throws, bursts = [], floats, blasts, active, kind, maxHp, allies = [] } = scene
   const { seeThrough, daylight, light } = getSettings()
   ctx.imageSmoothingEnabled = false
   const camera = cameraFor(scene, ctx.canvas, focus)
@@ -85,7 +79,7 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
   const props = map.props.filter(({ left, top, frame }) => (
     left < camera.x + width && left + frame.w > camera.x && top < camera.y + height && top + frame.h > camera.y
   ))
-  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.map((w) => ({ who: w, species: w.species, kind: w.kind })), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: ally.kind, ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, avatar: leaderById(rival.id).trainer, look: leaderById(rival.id).look }] : [])]
+  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => ({ who: w, species: w.species, kind: w.kind })), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: ally.kind, ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, avatar: leaderById(rival.id).trainer, look: leaderById(rival.id).look }] : [])]
   actors.sort((a, b) => a.who.y - b.who.y)
   const bars = [] // desenhadas depois da noite, para continuarem legíveis
   for (const { who, species, kind: variant, isHero, isProp, ally, avatar: person, look: clothes } of actors) {
@@ -122,17 +116,14 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
       })
     }
   }
-  for (const { from, target, t, sphere } of throws) {
-    const x = from.x + (target.x - from.x) * t
-    const y = from.y + (target.y - 14 - from.y) * t - Math.sin(t * Math.PI) * 40
-    drawSphere(ctx, images.spheres[sphere], Math.round(x), Math.round(y))
-  }
+  throws.forEach((one) => drawThrow(ctx, images.spheres[one.sphere], one))
   ctx.restore()
   if (daylight && !DUNGEON_IDS.includes(scene.hunt)) drawNight(ctx, darkness(Date.now())) // lá embaixo não há dia nem noite
   ctx.save()
   ctx.translate(-camera.x, -camera.y)
   bars.forEach((bar) => bar())
   if (!light) blasts.forEach((blast) => drawBlast(ctx, blast))
+  if (!light) bursts.forEach((burst) => drawBurst(ctx, images.spheres[burst.sphere], burst, now))
   ctx.font = 'bold 10px monospace'
   ctx.textAlign = 'center'
   if (title) drawText(ctx, titleOf(title), Math.round(trainer.x), Math.round(trainer.y) - 74 - (look.head ? HAT_ROOM : 0), '#ffe08a')

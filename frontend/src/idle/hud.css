@@ -676,9 +676,35 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-window-gift { z-index: 3; width: min(420px, 100% - 40px); }
 .ph-window-gift li { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 
+/* Vitória contra um chefe ou um líder. A caçada segue atrás */
+.ph-victory { border-color: var(--gold); animation: ph-win-open 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.ph-victory .ph-title { justify-content: center; }
+.ph-victory .ph-scroll { justify-items: center; text-align: center; }
+.ph-victory p { margin: 0; }
+.ph-win-foe { position: relative; display: grid; place-items: center; width: 100%; height: 140px; overflow: hidden; }
+.ph-win-foe::before { content: ''; position: absolute; top: 50%; left: 50%; width: 300px; height: 300px; margin: -150px; background: repeating-conic-gradient(var(--gold) 0 12deg, transparent 12deg 30deg); mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent 80%); animation: ph-rays 24s linear infinite; }
+.ph-win-foe > * { position: relative; }
+.ph-win-fled::before { filter: grayscale(1); opacity: 0.5; }
+.ph-win-fled > * { filter: brightness(0.35); }
+.ph-win-name { font-size: 18px; }
+.ph-hud .ph-win-good { color: #7ee89a; font-weight: 700; }
+.ph-hud .ph-win-bad { color: #ffb3b3; }
+.ph-hud .ph-win-first { padding: 4px 12px; color: var(--ink); font-weight: 700; background: var(--sun); }
+.ph-victory ul { margin: 0; padding: 0; list-style: none; }
+.ph-win-sums { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; }
+.ph-win-sums li { gap: 6px; }
+.ph-win-sums b { color: var(--gold-light); font-size: 20px; font-variant-numeric: tabular-nums; }
+.ph-win-loot { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; width: 100%; }
+.ph-win-loot li { margin: 0; text-align: left; animation: ph-win-item 0.3s calc(0.25s + var(--n) * 0.08s) ease-out backwards; }
+@keyframes ph-win-open { from { opacity: 0; scale: 0.8; } }
+@keyframes ph-win-item { from { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ph-victory, .ph-win-loot li, .ph-win-foe::before { animation: none; }
+}
+
 /* Equipamento e recursos */
 .ph-window-equipment, .ph-window-resources, .ph-window-crafting, .ph-window-incubator, .ph-window-bless, .ph-window-statue { left: 50%; z-index: 2; width: min(780px, 100% - 40px); }
-.ph-window-equipment .ph-scroll, .ph-window-resources .ph-scroll, .ph-window-crafting .ph-scroll { container-type: inline-size; }
+.ph-window-equipment .ph-scroll, .ph-window-resources .ph-scroll, .ph-window-crafting .ph-scroll, .ph-window-inventory .ph-scroll { container-type: inline-size; }
 .ph-gear-page { display: grid; gap: 8px; }
 .ph-shrines { display: flex; flex: none; gap: 8px; }
 .ph-shrines .ph-square { width: 52px; height: 40px; background: var(--blue); box-shadow: inset 0 0 0 2px var(--sky); }

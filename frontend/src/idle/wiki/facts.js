@@ -1,6 +1,6 @@
 import { ALL_GEAR, AREA_CHANCE, BOSS_CHANCE, SLOTS, SPECIES_CHANCE } from '../gearRules'
 import { BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, MOVE_SLOTS, NEWCOMER, PREDATOR, SHARED_XP, SPECIES_IDS, TALENT_STEPS, typeMult } from '../balance'
-import { BASE_LOCK, BODY_SECONDS, BOOST_MAX, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, POTION_AT, POTION_COSTS, SIN_POTION, SPHERE_PACK, TEAM_MAX, XP_BOOST } from '../engine'
+import { BASE_LOCK, BODY_SECONDS, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, POTION_AT, POTION_COSTS, SIN_POTION, SPHERE_PACK, TEAM_MAX, XP_BOOST } from '../engine'
 import { CHEST_KILLS, DEPTH, GOALS, PAIR_FROM, TITLES, costOf, levelAt, needOn } from '../dungeonRules'
 import { KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
 import { PARTY_MAX } from '../partyRules'
@@ -9,7 +9,7 @@ import { FIRST_SHIELD_HOURS, FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, P
 import { FEELS, LOSS, PROTECTION } from '../climate'
 import { DAILY, DAILY_COUNT, DAILY_TOKENS, WEEKLY } from '../missionRules'
 import { EGG_TALENT, HATCH_HOURS, NEST_MAX, RARE_FROM, WILD_EGG, WILD_RARE } from '../eggRules'
-import { BLESS_COST, BLESS_HOURS, BLESS_MAX_DAYS } from '../blessRules'
+import { BLESS_COST, BLESS_HOURS } from '../blessRules'
 import { ASK_DAYS, CATCHES_POINT, COINS_POINT, DONATE_DAY, GOALS as GUILD_GOALS, GOAL_DOGE, GOAL_KILLS, GOAL_PEOPLE, GOAL_POINTS, GUILD_COST, GUILD_LEVEL, GUILD_TOP, HELPED, KILLS_POINT, LEADER_AWAY, coinBonus, seatsAt } from '../guildRules'
 import { LEVEL_OVER, LISTINGS_MAX, LISTING_DAYS, LUCKY_WORTH } from '../marketRules'
 import { BUTCHER, FRIGHT, HEADS_MAX, HEADS_MIN, ITEMS_EACH, RITUAL_HOURS } from '../sacrificeRules'
@@ -33,10 +33,10 @@ export const FACTS = {
   catchMax: percent(CATCH_MAX), newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
   luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
   predatorOdds: Math.round(1 / PREDATOR.chance), predatorHp: PREDATOR.hp, predatorAtk: percent(PREDATOR.atk - 1), predatorReward: PREDATOR.reward,
-  boostTime: BOOST_SECONDS / 60, boostMax: BOOST_MAX / 3600, xpBoost: percent(XP_BOOST), sharedXp: percent(SHARED_XP), sharedPoint: percent(SHARED_XP ** 0.25), sinCost: POTION_COSTS[SIN_POTION], catchBoost: CAPTURE_BOOST,
+  boostTime: BOOST_SECONDS / 60, xpBoost: percent(XP_BOOST), sharedXp: percent(SHARED_XP), sharedPoint: percent(SHARED_XP ** 0.25), sinCost: POTION_COSTS[SIN_POTION], catchBoost: CAPTURE_BOOST,
   dailyCount: DAILY_COUNT, dailyAll: DAILY.length, weeklyCount: WEEKLY.length, dailyTokens: DAILY_TOKENS, weeklyTokens, talentFrom: TALENT_STEPS[0][0], eggTalent: EGG_TALENT,
   eggTime: HATCH_HOURS.common, rareEggTime: HATCH_HOURS.rare, nests: NEST_MAX, eggOdds: Math.round(1 / WILD_EGG), rareEggOdds: percent(WILD_RARE), eggLow: RARE_FROM - 1, eggHigh: RARE_FROM,
-  blessHours: BLESS_HOURS, blessMax: BLESS_MAX_DAYS, blessCost: BLESS_COST, effigyOdds: Math.round(1 / EFFIGY_CHANCE), rareEffigyOdds: Math.round(1 / RARE_CHANCE), mimogAt: MIMOG_AT,
+  blessHours: BLESS_HOURS, blessCost: BLESS_COST, effigyOdds: Math.round(1 / EFFIGY_CHANCE), rareEffigyOdds: Math.round(1 / RARE_CHANCE), mimogAt: MIMOG_AT,
   headsMin: HEADS_MIN, headsMax: HEADS_MAX, headItems: ITEMS_EACH, frightLoss: FRIGHT.loss, frightTime: FRIGHT.minutes, butcherAtk: BUTCHER.atk, butcherXp: BUTCHER.xp, butcherTime: BUTCHER.minutes, butcherMax: RITUAL_HOURS,
   guildLevel: GUILD_LEVEL, guildCost: GUILD_COST, guildTop: GUILD_TOP, guildCoins: coinBonus(2) - coinBonus(1), guildSeats: seatsAt(1), guildSeatsEach: seatsAt(2) - seatsAt(1), killsPoint: KILLS_POINT, catchesPoint: CATCHES_POINT, coinsPoint: COINS_POINT, donateDay: DONATE_DAY,
   goals: GUILD_GOALS.length, goalPeople: GOAL_PEOPLE, goalPoints: GOAL_POINTS, goalDoge: GOAL_DOGE, goalKills: GOAL_KILLS, helpKills: GUILD_GOALS[0].each * HELPED, helpCatches: GUILD_GOALS[1].each * HELPED, helpPoints: GUILD_GOALS[2].each * HELPED, leaderAway: LEADER_AWAY, guildAskDays: ASK_DAYS,

@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } fro
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { xpToNext } from './balance'
-import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX, boostFits } from './engine'
+import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { PATCH_NOTES } from './patchNotes'
@@ -27,6 +27,7 @@ import Equipment from './Equipment'
 import FriendProfile from './FriendProfile'
 import Friends from './Friends'
 import GiftWindow from './GiftWindow'
+import VictoryWindow from './VictoryWindow'
 import Guild from './Guild'
 import GuildEmblem from './GuildEmblem'
 import { createGuild } from './guildDeals'
@@ -104,6 +105,7 @@ const BUFF_SLOTS = 8
 
 const timeLeft = (seconds) => {
   const minutes = Math.ceil(seconds / 60)
+  if (minutes >= 48 * 60) return `${Math.floor(minutes / 1440)} d ${Math.floor(minutes / 60) % 24} h`
   return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`
 }
 
@@ -310,7 +312,6 @@ function BoostShop({ engine, game }) {
     <>
       <p className="ph-card">{t('boostNote')}</p>
       {Object.entries(BOOSTS).map(([id, { cost, gives }]) => {
-        const full = !boostFits(game.boosts, id)
         const left = Math.min(...gives.map((effect) => game.boosts[effect]))
         return (
           <div key={id} className="ph-card ph-entry">
@@ -320,8 +321,8 @@ function BoostShop({ engine, game }) {
               <small>{t(`boost_${id}Text`)} · {BOOST_SECONDS / 60} min</small>
               {left > 0 && <small className="ph-boost-on">{t('active')}: {timeLeft(left)}</small>}
             </div>
-            <button className="ph-btn" title={full ? t('boostFull') : `${t('buy')} ${t(`boost_${id}`)}: ${cost} ${t('coins')}`} disabled={full || game.coins < cost} onClick={() => engine.buyBoost(id)}>
-              {full ? t('max') : <Price cost={cost} />}
+            <button className="ph-btn" title={`${t('buy')} ${t(`boost_${id}`)}: ${cost} ${t('coins')}`} disabled={game.coins < cost} onClick={() => engine.buyBoost(id)}>
+              <Price cost={cost} />
             </button>
           </div>
         )
@@ -568,7 +569,8 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} />
         </div>
         {alone && <button className="ph-btn ph-leave-immersive" title={t('leaveImmersive')} onClick={() => setSetting('immersive', false)}>{t('leaveImmersive')}</button>}
-        {game.inbox.length > 0 && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
+        {game.victory && !touring && !watching && <VictoryWindow key={game.victory.id} victory={game.victory} onClose={engine.closeVictory} />}
+        {game.inbox.length > 0 && !game.victory && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
         {!touring && <PartyNews party={party} state={lobby} />}
         {duel.phase === 'queue' && open !== 'pvp' && !touring && <QueueBar duel={duel} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
         {game.unguarded && duel.phase !== 'queue' && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
