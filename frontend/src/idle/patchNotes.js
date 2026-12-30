@@ -4,6 +4,7 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-30',
     pt: [
+      'Mais moedas: cada Pal derrotado agora paga 80% a mais. Chefes, baús das Masmorras, missões e metas da guilda também.',
       'XP compartilhada: os Pals do time que estão de pé agora ganham 20% da XP de quem luta, sem tirar nada dele.',
       'Poção dos pecados: nova na Loja, por 400 moedas. Ela não cura, mas tira um debuff de tempo sorteado, como os Pals espantados ou o Ladrão.',
       'Efeitos que somam: tirar o mesmo efeito de novo no Sacrifício, bom ou ruim, agora aumenta o tempo dele, até 10 horas. No Bless, uma bênção igual, com as mesmas estrelas, também soma, até 3 dias.',
@@ -32,6 +33,7 @@ export const PATCH_NOTES = [
       'Títulos: escolha um dos que ganhou nas Masmorras, na janela de equipamento, e ele aparece em cima do seu personagem.',
     ],
     en: [
+      'More coins: every defeated Pal now pays 80% more. So do bosses, Dungeon chests, missions and guild goals.',
       'Shared XP: the Pals in the team that are standing now earn 20% of the fighter\'s XP, taking nothing from it.',
       'Potion of Sins: new in the Shop, for 400 coins. It does not heal, but it removes a random timed debuff, such as the scared Pals or the Thief.',
       'Effects that add up: getting the same effect again in the Sacrifice, good or bad, now extends its time, up to 10 hours. In the Bless, the same blessing with the same stars also adds up, to 3 days at most.',

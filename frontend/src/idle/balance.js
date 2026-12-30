@@ -72,7 +72,8 @@ export const xpToNext = (level) => Math.round((10 + 5.5 * level) * xpOf(level))
 // Quem está no time e de pé, fora de campo, ganha esta parte da XP do Pal em campo, sem tirar nada dele. Com 20%, um reserva que
 // começa do zero para de encostar perto de dois terços do nível de quem luta (a conta: 0,2 elevado a 1/4).
 export const SHARED_XP = 0.2
-export const coinsOf = (level) => 4 * level ** 0.75
+// Moedas por selvagem. Tem de pagar a esfera do nível e ainda sobrar para as poções.
+export const coinsOf = (level) => 7.2 * level ** 0.75
 // O nome da raridade de uma espécie, que nos dados é um número.
 export const rarityOf = (id) => {
   const { rarity } = SPECIES[id]
