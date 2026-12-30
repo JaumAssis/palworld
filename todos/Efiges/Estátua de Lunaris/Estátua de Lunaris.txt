@@ -1,0 +1,30 @@
+﻿ESTÁTUA DE LUNARIS
+Nome em inglês: Lunaris Effigy
+Id no jogo: Relic_09
+Raridade: Épico
+
+O QUE FAZ
+Melhora: Perseguição de esferas
+As esferas arremessadas perseguem o alvo.
+Bônus no máximo: +40%
+Níveis: 4
+Estatuetas para o máximo: 4
+
+QUANTAS EXISTEM
+4 no total: 4 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +10%
+2      1      2      +20%
+3      1      3      +30%
+4      1      4      +40%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+59, -291        Autumn Rocks
+245, 75         Frostbound Mountains
+362, 29         Scars of War
+-149, -46       Twilight Dunes
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

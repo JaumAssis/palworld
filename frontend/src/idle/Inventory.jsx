@@ -1,18 +1,30 @@
 import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { NEST_MAX } from './eggRules'
 import { BOX_MAX, POTIONS, POTION_IDS, SPHERE_IDS, TEAM_MAX } from './engine'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
+import { HEADS_MIN, canOffer } from './sacrificeRules'
+import { offersOf } from './statueRules'
+import { statLine } from './gearText'
+import { BLESSINGS } from './blessRules'
+import Bless from './Bless'
+import Statue from './Statue'
+import Stars from './Stars'
 import CardStats from './CardStats'
 import Icon from './Icon'
+import Incubator from './Incubator'
 import PalSprite from './PalSprite'
+import Sacrifice from './Sacrifice'
+import SellPals from './SellPals'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 import { usePalDrag } from './usePalDrag'
 import { SORTS, isDown, sortPals, typeOf, usePalSort } from './usePalSort'
 // Arte gerada por scripts/palidle_bag.py; para mudar, edite o script e rode de novo.
+import anubisArt from './bag/anubis.png' // de palidle_statues.py
 import blessArt from './bag/bless.png'
 import chestArt from './bag/chest.png'
-import hatcheryArt from './bag/hatchery.png'
+import incubatorArt from './bag/hatchery.png'
 import itemsArt from './bag/items.png'
 import sacrificeArt from './bag/sacrifice.png'
 
@@ -140,10 +152,11 @@ function SortButtons({ sort, onChoose }) {
 
 // O depósito em duas partes: a caixa e a coleção, da qual a equipe faz parte. Aberto pelo Inventário (locked), não
 // deixa mexer no time; pelo baú da base, mostra as vagas dele para arrastar ou usar os botões.
-export function Pals({ engine, game, locked = false, onInfo }) {
+export function Pals({ engine, game, market, locked = false, onInfo }) {
   const { t } = useIdleText()
   const { team, box } = game
   const [shelf, setShelf] = useState('boxed')
+  const [selling, setSelling] = useState(false)
   const [stored, choose] = usePalSort()
   const [join] = useState(() => (id) => engine.recruit(id))
   const { drag, grabInside } = usePalDrag((pal, from, over) => {
@@ -157,6 +170,14 @@ export function Pals({ engine, game, locked = false, onInfo }) {
   const kept = box.filter((pal) => pal.kept).length
   const count = { boxed: box.length - kept, collection: kept + team.length }
   const over = drag?.over ?? null
+  if (selling) {
+    return (
+      <div className="ph-storage">
+        <button className="ph-btn ph-bag-back" title={t('tipBackBox')} onClick={() => setSelling(false)}>‹ {t('boxed')}</button>
+        <SellPals game={game} market={market} />
+      </div>
+    )
+  }
   return (
     <div className={`ph-storage${drag ? ' ph-dragging' : ''}`} {...(!locked && grabInside((id) => team.find((p) => p.id === id) ?? box.find((p) => p.id === id)))}>
       {locked ? <p className="ph-note">{t('teamAtChest')}</p> : <TeamStrip engine={engine} game={game} over={over} onInfo={onInfo} />}
@@ -171,7 +192,12 @@ export function Pals({ engine, game, locked = false, onInfo }) {
           <h3 className="ph-group">{t('keptPals')}</h3>
         </>
       )}
-      {shelf === 'boxed' && count.boxed > 1 && <SortButtons sort={sort} onChoose={choose} />}
+      {shelf === 'boxed' && count.boxed > 0 && (
+        <div className="ph-market-tools">
+          {count.boxed > 1 && <SortButtons sort={sort} onChoose={choose} />}
+          <button className="ph-btn" title={t('tipSellBox')} onClick={() => setSelling(true)}><Icon name="coin" size={16} />{t('sellBox')}</button>
+        </div>
+      )}
       <div className="ph-stored" data-drop={locked ? undefined : 'box'} data-over={(over === 'box' && drag.from === 'team') || undefined}>
         <Stored box={box} kept={shelf === 'collection'} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
       </div>
@@ -181,19 +207,26 @@ export function Pals({ engine, game, locked = false, onInfo }) {
   )
 }
 
+// Quantas espécies já têm Pals bastantes na caixa para um sacrifício.
+function herdsOf(box) {
+  const count = {}
+  for (const pal of box) if (canOffer(pal)) count[pal.species] = (count[pal.species] ?? 0) + 1
+  return Object.values(count).filter((n) => n >= HEADS_MIN).length
+}
+
 function Pocket({ id, art, count, onOpen }) {
   const { t } = useIdleText()
   return (
-    <button className={`ph-pocket ph-pocket-${id}`} title={onOpen ? t(`${id}Text`) : `${t(id)}: ${t('bagSoon')}`} disabled={!onOpen} onClick={onOpen}>
+    <button className={`ph-pocket ph-pocket-${id}`} title={t(`${id}Text`)} onClick={onOpen}>
       <span className="ph-pocket-art"><img src={art} alt={t(`art_${id}`)} /></span>
       <strong>{t(id)}</strong>
       <small>{t(`${id}Text`)}</small>
-      <em>{count ?? t('bagSoon')}</em>
+      <em>{count}</em>
     </button>
   )
 }
 
-export default function Inventory({ engine, game, onInfo }) {
+export default function Inventory({ engine, game, market, onInfo }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const spheres = SPHERE_IDS.filter((id) => game.spheres[id] > 0)
@@ -204,21 +237,31 @@ export default function Inventory({ engine, game, onInfo }) {
     return (
       <>
         <button className="ph-btn ph-bag-back" title={t('tipBackBag')} onClick={() => setOpen(null)}>‹ {t('inventory')}</button>
-        {open === 'items' ? <Items engine={engine} game={game} spheres={spheres} potions={potions} /> : <Pals engine={engine} game={game} locked onInfo={onInfo} />}
+        {open === 'items' && <Items engine={engine} game={game} spheres={spheres} potions={potions} />}
+        {open === 'incubator' && <Incubator engine={engine} game={game} />}
+        {open === 'bless' && <Bless engine={engine} game={game} />}
+        {open === 'sacrifice' && <Sacrifice engine={engine} game={game} />}
+        {open === 'statue' && <Statue engine={engine} game={game} />}
+        {open === 'pals' && <Pals engine={engine} game={game} market={market} locked onInfo={onInfo} />}
       </>
     )
   }
 
+  const { tier, stat, cost } = game.bless
+  const blessCount = tier > 0 ? <><Stars tier={tier} max={tier} /> {statLine(stat, BLESSINGS[stat][tier - 1], t)}</> : t(cost === 0 ? 'blessWaiting' : 'blessNone')
+  const offers = offersOf(game)
+  const herds = herdsOf(game.box)
   const quantity = (n, one, many) => `${n} ${t(n === 1 ? one : many)}`
   return (
     <>
       <div className="ph-card ph-bag-top"><Icon name="bag" size={54} /><div><strong>{t('inventory')}</strong><small>{t('pickPocket')}</small></div></div>
       <div className="ph-pockets">
         <Pocket id="items" art={itemsArt} count={quantity(itemCount, 'itemOne', 'itemMany')} onOpen={() => setOpen('items')} />
-        <Pocket id="hatchery" art={hatcheryArt} />
+        <Pocket id="incubator" art={incubatorArt} count={game.eggsReady > 0 ? quantity(game.eggsReady, 'eggReadyOne', 'eggReadyMany') : `${game.nests.filter(Boolean).length}/${NEST_MAX} ${t('incubating')}`} onOpen={() => setOpen('incubator')} />
         <Pocket id="pals" art={chestArt} count={quantity(game.team.length + game.box.length, 'palOne', 'palMany')} onOpen={() => setOpen('pals')} />
-        <Pocket id="sacrifice" art={sacrificeArt} />
-        <Pocket id="bless" art={blessArt} />
+        <Pocket id="sacrifice" art={sacrificeArt} count={herds > 0 ? quantity(herds, 'herdOne', 'herdMany') : t('sacNothing')} onOpen={() => setOpen('sacrifice')} />
+        <Pocket id="bless" art={blessArt} count={blessCount} onOpen={() => setOpen('bless')} />
+        <Pocket id="statue" art={anubisArt} count={offers > 0 ? quantity(offers, 'offerOne', 'offerMany') : t('nothingToOffer')} onOpen={() => setOpen('statue')} />
       </div>
     </>
   )

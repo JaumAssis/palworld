@@ -1,0 +1,72 @@
+﻿ESTÁTUA DE DEPRESSO
+Nome em inglês: Depresso Effigy
+Id no jogo: Relic_07
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Resistência a condições negativas
+Diminui a chance de sofrer queimadura, veneno e outras condições.
+Bônus no máximo: +50%
+Níveis: 20
+Estatuetas para o máximo: 20
+
+QUANTAS EXISTEM
+30 no total: 30 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +2,5%
+2      1      2      +5%
+3      1      3      +7,5%
+4      1      4      +10%
+5      1      5      +12,5%
+6      1      6      +15%
+7      1      7      +17,5%
+8      1      8      +20%
+9      1      9      +22,5%
+10     1      10     +25%
+11     1      11     +27,5%
+12     1      12     +30%
+13     1      13     +32,5%
+14     1      14     +35%
+15     1      15     +37,5%
+16     1      16     +40%
+17     1      17     +42,5%
+18     1      18     +45%
+19     1      19     +47,5%
+20     1      20     +50%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-348, -1362     Azure Woodland
+-333, -1391     Azure Woodland
+-254, -1421     Azure Woodland
+-505, -1467     Crystalline Archipelago
+-451, -1560     Crystalline Archipelago
+-568, -1344     Dragonmark Peak
+-547, -1319     Dragonmark Peak
+-523, -1368     Dragonmark Peak
+-415, -1566     Enchanted Firmament
+-393, -1496     Enchanted Firmament
+-386, -1556     Enchanted Firmament
+-363, -1556     Enchanted Firmament
+-352, -1423     Enchanted Firmament
+-349, -1509     Enchanted Firmament
+-333, -1560     Enchanted Firmament
+-326, -1452     Enchanted Firmament
+-296, -1546     Enchanted Firmament
+-253, -1501     Enchanted Firmament
+-244, -1489     Enchanted Firmament
+-235, -1463     Enchanted Firmament
+-222, -1550     Enchanted Firmament
+-208, -1500     Enchanted Firmament
+-485, -1368     Farcry Marsh
+-466, -1421     Farcry Marsh
+-419, -1443     Farcry Marsh
+-401, -1371     Farcry Marsh
+-584, -1484     Waterlily Gorge
+-579, -1461     Waterlily Gorge
+-555, -1529     Waterlily Gorge
+-516, -1546     Waterlily Gorge
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

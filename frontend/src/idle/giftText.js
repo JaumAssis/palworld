@@ -1,4 +1,5 @@
-import { gearName } from './gearText'
+import { eggName, gearName } from './gearText'
+import { THIEF } from './raidRules'
 import { PAL_NAMES, SPHERE_NAMES } from './strings'
 
 // Um item de presente por extenso. t é o do useIdleText.
@@ -6,9 +7,14 @@ export function giftText({ kind, id, amount, species, level, lucky, rare }, t) {
   if (kind === 'doge' && amount === 1) return '1 Dogecoin'
   if (kind === 'coins' || kind === 'doge') return `${amount} ${t(kind)}`
   if (kind === 'gear') return gearName(id, t)
+  if (kind === 'egg' && id) return `${amount}× ${eggName(id, t)}`
   if (kind === 'egg') return `${amount}× ${t(rare ? 'eggRare' : 'egg')}`
+  if (kind === 'material') return `${amount.toLocaleString(t('locale'))}× ${t(`item_${id}`)}`
+  if (kind === 'stolen') return `-${amount.toLocaleString(t('locale'))}× ${t(`item_${id}`)}`
+  if (kind === 'thief') return `${t('thief')}: ${t('thiefText').replace('{loss}', THIEF.loss)}`
   if (kind === 'token') return `${amount}× ${t('token')}`
   if (kind === 'sphere') return `${amount}× ${SPHERE_NAMES[id] ?? id}`
+  if (kind === 'key') return t(`key_${id}`)
   if (kind === 'potion') return `${amount}× ${t(`potion_${id}`)}`
   if (kind === 'boost') return `${t(`boost_${id}`)}, ${amount} ${t('minutes')}`
   return `${PAL_NAMES[species] ?? species}${lucky ? ' Lucky' : ''} ${t('level')} ${level}`

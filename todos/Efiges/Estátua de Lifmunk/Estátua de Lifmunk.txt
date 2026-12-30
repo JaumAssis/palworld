@@ -1,0 +1,196 @@
+﻿ESTÁTUA DE LIFMUNK
+Nome em inglês: Lifmunk Effigy
+Id no jogo: Relic
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Poder de captura
+Aumenta o poder de captura das esferas.
+Bônus no máximo: +15 pontos
+Níveis: 15
+Estatuetas para o máximo: 100
+
+QUANTAS EXISTEM
+155 no total: 140 em Palpagos e 15 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      -
+2      2      3      -
+3      3      6      -
+4      4      10     -
+5      5      15     -
+6      6      21     -
+7      7      28     -
+8      9      37     -
+9      9      46     -
+10     9      55     -
+11     9      64     -
+12     9      73     -
+13     9      82     -
+14     9      91     -
+15     9      100    -
+(O jogo não informa o bônus de cada nível, só o total de +15.)
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-266, 299       Abandoned Ruins
+-173, 332       Abandoned Ruins
+-96, 341        Abandoned Ruins
+-118, -278      Ancient Ritual Site
+-95, -263       Ancient Ritual Site
+-67, -282       Ancient Ritual Site
+-45, -302       Ancient Ritual Site
+-36, -358       Ancient Ritual Site
+15, -339        Ancient Ritual Site
+507, 154        Arena
+621, 188        Arena
+-327, 474       Astral Mountains
+-270, 408       Astral Mountains
+-208, 460       Astral Mountains
+-188, 453       Astral Mountains
+-176, 484       Astral Mountains
+-171, 596       Astral Mountains
+119, -372       Autumn Rocks
+-378, -1350     Azure Woodland
+-268, -1393     Azure Woodland
+-220, -1423     Azure Woodland
+-232, -277      Bamboo Groves
+-227, -311      Bamboo Groves
+-207, -411      Bamboo Groves
+-200, -319      Bamboo Groves
+-183, -230      Bamboo Groves
+-150, -387      Bamboo Groves
+-143, -434      Bamboo Groves
+-1223, -1749    Bicornis Islet
+-94, -193       Crescent Moon Shore
+-58, -208       Crescent Moon Shore
+16, -115        Crescent Moon Shore
+29, -110        Crescent Moon Shore
+-991, -1182     Crystalized Ancient Tree
+-499, -1486     Crystalline Archipelago
+-419, -1562     Crystalline Archipelago
+-681, 190       Dancing Sakura Shrine
+-668, 286       Dancing Sakura Shrine
+-664, 184       Dancing Sakura Shrine
+-624, 264       Dancing Sakura Shrine
+-614, 236       Dancing Sakura Shrine
+-570, 152       Dancing Sakura Shrine
+-538, 213       Dancing Sakura Shrine
+-368, -191      Deep Bamboo Thicket
+-234, -102      Deep Bamboo Thicket
+-1354, -1159    Deserted Ash Plateau
+446, 283        Desiccated Dunes
+24, -419        Desolate Church
+66, -409        Desolate Church
+-597, -1394     Dragonmark Peak
+-534, -1367     Dragonmark Peak
+-794, -587      Dry Sandy Beach
+-579, -710      Dry Sandy Beach
+-538, -599      Dry Sandy Beach
+221, 454        Duneshelter
+298, 480        Duneshelter
+301, 315        Duneshelter
+-374, -1517     Enchanted Firmament
+-335, -1458     Enchanted Firmament
+-281, -1473     Enchanted Firmament
+-231, -1537     Enchanted Firmament
+-486, -1418     Farcry Marsh
+-405, -1410     Farcry Marsh
+-1412, -1463    Feybreak Shipwreck
+-521, -758      Fisherman's Point
+-500, -714      Fisherman's Point
+-464, -742      Fisherman's Point
+-421, -691      Fisherman's Point
+668, 434        Flamepulse Islet
+169, -595       Flying Fish Coast
+243, -557       Flying Fish Coast
+250, -522       Flying Fish Coast
+266, -484       Flying Fish Coast
+-136, 130       Foot of the Astral Mountains
+-79, 55         Foot of the Astral Mountains
+-68, 193        Foot of the Astral Mountains
+19, 267         Foot of the Astral Mountains
+-360, -492      Foot of the Volcano
+-333, -312      Foot of the Volcano
+-277, -408      Foot of the Volcano
+169, -349       Fort Ruins
+110, 223        Frostbound Mountains
+141, 176        Frostbound Mountains
+-1336, -1523    Frozen Coral Hill
+-1296, -1553    Frozen Coral Hill
+-1690, -946     Glacial Memento Islet
+188, -96        Gobfin's Turf
+-14, -401       Golden Hills
+-6, -460        Golden Hills
+-1187, -1265    Hidden Passage to the Oculus Gate
+222, 646        Isle of the Glacial Core
+310, 708        Isle of the Glacial Core
+907, -97        Islet of Circular Ruins
+270, -231       Marsh Island
+367, -323       Marsh Island
+-638, -532      Mount Obsidian
+-515, -449      Mount Obsidian
+-749, -212      No. 2 Wildlife Sanctuary
+-612, -17       No. 2 Wildlife Sanctuary
+458, 712        No. 3 Wildlife Sanctuary
+485, 623        No. 3 Wildlife Sanctuary
+855, 191        Oasis Isle
+-789, -292      Phantom Isle
+-613, -269      Ruined Fortress City
+-569, -221      Ruined Fortress City
+-457, -217      Ruined Fortress City
+-481, 205       Sakurajima - Mushroom Wetlands
+-406, 202       Sakurajima - Mushroom Wetlands
+-561, 265       Sakurajima - Northern Rock Field
+-541, 322       Sakurajima - Northern Rock Field
+-430, 495       Sakurajima - Northern Rock Field
+-405, 444       Sakurajima - Northern Rock Field
+-725, 201       Sakurajima - Southern Sandbar
+-724, 145       Sakurajima - Southern Sandbar
+-660, 169       Sakurajima - Southern Sandbar
+307, -23        Scars of War
+473, 13         Scars of War
+474, 76         Scars of War
+-1098, -1121    Scorched Hill
+-33, -483       Sea Breeze Archipelago Church
+52, -518        Small Settlement
+57, -469        Small Settlement
+-975, -975      Stone Pillar Cave
+-841, -1088     Stone Pillar Cave
+-826, -1122     Stone Pillar Cave
+-1122, -1319    The Oculus Gate, Tower in Sight
+-1085, -1390    The Oculus Gate, Tower in Sight
+166, 13         Verdant Stream
+181, 2          Verdant Stream
+204, -96        Verdant Stream
+208, -39        Verdant Stream
+210, 19         Verdant Stream
+211, 1          Verdant Stream
+234, -4         Verdant Stream
+-568, -1485     Waterlily Gorge
+-521, -1543     Waterlily Gorge
+126, -412       Windswept Island
+156, -465       Windswept Island
+-714, -1021     Withered Seaside
+-620, -1055     Withered Seaside
+
+ONDE FICAM NA ÁRVORE MUNDIAL (outro mapa)
+Coordenadas     Lugar (nome em inglês)
+-1933, 1570     Abandoned Laboratory
+-1613, 1331     Alluvion Lakefront
+-1650, 1541     Corroded Hollow
+-1588, 1504     Dusty Ravine
+-1854, 1389     Gilded City Ruins
+-1922, 1307     Lacrymal Shoal
+-1892, 1349     Lacrymal Shoal
+-1709, 1599     Remnant Riverside
+-1961, 1158     Shinespore Root
+-1852, 1233     Spore Cloister
+-1763, 1299     Spore Cloister
+-1755, 1353     Spore Cloister
+-1488, 1385     The Verdant Rootpath
+-1564, 1369     Whimsical Wisteria Grove
+-1938, 1434     Within the Seal
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

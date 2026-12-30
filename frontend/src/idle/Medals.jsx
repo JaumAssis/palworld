@@ -1,5 +1,7 @@
 import { MEDALS } from './balance'
+import { MIMOG_AT } from './statueRules'
 import { useIdleText } from './strings'
+import EffigyIcon from './EffigyIcon'
 
 // Medalha 12x14 em pixels. r/R: fita; h/m/s: luz, meio e sombra do metal, que mudam por medalha.
 const GRID = ['.krrk..kRRk.', '.krrrkkRRRk.', '..krrrRRRk..', '...krrRRk...', '...kkkkkk...', '..khhhmmmk..', '.khhmmmmmsk.', '.khmmwwmmsk.', '.khmwwwwmsk.', '.khmmwwmmsk.', '.kmmwmmwmsk.', '.kmmmmmmssk.', '..kmmmsssk..', '...kkkkkk...']
@@ -30,7 +32,7 @@ export function MedalRow({ caught }) {
   return (
     <ul className="ph-medals" aria-label={t('medals')}>
       {MEDALS.map(({ id, at, bonus }) => {
-        const text = `${t(`medal_${id}`)}: ${at} ${t('catches')}, +${bonus}% ${t('ofAttack')} (${t(caught >= at ? 'medalWon' : 'medalMissing')})`
+        const text = `${t(`medal_${id}`)}: ${at} ${t('catches')}, +${bonus}% ${t('ofAttack')}${at === MIMOG_AT ? ` + ${t('effigy_mimog')}` : ''} (${t(caught >= at ? 'medalWon' : 'medalMissing')})`
         return <li key={id} className={caught >= at ? undefined : 'ph-medal-off'} title={text}><Medal id={id} size={24} /><span className="ph-sr">{text}</span></li>
       })}
     </ul>
@@ -45,7 +47,7 @@ export function MedalGuide() {
       <p>{t('medalsText')}</p>
       <ul>
         {MEDALS.map(({ id, at, bonus }) => (
-          <li key={id}><Medal id={id} size={24} /><b>{t(`medal_${id}`)}</b><span>{at} {t('catches')}</span><span>+{bonus}% {t('ofAttack')}</span></li>
+          <li key={id}><Medal id={id} size={24} /><b>{t(`medal_${id}`)}</b><span>{at} {t('catches')}</span><span>+{bonus}% {t('ofAttack')}</span>{at === MIMOG_AT && <span className="ph-wiki-named"><EffigyIcon id="mimog" size={24} />{t('effigy_mimog')}</span>}</li>
         ))}
       </ul>
       <p>{t('medalsNote')}</p>

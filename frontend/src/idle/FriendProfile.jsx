@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { FLOORS, SPECIES, SPECIES_IDS } from './balance'
+import { KEYS, keysOf } from './leaderRules'
 import { errorText, loadProfile } from './social'
 import { palName, talentText, useIdleText } from './strings'
 import CardStats from './CardStats'
+import GuildEmblem from './GuildEmblem'
 import Elements from './Elements'
 import PalSprite from './PalSprite'
 import TrainerSprite from './TrainerSprite'
@@ -29,6 +31,7 @@ export default function FriendProfile({ friend }) {
     capturesTotal: num(profile.captures),
     speciesCaught: `${profile.species}/${SPECIES_IDS.length}`,
     floorsWon: `${Math.min(profile.tower, FLOORS.length)}/${FLOORS.length}`,
+    leaderKeys: `${keysOf(profile.leaders)}/${KEYS}`,
     deepestFloor: num(profile.dungeon),
     bestLevel: num(profile.best),
     luckyOwned: num(profile.lucky),
@@ -40,6 +43,7 @@ export default function FriendProfile({ friend }) {
         <div>
           <strong>{nick}</strong>
           <small>{t('level')} {level} · <span className="ph-presence">{t(online ? 'onlineState' : 'offlineState')}</span></small>
+          {profile?.guild && <small className="ph-guild-line"><GuildEmblem emblem={profile.guild.emblem} size={20} /> {profile.guild.name} [{profile.guild.tag}]</small>}
           {profile?.title && <small>{t(`title_${profile.title}`)}</small>}
         </div>
       </div>

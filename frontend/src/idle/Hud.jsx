@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { xpToNext } from './balance'
@@ -7,21 +7,35 @@ import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
+import Arena from './Arena'
 import Badge from './Badge'
+import { BLESSINGS } from './blessRules'
+import { statLine } from './gearText'
+import { THIEF } from './raidRules'
+import { offersOf } from './statueRules'
+import { BUTCHER, FRIGHT } from './sacrificeRules'
+import Bless from './Bless'
+import Statue from './Statue'
+import anubisArt from './bag/anubis.png'
+import blessArt from './bag/bless.png'
 import Bar from './Bar'
 import Battles from './Battles'
 import ChatBox from './ChatBox'
 import Dungeon from './Dungeon'
+import Leaders from './Leaders'
 import Equipment from './Equipment'
 import FriendProfile from './FriendProfile'
 import Friends from './Friends'
 import GiftWindow from './GiftWindow'
+import Guild from './Guild'
+import GuildEmblem from './GuildEmblem'
+import { createGuild } from './guildDeals'
+import { coinBonus } from './guildRules'
 import Icon from './Icon'
 import Inventory, { Pals as Deposit } from './Inventory'
 import LangButton from './LangButton'
 import MapWindow from './MapWindow'
 import Missions from './Missions'
-import { MedalGuide } from './Medals'
 import Paldeck from './Paldeck'
 import PalSprite from './PalSprite'
 import PalZoom from './PalZoom'
@@ -29,8 +43,16 @@ import Phone from './Phone'
 import PixelText from './PixelText'
 import PixelTitle from './PixelTitle'
 import PotionIcon from './PotionIcon'
+import Raid from './Raid'
+import Room, { RoomFoe } from './Room'
+import { createParty } from './party'
+import { createDuels } from './duels'
+import Market from './Market'
+import { createMarket } from './marketDeals'
 import Resources from './Resources'
+import { stopwatch } from './clock'
 import Crafting from './Crafting'
+import Incubator from './Incubator'
 import Scene from './Scene'
 import Settings from './Settings'
 import SphereIcon from './SphereIcon'
@@ -44,7 +66,8 @@ import TrainerSprite from './TrainerSprite'
 import './hud.css'
 
 const PalInfo = lazy(() => import('./PalInfo')) // traz as fichas de todas as espécies, só quando alguém abre
-const MENU = [['base', 'base', 36], ['paldeck', 'book'], ['map', 'map'], ['inventory', 'bag', 36], ['help', 'help']]
+const Wiki = lazy(() => import('./Wiki'))
+const MENU = [['base', 'base', 36], ['paldeck', 'book', 36], ['map', 'map', 36], ['inventory', 'bag', 36], ['help', 'help', 36]]
 
 const sum = (values) => values.reduce((a, b) => a + b, 0)
 
@@ -52,7 +75,7 @@ function Title({ children, extra }) {
   return <h2 className="ph-title"><PixelText>{children}</PixelText>{extra}</h2>
 }
 
-function TopBar({ game, onNews }) {
+function TopBar({ game, open, people, onOpen, onNews }) {
   const { t, num } = useIdleText()
   const { t: site } = useLanguage()
   const { leave, failed } = useLeave()
@@ -60,11 +83,13 @@ function TopBar({ game, onNews }) {
     <header className="pl-top ph-top" data-tour="top">
       <Link className="pl-brand" to="/idle" title={t('home')} aria-label={t('home')}><PixelTitle /></Link>
       <div className="ph-chips">
+        <p className="ph-chip" title={t('onlineNow')}><SphereIcon id="pal" size={28} /><strong>{num(people)}</strong> {t('online')}</p>
         <p className="ph-chip">{t('teamLevel')} <strong>{sum(game.team.map((pal) => pal.level))}</strong></p>
-        {[['coins', 'coin'], ['doge', 'doge']].map(([key, icon]) => (
+        {[['coins', 'coin'], ['doge', 'doge'], ['tokens', 'token']].map(([key, icon]) => (
           <p key={key} className="ph-chip" title={t(key)}><Icon name={icon} size={36} /><span className="ph-label">{t(key)}</span> <strong>{num(game[key])}</strong></p>
         ))}
       </div>
+      <Shrines game={game} open={open} onOpen={onOpen} />
       <button className="ph-news-btn" onClick={onNews} title={t('patch')} aria-label={t('patch')}><Icon name="news" size={30} /></button>
       <button className="ph-news-btn" onClick={leave} title={site('authLogout')} aria-label={site('authLogout')}><Icon name="exit" size={27} /></button>
       <LangButton />
@@ -73,6 +98,7 @@ function TopBar({ game, onNews }) {
   )
 }
 
+const NO_GUILD = { guild: null, news: 0 }
 const SOCIAL = [['guild', 'guild'], ['friends', 'friends'], ['equipment', 'armor']]
 const BUFF_SLOTS = 8
 
@@ -83,26 +109,35 @@ const timeLeft = (seconds) => {
 
 const BoostIcon = ({ id, size }) => (id === 'capture' ? <SphereIcon id="pal" size={size} /> : <Icon name={id} size={size} />)
 
-// O que está valendo: a perda de dano por frio ou calor e os boosts ligados, com o tempo que resta. Os outros espaços ficam vazios.
-function Buffs({ boosts, climate: { feel, loss } }) {
+// O que está valendo: a perda de dano por frio ou calor, o Ladrão, os efeitos do Sacrifício, a bênção e os boosts ligados, com o tempo que resta. Os outros espaços ficam vazios.
+function Buffs({ boosts, bless, ritual, thief, climate: { feel, loss } }) {
   const { t } = useIdleText()
   const active = BOOST_EFFECTS.filter((id) => boosts[id] > 0)
   const weather = ['freezing', 'cold'].includes(feel) ? 'cold' : 'heat'
-  const harm = `${t(`debuff_${weather}`)}: ${t('climateLoss').replace('{n}', loss)} ${t('climateTip')}`
+  const harm = `${t(`debuff_${weather}`)}: ${t('climateLoss').replace('{n}', loss.toLocaleString(t('locale')))} ${t('climateTip')}`
+  const blessed = bless.tier > 0 && `${t('bless')}: ${statLine(bless.stat, BLESSINGS[bless.stat][bless.tier - 1], t)}, ${bless.tier} ${t(bless.tier === 1 ? 'starOne' : 'starMany')}. ${timeLeft(bless.left)}`
+  const scared = ritual.fright > 0 && `${t('sacGot_fright')} ${t('sacFrightText').replace('{loss}', FRIGHT.loss).replace('{time}', FRIGHT.minutes)} ${timeLeft(ritual.fright)}`
+  const butcher = ritual.butcher > 0 && `${t('sacGot_butcher')} ${t('sacButcherText').replace('{atk}', BUTCHER.atk).replace('{xp}', BUTCHER.xp).replace('{time}', BUTCHER.minutes)} ${timeLeft(ritual.butcher)}`
+  const robber = thief > 0 && `${t('thief')}: ${t('thiefText').replace('{loss}', THIEF.loss)} ${timeLeft(thief)}`
+  const taken = [loss > 0, robber, scared, blessed, butcher].filter(Boolean).length + active.length
   return (
-    <div className="ph-buffs" title={active.length || loss ? undefined : t('noBuffs')}>
-      {loss > 0 && <span className={`ph-debuff ph-debuff-${weather}`} role="img" title={harm} aria-label={harm}><Icon name={weather} size={18} /><small>-{loss}%</small></span>}
+    <div className="ph-buffs" title={taken > 0 ? undefined : t('noBuffs')}>
+      {loss > 0 && <span className={`ph-debuff ph-debuff-${weather}`} role="img" title={harm} aria-label={harm}><Icon name={weather} size={18} /><small>-{loss.toLocaleString(t('locale'))}%</small></span>}
+      {robber && <span className="ph-debuff" role="img" title={robber} aria-label={robber}><Icon name="thief" size={18} /><small>{timeLeft(thief)}</small></span>}
+      {scared && <span className="ph-debuff" role="img" title={scared} aria-label={scared}><Icon name="fright" size={18} /><small>{timeLeft(ritual.fright)}</small></span>}
+      {butcher && <span role="img" title={butcher} aria-label={butcher}><Icon name="cleaver" size={18} /><small>{timeLeft(ritual.butcher)}</small></span>}
+      {blessed && <span role="img" title={blessed} aria-label={blessed}><img src={blessArt} alt={t('art_bless')} width={25} height={18} /><small className="ph-stars">{'★'.repeat(bless.tier)}</small></span>}
       {active.map((id) => {
         const label = `${t(`boost_${id}`)}: ${t(`boost_${id}Text`)}. ${timeLeft(boosts[id])}`
         return <span key={id} role="img" title={label} aria-label={label}><BoostIcon id={id} size={18} /><small>{timeLeft(boosts[id])}</small></span>
       })}
-      {Array.from({ length: BUFF_SLOTS - active.length - (loss > 0 ? 1 : 0) }, (_, n) => <i key={n} />)}
+      {Array.from({ length: BUFF_SLOTS - taken }, (_, n) => <i key={n} />)}
     </div>
   )
 }
 
 // Quem joga: mostra o nickname; quem começou antes de ele existir vê o nome da conta ou do personagem.
-function Character({ game, requests, answers, onOpen }) {
+function Character({ game, requests, answers, guild: { guild, news }, onOpen }) {
   const { t } = useIdleText()
   const { user } = useAuth()
   return (
@@ -112,9 +147,10 @@ function Character({ game, requests, answers, onOpen }) {
         <div className="ph-char-side">
           <span className="ph-portrait"><TrainerSprite trainer={game.trainer} look={game.look} walking={!game.fainted} /></span>
           {SOCIAL.map(([id, icon]) => (
-            <button key={id} className="ph-square" title={id === 'friends' && requests > 0 ? `${t(id)}. ${t('invites')}: ${requests}` : t(id)} onClick={() => onOpen(id)}>
+            <button key={id} className="ph-square" title={id === 'friends' && requests > 0 ? `${t(id)}. ${t('invites')}: ${requests}` : id === 'guild' && guild ? `${t(id)}: ${guild.name}` : t(id)} onClick={() => onOpen(id)}>
               <Icon name={icon} size={36} /><span className="ph-sr">{t(id)}</span>
               {id === 'friends' && <Badge count={requests} />}
+              {id === 'guild' && <Badge count={news} label="guildNews" />}
               {id === 'equipment' && <Badge count={game.freshGear} />}
             </button>
           ))}
@@ -124,12 +160,13 @@ function Character({ game, requests, answers, onOpen }) {
         </div>
         <div className="ph-char-info">
           <strong>{game.nick || user?.username || t(game.trainer)}</strong>
+          {guild && <span className="ph-guild-line" title={`${t('guild')}: ${guild.name}. ${t('guildBonus').replace('{n}', coinBonus(guild.level))}`}><GuildEmblem emblem={guild.emblem} size={20} /> {guild.tag}</span>}
           <span>{t('level')} <b>{game.level}</b></span>
           <Bar label={t('xp')} value={game.xp} max={xpToNext(game.level)} kind="xp" />
           <p>{t('defeated')} <b>{game.defeated}</b></p>
           <p>{t('caught')} <b>{sum(Object.values(game.caught))}</b></p>
           <h3>{t('buffs')}</h3>
-          <Buffs boosts={game.boosts} climate={game.climate} />
+          <Buffs boosts={game.boosts} bless={game.bless} ritual={game.ritual} thief={game.thiefLeft} climate={game.climate} />
           <div className="ph-shortcuts">
             <button className="ph-square ph-gear" title={t(answers > 0 ? 'supportAnswered' : 'settings')} onClick={() => onOpen('settings')}>
               <Icon name="gear" size={36} /><span className="ph-sr">{t('settings')}</span><Badge count={answers} />
@@ -139,6 +176,20 @@ function Character({ game, requests, answers, onOpen }) {
         </div>
       </div>
     </section>
+  )
+}
+
+// Atalhos para as duas estátuas do Inventário. O número avisa do sorteio grátis e das efígies que já dá para entregar.
+function Shrines({ game, open, onOpen }) {
+  const { t } = useIdleText()
+  return (
+    <div className="ph-shrines">
+      {[['bless', blessArt, game.bless.cost === 0 ? 1 : 0, 'blessWaiting'], ['statue', anubisArt, offersOf(game), 'offerMany']].map(([id, art, count, label]) => (
+        <button key={id} className="ph-square" title={`${t(id)}: ${t(`${id}Text`)}${count > 0 ? `. ${id === 'statue' ? `${count} ` : ''}${t(count === 1 && id === 'statue' ? 'offerOne' : label)}` : ''}`} aria-pressed={open === id} onClick={() => onOpen(open === id ? null : id)}>
+          <img src={art} alt={t(`art_${id}`)} width={44} height={32} /><span className="ph-sr">{t(id)}</span><Badge count={count} label={label} />
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -263,7 +314,7 @@ function BoostShop({ engine, game }) {
         const left = Math.min(...gives.map((effect) => game.boosts[effect]))
         return (
           <div key={id} className="ph-card ph-entry">
-            <BoostIcon id={id} size={40} />
+            <BoostIcon id={id} size={id === 'capture' ? 44 : 56} />
             <div>
               <strong>{t(`boost_${id}`)}</strong>
               <small>{t(`boost_${id}Text`)} · {BOOST_SECONDS / 60} min</small>
@@ -297,17 +348,6 @@ function ShopWindow(props) {
   )
 }
 
-function HelpWindow() {
-  const { t } = useIdleText()
-  return (
-    <>
-      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => <div key={n} className="ph-card"><strong>{t(`how${n}Title`)}</strong><p>{t(`how${n}`)}</p></div>)}
-      <MedalGuide />
-      <p className="ph-card">{t('tabNote')}</p>
-    </>
-  )
-}
-
 function PatchWindow() {
   const { lang } = useLanguage()
   return PATCH_NOTES.map((note) => (
@@ -318,22 +358,14 @@ function PatchWindow() {
   ))
 }
 
-// A guilda ainda não existe: a janela só avisa.
-function SoonWindow({ id }) {
-  const { t } = useIdleText()
-  return (
-    <div className="ph-card ph-soon">
-      <Icon name={id} size={90} alt={t(id)} />
-      <strong>{t('bagSoon')}</strong>
-      <p>{t(`${id}Text`)}</p>
-    </div>
-  )
-}
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, room: Room }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: HelpWindow, patch: PatchWindow, boss: Battles, tower: Battles, dungeon: Dungeon, palInfo: PalInfo, deposit: Deposit, guild: SoonWindow, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, crafting: Crafting, missions: Missions, settings: Settings }
+// A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
+const PASSAGE = { shop: 'market', market: 'shop' }
+const TURN_MS = 400 // meia volta; a mesma de ph-turn em hud.css
 
-// covered: há outra janela aberta por cima desta.
-function Window({ id, covered, onClose, ...props }) {
+// covered: há outra janela aberta por cima desta. turn: 'out' (saindo pela passagem) ou 'in' (chegando).
+function Window({ id, covered, turn, onPassage, onClose, ...props }) {
   const { t } = useIdleText()
   const closeRef = useRef(null)
   const Content = WINDOWS[id]
@@ -353,9 +385,14 @@ function Window({ id, covered, onClose, ...props }) {
   }, [covered, onClose])
 
   return (
-    <div className={`ph-panel ph-window ph-window-${id}`} role="dialog" aria-label={t(id)}>
+    <div className={`ph-panel ph-window ph-window-${id}${turn ? ` ph-turn-${turn}` : ''}`} role="dialog" aria-label={t(id)}>
       <header>
         <Title>{t(id === 'tower' ? 'realms' : id)}</Title>
+        {PASSAGE[id] && onPassage && (
+          <button className={`ph-btn ph-icon-btn ph-passage ph-passage-${id}`} disabled={turn === 'out'} title={t(`tip_passage_${PASSAGE[id]}`)} aria-label={t(`tip_passage_${PASSAGE[id]}`)} onClick={() => onPassage(PASSAGE[id])}>
+            <Icon name={PASSAGE[id]} size={28} />
+          </button>
+        )}
         <button ref={closeRef} className="ph-btn ph-icon-btn" onClick={onClose} title={t('close')} aria-label={t('close')}><Icon name="close" /></button>
       </header>
       <div className="ph-scroll"><Suspense fallback={<p>{t('loading')}</p>}><Content {...props} id={id} onClose={onClose} /></Suspense></div>
@@ -363,17 +400,100 @@ function Window({ id, covered, onClose, ...props }) {
   )
 }
 
-export default function Hud({ engine, game, requests = 0, onRequests, answers = 0, onAnswers }) {
+// Um amigo chamou para lutar, ou o motivo de a sala ter fechado.
+function PartyNews({ party, state: { invite, message, room } }) {
+  const { t } = useIdleText()
+  if (invite) {
+    return (
+      <div className="ph-panel ph-invite" role="alertdialog" aria-label={t('partyInvite')}>
+        <p><strong>{invite.from}</strong> {t('partyCalls')} <strong><RoomFoe foe={invite.foe} /></strong></p>
+        <div className="ph-ask">
+          <button className="ph-btn" title={t('tipAcceptParty')} onClick={() => party.answer(true)}>{t('accept')}</button>
+          <button className="ph-btn" title={t('decline')} onClick={() => party.answer(false)}>{t('decline')}</button>
+        </div>
+      </div>
+    )
+  }
+  if (room || !message) return null
+  return (
+    <div className="ph-panel ph-invite" role="status">
+      <p>{t(message)}</p>
+      <button className="ph-btn" title={t('close')} onClick={party.clearMessage}>{t('close')}</button>
+    </div>
+  )
+}
+
+// A base sem ninguém para defender. "Depois" esconde o aviso até o jogo ser aberto de novo; o número no ícone fica.
+function GuardAlert({ onOpen, onLater }) {
+  const { t } = useIdleText()
+  return (
+    <div className="ph-panel ph-alert" role="status">
+      <Icon name="raid" size={36} />
+      <p>{t('raidUnguarded')}</p>
+      <div className="ph-ask">
+        <button className="ph-btn" title={t('tipSetGuard')} onClick={onOpen}>{t('setGuard')}</button>
+        <button className="ph-btn" title={t('tipLater')} onClick={onLater}>{t('later')}</button>
+      </div>
+    </div>
+  )
+}
+
+// A fila do PvP anda mesmo com a janela fechada.
+function QueueBar({ duel: { seconds, count }, onOpen, onLeave }) {
+  const { t } = useIdleText()
+  return (
+    <div className="ph-panel ph-queue" role="status">
+      <Icon name="pvp" size={36} />
+      <span>{t('searching')} <b>{stopwatch(seconds)}</b><small>{t('inQueue')}: {count}</small></span>
+      <button className="ph-btn" title={t('tip_pvp')} onClick={onOpen}>{t('openQueue')}</button>
+      <button className="ph-btn" title={t('tipLeaveQueue')} onClick={onLeave}>{t('leaveQueue')}</button>
+    </div>
+  )
+}
+
+// party: a sala de luta (party.js). Sem ela, uma sala que não chama ninguém. onSync grava o progresso no servidor na hora.
+export default function Hud({ engine, game, onSync, party: online, duels: arena, market: bazaar, guilds: society, guild = NO_GUILD, people = 1, requests = 0, onRequests, answers = 0, onAnswers }) {
   const { t } = useIdleText()
   const [open, show] = useState(null)
+  const [offline] = useState(() => createParty(engine, null))
+  const party = online ?? offline
+  const lobby = useSyncExternalStore(party.subscribe, party.getSnapshot)
+  const [noArena] = useState(() => createDuels(null))
+  const duels = arena ?? noArena
+  const [noMarket] = useState(() => createMarket(engine, null))
+  const market = bazaar ?? noMarket
+  const [noSociety] = useState(() => createGuild(engine, null, null))
+  const guilds = society ?? noSociety
+  const duel = useSyncExternalStore(duels.subscribe, duels.getSnapshot)
+  const [phase, setPhase] = useState('idle')
+  const [watching, setWatching] = useState(false) // uma luta do PvP ou uma invasão na tela
+  const [later, setLater] = useState(false)
   const [above, setAbove] = useState([]) // janelas por cima dela, da de baixo para a da frente: { id, key, ... }
   const [openPal] = useState(() => (palId) => setAbove([{ id: 'palInfo', key: palId, palId }]))
   const openSkills = () => setAbove([{ id: 'palInfo', key: `${game.active}moves`, palId: game.active, startTab: 'palMoves' }])
   const [openProfile] = useState(() => (friend) => setAbove([{ id: 'profile', key: friend.nick, friend }]))
   const [openZoom] = useState(() => (pal) => setAbove((now) => [...now, { id: 'palZoom', key: 'zoom', pal }]))
   const [closeTop] = useState(() => () => setAbove((now) => now.slice(0, -1)))
-  const [setOpen] = useState(() => (id) => { setAbove([]); show(id) })
+  const [turn, setTurn] = useState(null) // { side: 'out' | 'in', to }
+  const [setOpen] = useState(() => (id) => { setAbove([]); setTurn(null); show(id) })
+  const passage = (to) => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? setOpen(to) : setTurn({ side: 'out', to }))
+  useEffect(() => {
+    if (!turn) return undefined
+    const timer = setTimeout(() => {
+      if (turn.side === 'out') {
+        setOpen(turn.to)
+        setTurn({ side: 'in' })
+      } else setTurn(null)
+    }, TURN_MS)
+    return () => clearTimeout(timer)
+  }, [turn, setOpen])
   const [close] = useState(() => () => setOpen(null))
+  const [openGuild] = useState(() => () => setOpen('guild'))
+  // Achou oponente: o PvP abre sozinho, em qualquer tela.
+  if (phase !== duel.phase) {
+    setPhase(duel.phase)
+    if (duel.phase === 'match' || duel.phase === 'fight') setOpen('pvp')
+  }
   // Mutado, nem o celular nem a aba Avisos mostram novidades da caçada.
   const [muted, toggleMuted] = useStoredFlag('palidle.muted.v1')
   const touring = !game.tour
@@ -396,9 +516,15 @@ export default function Hud({ engine, game, requests = 0, onRequests, answers = 
   const going = game.leaving && (game.leaving === 'base' ? 'base' : 'map') // o botão que mostra a saída marcada
   const locked = !game.base && !game.dungeon.run && (game.fighting || game.baseLock > 0)
 
+  const inRoom = lobby.room && !lobby.room.started
+  const openRoom = (foe) => {
+    setOpen(null)
+    party.open(foe)
+  }
   const openDeposit = () => setOpen('deposit')
   const openResources = () => setOpen('resources')
   const openCrafting = () => setOpen('crafting')
+  const openIncubator = () => setOpen('incubator')
 
   // A Base não abre janela: leva o jogador até lá e, estando lá, de volta para a caçada.
   function handleMenu(id) {
@@ -414,9 +540,9 @@ export default function Hud({ engine, game, requests = 0, onRequests, answers = 
   return (
     <>
     <main className={['ph-hud', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
-      <TopBar game={game} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
+      <TopBar game={game} open={open} people={people} onOpen={setOpen} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
       <div className="ph-stage">
-        <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onCrafting={openCrafting} onSkills={openSkills}>
+        <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
           <nav className="ph-dock" data-tour="menu">
             {MENU.map(([id, icon, size = 30]) => (
               <button
@@ -428,22 +554,27 @@ export default function Hud({ engine, game, requests = 0, onRequests, answers = 
                 onClick={() => handleMenu(id)}
               >
                 <Icon name={icon} size={size} />{id === going ? t('leaving') : id === 'base' && locked ? (game.baseLock > 0 ? `${game.baseLock} s` : t('fightingNow')) : t(id)}
+                {id === 'inventory' && <Badge count={game.eggsReady} label="eggReadyMany" />}
               </button>
             ))}
           </nav>
         </Scene>
         <div className="ph-col ph-left">
-          <Character game={game} requests={requests} answers={answers} onOpen={setOpen} />
+          <Character guild={guild} game={game} requests={requests} answers={answers} onOpen={setOpen} />
           <Pals engine={engine} game={game} onInfo={openPal} />
         </div>
         <div className="ph-col ph-right" data-tour="phone">
           <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} />
-          <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} />
+          <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} />
         </div>
         {alone && <button className="ph-btn ph-leave-immersive" title={t('leaveImmersive')} onClick={() => setSetting('immersive', false)}>{t('leaveImmersive')}</button>}
-        {game.inbox.length > 0 && !touring && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
-        {open && <Window key={open} id={open} covered={above.length > 0} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} onClose={close} />}
-        {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
+        {game.inbox.length > 0 && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
+        {!touring && <PartyNews party={party} state={lobby} />}
+        {duel.phase === 'queue' && open !== 'pvp' && !touring && <QueueBar duel={duel} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
+        {game.unguarded && duel.phase !== 'queue' && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
+        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} onClose={close} />}
+        {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
+        {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}
       </div>
     </main>
     {touring && <Tour name={game.nick || t(game.trainer)} onDone={engine.finishTour} />}

@@ -1,14 +1,18 @@
 // Progresso do Palidle, um por conta. Só lê `req.playerId`, já anexado pelo server.js: o cliente
 // nunca diz de quem é o progresso, então ninguém lê nem grava o de outra conta.
 //
-// O jogo roda no navegador, então os números são os que o cliente manda: aqui só se garante o
-// formato e os limites. Não use este progresso para liberar nada que valha no resto do site.
+// O jogo roda no navegador, então os números são os que o cliente manda: aqui se garante o formato e os limites, e
+// guard.js recusa o que ninguém conseguiria ganhar desde a gravação anterior.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { prepareSchema, RESET_SESSION } = require('./schema');
 const { createFriendsRouter } = require('./friends');
 const { createRanking } = require('./ranking');
 const { createSupportRouter } = require('./support');
+const { createArena } = require('./arena');
+const { createGuilds } = require('./guilds');
+const { createMarket } = require('./market');
+const { createGuard } = require('./guard');
 const { cleanNick, nickKey } = require('./nicks');
 const crypto = require('crypto');
 
@@ -18,6 +22,10 @@ const MAX_GEAR = 1200; // peças de equipamento diferentes, contando a raridade
 const TEAM_MAX = 5;
 const BOX_MAX = 480;
 const DEPTH = 100; // andares das Masmorras; igual ao de frontend/src/idle/dungeonRules.js
+const EGG_KINDS = 40; // ovos diferentes
+const NEST_MAX = 4; // vagas da incubadora; igual ao de frontend/src/idle/eggRules.js
+const EFFIGY_KINDS = 20;
+const CELLS = 15; // casas do tabuleiro do PvP
 const MOVE_SLOTS = 3;
 const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
 const XP_MAX = Number.MAX_SAFE_INTEGER; // do nível 770 em diante, um nível pede mais de 1 bilhão
@@ -25,6 +33,8 @@ const XP_MAX = Number.MAX_SAFE_INTEGER; // do nível 770 em diante, um nível pe
 // páginas antigas ainda abertas param de gravar, em vez de apagar o que não conhecem.
 const SAVE_VERSION = 3;
 const ONLINE_MS = 90 * 1000; // o jogo aberto grava a cada poucos segundos; em segundo plano, o navegador deixa só uma vez por minuto
+
+const ONLINE_EXTRA = 7; // somado ao contador de pessoas online, a pedido do dono do jogo; 0 mostra o número de verdade
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo);
@@ -36,6 +46,7 @@ const map = (v, clean, max = MAX_ENTRIES) => Object.fromEntries(
 const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, max).map((p) => ({
   id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, LEVEL_MAX), xp: int(p.xp, 0, XP_MAX),
   ...(Array.isArray(p.iv) && { iv: [0, 1, 2].map((n) => int(p.iv[n], 0, 100)) }), // talentos: vida, ataque e defesa
+  ...(Number.isFinite(p.born) && { born: int(p.born, 1, LEVEL_MAX) }), // nível em que foi capturado; é o que conta no preço
   ...(p.kind === 'lucky' && { kind: 'lucky' }),
   ...(p.kept === true && { kept: true }), // no depósito: está na coleção, e não na caixa
   ...(Array.isArray(p.moves) && { moves: p.moves.map(id).filter(Boolean).slice(0, MOVE_SLOTS) }), // golpes escolhidos; sem isso, os mais fortes
@@ -91,6 +102,18 @@ function cleanSave(raw) {
     gear: map(raw.gear, (n) => int(n, 0, 999), MAX_GEAR), // equipamento guardado: peça e raridade -> quantas
     worn: map(raw.worn, id, 9), // o que está vestido em cada vaga
     mats: map(raw.mats, (n) => int(n, 0, 1e6)),
+    eggs: map(raw.eggs, (n) => int(n, 0, 999), EGG_KINDS),
+    // Vagas abertas da incubadora: vazia ou com um ovo e quando ele fica pronto.
+    nests: (Array.isArray(raw.nests) ? raw.nests : []).slice(0, NEST_MAX).map((nest) => (isObject(nest) && id(nest.egg) ? { egg: id(nest.egg), until: int(nest.until, 0, 1e14) } : null)),
+    effigies: map(raw.effigies, (n) => int(n, 0, 999), EFFIGY_KINDS), // efígies ainda não entregues
+    statue: map(raw.statue, (n) => int(n, 0, 99), EFFIGY_KINDS), // nível de cada uma na estátua de Anubis
+    ...(isObject(raw.bless) && { bless: { day: int(raw.bless.day, 0, 1e6), stat: id(raw.bless.stat) ?? '', tier: int(raw.bless.tier, 0, 5), until: int(raw.bless.until, 0, 1e14) } }),
+    ...(isObject(raw.ritual) && { ritual: { fright: int(raw.ritual.fright, 0, 1e14), butcher: int(raw.ritual.butcher, 0, 1e14) } }), // até quando valem os efeitos do Sacrifício
+    leaders: map(raw.leaders, (n) => int(n, 0, 3), 9), // quantas dificuldades de cada líder já venceu
+    arena: map(raw.arena, (n) => int(n, 0, 1e9), CELLS), // PvP: casa do tabuleiro -> id do Pal
+    guard: map(raw.guard, (n) => int(n, 0, 1e9), 5), // Invasão: posto da base -> id do Pal
+    fort: map(raw.fort, (n) => int(n, 0, 10), 3), // nível do muro, da torre e do cofre
+    thief: int(raw.thief, 0, 1e14), // até quando vale o debuff Ladrão
     title: id(raw.title) ?? '',
     giftId: int(raw.giftId, 0, 1e12), // último presente que o jogo já entregou
     team: pals(raw.team, TEAM_MAX),
@@ -105,7 +128,7 @@ const createBanCheck = (db) => {
   return (playerId) => banOf.get(playerId);
 };
 
-function createIdleRouter(db) {
+function createIdleRouter(db, guard = createGuard(db)) {
   prepareSchema(db);
   const openStmt = db.prepare(`
     INSERT INTO idle_saves (player_id, session) VALUES (?, ?)
@@ -113,15 +136,33 @@ function createIdleRouter(db) {
     RETURNING data
   `);
   const saveStmt = db.prepare('UPDATE idle_saves SET data = ?, updated_at = CURRENT_TIMESTAMP WHERE player_id = ? AND session = ?');
-  const sessionOf = db.prepare('SELECT session FROM idle_saves WHERE player_id = ?').pluck();
+  const setData = db.prepare('UPDATE idle_saves SET data = ? WHERE player_id = ?');
   const banOf = createBanCheck(db);
   const giftsDone = db.prepare('UPDATE idle_gifts SET delivered_at = CURRENT_TIMESTAMP WHERE player_id = ? AND delivered_at IS NULL AND id <= ?');
-  const giftsWaiting = db.prepare('SELECT id, items, note FROM idle_gifts WHERE player_id = ? AND delivered_at IS NULL ORDER BY id LIMIT 20');
+  const giftsWaiting = db.prepare('SELECT id, items, note, source FROM idle_gifts WHERE player_id = ? AND delivered_at IS NULL ORDER BY id LIMIT 20');
   // O presente só sai da fila quando chega um progresso que já o contém, na mesma transação.
+  const savedRow = db.prepare("SELECT session, data, CAST(strftime('%s', updated_at) AS INTEGER) * 1000 AS savedAt FROM idle_saves WHERE player_id = ?");
+  // Devolve o progresso gravado, ou o erro. A sessão vem antes da conferência: uma aba antiga não é trapaça.
   const saveAndConfirm = db.transaction((playerId, session, save) => {
-    if (!saveStmt.run(JSON.stringify(save), playerId, session).changes) return false;
-    giftsDone.run(playerId, save.giftId);
-    return true;
+    const row = savedRow.get(playerId);
+    if (!row || row.session !== session) return { error: row?.session === RESET_SESSION ? 'reset' : 'opened_elsewhere' };
+    const before = row.data && JSON.parse(row.data);
+    const checked = guard.check(playerId, before, save, row.savedAt);
+    if (checked.refused) return { error: 'refused' };
+    saveStmt.run(JSON.stringify(checked.save), playerId, session);
+    checked.commit();
+    guilds.note(playerId, before, checked.save);
+    giftsDone.run(playerId, checked.save.giftId);
+    return { save: checked.save };
+  });
+  // Os ids dos Pals são refeitos aqui do mesmo jeito que o jogo faz ao abrir (engine.js, loadSave), para guard.js saber qual é qual.
+  const openGame = db.transaction((playerId, session) => {
+    const { data } = openStmt.get(playerId, session);
+    guard.opened(playerId);
+    if (!data) return null;
+    const save = guard.renumber(JSON.parse(data));
+    setData.run(JSON.stringify(save), playerId);
+    return save;
   });
 
   const nickOf = db.prepare('SELECT nick FROM idle_nicks WHERE player_id = ?').pluck();
@@ -134,7 +175,13 @@ function createIdleRouter(db) {
   // Quem está com o jogo aberto agora. Só na memória: não fica histórico de quando cada um jogou.
   const lastSeen = new Map();
   const isOnline = (playerId) => Date.now() - (lastSeen.get(playerId) ?? 0) < ONLINE_MS && !banOf(playerId);
-  const friends = createFriendsRouter(db, isOnline);
+  function onlineCount() {
+    const since = Date.now() - ONLINE_MS;
+    for (const [playerId, at] of lastSeen) if (at < since) lastSeen.delete(playerId);
+    return ONLINE_EXTRA + lastSeen.size;
+  }
+  const guilds = createGuilds(db, banOf, isOnline);
+  const friends = createFriendsRouter(db, isOnline, guilds.badge);
 
   const router = express.Router();
   router.use((req, res, next) => {
@@ -151,14 +198,17 @@ function createIdleRouter(db) {
     message: { error: 'too_many_requests' }
   }));
 
+  // Sem as regras não há como conferir, então nada é lido nem gravado; o jogo tenta de novo sozinho.
+  router.use(['/open', '/save'], (_req, res, next) => guard.ready.then(() => next(), () => res.status(503).json({ error: 'offline' })));
+
   // Abre o jogo: devolve o progresso e passa a gravação para esta aba. Sem isso, duas abas da mesma
   // conta ficariam apagando o progresso uma da outra.
   router.post('/open', (req, res) => {
     const session = crypto.randomUUID();
-    const { data } = openStmt.get(req.playerId, session);
+    const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, session, nick, save: data ? { ...JSON.parse(data), nick } : null });
+    res.json({ version: SAVE_VERSION, session, nick, online: onlineCount(), guild: guilds.card(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -182,6 +232,8 @@ function createIdleRouter(db) {
   });
 
   router.use('/friends', friends.router);
+  router.use('/guild', guilds.router);
+  router.attachGuild = guilds.attach; // a conversa da guilda, por socket (server.js)
 
   const support = createSupportRouter(db);
   router.use('/support', support.router);
@@ -189,17 +241,24 @@ function createIdleRouter(db) {
   const ranking = createRanking(db);
   router.get('/ranking', (req, res) => res.json(ranking(req.playerId)));
 
+  const arena = createArena(db, banOf);
+  router.use(arena.router);
+  router.use('/market', createMarket(db));
+
   router.put('/save', (req, res) => {
     const { version, session, save } = req.body || {};
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
-    if (!saveAndConfirm(req.playerId, session, { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' })) {
-      return res.status(409).json({ error: sessionOf.get(req.playerId) === RESET_SESSION ? 'reset' : 'opened_elsewhere' });
-    }
+    const clean = { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' };
+    const { error, save: saved } = saveAndConfirm(req.playerId, session, clean);
+    if (error) return res.status(409).json({ error });
     lastSeen.set(req.playerId, Date.now());
+    arena.note(req.playerId, saved);
     res.json({
       saved: true,
+      online: onlineCount(),
       gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
+      guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta
       answers: support.answers(req.playerId) // respostas do suporte ainda não lidas
     });
@@ -208,4 +267,4 @@ function createIdleRouter(db) {
   return router;
 }
 
-module.exports = { createIdleRouter, createBanCheck };
+module.exports = { createIdleRouter, createBanCheck, cleanSave };

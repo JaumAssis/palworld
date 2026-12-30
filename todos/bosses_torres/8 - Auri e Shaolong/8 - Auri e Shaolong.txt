@@ -1,0 +1,70 @@
+﻿AURI E SHAOLONG
+Líder da Aliança Celeste
+
+Ordem na história: 8 de 9
+Local: Torre da Aliança
+Coordenadas: -423, -1426
+Elemento: Dragão / Água
+Fraqueza: Eletricidade ou Gelo (dano x1,5)
+Resiste a: Fogo e Sombra (dano x0,66)
+
+--- NORMAL ---
+Nível: 68
+Vida: 327.600
+Multiplicadores: vida x50 | dano que causa x0,9 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Acometida do Dragão das Águas     Água          Poder 500  Recarga 24 s
+  Chama do Dragão Azul              Dragão        Poder 600  Recarga 30 s
+  Erupção de Colunas de Água        Água          Poder 600  Recarga 30 s
+  Hidrofatiador                     Água          Poder 350  Recarga 16 s
+  Parede de Salpicos                Água          Poder 300  Recarga 16 s
+  Meteoro de Dragão                 Dragão        Poder 600  Recarga 30 s
+  Canhão Carregado                  Dragão        Poder 400  Recarga 20 s
+  Cometa                            Dragão        Poder 180  Recarga 8 s
+Recompensas:
+  Esfera-Chave do Pecado Original (100%)
+  Traje de Disfarce de Auri (100%)
+
+--- DIFÍCIL ---
+Nível: 80
+Vida: 501.600
+Multiplicadores: vida x88 | dano que causa x12 | dano que recebe x0,2 | recarga dos golpes x2,5
+Golpes:
+  Acometida do Dragão das Águas     Água          Poder 500  Recarga 24 s
+  Chama do Dragão Azul              Dragão        Poder 600  Recarga 30 s
+  Erupção de Colunas de Água        Água          Poder 600  Recarga 30 s
+  Pico Aquático                     Água          Poder 500  Recarga 24 s
+  Hidrofatiador                     Água          Poder 350  Recarga 16 s
+  Meteoro de Dragão                 Dragão        Poder 600  Recarga 30 s
+  Chuva de Meteoros                 Dragão        Poder 700  Recarga 30 s
+  Batida de Pedra                   Terra         Poder 600  Recarga 30 s
+  Furacão de Areia                  Terra         Poder 500  Recarga 24 s
+Recompensas:
+  Esfera-Chave do Pecado Original (100%)
+  Traje de Disfarce de Auri (100%)
+  Chapéu de Fantasia de Auri (100%)
+  Cristal de Prática (100%)
+  Lótus de Vida (G) (6%)
+  Lótus de Fôlego (G) (6%)
+  Lótus de Poder (G) (6%)
+  Lótus de Velocidade (G) (6%)
+  Lótus de Carga (G) (6%)
+  Esquema de Lança-Raios 4 (10%)
+
+--- DICAS ---
+- Só abre depois de vencer Björn e Bastigor.
+- No meio da luta o Shaolong alaga a arena inteira: use uma montaria voadora.
+- Frostallion e Orserk são os destaques.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "A Calamidade" e depois fazer as missões secundárias que começam em "A primavera após mil outonos".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "Para trazer a aurora" (entregar 25 Fulgorita da Água).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Auri
+pal.png: Shaolong sozinho
+
+Sprite de andar no projeto: shaolong.png
+
+Fontes: https://paldb.cc/pt/High_Keeper_of_the_Azure_Covenant_Auri_%26_Shaolong e https://www.palworld.tools/tower-bosses/auri-and-shaolong

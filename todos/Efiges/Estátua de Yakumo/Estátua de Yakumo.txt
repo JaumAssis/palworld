@@ -1,0 +1,33 @@
+﻿ESTÁTUA DE YAKUMO
+Nome em inglês: Yakumo Effigy
+Id no jogo: Relic_11
+Raridade: Épico
+
+O QUE FAZ
+Melhora: Sorte iridescente
+Pals selvagens têm mais chance de vir com habilidades passivas melhores.
+Bônus no máximo: +4%
+Níveis: 4
+Estatuetas para o máximo: 4
+
+QUANTAS EXISTEM
+4 no total: 2 em Palpagos e 2 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +1%
+2      1      2      +2%
+3      1      3      +3%
+4      1      4      +4%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-281, -1459     Enchanted Firmament - na ilha flutuante do sul; precisa de montaria voadora
+-1123, -1388    The Oculus Gate, Tower in Sight - cerca de 90 m acima da viagem rápida, no anel de pedra; vá voando
+
+ONDE FICAM NA ÁRVORE MUNDIAL (outro mapa)
+Coordenadas     Lugar (nome em inglês)
+-1945, 1611     Abandoned Laboratory - a noroeste do centro da Árvore Mundial
+-1910, 1363     Lacrymal Shoal - perto do meio do mapa da Árvore Mundial
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

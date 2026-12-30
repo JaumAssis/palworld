@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { SPECIES } from './src/idle/species.js'
+import { PAGE, SITE } from './src/idle/page.js'
 
 // Os sprites do Palidle ficam em todos/. Este plugin publica em /__palidle/ só os que o jogo usa
 // (a lista abaixo); o resto da pasta não vai para o site.
@@ -43,7 +44,47 @@ function palidleSprites() {
   }
 }
 
+// O WhatsApp e o Discord leem o HTML sem rodar o site. Por isso o build também grava idle/index.html: é o mesmo
+// index.html, com o título, o texto e a imagem do Palidle. Na VM, quem o entrega é o Nginx (deploy/nginx-seguranca.conf).
+export function idleHtml(html) {
+  const { title, description } = PAGE.pt
+  const { file, width, height, alt } = PAGE.cover
+  const url = SITE + PAGE.path
+  const swap = (text, pattern, value) => {
+    if (!pattern.test(text)) throw new Error(`index.html mudou: não achei ${pattern} para montar a página do Palidle`)
+    return text.replace(pattern, () => value)
+  }
+  const image = SITE + file
+  const card = [
+    ['property', 'og:site_name', 'Palidle'], ['property', 'og:locale', 'pt_BR'], ['property', 'og:image', image], ['property', 'og:image:type', 'image/png'],
+    ['property', 'og:image:width', width], ['property', 'og:image:height', height], ['property', 'og:image:alt', alt], ['name', 'twitter:card', 'summary_large_image'],
+  ].map(([kind, name, value]) => `    <meta ${kind}="${name}" content="${value}" />\n`).join('')
+  const data = { '@context': 'https://schema.org', '@type': 'VideoGame', name: 'Palidle', url, image, description, gamePlatform: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } }
+  return [
+    [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+    [/<meta name="description"[^>]*>/, `<meta name="description" content="${description}" />`],
+    [/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`],
+    [/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`],
+    [/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${description}" />`],
+    [/<meta property="og:url"[^>]*>\n/, `<meta property="og:url" content="${url}" />\n${card}`],
+    [/<script type="application\/ld\+json">[^]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(data)}</script>`],
+  ].reduce((text, [pattern, value]) => swap(text, pattern, value), html)
+}
+
+function palidlePage() {
+  return {
+    name: 'palidle-page',
+    apply: 'build',
+    generateBundle: {
+      order: 'post',
+      handler(_, bundle) {
+        this.emitFile({ type: 'asset', fileName: 'idle/index.html', source: idleHtml(String(bundle['index.html'].source)) })
+      },
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), palidleSprites()],
+  plugins: [react(), palidleSprites(), palidlePage()],
 })

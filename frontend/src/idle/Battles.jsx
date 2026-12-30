@@ -1,11 +1,10 @@
 import { memo } from 'react'
 import { BOSSES, FIRST_CLEAR, FLOORS, SPECIES, coinsOf, countersOf, rarityBonus, underLevel } from './balance'
+import { duration } from './duration'
 import { PAL_NAMES, useIdleText } from './strings'
 import Elements from './Elements'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
-
-const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`)
 
 const Foe = memo(function Foe({ foe, wait, locked, cleared, chance, pain, low, broke, blocked, onFight }) {
   const { t, num } = useIdleText()
@@ -32,14 +31,12 @@ const Foe = memo(function Foe({ foe, wait, locked, cleared, chance, pain, low, b
 })
 
 // Janela do Boss (lendários e chefes de raid) e a da Torre (Reinos Selados), conforme o id.
-export default function Battles({ id, engine, game, onClose }) {
+export default function Battles({ id, engine, game, onRoom }) {
   const { t } = useIdleText()
   const list = id === 'tower' ? FLOORS : BOSSES
   const blocked = game.dungeon.run ? 'inDungeon' : game.battle ? 'inBattle' : game.hp <= 0 ? 'swapFainted' : undefined
   const chance = (foe) => (foe.catch ? `${t('chanceNow')}: ${Math.round(engine.chanceOf(foe.species, game.sphere, foe.catch) * 100)}%` : `${t('eggChance')}: ${foe.egg * 100}%`)
-  function fight(foe) {
-    if (engine.fight(id, list.indexOf(foe))) onClose()
-  }
+  const fight = (foe) => onRoom({ which: id, n: list.indexOf(foe) })
   const fighter = game.team.find((pal) => pal.id === game.active)
   const row = (foe) => (
     <Foe key={foe.key} foe={foe} wait={game.waits[foe.key] ?? 0} locked={foe.floor > game.tower + 1} cleared={foe.floor <= game.tower} chance={chance(foe)} broke={!foe.floor && game.tokens < 1} pain={Math.round(underLevel(foe, fighter) * 10) / 10} low={!foe.floor && game.level < foe.level} blocked={blocked} onFight={fight} />

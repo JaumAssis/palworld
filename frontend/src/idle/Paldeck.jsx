@@ -1,5 +1,5 @@
 import { memo, useState } from 'react'
-import { BIOMES, FLOORS, HUNTS, MEDALS, SPECIES, SPECIES_IDS, attackBonus, huntsOf, isNocturnal } from './balance'
+import { BIOMES, FLOORS, HUNTS, MEDALS, SPECIES, SPECIES_IDS, attackBonus, huntsOf, isNocturnal, rarityOf } from './balance'
 import { PAL_NAMES, useIdleText } from './strings'
 import Bar from './Bar'
 import Elements from './Elements'
@@ -45,11 +45,6 @@ const Entry = memo(function Entry({ id, seen, caught, chance }) {
     </div>
   )
 })
-
-function rarityOf(id) {
-  const { rarity } = SPECIES[id]
-  return rarity <= 4 ? 'common' : rarity <= 7 ? 'rare' : rarity <= 10 ? 'epic' : 'legendary'
-}
 
 export default function Paldeck({ engine, game }) {
   const { t } = useIdleText()

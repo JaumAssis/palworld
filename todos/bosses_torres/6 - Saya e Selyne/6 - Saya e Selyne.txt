@@ -1,0 +1,77 @@
+﻿SAYA E SELYNE
+Chefe do Bando das Flores e da Lua
+
+Ordem na história: 6 de 9
+Local: Torre do Bando das Flores e da Lua
+Coordenadas: -597, 206
+Elemento: Sombra / Normal
+Fraqueza: Sombra ou Dragão (dano x1,5)
+Resiste a: Normal (dano x0,66)
+
+--- NORMAL ---
+Nível: 55
+Vida: 234.900
+Multiplicadores: vida x54 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Mina Estelar                      Normal        Poder 400  Recarga 20 s
+  Bomba Poderosa                    Normal        Poder 120  Recarga 8 s
+  Raio Lunar                        Normal        Poder 600  Recarga 30 s
+  Lâmina da Lua Pálida              Normal        Poder 350  Recarga 16 s
+  Estouro Sagrado                   Normal        Poder 700  Recarga 30 s
+  Lâmina de Ar                      Normal        Poder 160  Recarga 8 s
+  Apocalipse                        Sombra        Poder 400  Recarga 20 s
+  Bola de Pesadelos                 Sombra        Poder 300  Recarga 16 s
+  Ação especial da Saya *           Normal        Poder -    Recarga 300 s
+Recompensas:
+  Esfera-Chave da Luxúria (100%)
+  Traje de Disfarce de Saya (100%)
+
+--- DIFÍCIL ---
+Nível: 80
+Vida: 567.300
+Multiplicadores: vida x93 | dano que causa x9 | dano que recebe x0,2 | recarga dos golpes x2
+Golpes:
+  Raio Lunar                        Normal        Poder 600  Recarga 30 s
+  Fulgor da Lua Gélida              Normal        Poder 700  Recarga 30 s
+  Ação especial da Saya (difícil) * Normal        Poder -    Recarga 300 s
+  Mina Estelar                      Normal        Poder 400  Recarga 20 s
+  Lâmina de Ar                      Normal        Poder 160  Recarga 8 s
+  Estouro Sagrado                   Normal        Poder 700  Recarga 30 s
+  Fogo-Fátuo Negro                  Sombra        Poder 600  Recarga 30 s
+  Bola de Pesadelos                 Sombra        Poder 300  Recarga 16 s
+  Parede de Gelo                    Gelo          Poder 200  Recarga 12 s
+  Aguilhão de Nevasca               Gelo          Poder 450  Recarga 20 s
+  Queda de Diamantes                Gelo          Poder 600  Recarga 30 s
+  Queda de Cometa                   Dragão        Poder 450  Recarga 20 s
+Recompensas:
+  Esfera-Chave da Luxúria (100%)
+  Traje de Disfarce de Saya (100%)
+  Chapéu de Disfarce de Saya (100%)
+  Cristal de Prática (100%)
+  Lótus de Vida (G) (5%)
+  Lótus de Fôlego (G) (5%)
+  Lótus de Poder (G) (5%)
+  Lótus de Velocidade (G) (5%)
+  Lótus de Carga (G) (5%)
+  Esquema de Fuzil de Plasma 4 (10%)
+
+* O jogo não dá nome a esse golpe. O nome aqui é descritivo, feito a partir do código interno.
+
+--- DICAS ---
+- Use as paredes só para desviar, porque a Selyne persegue o jogador.
+- Mire na Saya, que vai montada na Selyne.
+- Xenolord, Quivern e Chillet são boas escolhas.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "Uma noite de um belo saquê" e depois fazer as missões secundárias que começam em "Embriaguez desimpedida".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "Subjuguemos a eternidade" (entregar 25 Fulgorita Não Elemental).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Saya
+lider_corpo.png: Saya de corpo quase inteiro
+pal.png: Selyne sozinho
+
+Sprite de andar no projeto: selyne.png
+
+Fontes: https://paldb.cc/pt/Leader_of_the_Moonflowers_Saya_%26_Selyne e https://www.palworld.tools/tower-bosses/saya-and-selyne

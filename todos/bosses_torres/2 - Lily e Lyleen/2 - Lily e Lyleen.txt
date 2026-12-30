@@ -1,0 +1,69 @@
+﻿LILY E LYLEEN
+Fundadora da Associação de Proteção aos Pals
+
+Ordem na história: 2 de 9
+Local: Torre da Associação de Proteção aos Pals
+Coordenadas: 36, -310
+Elemento: Folha
+Fraqueza: Fogo (dano x1,5)
+Resiste a: Terra (dano x0,66)
+
+--- NORMAL ---
+Nível: 20
+Vida: 42.500
+Multiplicadores: vida x25 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Névoa de Veneno                   Sombra        Poder -    Recarga 30 s
+  Ação especial da Lily *           Folha         Poder -    Recarga 60 s
+  Mina de Sementes                  Folha         Poder 120  Recarga 8 s
+  Cortador Múltiplo                 Folha         Poder 160  Recarga 8 s
+  Tornado de Grama                  Folha         Poder 200  Recarga 12 s
+  Metralhadora de Sementes          Folha         Poder 80   Recarga 4 s
+Recompensas:
+  Esfera-Chave da Soberba (100%)
+  Traje de Disfarce de Lily (100%)
+
+--- DIFÍCIL ---
+Nível: 74
+Vida: 494.000
+Multiplicadores: vida x100 | dano que causa x10 | dano que recebe x0,12 | recarga dos golpes x3
+Golpes:
+  Cura da Lily *                    Folha         Poder -    Recarga 300 s
+  Ação especial da Lily *           Folha         Poder -    Recarga 60 s
+  Rajada Solar                      Folha         Poder 450  Recarga 20 s
+  Cortador de Assalto               Folha         Poder 400  Recarga 20 s
+  Rajada de Vento                   Folha         Poder 600  Recarga 30 s
+  Vinhas em Círculo                 Folha         Poder 300  Recarga 16 s
+  Vento Cruzado                     Folha         Poder 500  Recarga 24 s
+  Jato Pressurizado                 Água          Poder 250  Recarga 12 s
+  Parede de Salpicos                Água          Poder 300  Recarga 16 s
+  Erupção de Colunas de Água        Água          Poder 600  Recarga 30 s
+  Chuva de Veneno                   Sombra        Poder 160  Recarga 8 s
+Recompensas:
+  Esfera-Chave da Soberba (100%)
+  Traje de Disfarce de Lily (100%)
+  Chapéu de Disfarce de Lily (100%)
+  Cristal de Prática (100%)
+  Lótus de Vida (G) (20%)
+  Esquema de Lança-Drones 4 (10%)
+
+* O jogo não dá nome a esse golpe. O nome aqui é descritivo, feito a partir do código interno.
+
+--- DICAS ---
+- Os pilares bloqueiam quase todos os ataques dela, menos o tornado de folhas, que atravessa tudo: desse é preciso correr.
+- Foxparks vira lança-chamas na mão do jogador, e Rooby aumenta o dano de Fogo.
+- No difícil ela usa golpes de Água, que castigam os Pals de Fogo.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "Não ferirás Pal algum" e depois fazer as missões secundárias que começam em "Não deverás enganar a ti mesmo".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "Para cumprir uma promessa" (entregar 25 Fulgorita da Grama).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Lily
+lider_corpo.png: Lily de corpo quase inteiro
+pal.png: Lyleen sozinho
+
+Sprite de andar no projeto: lyleen.png
+
+Fontes: https://paldb.cc/pt/Free_Pal_Alliance_Founder_Lily_%26_Lyleen e https://www.palworld.tools/tower-bosses/lily-and-lyleen

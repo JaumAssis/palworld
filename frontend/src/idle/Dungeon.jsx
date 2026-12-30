@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react'
-import { CHEST_KILLS, DEPTH, GOALS, TITLES, bossesOn, chestOf, costOf, dungeonOn, eggsUntil, levelAt, titlesOf } from './dungeonRules'
+import { CHEST_KILLS, DEPTH, GOALS, TITLES, bossesOn, chestOf, costOf, dungeonOn, levelAt, titlesOf } from './dungeonRules'
 import { coinsOf } from './balance'
 import { giftText } from './giftText'
 import { mapImage } from './maps'
@@ -65,15 +65,14 @@ function Ranking() {
 }
 
 // Janela das Masmorras: o cenário e os chefes de hoje, e a escolha de até onde descer.
-export default function Dungeon({ engine, game, onClose }) {
+export default function Dungeon({ engine, game, onRoom }) {
   const { t } = useIdleText()
   const [goal, setGoal] = useState(GOALS[0])
   const [ranked, setRanked] = useState(false)
   const { today, left, used, run, best, time, record } = game.dungeon
   const id = run ? run.id : dungeonOn(today)
   const cost = costOf(goal)
-  const eggs = engine.hasRoom(eggsUntil(goal))
-  const why = run ? 'inDungeon' : used ? 'dungeonUsed' : game.tokens < cost ? 'dungeonTokens' : !eggs ? 'eggNoRoom' : !game.base ? 'dungeonFromBase' : game.hp <= 0 ? 'swapFainted' : null
+  const why = run ? 'inDungeon' : used ? 'dungeonUsed' : game.tokens < cost ? 'dungeonTokens' : game.hp <= 0 ? 'swapFainted' : !game.base ? 'dungeonFromBase' : null
   const titles = titlesOf(record)
   return (
     <div className="ph-dungeon">
@@ -99,7 +98,7 @@ export default function Dungeon({ engine, game, onClose }) {
         </div>
         <p className="ph-tokens"><Icon name="token" size={24} /> {t('youHave')} <strong>{game.tokens}</strong></p>
         {!run && !used && !game.base && <button className="ph-btn" title={t('tip_base')} onClick={() => engine.goBase()}><Icon name="base" size={24} />{t('goToBase')}</button>}
-        <button className="ph-btn ph-descend" disabled={Boolean(why)} title={why ? t(why) : `${t('goDownTo')} ${goal}`} onClick={() => { if (engine.enterDungeon(goal)) onClose() }}>
+        <button className="ph-btn ph-descend" disabled={Boolean(why)} title={why ? t(why) : `${t('goDownTo')} ${goal}`} onClick={() => onRoom({ which: 'dungeon', n: goal })}>
           <Icon name="cave" size={27} />{t('enterDungeon')}
         </button>
         <p className="ph-note" role="status">{t(why ?? 'dungeonReady')}</p>

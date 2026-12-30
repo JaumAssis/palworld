@@ -1,0 +1,72 @@
+﻿ESTÁTUA DE CATTIVA
+Nome em inglês: Cattiva Effigy
+Id no jogo: Relic_08
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Vitalidade
+Você e sua montaria gastam menos fôlego correndo.
+Bônus no máximo: +50%
+Níveis: 20
+Estatuetas para o máximo: 20
+
+QUANTAS EXISTEM
+30 no total: 0 em Palpagos e 30 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +2,5%
+2      1      2      +5%
+3      1      3      +7,5%
+4      1      4      +10%
+5      1      5      +12,5%
+6      1      6      +15%
+7      1      7      +17,5%
+8      1      8      +20%
+9      1      9      +22,5%
+10     1      10     +25%
+11     1      11     +27,5%
+12     1      12     +30%
+13     1      13     +32,5%
+14     1      14     +35%
+15     1      15     +37,5%
+16     1      16     +40%
+17     1      17     +42,5%
+18     1      18     +45%
+19     1      19     +47,5%
+20     1      20     +50%
+
+ONDE FICAM NA ÁRVORE MUNDIAL (outro mapa)
+Coordenadas     Lugar (nome em inglês)
+-1951, 1554     Abandoned Laboratory
+-1945, 1639     Abandoned Laboratory
+-1934, 1596     Abandoned Laboratory
+-1656, 1356     Alluvion Lakefront
+-1643, 1344     Alluvion Lakefront
+-1640, 1376     Alluvion Lakefront
+-1610, 1328     Alluvion Lakefront
+-1835, 1568     Boreal Summit
+-1830, 1605     Boreal Summit
+-1770, 1567     Boreal Summit
+-1626, 1541     Corroded Hollow
+-1580, 1581     Corroded Hollow
+-1604, 1517     Dusty Ravine
+-1546, 1515     Dusty Ravine
+-1899, 1446     Gilded City Ruins
+-1811, 1407     Gilded City Ruins
+-1703, 1433     Gilded City Ruins
+-1954, 1241     Lacrymal Shoal
+-1710, 1462     Remnant Riverside
+-1708, 1541     Remnant Riverside
+-1671, 1510     Remnant Riverside
+-1930, 1151     Shinespore Root
+-1816, 1308     Spore Cloister
+-1799, 1332     Spore Cloister
+-1454, 1384     The Verdant Rootpath
+-1640, 1457     Whimsical Wisteria Grove
+-1970, 1367     Within the Seal
+-1968, 1331     Within the Seal
+-1935, 1485     Within the Seal
+-1909, 1411     Within the Seal
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

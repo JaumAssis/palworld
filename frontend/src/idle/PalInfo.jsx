@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { MOVE_SLOTS, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentsOf, variantsOf, xpToNext } from './balance'
+import { MOVE_SLOTS, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentBonus, talentsOf, variantsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
 import { BOX_MAX, TEAM_MAX } from './engine'
+import { powerOf } from './duelRules'
+import { bornOf, valueOf } from './marketRules'
+import { Coins, Quality } from './SellPals'
 import { lifeOf } from './gearRules'
 import { PAL_NAMES, palName, useIdleText } from './strings'
 import { LEARNS, MOVES } from './moves'
@@ -29,7 +32,7 @@ function Stats({ pal, sheet, game }) {
   const { t, num } = useIdleText()
   const { power, defense, speed } = palStats(pal, game.caught[pal.species])
   const { bonus } = game
-  const now = [['hp', lifeOf(pal, bonus)], ['attack', Math.round(power * (1 + bonus.atk / 100))], ['defense', Math.round(defense * (1 + bonus.def / 100))], ['speed', speed], ['rate', `${num(Math.round(100 / hitEvery(pal)) / 100)}/s`], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
+  const now = [['fight', num(powerOf(pal, game.caught[pal.species]))], ['hp', lifeOf(pal, bonus)], ['attack', Math.round(power * (1 + bonus.atk / 100))], ['defense', Math.round(defense * (1 + bonus.def / 100))], ['speed', speed], ['rate', `${num(Math.round(100 / hitEvery(pal)) / 100)}/s`], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
   return (
     <>
       <section className="ph-card">
@@ -41,7 +44,7 @@ function Stats({ pal, sheet, game }) {
       </section>
       <section className="ph-card">
         <h3>{t('talents')}</h3>
-        {['hp', 'attack', 'defense'].map((id, n) => <Bar key={id} label={t(`talent_${id}`)} value={talentsOf(pal)[n]} max={TALENT_MAX} kind="xp" />)}
+        {['hp', 'attack', 'defense'].map((id, n) => <Bar key={id} label={`${t(`talent_${id}`)} (+${num(Math.round(talentBonus(talentsOf(pal)[n]) * 10) / 10)}%)`} value={talentsOf(pal)[n]} max={TALENT_MAX} kind="xp" />)}
         <p className="ph-note">{t('talentsNote')}</p>
       </section>
       <section className="ph-card">
@@ -175,6 +178,7 @@ export default function PalInfo({ engine, game, palId, teamLocked, onZoom, start
           <strong>{palName(pal)} {t('level')} {pal.level}</strong>
           <small>Nº {sheet.number} · {say(sheet.title)} · {t(`size_${SPECIES[pal.species].size}`)}</small>
           <ul className="ph-tags">{[...sheet.elements, sheet.rarity].map((tag) => <li key={tag.pt}>{say(tag)}</li>)}</ul>
+          <p className="ph-worth" title={t('npcPaysHint')}><Quality pal={pal} /> {t('bornAt').replace('{n}', bornOf(pal))} · {t('npcPays')}: <Coins value={valueOf(pal)} /></p>
           <Bar label={t('hp')} value={pal.hp} max={lifeOf(pal, game.bonus)} kind="hp" />
           <Bar label={t('xp')} value={pal.xp} max={xpToNext(pal.level)} kind="xp" />
         </div>

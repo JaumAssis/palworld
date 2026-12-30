@@ -1,0 +1,72 @@
+﻿ESTÁTUA DE MUNCHILL
+Nome em inglês: Munchill Effigy
+Id no jogo: Relic_03
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Preservação de alimentos
+A comida do inventário demora mais para estragar.
+Bônus no máximo: +50%
+Níveis: 20
+Estatuetas para o máximo: 20
+
+QUANTAS EXISTEM
+30 no total: 30 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +2,5%
+2      1      2      +5%
+3      1      3      +7,5%
+4      1      4      +10%
+5      1      5      +12,5%
+6      1      6      +15%
+7      1      7      +17,5%
+8      1      8      +20%
+9      1      9      +22,5%
+10     1      10     +25%
+11     1      11     +27,5%
+12     1      12     +30%
+13     1      13     +32,5%
+14     1      14     +35%
+15     1      15     +37,5%
+16     1      16     +40%
+17     1      17     +42,5%
+18     1      18     +45%
+19     1      19     +47,5%
+20     1      20     +50%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+555, 152        Arena
+559, 65         Arena
+611, 172        Arena
+626, 135        Arena
+660, 243        Arena
+737, 32         Arena
+392, 567        Desiccated Dunes
+428, 460        Desiccated Dunes
+440, 512        Desiccated Dunes
+502, 278        Desiccated Dunes
+529, 328        Desiccated Dunes
+611, 411        Desiccated Dunes
+246, 350        Duneshelter
+274, 449        Duneshelter
+279, 215        Duneshelter
+288, 500        Duneshelter
+291, 249        Duneshelter
+347, 557        Duneshelter
+196, 234        Frostbound Mountains
+268, 657        Isle of the Glacial Core
+277, 605        Isle of the Glacial Core
+315, 742        Isle of the Glacial Core
+495, 663        No. 3 Wildlife Sanctuary
+546, 529        No. 3 Wildlife Sanctuary
+-1289, -596     Sandstone Gate Islet
+418, 140        Scars of War
+452, 64         Scars of War
+465, 137        Scars of War
+454, -745       Scouring Islet
+-903, 122       Suncrest Islet
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

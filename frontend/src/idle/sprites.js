@@ -3,6 +3,7 @@ import { recolor } from './look'
 import { dress } from './dress'
 import iconsUrl from './gear/icons.png'
 import wearUrl from './gear/wear.png'
+import headsUrl from './gear/heads.png'
 import { SPECIES } from './balance'
 import { SPHERE_IDS, TRAINERS } from './engine'
 
@@ -39,9 +40,9 @@ const pixelsOf = (img) => {
   ctx.drawImage(img, 0, 0)
   return ctx.getImageData(0, 0, img.width, img.height)
 }
-const atlases = new WeakMap() // os pixels de gear/wear.png, lidos uma vez só
+const atlases = new WeakMap() // os pixels das folhas de roupas, lidos uma vez só
 
-// look traz as cores e, com equipamento, o id da peça de cada vaga. wear é a imagem das roupas.
+// look traz as cores e, com equipamento, o id da peça de cada vaga. wear são as imagens [wear.png, heads.png].
 function paint(img, trainer, look, wear) {
   const canvas = document.createElement('canvas')
   canvas.width = img.width
@@ -51,24 +52,24 @@ function paint(img, trainer, look, wear) {
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
   const source = pixels.data.slice()
   recolor(pixels.data, canvas.width, TRAINER_SHEET.frame, trainer, look)
-  if (!atlases.has(wear)) atlases.set(wear, pixelsOf(wear))
-  dress(pixels.data, source, canvas.width, TRAINER_SHEET.frame, trainer, look, atlases.get(wear))
+  if (!atlases.has(wear)) atlases.set(wear, wear.map(pixelsOf))
+  dress(pixels.data, source, canvas.width, TRAINER_SHEET.frame, trainer, look, ...atlases.get(wear))
   ctx.putImageData(pixels, 0, 0)
   return canvas
 }
 
-// Folha do jogador com as cores e as roupas escolhidas, para o mapa. Guarda só a última, que é a em uso.
-let painted = {}
+// Folha do jogador, ou de um líder, com as cores e as roupas dele, para o mapa. Fica guardada enquanto aquele look existir.
+const painted = new WeakMap()
 export function trainerSheet(img, trainer, look, wear) {
-  if (painted.img !== img || painted.look !== look) painted = { img, look, canvas: paint(img, trainer, look, wear) }
-  return painted.canvas
+  if (painted.get(look)?.img !== img) painted.set(look, { img, canvas: paint(img, trainer, look, wear) })
+  return painted.get(look).canvas
 }
 
 // A mesma folha como endereço de imagem, para usar em CSS. Só existe na memória do navegador.
 const urls = new Map()
 let wearing = null
 function loadWear() {
-  wearing ??= loadImage(wearUrl)
+  wearing ??= Promise.all([wearUrl, headsUrl].map((url) => loadImage(url)))
   wearing.catch(() => { wearing = null })
   return wearing
 }

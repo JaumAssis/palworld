@@ -1,0 +1,67 @@
+﻿ZOE E GRIZZBOLT
+Dirigente dos Caçadores Clandestinos de Rayne
+
+Ordem na história: 1 de 9
+Local: Torre dos Caçadores Clandestinos de Rayne
+Coordenadas: 111, -430
+Elemento: Eletricidade
+Fraqueza: Terra (dano x1,5)
+Resiste a: Água (dano x0,66)
+
+--- NORMAL ---
+Nível: 10
+Vida: 12.900
+Multiplicadores: vida x12 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Garra Relâmpago                   Eletricidade  Poder 150  Recarga 8 s
+  Tiro de Faísca                    Eletricidade  Poder 50   Recarga 2 s
+  Onda de Choque                    Eletricidade  Poder 80   Recarga 4 s
+  Funil de Plasma                   Eletricidade  Poder 120  Recarga 8 s
+  Laser Certeiro                    Eletricidade  Poder 140  Recarga 8 s
+Recompensas:
+  Esfera-Chave da Inveja (100%)
+  Traje de Disfarce de Zoe (100%)
+
+--- DIFÍCIL ---
+Nível: 72
+Vida: 464.000
+Multiplicadores: vida x100 | dano que causa x13 | dano que recebe x0,1 | recarga dos golpes x3
+Golpes:
+  Tanque Pesado Elétrico            Eletricidade  Poder 550  Recarga 24 s
+  Chuva de Trovão                   Eletricidade  Poder 400  Recarga 20 s
+  Golpe Relâmpago                   Eletricidade  Poder 300  Recarga 16 s
+  Laser Executor                    Eletricidade  Poder 600  Recarga 30 s
+  Faísca Tripla                     Eletricidade  Poder 250  Recarga 12 s
+  Vinha Espinhosa                   Folha         Poder 250  Recarga 12 s
+  Mina de Sementes                  Folha         Poder 120  Recarga 8 s
+  Gume de Vento                     Folha         Poder 200  Recarga 12 s
+  Folha Refletora                   Folha         Poder 400  Recarga 20 s
+Recompensas:
+  Esfera-Chave da Inveja (100%)
+  Traje de Disfarce de Zoe (100%)
+  Chapéu de Disfarce de Zoe (100%)
+  Cristal de Prática (100%)
+  Lótus de Velocidade (G) (20%)
+  Esquema de Dispersora de Raios 4 (10%)
+
+--- DICAS ---
+- Os pilares da arena protegem muito: o Grizzbolt se atrapalha com eles.
+- Deixe seu Pal chamar a atenção e atire de trás de um pilar.
+- Pals bons e fáceis de achar perto: Gumoss, Rushoar, Fuddler e Dumud.
+
+--- COMO RECRUTAR ---
+Zoe fica na Igreja Desolada (65, -412).
+1. Capturar um Grizzbolt na Zona de Caça Proibida I e levá-lo até Zoe (missão "Não fique se achando só porque venceu").
+2. Derrotar ou capturar 5 membros da Associação de Proteção aos Pals ("Não é como se eu confiasse em você").
+3. Buscar o Pano Saudoso da Zoe nos Restos da Fortaleza (185, -381) ("Memórias acalentadoras").
+Versão mais forte: depois de chegar à Árvore Mundial, missão "Se for ao seu lado" (entregar 25 Fulgorita do Raio).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Zoe
+lider_corpo.png: Zoe de corpo quase inteiro
+pal.png: Grizzbolt sozinho
+
+Sprite de andar no projeto: grizzbolt.png
+
+Fontes: https://paldb.cc/pt/Rayne_Syndicate_Boss_Zoe_%26_Grizzbolt e https://www.palworld.tools/tower-bosses/zoe-and-grizzbolt

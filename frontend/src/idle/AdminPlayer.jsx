@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { SPECIES, SPECIES_IDS } from './balance'
 import { BOOST_EFFECTS, POTION_IDS, SPHERE_IDS } from './engine'
+import { EGG_KEYS } from './eggRules'
+import { eggName } from './gearText'
 import { useAdminText } from './adminText'
 import { giftText } from './giftText'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
-const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'pal']
-const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, pal: 99999 } // iguais aos de backend/idle/admin.js
+const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'egg', 'pal']
+const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, pal: 99999 } // iguais aos de backend/idle/admin.js
 const ITEMS_MAX = 10
 const BY_NAME = [...SPECIES_IDS].sort((a, b) => PAL_NAMES[a].localeCompare(PAL_NAMES[b]))
 
@@ -45,6 +47,21 @@ function Reset({ player, busy, onAct }) {
   )
 }
 
+// Acabar com uma guilda de nome ou texto ofensivo.
+function Guild({ guild, busy, onAct }) {
+  const { t } = useAdminText()
+  const [confirm, setConfirm] = useState('')
+  return (
+    <form className="pa-box" onSubmit={(e) => { e.preventDefault(); onAct('guild', { confirm }) }}>
+      <h3>{t('guild')}: {guild.name} [{guild.tag}]</h3>
+      {guild.about && <p>{guild.about}</p>}
+      <p>{t('guildNote')}</p>
+      <label><span>{t('typeTag')} <strong>{guild.tag}</strong></span><input value={confirm} maxLength={4} autoComplete="off" onChange={(e) => setConfirm(e.target.value)} /></label>
+      <button className="pi-btn pa-danger" title={t('tipGuild')} disabled={busy || confirm !== guild.tag}>{t('endGuild')}</button>
+    </form>
+  )
+}
+
 function Gift({ busy, onAct }) {
   const { t } = useAdminText()
   const { t: game } = useIdleText()
@@ -58,6 +75,7 @@ function Gift({ busy, onAct }) {
     sphere: SPHERE_IDS.map((one) => [one, SPHERE_NAMES[one]]),
     potion: POTION_IDS.map((one) => [one, game(`potion_${one}`)]),
     boost: BOOST_EFFECTS.map((one) => [one, game(`boost_${one}`)]),
+    egg: EGG_KEYS.map((one) => [one, eggName(one, game)]),
     pal: BY_NAME.map((one) => [one, PAL_NAMES[one]]),
   }[kind]
   const number = Number(amount)
@@ -67,8 +85,8 @@ function Gift({ busy, onAct }) {
 
   function pickKind(next) {
     setKind(next)
-    setId({ sphere: SPHERE_IDS[0], potion: POTION_IDS[0], boost: BOOST_EFFECTS[0], pal: BY_NAME[0] }[next] ?? '')
-    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1' }[next] ?? '10')
+    setId({ sphere: SPHERE_IDS[0], potion: POTION_IDS[0], boost: BOOST_EFFECTS[0], egg: EGG_KEYS[0], pal: BY_NAME[0] }[next] ?? '')
+    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1', egg: '1' }[next] ?? '10')
   }
 
   function add() {
@@ -129,6 +147,14 @@ export default function AdminPlayer({ player, busy, onAct }) {
         <Gift busy={busy} onAct={onAct} />
         <Ban player={player} busy={busy} onAct={onAct} />
         <Reset player={player} busy={busy} onAct={onAct} />
+        {player.guild && <Guild guild={player.guild} busy={busy} onAct={onAct} />}
+        {player.refused && (
+          <section className="pa-box">
+            <h3>{t('refused')}: {player.refused.refused}</h3>
+            <p>{t('refusedNote')}</p>
+            <p>{t('refusedLast')}: {t(`why_${player.refused.reason}`)} · {date(player.refused.at)}</p>
+          </section>
+        )}
         <section className="pa-box">
           <h3>{t('gifts')}</h3>
           {player.gifts.length === 0 && <p>{t('empty')}</p>}

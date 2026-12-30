@@ -1,0 +1,80 @@
+﻿ZENARA E ASTRALYM
+Calamidade Terminadora de Planetas
+
+Ordem na história: 9 de 9
+Local: Santuário Selado, na Árvore Mundial (não é uma torre)
+Coordenadas: -1993, 1350
+Elemento: Sem elemento
+Fraqueza: nenhuma
+Resiste a: nada
+
+--- NORMAL ---
+Nível: 80
+Vida: 420.000
+Multiplicadores: vida x40 | dano que causa x0,7 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Raspa-Terra                       Sem elemento  Poder 400  Recarga 5 s
+  Fulminador Híper                  Sem elemento  Poder 700  Recarga 20 s
+  Chuva em Cascata                  Sem elemento  Poder 500  Recarga 5 s
+  Explosão de Paldium *             Sem elemento  Poder 800  Recarga 60 s
+  Batida de Pedra                   Terra         Poder 600  Recarga 30 s
+  Estouro Sagrado                   Normal        Poder 700  Recarga 30 s
+  Meteoro de Dragão                 Dragão        Poder 600  Recarga 30 s
+  Chuva de Meteoros                 Dragão        Poder 700  Recarga 30 s
+Recompensas:
+  Traje de Disfarce de Zenara (100%)
+
+--- DIFÍCIL ---
+Nível: 100
+Vida: 6.237.000
+Multiplicadores: vida x405 | dano que causa x5 | dano que recebe x0,45 | recarga dos golpes x2
+Golpes:
+  Raspa-Terra                       Sem elemento  Poder 400  Recarga 5 s
+  Fulminador Híper                  Sem elemento  Poder 700  Recarga 20 s
+  Chuva em Cascata                  Sem elemento  Poder 500  Recarga 5 s
+  Explosão de Paldium *             Sem elemento  Poder 800  Recarga 60 s
+  Batida de Pedra                   Terra         Poder 600  Recarga 30 s
+  Estouro Sagrado                   Normal        Poder 700  Recarga 30 s
+  Gravidade Psíquica                Sombra        Poder 700  Recarga 30 s
+  Chuva de Meteoros                 Dragão        Poder 700  Recarga 30 s
+Recompensas:
+  Traje de Disfarce de Zenara (100%)
+  Chapéu de Fantasia de Zenara (100%)
+  Fruto de Técnica de Escuridão: Gravidade Psíquica (100%)
+
+--- EXTREMO ---
+Nível: 120
+Vida: 64.330.000
+Multiplicadores: vida x3500 | dano que causa x3,5 | dano que recebe x0,45 | recarga dos golpes x2
+Golpes:
+  Raspa-Terra                       Sem elemento  Poder 400  Recarga 5 s
+  Fulminador Híper                  Sem elemento  Poder 700  Recarga 20 s
+  Chuva em Cascata                  Sem elemento  Poder 500  Recarga 5 s
+  Explosão de Paldium *             Sem elemento  Poder 800  Recarga 60 s
+  Batida de Pedra                   Terra         Poder 600  Recarga 30 s
+  Estouro Sagrado                   Normal        Poder 700  Recarga 30 s
+  Gravidade Psíquica                Sombra        Poder 700  Recarga 30 s
+  Chuva de Meteoros                 Dragão        Poder 700  Recarga 30 s
+Recompensas:
+  Traje de Disfarce de Zenara (100%)
+  Chapéu de Fantasia de Zenara (100%)
+  Fruto de Técnica de Escuridão: Gravidade Psíquica (100%)
+
+* O jogo não dá nome a esse golpe. O nome aqui é descritivo, feito a partir do código interno.
+
+--- DICAS ---
+- Só abre com as 8 esferas-chave e a missão do Panthalus concluída.
+- Em certos pontos da vida ele voa até o centro e carrega um ataque mortal: acerte as asas para interromper.
+- A última fase é uma corrida contra o tempo.
+- Jetragon, Orserk e Bastigor são boas escolhas.
+
+--- COMO RECRUTAR ---
+Não há missão para recrutar a dupla. Depois da vitória abre a missão que dá o Ovo de Astralym.
+
+--- IMAGENS ---
+traje_zenara.png: ícone do traje (não achei foto da Zenara para baixar)
+pal.png: Astralym sozinho
+
+Sprite de andar no projeto: astralym.png
+
+Fontes: https://paldb.cc/pt/Nullstar_Calamity_Zenara_%26_Astralym e https://www.palworld.tools/tower-bosses/zenara-and-astralym

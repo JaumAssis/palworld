@@ -54,6 +54,7 @@
   image-rendering: pixelated;
 }
 .pi-sprite-walk { background-position: 0 calc(var(--size) * -2); animation: pi-walk 0.8s steps(8) infinite; }
+.pi-sprite-walk.pi-sprite-side { background-position-y: 0; }
 .pi-sprite-locked { filter: brightness(0); opacity: 0.45; }
 @keyframes pi-walk { to { background-position-x: calc(var(--size) * -8); } }
 

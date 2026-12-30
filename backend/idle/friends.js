@@ -9,7 +9,7 @@ const MAX_RECEIVED = 50; // convites esperando resposta
 
 const fail = (status, code) => { throw Object.assign(new Error(code), { status, code }); };
 
-function createFriendsRouter(db, isOnline) {
+function createFriendsRouter(db, isOnline, guildOf = () => null) {
   const idOf = db.prepare('SELECT player_id FROM idle_nicks WHERE nick_key = ?').pluck();
   const link = db.prepare('SELECT * FROM idle_friends WHERE (from_id = @me AND to_id = @other) OR (from_id = @other AND to_id = @me)');
   const invite = db.prepare('INSERT INTO idle_friends (from_id, to_id) VALUES (?, ?)');
@@ -49,11 +49,13 @@ function createFriendsRouter(db, isOnline) {
       worn: save.worn ?? null, // o equipamento vestido, que aparece no personagem
       title: save.title ?? '',
       online: isOnline(id),
+      guild: guildOf(id),
       team: team.map((p) => ({ species: p.species, level: p.level, iv: p.iv, kind: p.kind, active: p.id === save.active, caught: caught[p.species] ?? 0 })),
       defeated: save.defeated ?? 0,
       captures: counts.reduce((a, b) => a + b, 0),
       species: counts.filter((n) => n > 0).length,
       tower: save.tower ?? 0,
+      leaders: save.leaders ?? {}, // líderes vencidos
       dungeon: save.dungeon?.record ?? 0,
       best: all.reduce((top, p) => Math.max(top, p.level), 0),
       lucky: all.filter((p) => p.kind === 'lucky').length

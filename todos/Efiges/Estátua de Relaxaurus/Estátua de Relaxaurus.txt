@@ -1,0 +1,30 @@
+﻿ESTÁTUA DE RELAXAURUS
+Nome em inglês: Relaxaurus Effigy
+Id no jogo: Relic_10
+Raridade: Épico
+
+O QUE FAZ
+Melhora: Experiência obtida
+Você ganha mais experiência (alguns bônus de experiência não contam).
+Bônus no máximo: +50%
+Níveis: 4
+Estatuetas para o máximo: 4
+
+QUANTAS EXISTEM
+4 no total: 4 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +12%
+2      1      2      +25%
+3      1      3      +37%
+4      1      4      +50%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-146, 618       Astral Mountains - no alto das montanhas geladas; leve proteção contra frio e montaria voadora
+-632, 225       Dancing Sakura Shrine - nos jardins do santuário, do lado de fora do prédio
+503, 359        Desiccated Dunes - deserto aberto; leve proteção contra calor
+-556, -623      Dry Sandy Beach - praia aberta abaixo do vulcão; é a mais fácil
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

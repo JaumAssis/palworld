@@ -1,0 +1,1268 @@
+// Os textos da wiki, nos dois idiomas. Uma função nova do jogo pede uma página aqui, ou um trecho em uma que já existe.
+// Marcas: "## " título, "- " item de lista, "1. " item numerado, "@nome" uma tabela de views.jsx, **negrito**,
+// [[página|texto]] um link e {nome} um número de facts.js. Páginas de uma coisa só: pal:, gear:, mat:, move: e area:, mais o id.
+export const GROUPS = [
+  { id: 'start', pages: ['first', 'plan', 'screen', 'questions'] },
+  { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'special', 'temperature'] },
+  { id: 'pals', pages: ['pals', 'talents', 'team'] },
+  { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money'] },
+  { id: 'battles', pages: ['boss', 'tower', 'leaders', 'dungeon', 'party', 'pvp', 'raid'] },
+  { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles'] },
+  { id: 'more', pages: ['base', 'friends', 'guild', 'settings', 'account', 'soon'] },
+]
+
+export const PAGES = {
+  first: {
+    pt: ['Primeiros passos', `
+No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você escolhe onde caçar, quem luta e o que fazer com o que ganhou.
+## Faça nesta ordem
+1. **Capture até ter {team} Pals.** Clique em um Pal derrotado para jogar uma esfera. Até a sua captura de número {newUntil}, a chance é {newTimes} vezes maior. Veja [[catch|Captura]].
+2. **Ligue as Automações** no celular. Com "Esfera" e "Repor esferas" ligadas, o jogo captura sozinho. Veja [[automations|Automações]].
+3. **Compre poções** na Loja e ligue "Usar poção". Os Pals não se curam sozinhos.
+4. **Mude de área sempre que abrir uma nova.** Quem libera as áreas é o **seu** nível, e não o do Pal. Veja [[areas|Áreas]].
+5. **Leve o elemento certo.** O Mapa mostra o que funciona em cada área. Veja [[elements|Elementos]].
+6. **Faça as missões do dia.** Elas dão as [[money|Fichas de chefe]], que você usa mais para a frente. Veja [[missions|Missões]].
+7. **Vista o que achar.** As peças dão bônus a todos os seus Pals. Veja [[equipment|Equipamento]].
+## Depois disso
+A página [[plan|O que fazer em cada nível]] mostra o próximo objetivo. Se um nome parecer estranho, veja [[questions|Dúvidas e palavras do jogo]].`],
+    en: ['First steps', `
+In Palidle your Pals hunt **on their own** while the tab is open. You choose where to hunt, who fights and what to do with what you earn.
+## Do it in this order
+1. **Capture until you have {team} Pals.** Click a defeated Pal to throw a sphere. Up to your capture number {newUntil}, the chance is {newTimes} times higher. See [[catch|Capturing]].
+2. **Turn on Automations** on the phone. With "Sphere" and "Restock spheres" on, the game captures by itself. See [[automations|Automations]].
+3. **Buy potions** in the Shop and turn on "Use potion". Pals do not heal on their own.
+4. **Change areas whenever a new one opens.** Areas are unlocked by **your** level, not the Pal's. See [[areas|Areas]].
+5. **Bring the right element.** The Map shows what works in each area. See [[elements|Elements]].
+6. **Do the daily missions.** They give the [[money|Boss tokens]] you will use later on. See [[missions|Missions]].
+7. **Wear what you find.** Pieces give a bonus to all your Pals. See [[equipment|Equipment]].
+## After that
+The page [[plan|What to do at each level]] shows your next goal. If a word looks strange, see [[questions|Questions and game words]].`],
+  },
+  plan: {
+    pt: ['O que fazer em cada nível', `
+O nível que conta aqui é o **do seu personagem**, no painel da esquerda.
+## Do nível 1 ao {towerLevel}
+- Monte o time de {team} Pals, de elementos diferentes.
+- Troque de área a cada nível: no começo abre quase uma por nível.
+- Faça as {dailyCount} missões do dia e junte as fichas de chefe.
+## A partir do nível {towerLevel}
+- Comece a [[tower|Torre]]. São {floors} andares, não gasta ficha, e a primeira vitória em cada um paga {firstClear} vezes mais.
+- Enfrente os [[leaders|Líderes]], a partir do nível {leaderLevel}. Também não gastam ficha.
+- Entre nas [[dungeon|Masmorras]] uma vez por dia. A descida mais curta custa {costMin} ficha, e o primeiro chefe é de nível {caveBoss}.
+- Junte materiais e faça peças na [[crafting|Criação]].
+## A partir do nível {bossLevel}
+- Os [[boss|Bosses]] abrem um a um. Cada luta gasta 1 ficha. Dali saem os lendários e peças que não caem em outro lugar.
+- Vá mais fundo nas Masmorras: o andar {firstTitle} dá o primeiro [[titles|título]].
+## Nível {lastLevel} em diante
+- A última área abre no nível {lastLevel} e acompanha o seu nível, sem limite.
+- Sobram os objetivos longos: o Boss mais forte, o andar {depth} das Masmorras, a [[pals|coleção]] completa, os [[special|Lucky]], as [[talents|medalhas]] e as peças lendárias.
+## Travou?
+- **O time desmaia muito:** volte uma ou duas áreas, use poções, troque para o elemento com vantagem ou vista peças de defesa e vida.
+- **A luta demora:** o seu Pal está fraco para a área, ou no [[temperature|frio ou calor]] sem proteção.
+- **Um chefe não cai:** ele bate mais forte em Pals de nível menor que o dele. Suba o nível de quem vai lutar.`],
+    en: ['What to do at each level', `
+The level that counts here is **your character's**, in the left panel.
+## From level 1 to {towerLevel}
+- Build a team of {team} Pals with different elements.
+- Change areas as you level up: early on, almost every level opens one.
+- Do the {dailyCount} daily missions and save the boss tokens.
+## From level {towerLevel}
+- Start the [[tower|Tower]]. It has {floors} floors, costs no token, and the first win on each pays {firstClear} times more.
+- Face the [[leaders|Leaders]], from level {leaderLevel} on. They cost no token either.
+- Enter the [[dungeon|Dungeons]] once a day. The shortest descent costs {costMin} token, and the first boss is level {caveBoss}.
+- Gather materials and make pieces at [[crafting|Crafting]].
+## From level {bossLevel}
+- The [[boss|Bosses]] open one by one. Each fight costs 1 token. That is where the legendaries come from, and pieces that drop nowhere else.
+- Go deeper into the Dungeons: floor {firstTitle} gives the first [[titles|title]].
+## Level {lastLevel} and beyond
+- The last area opens at level {lastLevel} and follows your level, with no limit.
+- What is left are the long goals: the strongest Boss, floor {depth} of the Dungeons, the full [[pals|collection]], the [[special|Lucky ones]], the [[talents|medals]] and the legendary pieces.
+## Stuck?
+- **The team faints a lot:** go back an area or two, use potions, switch to the element with the advantage or wear defense and health pieces.
+- **Fights take too long:** your Pal is weak for the area, or in the [[temperature|cold or heat]] without protection.
+- **A boss will not fall:** it hits harder on Pals of a lower level than its own. Level up whoever is going to fight.`],
+  },
+  screen: {
+    pt: ['Onde fica cada coisa', `
+## Em cima
+- **Moedas, Dogecoins e fichas de chefe:** o que você tem. Veja [[money|Moedas e fichas]].
+- **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
+- **Exclamação:** as novidades de cada atualização.
+- **Porta:** sai da conta.
+## À esquerda: o seu personagem
+- O seu nível e o seu XP, e os **buffs ativos**, com o tempo que falta. O calor e o frio também aparecem ali.
+- **Guilda**, **Amigos** e a **armadura**, que abre o [[equipment|Equipamento]].
+- O cartão das [[missions|Missões]], a engrenagem das [[settings|Configurações]] e o termômetro da [[temperature|Temperatura]].
+- Embaixo, os **seus Pals**. Em cima está quem luta. Para trocar, arraste outro para cima ou use o botão Trocar. Clique em um para ver a ficha.
+- Por último, os atalhos do [[bless|Bless]] e da [[effigies|estátua de Anubis]].
+## No meio: o mapa
+- Os Pals derrotados aparecem em uma lista. Clique em um para jogar a esfera.
+- O botão dourado mostra a **esfera ativa**. O + e o − aproximam e afastam.
+- Os quadradinhos embaixo são os [[moves|golpes]] do Pal em campo.
+## Embaixo: o menu
+- **Base:** cura o time e abre o depósito, o armário, a incubadora e a bancada. Veja [[base|Base]].
+- **Palpédia:** os Pals que você já viu e capturou.
+- **Mapa:** troca de área.
+- **Inventário:** as suas esferas e poções, a caixa, a coleção, a incubadora, o Sacrifício, o Bless e a estátua de Anubis.
+- **Wiki:** esta aqui.
+## À direita: o celular
+- **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]] e [[raid|Invasão]].
+- Logo embaixo, o chat. A aba Avisos mostra capturas, níveis e desmaios.`],
+    en: ['Where everything is', `
+## At the top
+- **Coins, Dogecoins and Boss tokens:** what you have. See [[money|Coins and tokens]].
+- **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
+- **Exclamation mark:** what is new in each update.
+- **Door:** logs you out.
+## On the left: your character
+- Your level and XP, and the **active buffs** with the time left. Heat and cold also show there.
+- **Guild**, **Friends** and the **armor**, which opens [[equipment|Equipment]].
+- The [[missions|Missions]] card, the [[settings|Settings]] gear and the [[temperature|Temperature]] thermometer.
+- Below, **your Pals**. On top is the one fighting. To switch, drag another one up or use the Switch button. Click one to see its sheet.
+- Last, the shortcuts to the [[bless|Bless]] and the [[effigies|Anubis statue]].
+## In the middle: the map
+- Defeated Pals show up in a list. Click one to throw a sphere.
+- The golden button shows your **active sphere**. The + and − zoom in and out.
+- The small squares below are the [[moves|moves]] of the Pal in the field.
+## At the bottom: the menu
+- **Base:** heals the team and opens the storage, the cabinet, the incubator and the bench. See [[base|Base]].
+- **Palpedia:** the Pals you have seen and caught.
+- **Map:** changes areas.
+- **Inventory:** your spheres and potions, the box, the collection, the incubator, the Sacrifice, the Bless and the Anubis statue.
+- **Wiki:** this one.
+## On the right: the phone
+- **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]] and [[raid|Raid]] are inside Battles.
+- Right below it, the chat. The Alerts tab shows captures, levels and faints.`],
+  },
+  questions: {
+    pt: ['Dúvidas e palavras do jogo', `
+## Dúvidas
+- **O jogo roda com a aba fechada?** Não. Ele roda com a aba aberta, mesmo em segundo plano.
+- **Posso jogar em outro aparelho?** Sim, o progresso fica na conta. Só uma aba joga por vez.
+- **Por que não consigo ir para a Base?** Durante uma luta a saída espera ela acabar. Clique uma vez e você sai assim que der.
+- **Por que o Pal escapou?** Cada Pal derrotado aceita **uma** esfera. Se ela falhar, ele foge. Veja [[catch|Captura]].
+- **Para onde foi o Pal que capturei?** Com o time cheio, ele vai para a caixa, no Inventário. Veja [[team|Time, caixa e coleção]].
+- **Por que não consigo trocar o time?** Trocar quem luta dá em qualquer lugar. Colocar ou tirar do time é só no baú da [[base|Base]].
+- **Como ganho Fichas de chefe?** Em [[missions|missões]]: uma das diárias e a semanal mais difícil.
+- **Para que servem os Dogecoins?** Para abrir mais vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]].
+- **O jogo tem compra com dinheiro de verdade?** Não.
+## Palavras do jogo
+- **Selvagem:** o Pal que aparece no mapa para lutar.
+- **Em campo:** o Pal do seu time que está lutando.
+- **Time:** os {team} Pals que vão com você.
+- **Caixa:** onde ficam os Pals capturados. **Coleção:** os que você separou para não perder.
+- **Talento:** o quanto aquele Pal nasceu melhor que outro da mesma espécie. Veja [[talents|Talentos e medalhas]].
+- **Raro da área:** o segundo Pal de cada período, que aparece menos.
+- **Lucky e Predador:** versões especiais. Veja [[special|Lucky e Predador]].
+- **Boost:** um efeito por tempo, comprado na [[shop|Loja]].
+- **Recarga:** o tempo até um golpe poder ser usado de novo.
+- **Reinos Selados:** o nome dos andares da [[tower|Torre]].`],
+    en: ['Questions and game words', `
+## Questions
+- **Does the game run with the tab closed?** No. It runs with the tab open, even in the background.
+- **Can I play on another device?** Yes, your progress is in your account. Only one tab plays at a time.
+- **Why can't I go to the Base?** During a fight, leaving waits until it ends. Click once and you will leave as soon as possible.
+- **Why did the Pal escape?** Each defeated Pal takes **one** sphere. If it fails, the Pal runs away. See [[catch|Capturing]].
+- **Where did the Pal I caught go?** With a full team, it goes to the box, in the Inventory. See [[team|Team, box and collection]].
+- **Why can't I change my team?** You can switch who fights anywhere. Adding to or removing from the team is only at the chest in the [[base|Base]].
+- **How do I get Boss tokens?** From [[missions|missions]]: one of the dailies and the hardest weekly.
+- **What are Dogecoins for?** To open more slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]].
+- **Are there real-money purchases?** No.
+## Game words
+- **Wild:** a Pal that shows up on the map to fight.
+- **In the field:** the Pal from your team that is fighting.
+- **Team:** the {team} Pals that go with you.
+- **Box:** where captured Pals stay. **Collection:** the ones you set aside so you do not lose them.
+- **Talent:** how much better that Pal was born than another of its species. See [[talents|Talents and medals]].
+- **Rare of the area:** the second Pal of each period, which shows up less.
+- **Lucky and Predator:** special versions. See [[special|Lucky and Predator]].
+- **Boost:** a timed effect bought in the [[shop|Shop]].
+- **Cooldown:** the time until a move can be used again.
+- **Sealed Realms:** the name of the [[tower|Tower]] floors.`],
+  },
+  fight: {
+    pt: ['Como funciona a luta', `
+O Pal em campo anda até o selvagem mais próximo e luta sozinho. Quando vence, você ganha moedas e XP, e às vezes materiais e peças.
+## O que decide o dano
+- O **ataque** do seu Pal, que cresce com o nível, o [[talents|talento]] e as medalhas.
+- A **defesa** de quem apanha: quanto maior, menos dano leva.
+- Os [[elements|elementos]]: vantagem dá {strong}% a mais, e desvantagem, {weak}% a menos.
+- O seu [[equipment|equipamento]], que vale para todos os seus Pals.
+- A [[temperature|temperatura]], que pode tirar até {lossBig}% do dano.
+- Um pouco de sorte: cada ataque varia até 15% para cima ou para baixo.
+## Velocidade
+Um Pal mais rápido dá mais ataques por segundo e recarrega os golpes mais cedo.
+## Vida
+- Os Pals **não se curam sozinhos**. Use poções, ou a bancada da [[base|Base]], que é grátis.
+- Se um desmaia, entra o próximo do time que está de pé.
+- Se **todos** desmaiam, vocês voltam curados para a Base. Você não perde nada.
+- Poção não levanta um Pal desmaiado.
+## Sair no meio da luta
+Nos primeiros {lock} segundos de uma luta, e enquanto ela durar, não dá para trocar de área nem ir para a Base. O jogo guarda o seu pedido e sai quando ela acabar.`],
+    en: ['How fighting works', `
+The Pal in the field walks to the nearest wild one and fights on its own. When it wins, you get coins and XP, and sometimes materials and pieces.
+## What decides the damage
+- Your Pal's **attack**, which grows with level, [[talents|talent]] and medals.
+- The **defense** of whoever is hit: the higher it is, the less damage it takes.
+- The [[elements|elements]]: an advantage deals {strong}% more, and a disadvantage, {weak}% less.
+- Your [[equipment|equipment]], which counts for all your Pals.
+- The [[temperature|temperature]], which can take away up to {lossBig}% of the damage.
+- A little luck: each attack varies up to 15% up or down.
+## Speed
+A faster Pal attacks more times per second and recharges its moves sooner.
+## Health
+- Pals **do not heal on their own**. Use potions, or the bench in the [[base|Base]], which is free.
+- If one faints, the next one standing in the team comes in.
+- If **all** of them faint, you go back to the Base, healed. You lose nothing.
+- A potion does not wake up a fainted Pal.
+## Leaving in the middle of a fight
+In the first {lock} seconds of a fight, and while it lasts, you cannot change areas or go to the Base. The game keeps your request and leaves when it ends.`],
+  },
+  elements: {
+    pt: ['Elementos', `
+Um ataque com **vantagem** causa {strong}% a mais de dano. Com **desvantagem**, {weak}% a menos.
+@elements
+## Bom saber
+- No ataque comum vale o melhor elemento **do Pal**. No golpe vale o elemento **do golpe**, que pode ser outro.
+- Contra um Pal de dois elementos, as vantagens e desvantagens se multiplicam.
+- O Mapa mostra, em cada área, que elementos levar de dia e à noite. A ficha de cada [[pals|Pal]] aqui na wiki também mostra.
+- Algumas peças aumentam o dano de um elemento ou protegem de outro.`],
+    en: ['Elements', `
+An attack with the **advantage** deals {strong}% more damage. With a **disadvantage**, {weak}% less.
+@elements
+## Good to know
+- For the basic attack, the **Pal's** best element counts. For a move, it is the **move's** element, which may be another one.
+- Against a Pal with two elements, advantages and disadvantages multiply.
+- The Map shows which elements to bring to each area by day and at night. Each [[pals|Pal]] page in this wiki shows it too.
+- Some pieces raise the damage of one element or protect you from another.`],
+  },
+  moves: {
+    pt: ['Golpes', `
+Além do ataque comum, o Pal usa sozinho até **{moveSlots} golpes**, cada um com a sua recarga.
+- Um Pal aprende golpes novos ao subir de nível.
+- Se você não escolher, ele usa os {moveSlots} mais fortes que já sabe.
+- Para escolher, clique em um golpe embaixo do mapa, ou abra a ficha do Pal e a aba Golpes.
+- **Poder 200 vale um ataque comum.** Poder 400 vale dois.
+- A recarga da tabela é para um Pal de velocidade média. Os rápidos esperam menos.
+- Os golpes são só dos seus Pals: os selvagens e os chefes usam o ataque comum.
+## Todos os golpes
+São {moves}. Clique em um para ver quem aprende.
+@moves`],
+    en: ['Moves', `
+Besides the basic attack, the Pal uses up to **{moveSlots} moves** by itself, each with its own cooldown.
+- A Pal learns new moves as it levels up.
+- If you do not choose, it uses the {moveSlots} strongest it knows.
+- To choose, click a move below the map, or open the Pal's sheet and the Moves tab.
+- **Power 200 equals one basic attack.** Power 400 equals two.
+- The cooldown in the table is for a Pal of average speed. Fast ones wait less.
+- Only your Pals use moves: wild ones and bosses use the basic attack.
+## All moves
+There are {moves}. Click one to see who learns it. Many names only exist in Portuguese for now.
+@moves`],
+  },
+  catch: {
+    pt: ['Captura', `
+Um Pal derrotado fica {body} segundos no chão. Nesse tempo você pode jogar **uma** esfera nele. Se falhar, ele foge.
+## O que muda a chance
+- A **raridade** da espécie, de 1 a 10 ou mais: quanto maior, mais difícil.
+- A **esfera**: as melhores multiplicam a chance.
+- O boost de Captura, que multiplica a chance por {catchBoost}.
+- Peças com chance de captura. Veja [[equipment|Equipamento]].
+- Até a sua captura de número {newUntil}, a chance é {newTimes} vezes maior.
+- O nível do Pal **não** muda a chance. O máximo é {catchMax}%.
+## Chance por esfera
+@catch
+## Chefes
+Os lendários do Boss e os da Torre têm uma chance própria, que a esfera também multiplica. Veja [[boss|Boss]] e [[tower|Torre]].`],
+    en: ['Capturing', `
+A defeated Pal stays on the ground for {body} seconds. In that time you can throw **one** sphere at it. If it fails, the Pal runs away.
+## What changes the chance
+- The **rarity** of the species, from 1 to 10 or more: the higher, the harder.
+- The **sphere**: better ones multiply the chance.
+- The Capture boost, which multiplies the chance by {catchBoost}.
+- Pieces with capture chance. See [[equipment|Equipment]].
+- Up to your capture number {newUntil}, the chance is {newTimes} times higher.
+- The Pal's level does **not** change the chance. The maximum is {catchMax}%.
+## Chance by sphere
+@catch
+## Bosses
+The Boss legendaries and the Tower ones have a chance of their own, which the sphere also multiplies. See [[boss|Boss]] and [[tower|Tower]].`],
+  },
+  areas: {
+    pt: ['Áreas', `
+São {areas} áreas. Cada uma abre em um **nível do seu personagem** e tem quatro Pals: um comum e um raro de dia, e um comum e um raro à noite.
+- O nível dos selvagens acompanha o seu, até 2 acima, dentro da faixa da área.
+- Quanto mais alta a área, mais vida e força eles têm, e mais moedas e XP dão.
+- A última área não tem limite: ela segue o seu nível.
+- Cada área tem as suas peças de equipamento e os materiais do seu ambiente.
+Clique em uma área para ver tudo dela.
+@areas`],
+    en: ['Areas', `
+There are {areas} areas. Each opens at a **level of your character** and has four Pals: a common and a rare one by day, and a common and a rare one at night.
+- Wild levels follow yours, up to 2 above, within the range of the area.
+- The higher the area, the more health and strength they have, and the more coins and XP they give.
+- The last area has no limit: it follows your level.
+- Each area has its own equipment pieces and the materials of its environment.
+Click an area to see everything about it.
+@areas`],
+  },
+  clock: {
+    pt: ['Dia e noite', `
+O jogo tem o seu próprio relógio, igual para todo mundo. Ele aparece no alto do celular.
+- **1 hora de verdade são 12 horas no jogo.** Então o dia dura 1 hora de verdade, e a noite, mais 1.
+- O dia vai das 6:00 às 18:00, e a noite, das 18:00 às 6:00.
+- À noite os Pals de cada área mudam. Os de Sombra só aparecem nessa hora.
+- Passe o mouse no relógio para ver quanto falta para mudar.
+- No deserto a diferença é grande: calor de dia e frio à noite. Veja [[temperature|Temperatura]].
+A tela escurece à noite. Para deixar sempre claro, desligue "Iluminação pelo horário" nas [[settings|Configurações]]. Os Pals noturnos não mudam com isso.`],
+    en: ['Day and night', `
+The game has its own clock, the same for everyone. It is at the top of the phone.
+- **1 real hour is 12 hours in the game.** So the day lasts 1 real hour, and the night another one.
+- Day goes from 6:00 to 18:00, and night from 18:00 to 6:00.
+- At night the Pals of each area change. Dark ones only show up then.
+- Hover the clock to see how long until it changes.
+- In the desert the difference is big: hot by day and cold at night. See [[temperature|Temperature]].
+The screen gets dark at night. To keep it always bright, turn off "Lighting by time of day" in [[settings|Settings]]. Night Pals are not affected.`],
+  },
+  special: {
+    pt: ['Lucky e Predador', `
+Duas versões especiais podem aparecer em qualquer área, no lugar de um selvagem.
+## Lucky
+- Aparece 1 vez em cada {luckyOdds}. Ele brilha, e pode tocar um som.
+- Tem {luckyHp}% a mais de vida e {luckyAtk}% a mais de ataque e defesa, e nenhum [[talents|talento]] abaixo de {luckyTalent}.
+- Paga {luckyReward} vezes mais moedas e XP.
+- **Dá para capturar**, com a mesma chance da espécie. Vale guardar as melhores esferas para ele.
+- Se a caixa estiver cheia, um Pal comum de lá sai para ele entrar.
+## Predador
+- Aparece 1 vez em cada {predatorOdds}.
+- Tem {predatorHp} vezes mais vida e {predatorAtk}% a mais de ataque.
+- **Não se captura.** Paga {predatorReward} vezes mais moedas e XP.
+- Sempre deixa um [[mat:predator_core|Núcleo de Predador]] e tem chance bem maior de deixar os materiais da espécie.
+Nem toda espécie tem essas versões. A ficha de cada [[pals|Pal]] mostra as que existem.`],
+    en: ['Lucky and Predator', `
+Two special versions can show up in any area, in place of a wild one.
+## Lucky
+- Shows up 1 time in {luckyOdds}. It shines, and can play a sound.
+- Has {luckyHp}% more health and {luckyAtk}% more attack and defense, and no [[talents|talent]] below {luckyTalent}.
+- Pays {luckyReward} times more coins and XP.
+- **It can be captured**, with the same chance as its species. Your best spheres are worth saving for it.
+- If the box is full, a common Pal from there leaves to make room.
+## Predator
+- Shows up 1 time in {predatorOdds}.
+- Has {predatorHp} times more health and {predatorAtk}% more attack.
+- **It cannot be captured.** Pays {predatorReward} times more coins and XP.
+- Always leaves a [[mat:predator_core|Predator Core]], and has a much better chance to leave the materials of its species.
+Not every species has these versions. Each [[pals|Pal]] page shows the ones that exist.`],
+  },
+  temperature: {
+    pt: ['Temperatura', `
+Cada lugar tem a sua temperatura, que muda com a hora do jogo. Se o seu personagem sente frio ou calor, os seus Pals causam menos dano.
+- **Frio** ou **quente:** {lossSome}% menos dano.
+- **Congelante** ou **escaldante:** {lossBig}% menos dano.
+- O número fica **azul** no frio e **vermelho** no calor, e o aviso aparece nos buffs ativos.
+## Como se proteger
+Roupas de baixo, amuletos e algumas armaduras têm proteção de frio ou de calor. Cada nível de proteção vale até {guard} °C na direção do confortável. Acima de {mildLow} °C e até {mildHigh} °C não há perda de dano. Proteção demais não atrapalha.
+Procure em [[pieces|Todas as peças]], no tipo "Roupa de baixo".
+## Temperatura de cada lugar
+@temperature`],
+    en: ['Temperature', `
+Each place has its own temperature, which changes with the game hour. If your character feels cold or hot, your Pals deal less damage.
+- **Cold** or **hot:** {lossSome}% less damage.
+- **Freezing** or **scorching:** {lossBig}% less damage.
+- The number turns **blue** in the cold and **red** in the heat, and a warning shows in the active buffs.
+## How to protect yourself
+Underwear, amulets and some armors protect from cold or heat. Each protection level is worth up to {guard} °C towards the comfortable range. Above {mildLow} °C and up to {mildHigh} °C there is no damage loss. Too much protection does no harm.
+Look in [[pieces|All pieces]], under the "Underwear" type.
+## Temperature of each place
+@temperature`],
+  },
+  pals: {
+    pt: ['Todos os Pals', `
+São {pals} espécies. Clique em uma para ver onde aparece, a chance de captura, o que deixa cair, os golpes e contra quem é boa.
+Aqui aparecem todas, até as que você ainda não viu. Para ver só as que você já encontrou, use a Palpédia, no menu.
+@pals`],
+    en: ['All Pals', `
+There are {pals} species. Click one to see where it shows up, the capture chance, what it drops, its moves and who it is good against.
+All of them are here, even the ones you have not seen. To see only the ones you have found, use the Palpedia, in the menu.
+@pals`],
+  },
+  talents: {
+    pt: ['Talentos e medalhas', `
+Dois Pals da mesma espécie e do mesmo nível podem ser bem diferentes. Por isso vale capturar de novo.
+## Talentos
+- Cada Pal nasce com três: **Vida, Ataque e Defesa**, de 0 a 100.
+- Os números altos são mais raros, e a chance vale para cada um dos três.
+- O bônus só começa no {talentFrom} e cresce até o 100.
+- Eles não mudam. Para ter melhores, capture outro.
+- Na caixa, o cartão de cada Pal mostra **TAL**, a média dos três.
+- O Lucky não tem talento abaixo de {luckyTalent}, e o Pal de ovo, abaixo de {eggTalent}. Por isso os altos saem mais neles.
+@talents
+## Medalhas
+@medals`],
+    en: ['Talents and medals', `
+Two Pals of the same species and level can be quite different. That is why capturing again is worth it.
+## Talents
+- Each Pal is born with three: **Health, Attack and Defense**, from 0 to 100.
+- High numbers are rarer, and the chance counts for each of the three.
+- The bonus only starts at {talentFrom} and grows up to 100.
+- They do not change. To get better ones, capture another.
+- In the box, each Pal's card shows **TAL**, the average of the three.
+- A Lucky has no talent below {luckyTalent}, and a Pal from an egg, none below {eggTalent}. That makes high ones more likely for them.
+@talents
+## Medals
+@medals`],
+  },
+  team: {
+    pt: ['Time, caixa e coleção', `
+## Time
+- Até **{team} Pals**, contando o que está em campo.
+- Só o Pal **em campo** ganha XP. Para treinar outro, coloque ele em campo.
+- Trocar quem luta: arraste, use o botão Trocar ou as teclas de 1 a 5. Dá para fazer em qualquer hora.
+- Colocar ou tirar do time: só no **baú da [[base|Base]]**.
+## Caixa
+- Com o time cheio, os próximos Pals capturados vão para a caixa. Ela fica no Inventário, em Pals.
+- Caixa e coleção juntas guardam até **{box}**.
+- Dá para ordenar por nome, nível, tipo ou ataque.
+- Com tudo cheio, a captura conta para as [[talents|medalhas]], mas o Pal é solto.
+## Coleção
+- É onde ficam os Pals que você quer **manter**. Passe o mouse em um Pal da caixa e clique na seta para mandar para lá.
+- Quando chega um Lucky ou um presente e está tudo cheio, sai um Pal comum da caixa. Os da coleção nunca saem.`],
+    en: ['Team, box and collection', `
+## Team
+- Up to **{team} Pals**, counting the one in the field.
+- Only the Pal **in the field** earns XP. To train another, put it in the field.
+- Switching who fights: drag it, use the Switch button or keys 1 to 5. You can do it at any time.
+- Adding to or removing from the team: only at the **chest in the [[base|Base]]**.
+## Box
+- With a full team, the next captured Pals go to the box. It is in the Inventory, under Pals.
+- Box and collection together hold up to **{box}**.
+- You can sort by name, level, type or attack.
+- When everything is full, the capture counts for the [[talents|medals]], but the Pal is released.
+## Collection
+- It holds the Pals you want to **keep**. Hover a Pal in the box and click the arrow to send it there.
+- When a Lucky or a gift arrives and everything is full, a common Pal leaves the box. The ones in the collection never leave.`],
+  },
+  levels: {
+    pt: ['Níveis e XP', `
+Você e o Pal em campo ganham XP **juntos**, a mesma quantidade, cada um no seu nível.
+- O **seu** nível abre áreas e Bosses e permite vestir peças melhores.
+- O nível do **Pal** aumenta a vida e o ataque dele e ensina golpes.
+- Os outros Pals do time não ganham XP enquanto estão fora de campo.
+- O jogo não tem um nível final perto: a subida é longa de propósito.
+## Como subir mais rápido
+- Cace na área mais forte que você **aguenta bem**. Vencer rápido vale mais que um selvagem forte que demora.
+- Boost de XP: +{xpBoost}% por {boostTime} minutos. Veja [[shop|Loja]].
+- Pals de raridade maior dão um pouco mais de XP e moedas: 5% por ponto de raridade.
+- Nas [[dungeon|Masmorras]] cada Pal dá de 3 a 8 vezes mais.
+## Quanto falta
+Quantos selvagens **do mesmo nível que você** são precisos para subir, sem contar os bônus.
+@xp`],
+    en: ['Levels and XP', `
+You and the Pal in the field earn XP **together**, the same amount, each at your own level.
+- **Your** level opens areas and Bosses and lets you wear better pieces.
+- The **Pal's** level raises its health and attack and teaches it moves.
+- The other Pals in the team earn no XP while out of the field.
+- There is no final level nearby: the climb is long on purpose.
+## How to level faster
+- Hunt in the strongest area you can handle **well**. Winning fast is worth more than a strong wild one that takes long.
+- XP boost: +{xpBoost}% for {boostTime} minutes. See [[shop|Shop]].
+- Rarer Pals give a bit more XP and coins: 5% per point of rarity.
+- In the [[dungeon|Dungeons]] each Pal gives 3 to 8 times more.
+## How much is left
+How many wild Pals **of your own level** it takes to level up, without bonuses.
+@xp`],
+  },
+  missions: {
+    pt: ['Missões', `
+O cartão das missões fica no painel do personagem.
+- **Diárias:** {dailyCount} por dia, tiradas das {dailyAll} abaixo. Mudam à meia-noite de Brasília.
+- **Semanais:** {weeklyCount}, sempre as mesmas. Recomeçam na segunda-feira.
+- Clique em Resgatar para receber. Se esquecer, o jogo entrega o prêmio na virada.
+## Fichas de chefe
+Todo dia **uma** das diárias dá também {dailyTokens} fichas, quase sempre a mais difícil. A semanal mais difícil dá {weeklyTokens}. É o único jeito de ganhar fichas, então planeje onde gastar: em um [[boss|Boss]] ou nas [[dungeon|Masmorras]].
+## Ovos
+O ovo vai para a [[incubator|Incubadora]], de um elemento sorteado. Lá você o põe para chocar.
+@missions`],
+    en: ['Missions', `
+The missions card is in the character panel.
+- **Daily:** {dailyCount} a day, taken from the {dailyAll} below. They change at midnight in Brasília.
+- **Weekly:** {weeklyCount}, always the same. They restart on Monday.
+- Click Claim to get the prize. If you forget, the game delivers it when they renew.
+## Boss tokens
+Every day **one** of the dailies also gives {dailyTokens} tokens, almost always the hardest one. The hardest weekly gives {weeklyTokens}. That is the only way to get tokens, so plan where to spend them: on a [[boss|Boss]] or in the [[dungeon|Dungeons]].
+## Eggs
+The egg goes to the [[incubator|Incubator]], with a random element. There you put it to hatch.
+@missions`],
+  },
+  incubator: {
+    pt: ['Ovos e Incubadora', `
+De cada ovo nasce um Pal de nível 1. Você vê o elemento, mas a espécie é surpresa. Alguns Pals **só** existem assim.
+## Como chocar
+1. Abra a **Incubadora**, no Inventário ou no canto da sua [[base|Base]].
+2. Clique em um ovo. Ele vai para a vaga livre.
+3. Espere. O ovo normal leva {eggTime} horas e o raro, {rareEggTime}. O tempo passa **mesmo com o jogo fechado**.
+4. Clique em **Chocar**. Você precisa de espaço para o Pal, que vai para o time ou para a coleção.
+Depois de posto na vaga, o ovo não sai até chocar.
+## Vagas
+São {nests} vagas, e a primeira já vem aberta. As outras você abre com [[money|Dogecoins]], uma vez só, e ficam para sempre.
+@nests
+## De onde vêm os ovos
+- **Missões:** uma das diárias dá um ovo, e uma das semanais, um raro. Veja [[missions|Missões]].
+- **Masmorras:** os baús dos andares mais fundos. Veja [[dungeon|Masmorras]].
+- **Pals selvagens:** nas áreas, 1 em cada {eggOdds} derrotados deixa um ovo do elemento dele. Destes, {rareEggOdds}% são raros.
+## O que nasce
+- O ovo **normal** traz espécies de raridade até {eggLow}. O **raro**, de {eggHigh} em diante.
+- Quanto mais rara a espécie, menos ela sai.
+- O Pal não tem [[talents|talento]] abaixo de {eggTalent}.
+@eggs`],
+    en: ['Eggs and Incubator', `
+Each egg hatches into a level 1 Pal. You can see the element, but the species is a surprise. Some Pals **only** exist this way.
+## How to hatch
+1. Open the **Incubator**, in the Inventory or in the corner of your [[base|Base]].
+2. Click an egg. It goes to the free slot.
+3. Wait. A normal egg takes {eggTime} hours and a rare one, {rareEggTime}. Time runs **even with the game closed**.
+4. Click **Hatch**. You need room for the Pal, which goes to the team or the collection.
+Once in a slot, the egg does not leave it until it hatches.
+## Slots
+There are {nests} slots, and the first is already open. You open the others with [[money|Dogecoins]], only once, and they are yours forever.
+@nests
+## Where eggs come from
+- **Missions:** one of the dailies gives an egg, and one of the weeklies, a rare one. See [[missions|Missions]].
+- **Dungeons:** the chests on the deeper floors. See [[dungeon|Dungeons]].
+- **Wild Pals:** in the areas, 1 in every {eggOdds} defeated leaves an egg of its element. Of these, {rareEggOdds}% are rare.
+## What hatches
+- A **normal** egg brings species of rarity up to {eggLow}. A **rare** one, from {eggHigh} up.
+- The rarer the species, the less it comes out.
+- The Pal has no [[talents|talent]] below {eggTalent}.
+@eggs`],
+  },
+  bless: {
+    pt: ['Bless', `
+A **estátua de Jetragon**, no Inventário, dá uma bênção: um bônus para todos os seus Pals.
+- O sorteio decide duas coisas: **qual** é o bônus e **quantas estrelas** ele tem, de 1 a 5. Todos os bônus têm a mesma chance.
+- A bênção vale {blessHours} horas. O tempo passa mesmo com o jogo fechado.
+- O primeiro sorteio de cada dia é **grátis**. O dia vira à meia-noite de Brasília. Depois dele, cada sorteio custa {blessCost} [[money|Dogecoins]].
+- Só uma bênção vale por vez. A nova troca a anterior, mesmo que seja pior.
+- Ela soma com o [[equipment|equipamento]] e com as [[effigies|efígies]].
+@bless`],
+    en: ['Bless', `
+The **Jetragon statue**, in the Inventory, gives a blessing: a bonus for all your Pals.
+- The draw decides two things: **which** bonus it is and **how many stars** it has, from 1 to 5. Every bonus has the same chance.
+- A blessing lasts {blessHours} hours. Time runs even with the game closed.
+- The first draw of each day is **free**. The day changes at midnight in Brasília. After that, each draw costs {blessCost} [[money|Dogecoins]].
+- Only one blessing counts at a time. The new one replaces the old, even if it is worse.
+- It adds up with your [[equipment|equipment]] and the [[effigies|effigies]].
+@bless`],
+  },
+  sacrifice: {
+    pt: ['Sacrifício', `
+No Inventário, troque Pals repetidos por um giro da **roleta**. Os Pals somem para sempre, dê no que der.
+## Como fazer
+1. Abra **Sacrifício** e escolha uma espécie que tenha {headsMin} Pals ou mais na caixa.
+2. Escolha de {headsMin} a {headsMax} Pals. A roleta vai enchendo e mostra as chances.
+3. Clique em **Sacrificar** e confirme.
+Só entram Pals da **caixa**. Os da coleção, os do [[team|time]] e os [[special|Lucky]] ficam a salvo. As suas [[talents|medalhas]] não mudam.
+## O que pode sair
+- **Ato horripilante:** os seus Pals ficam espantados e causam {frightLoss}% menos dano por {frightTime} minutos.
+- **Açougueiro:** +{butcherAtk}% de ataque e +{butcherXp}% de XP por {butcherTime} minutos.
+- **Itens:** {headItems} de um [[materials|material]] por Pal. Sai um que a espécie deixa e que a [[crafting|bancada]] usa. Se ela não deixa nenhum assim, o material é sorteado.
+O tempo passa mesmo com o jogo fechado. Tirar o mesmo efeito de novo recomeça o tempo, e não soma.
+## As chances
+Cada Pal a mais melhora a roleta.
+@sacrifice`],
+    en: ['Sacrifice', `
+In the Inventory, trade repeated Pals for a spin of the **wheel**. The Pals are gone forever, whatever comes out.
+## How to do it
+1. Open **Sacrifice** and pick a species with {headsMin} Pals or more in the box.
+2. Pick {headsMin} to {headsMax} Pals. The wheel fills up and shows the chances.
+3. Click **Sacrifice** and confirm.
+Only Pals from the **box** can go in. The ones in the collection, in the [[team|team]] and the [[special|Lucky]] ones are safe. Your [[talents|medals]] do not change.
+## What can come out
+- **Horrifying act:** your Pals get scared and deal {frightLoss}% less damage for {frightTime} minutes.
+- **Butcher:** +{butcherAtk}% attack and +{butcherXp}% XP for {butcherTime} minutes.
+- **Items:** {headItems} of one [[materials|material]] per Pal. It is one that the species leaves and that the [[crafting|bench]] uses. If it leaves none like that, the material is random.
+Time runs even with the game closed. Getting the same effect again restarts its time and does not add up.
+## The chances
+Each extra Pal makes the wheel better.
+@sacrifice`],
+  },
+  effigies: {
+    pt: ['Efígies e estátua de Anubis', `
+Efígies são estatuetas de Pals. Entregue-as à **estátua de Anubis**, no Inventário, e ganhe bônus que ficam **para sempre**.
+## Como conseguir
+- Nas áreas, 1 em cada {effigyOdds} selvagens derrotados deixa uma. A de Lifmunk cai em qualquer ambiente, e as outras, só nos delas.
+- As de Lunaris, Relaxaurus e Yakumo são **raras**: 1 em cada {rareEffigyOdds}, e só onde a tabela mostra.
+- A de Mimog não cai. Você ganha uma por espécie, com a primeira [[talents|medalha]] dela, em {mimogAt} capturas.
+- Quando você já tem o bastante para o nível máximo de uma, ela para de cair.
+- Nas Masmorras e nos chefes não caem efígies.
+## O que cada uma faz
+@effigies`],
+    en: ['Effigies and the Anubis statue', `
+Effigies are small Pal statues. Offer them to the **Anubis statue**, in the Inventory, and get bonuses that stay **forever**.
+## How to get them
+- In the areas, 1 in every {effigyOdds} defeated wild Pals leaves one. The Lifmunk one drops in any environment, and the others only in their own.
+- The Lunaris, Relaxaurus and Yakumo ones are **rare**: 1 in every {rareEffigyOdds}, and only where the table shows.
+- The Mimog one does not drop. You get one per species, with its first [[talents|medal]], at {mimogAt} catches.
+- Once you have enough for the maximum level of one, it stops dropping.
+- Dungeons and bosses do not drop effigies.
+## What each one does
+@effigies`],
+  },
+  shop: {
+    pt: ['Loja', `
+A Loja fica no celular. Tudo é pago com moedas do jogo.
+- As esferas vêm em pacotes de {pack}.
+- **Boosts** duram {boostTime} minutos. Comprar de novo soma tempo, até {boostMax} horas. O tempo só passa durante a caçada: na Base e com o jogo fechado, ele para.
+- Poções curam o Pal em campo, e não valem nas Masmorras.
+@shop
+## O que comprar primeiro
+- No começo, Pal Sphere e Poção Pequena bastam.
+- Guarde as esferas caras para [[special|Lucky]], raros e chefes.
+- Use um boost de XP quando for deixar o jogo aberto por bastante tempo.
+A bandeira no alto da janela da Loja esconde o [[market|Mercado Clandestino]].`],
+    en: ['Shop', `
+The Shop is on the phone. Everything is paid with in-game coins.
+- Spheres come in packs of {pack}.
+- **Boosts** last {boostTime} minutes. Buying again adds time, up to {boostMax} hours. Time only runs during the hunt: in the Base and with the game closed, it stops.
+- Potions heal the Pal in the field, and do not work in the Dungeons.
+@shop
+## What to buy first
+- Early on, Pal Spheres and Small Potions are enough.
+- Save the expensive spheres for [[special|Lucky ones]], rares and bosses.
+- Use an XP boost when you are going to leave the game open for a while.
+The flag at the top of the Shop window hides the [[market|Black Market]].`],
+  },
+  market: {
+    pt: ['Mercado Clandestino', `
+Na [[shop|Loja]], clique na bandeira de pirata. A Loja gira e aparece o mercador, que compra Pals e guarda os anúncios dos jogadores.
+## Comprar
+- Cada anúncio mostra nível, qualidade, talentos, nível de captura e preço. Dá para procurar pelo nome e mudar a ordem.
+- O Pal comprado chega em segundos, na sua coleção. Se o time tiver vaga, vai para ele.
+- Só dá para comprar Pals até {levelOver} níveis acima do seu.
+- Um Pal comprado não conta como captura para as [[talents|medalhas]].
+## Anunciar
+1. Abra **Meus anúncios** e clique em **Nova venda**.
+2. Escolha um Pal do depósito e o preço, em moedas, Dogecoins ou os dois.
+3. Quando alguém comprar, o pagamento chega sozinho, mesmo que você esteja fora do jogo.
+São até {listingsMax} anúncios por vez. Você pode tirar o Pal da venda quando quiser. Depois de {listingDays} dias sem comprador, ele volta. O mercado não cobra taxa.
+## Vender ao mercador
+O mercador paga na hora por Pals da **caixa**. O botão **Vender**, no depósito, faz o mesmo. Os da coleção e os do time ficam a salvo. O preço depende de:
+- **Nível de captura:** o nível em que o Pal foi capturado. Treinar não aumenta o valor. Um Lamball capturado no 40 vale muito mais do que um capturado no 3 e treinado.
+- **Qualidade:** a média dos três [[talents|talentos]], de Fraca a Perfeita.
+- **Espécie:** quanto mais difícil de capturar, mais vale.
+- **Lucky:** vale {luckyWorth} vezes mais.
+A ficha do Pal mostra o valor. Nos Pals que você já tinha antes do mercado existir, vale o menor nível em que a espécie aparece.
+## Quanto vale um Lamball
+@market`],
+    en: ['Black Market', `
+In the [[shop|Shop]], click the pirate flag. The Shop spins and the merchant shows up, who buys Pals and keeps the players' listings.
+## Buying
+- Each listing shows level, quality, talents, capture level and price. You can search by name and change the order.
+- The Pal you buy arrives in seconds, in your collection. If the team has a free slot, it goes there.
+- You can only buy Pals up to {levelOver} levels above yours.
+- A Pal you buy does not count as a capture for the [[talents|medals]].
+## Listing
+1. Open **My listings** and click **New sale**.
+2. Pick a Pal from storage and the price, in coins, Dogecoins or both.
+3. When someone buys it, the payment arrives on its own, even if you are away from the game.
+You can have up to {listingsMax} listings at a time. You can take the Pal down whenever you want. After {listingDays} days without a buyer, it comes back. The market charges no fee.
+## Selling to the merchant
+The merchant pays right away for Pals from the **box**. The **Sell** button, in storage, does the same. The ones in the collection and in the team are safe. The price depends on:
+- **Capture level:** the level the Pal was captured at. Training does not raise the value. A Lamball captured at 40 is worth much more than one captured at 3 and trained.
+- **Quality:** the average of the three [[talents|talents]], from Poor to Perfect.
+- **Species:** the harder to capture, the more it is worth.
+- **Lucky:** worth {luckyWorth} times more.
+The Pal sheet shows the value. For Pals you had before the market existed, it uses the lowest level where the species appears.
+## What a Lamball is worth
+@market`],
+  },
+  automations: {
+    pt: ['Automações', `
+Ficam no celular. Com as quatro ligadas, o jogo segue sozinho.
+- **Esfera:** joga a esfera ativa em cada Pal derrotado.
+- **Repor esferas:** compra a esfera ativa quando ela acaba. Você escolhe quantas.
+- **Usar poção:** cura o Pal em campo quando a vida chega na porcentagem que você escolher, de {potionMin}% a {potionMax}%.
+- **Repor poções:** compra a poção escolhida quando ela acaba.
+## Cuidados
+- A reposição gasta as suas moedas sem perguntar. Se quiser juntar, desligue.
+- A esfera automática usa a esfera **ativa**, inclusive as caras. Troque a ativa no botão dourado do mapa.
+- As automações não funcionam com a aba fechada.`],
+    en: ['Automations', `
+They are on the phone. With all four on, the game goes on by itself.
+- **Sphere:** throws the active sphere at every defeated Pal.
+- **Restock spheres:** buys the active sphere when it runs out. You choose how many.
+- **Use potion:** heals the Pal in the field when its health reaches the percentage you choose, from {potionMin}% to {potionMax}%.
+- **Restock potions:** buys the chosen potion when it runs out.
+## Watch out
+- Restocking spends your coins without asking. If you want to save up, turn it off.
+- The automatic sphere uses the **active** one, expensive ones included. Change it on the golden button on the map.
+- Automations do not work with the tab closed.`],
+  },
+  money: {
+    pt: ['Moedas, fichas e Dogecoins', `
+## Moedas
+- **Como ganhar:** cada Pal derrotado, missões, baús das Masmorras, e vendendo peças, materiais e Pals. O nível da [[guild|guilda]] aumenta as dos derrotados.
+- **Onde usar:** na [[shop|Loja]], na [[crafting|Criação]], no [[market|Mercado Clandestino]] e nas doações para a guilda.
+## Fichas de chefe
+- **Como ganhar:** só em [[missions|missões]]. Uma diária dá {dailyTokens}, e a semanal mais difícil, {weeklyTokens}.
+- **Onde usar:** cada luta de [[boss|Boss]] custa 1. As [[dungeon|Masmorras]] custam de {costMin} a {costMax}, conforme até onde você quer descer.
+## Dogecoins
+- **Como ganhar:** missões, baús das Masmorras, metas da guilda e a primeira vitória contra cada um dos [[leaders|Líderes]].
+- **Onde usar:** para abrir vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]]. É só um item do jogo, sem valor em dinheiro.`],
+    en: ['Coins, tokens and Dogecoins', `
+## Coins
+- **How to get:** every defeated Pal, missions, Dungeon chests, and selling pieces, materials and Pals. The [[guild|guild]] level raises the ones from defeated Pals.
+- **Where to use:** in the [[shop|Shop]], at [[crafting|Crafting]], at the [[market|Black Market]] and in donations to the guild.
+## Boss tokens
+- **How to get:** only from [[missions|missions]]. One daily gives {dailyTokens}, and the hardest weekly gives {weeklyTokens}.
+- **Where to use:** each [[boss|Boss]] fight costs 1. The [[dungeon|Dungeons]] cost from {costMin} to {costMax}, depending on how deep you want to go.
+## Dogecoins
+- **How to get:** missions, Dungeon chests, guild goals and the first win against each of the [[leaders|Leaders]].
+- **Where to use:** to open slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]]. It is only a game item, with no money value.`],
+  },
+  boss: {
+    pt: ['Boss', `
+São {bosses} chefes, no celular, em Batalhas. Cada luta gasta **1 ficha**, ganhando ou perdendo.
+- Cada chefe só aceita jogadores do nível dele em diante.
+- Ele bate mais forte em Pals de nível menor: com metade do nível dele, o dobro do dano. O limite é 4 vezes.
+- O time todo luta. Poções valem.
+- Se todos desmaiam ou o tempo acaba, vocês voltam para a Base.
+- Todo chefe deixa materiais raros, e tem {bossOdds}% de chance de deixar uma peça, se ele tiver alguma.
+## Lendários
+{legendTime} minutos de luta. Depois da vitória, jogue uma esfera: a chance de base é {legendCatch}%. Voltam depois de {legendWait} horas.
+## Chefes de raid
+{raidTime} minutos de luta. Não se capturam, mas há {raidEgg}% de chance de ganhar um **filhote de nível 1**. Voltam depois de {raidWait} horas.
+@boss`],
+    en: ['Boss', `
+There are {bosses} bosses, on the phone, under Battles. Each fight costs **1 token**, win or lose.
+- Each boss only takes players of its level or higher.
+- It hits harder on lower-level Pals: at half its level, double damage. The limit is 4 times.
+- The whole team fights. Potions work.
+- If all of them faint or time runs out, you go back to the Base.
+- Every boss leaves rare materials, and has a {bossOdds}% chance to leave a piece, if it has any.
+## Legendaries
+A {legendTime}-minute fight. After winning, throw a sphere: the base chance is {legendCatch}%. They return after {legendWait} hours.
+## Raid bosses
+A {raidTime}-minute fight. They cannot be captured, but there is a {raidEgg}% chance of a **level 1 baby**. They return after {raidWait} hours.
+@boss`],
+  },
+  tower: {
+    pt: ['Torre', `
+A Torre reúne os **Reinos Selados**: {floors} andares, um chefe em cada. **Não gasta ficha.**
+- Vencer um andar abre o próximo.
+- {floorTime} minutos de luta, com o time todo. Poções valem.
+- O chefe bate mais forte em Pals de nível menor que o dele.
+- A primeira vitória em cada andar paga {firstClear} vezes mais moedas e XP.
+- Depois de vencer, jogue uma esfera: a chance de base é {floorCatch}%. Alguns Pals só existem aqui.
+- Dá para repetir um andar vencido depois de {floorWait} horas. Vencer aqui conta para uma [[missions|missão semanal]].
+@tower`],
+    en: ['Tower', `
+The Tower holds the **Sealed Realms**: {floors} floors with one boss each. **It costs no token.**
+- Winning a floor opens the next one.
+- A {floorTime}-minute fight with the whole team. Potions work.
+- The boss hits harder on Pals of a lower level than its own.
+- The first win on each floor pays {firstClear} times more coins and XP.
+- After winning, throw a sphere: the base chance is {floorCatch}%. Some Pals only exist here.
+- You can repeat a floor you won after {floorWait} hours. Winning here counts for a [[missions|weekly mission]].
+@tower`],
+  },
+  party: {
+    pt: ['Lutar em grupo', `
+Toda luta de [[boss|Boss]], [[tower|Torre]], [[leaders|Líderes]] e [[dungeon|Masmorras]] começa em uma sala de {partyMax} lugares: você e até {partyFriends} amigos. Também dá para lutar só.
+## A sala
+- Clique em uma vaga para ver os [[friends|amigos]] que estão online e convidar. O convite vale 1 minuto.
+- Quem entra avisa que está pronto. Quem abriu a sala começa a luta.
+- Todos precisam poder fazer aquela luta: nível, andar aberto, tempo de espera e, nas Masmorras, estar na Base.
+- **Cada pessoa paga a sua ficha**, só quando a luta começa. Fechar a sala não gasta nada.
+## A luta
+- O chefe é o mesmo para todos: o dano de cada um conta. Nas Masmorras, os Pals derrotados por todos somam no andar.
+- Se o seu time todo cair, você fica assistindo. A luta só se perde quando ninguém está de pé, ou quando o tempo acaba.
+- Se os amigos vencerem, você ganha também, mesmo caído.
+- Recarregar a página tira você do grupo.
+## Os prêmios
+Todos ganham os prêmios inteiros: nada é dividido. Cada um tem o seu sorteio de peças e joga as próprias esferas.
+## Quem vê o quê
+Só quem está na sala vê o seu nickname, nível, personagem e Pal em campo. Nada disso fica guardado depois.`],
+    en: ['Fighting in a group', `
+Every [[boss|Boss]], [[tower|Tower]], [[leaders|Leaders]] and [[dungeon|Dungeon]] fight starts in a room with {partyMax} spots: you and up to {partyFriends} friends. You can also fight alone.
+## The room
+- Click a spot to see the [[friends|friends]] who are online and invite them. The invite lasts 1 minute.
+- Whoever joins says when they are ready. The person who opened the room starts the fight.
+- Everyone must be able to do that fight: level, open floor, waiting time and, in the Dungeons, being at the Base.
+- **Each person pays their own token**, only when the fight starts. Closing the room costs nothing.
+## The fight
+- The boss is the same for everyone: each person's damage counts. In the Dungeons, the Pals everyone defeats add up on the floor.
+- If your whole team falls, you keep watching. The fight is only lost when nobody is standing, or when time runs out.
+- If your friends win, you win too, even when down.
+- Reloading the page takes you out of the group.
+## The rewards
+Everyone gets the full rewards: nothing is split. Each person has their own item draw and throws their own spheres.
+## Who sees what
+Only people in the room see your nickname, level, character and Pal in the field. None of it is kept afterwards.`],
+  },
+  pvp: {
+    pt: ['PvP', `
+Partidas ao vivo contra outra pessoa que está jogando agora, **sempre valendo pontos**. Um time de {arenaTeam} de cada lado, em um tabuleiro. Fica no celular, em Batalhas.
+## Como jogar
+1. Clique em uma casa do tabuleiro e escolha um Pal, **de qualquer lugar: do time, da caixa ou da coleção**. Vão até {arenaTeam}.
+2. Aperte "Procurar partida". A fila procura quem tem pontos parecidos e, com o tempo, aceita qualquer um. Dá para fechar a janela e continuar caçando.
+3. Quando o oponente aparecer, vocês veem os Pals um do outro. Você tem {prepTime} segundos para mudar os seus de casa e avisar que está pronto.
+4. A luta é automática e termina em até {arenaTime} segundos. Se ninguém cair, ganha quem tiver mais vida.
+**Não avisou que estava pronto? Conta como derrota.** O oponente volta para a fila sem perder nada.
+## O tabuleiro
+- **Frente:** recebe {frontCut}% menos dano. Boa para quem aguenta.
+- **Meio:** sem bônus.
+- **Fundo:** os golpes causam {backBonus}% mais dano. Boa para quem bate forte.
+- Cada Pal anda até o inimigo mais perto. Os [[elements|elementos]] valem como na caçada.
+## Tiers
+@ranks
+- Vencer dá de {pointsLow} a {pointsHigh} pontos: mais contra quem tem mais pontos que você.
+- Perder tira só uma parte disso, que cresce com o tier. Ninguém fica abaixo de zero.
+- Contra a mesma pessoa, só as primeiras {duelRepeats} partidas do dia valem pontos.
+## Poder de combate
+Um número por Pal, que junta vida, defesa, ataque, velocidade e golpes. Está na ficha dele. **Nível**, [[talents|talentos e medalhas]], ser Lucky e os [[moves|golpes]] em uso contam. Equipamento, estátuas e boosts **não** contam.
+## Quem vê o quê
+O ranking mostra o seu nickname, os seus pontos, as vitórias e as derrotas. O oponente vê também o nível, o personagem, o poder e os Pals do tabuleiro.
+A lista das últimas partidas é só sua. Ela guarda o nickname do oponente, o resultado e os pontos, e some depois de {historyDays} dias.`],
+    en: ['PvP', `
+Live matches against another person who is playing right now, **always for points**. A team of {arenaTeam} on each side, on a board. It is on the phone, under Battles.
+## How to play
+1. Click a cell on the board and choose a Pal, **from anywhere: the team, the box or the collection**. Up to {arenaTeam} go.
+2. Press "Find a match". The queue looks for someone with similar points and, as time passes, accepts anyone. You can close the window and keep hunting.
+3. When the opponent shows up, you see each other's Pals. You have {prepTime} seconds to move yours around and say you are ready.
+4. The fight is automatic and ends within {arenaTime} seconds. If nobody falls, whoever has more health left wins.
+**Did not say you were ready? It counts as a defeat.** The opponent goes back to the queue and loses nothing.
+## The board
+- **Front:** takes {frontCut}% less damage. Good for tough Pals.
+- **Middle:** no bonus.
+- **Back:** moves deal {backBonus}% more damage. Good for hard hitters.
+- Each Pal walks to the nearest enemy. [[elements|Elements]] work as in the hunt.
+## Tiers
+@ranks
+- Winning gives {pointsLow} to {pointsHigh} points: more against people with more points than you.
+- Losing takes only a part of that, which grows with the tier. Nobody goes below zero.
+- Against the same person, only the first {duelRepeats} matches of the day count for points.
+## Combat power
+One number per Pal, joining health, defense, attack, speed and moves. It is on its sheet. **Level**, [[talents|talents and medals]], being Lucky and the [[moves|moves]] in use count. Equipment, statues and boosts do **not** count.
+## Who sees what
+The ranking shows your nickname, points, wins and losses. Your opponent also sees your level, character, power and the Pals on the board.
+The list of latest matches is only yours. It keeps the opponent's nickname, the result and the points, and is gone after {historyDays} days.`],
+  },
+  raid: {
+    pt: ['Invasão', `
+Coloque Pals para defender a sua base e invada a dos outros para levar materiais. Fica no celular, em Batalhas, e abre no **nível {raidLevel}**. Antes disso, ninguém invade você.
+**A partir do nível {raidLevel} a sua base pode ser invadida, com ou sem defesa.** Você ganha um escudo de {firstShield} horas para se preparar.
+## Defender
+São {raidPosts} postos. Pode ser qualquer Pal do time ou da caixa, e ele continua caçando com você.
+- **Muralha:** dois Pals. Recebem {guardCut}% menos dano, e a vida e a defesa deles deixam o muro mais forte.
+- **Torre:** dois Pals. Acertam de longe. Bom para quem bate forte.
+- **Patrulha:** um Pal. Vai ao encontro dos invasores e os deixa {patrolSlow}% mais lentos enquanto está de pé.
+Se a defesa aguentar {defenseTime} segundos, ela vence.
+## Melhorias da base
+Pagas com moedas e [[materials|materiais]], até o nível {fortMax}.
+- **Muro:** cada nível dá mais {wallEach}% de vida. O de madeira sofre mais com Fogo; o de pedra, com Terra; o de metal, com Elétrico.
+- **Torre:** cada nível dá mais {towerEach}% de dano a quem está nas torres.
+- **Cofre:** cada nível guarda {vaultEach}% do que seria roubado.
+@fort
+## Invadir
+- Quem luta é o seu time de agora, com a vida cheia. São {raidDaily} invasões por dia, e não dá para repetir a mesma pessoa no dia.
+- Só aparecem bases com um poder entre {rangeLow}% e {rangeHigh}% do seu.
+- **Se vencer:** você leva {steal}% de cada material do [[base|armário]]. O cofre da pessoa diminui isso.
+- **Se perder:** você vira **Ladrão**: os Pals deixam {thiefLoss}% menos itens por {thiefHours} horas, e você não invade nesse tempo.
+- Moedas, Dogecoins, ovos, peças e Pals **nunca** são roubados.
+## Depois de ser invadido
+- A base ganha um escudo de {shieldHours} horas.
+- No Histórico, o botão **Vingança** deixa invadir de volta uma vez, em até {revengeDays} dias, mesmo que o poder seja outro.
+## Quem vê o quê
+Quem procura bases pode ver o seu nickname, nível, personagem, poder, os Pals da defesa, os níveis do muro e da torre e quantos materiais dá para levar. O histórico fica guardado por {historyDays} dias.`],
+    en: ['Raid', `
+Place Pals to defend your base and raid others to take materials. It is on the phone, under Battles, and opens at **level {raidLevel}**. Before that, nobody raids you.
+**From level {raidLevel} on your base can be raided, with or without a defense.** You get a {firstShield}-hour shield to prepare.
+## Defending
+There are {raidPosts} posts. It can be any Pal from the team or the box, and it keeps hunting with you.
+- **Wall:** two Pals. They take {guardCut}% less damage, and their health and defense make the wall stronger.
+- **Tower:** two Pals. They hit from afar. Good for hard hitters.
+- **Patrol:** one Pal. It goes out to meet the raiders and makes them {patrolSlow}% slower while it stands.
+If the defense holds for {defenseTime} seconds, it wins.
+## Base upgrades
+Paid with coins and [[materials|materials]], up to level {fortMax}.
+- **Wall:** each level gives {wallEach}% more health. Wood suffers more from Fire; stone, from Ground; metal, from Electric.
+- **Tower:** each level gives {towerEach}% more damage to whoever is on the towers.
+- **Vault:** each level keeps {vaultEach}% of what would be stolen.
+@fort
+## Raiding
+- Your current team fights, with full health. There are {raidDaily} raids a day, and you cannot repeat the same person on the same day.
+- Only bases with power between {rangeLow}% and {rangeHigh}% of yours show up.
+- **If you win:** you take {steal}% of each material in the [[base|cabinet]]. Their vault lowers that.
+- **If you lose:** you become a **Thief**: Pals leave {thiefLoss}% fewer items for {thiefHours} hours, and you cannot raid during that time.
+- Coins, Dogecoins, eggs, pieces and Pals are **never** stolen.
+## After being raided
+- The base gets a {shieldHours}-hour shield.
+- In the History, the **Revenge** button lets you raid back once, within {revengeDays} days, even if their power is different.
+## Who sees what
+People looking for bases can see your nickname, level, character, power, the Pals on defense, the wall and tower levels and how many materials can be taken. The history is kept for {historyDays} days.`],
+  },
+  leaders: {
+    pt: ['Líderes', `
+São {leaders} treinadores, no celular, em Batalhas. Cada um luta com um Pal parceiro e fica atrás dele, dando ordens. **Não gasta ficha.**
+- Vencer um líder no Normal abre o próximo e dá a **chave** dele. A última, Zenara, pede as {keys} chaves.
+- Você precisa ter o nível do parceiro para lutar. O time todo luta, e poções valem.
+- O parceiro não se captura e não deixa materiais.
+- Dá para repetir uma luta vencida depois de {leaderWait} horas. Cada dificuldade conta a sua espera.
+## As ordens
+A cada {orderEvery} segundos, mais ou menos, o líder manda o parceiro usar um golpe forte. Abaixo de metade da vida, a cada {orderFury}.
+- O aviso no alto da tela mostra o golpe, o elemento e o tempo: você tem {orderWarning} segundos.
+- O golpe vale {orderPower} ataques comuns, e o [[elements|elemento]] do **golpe** conta contra o seu Pal.
+- **Esquivar** corta {orderDodge}% do dano.
+- **Trocar** para um Pal que resista ao elemento também ajuda. O tempo da ordem para durante a troca.
+- Se você não fizer nada, a luta segue do mesmo jeito. Só fica mais difícil.
+## Dificuldades
+- **Normal:** dá a chave, esferas e Dogecoins.
+- **Difícil:** abre depois do Normal. O líder usa golpes de outros elementos, para pegar de surpresa quem só leva a fraqueza dele. Dá o disfarce do líder, um ovo raro e mais Dogecoins.
+- **Extremo:** só Zenara tem, e abre depois do Difícil.
+- Esses prêmios vêm uma vez só, na primeira vitória, que também paga {firstClear} vezes mais moedas e XP.
+@leaders`],
+    en: ['Leaders', `
+There are {leaders} trainers, on the phone, under Battles. Each fights with a partner Pal and stands behind it, giving orders. **It costs no token.**
+- Beating a leader on Normal opens the next one and gives you their **key**. The last one, Zenara, asks for the {keys} keys.
+- You need to be at the partner's level to fight. The whole team fights, and potions work.
+- The partner cannot be captured and leaves no materials.
+- You can repeat a fight you won after {leaderWait} hours. Each difficulty has its own wait.
+## The orders
+Every {orderEvery} seconds or so, the leader orders the partner to use a strong move. Below half health, every {orderFury}.
+- The warning at the top of the screen shows the move, the element and the time: you have {orderWarning} seconds.
+- The move is worth {orderPower} normal attacks, and the **move's** [[elements|element]] counts against your Pal.
+- **Dodging** cuts {orderDodge}% of the damage.
+- **Switching** to a Pal that resists the element also helps. The order's time stops during the switch.
+- If you do nothing, the fight goes on just the same. It is only harder.
+## Difficulties
+- **Normal:** gives the key, spheres and Dogecoins.
+- **Hard:** opens after Normal. The leader uses moves of other elements, to surprise anyone who only brings their weakness. It gives the leader's disguise, a rare egg and more Dogecoins.
+- **Extreme:** only Zenara has it, and it opens after Hard.
+- These rewards come only once, on the first win, which also pays {firstClear} times more coins and XP.
+@leaders`],
+  },
+  dungeon: {
+    pt: ['Masmorras', `
+{depth} andares, **uma entrada por dia**, sempre a partir da [[base|Base]]. Fica no celular, em Batalhas.
+## Como funciona
+1. Escolha até onde descer. Quanto mais fundo, mais fichas: de {costMin} a {costMax}.
+2. Derrote todos os Pals do andar para passar. São {firstPals} no primeiro, e a quantidade cresce até {lastPals} no nono.
+3. A cada 10 andares há um **chefe**. Do andar {pairFrom} em diante, são dois de uma vez.
+4. Vencer o chefe abre um **baú**. Depois dele a contagem volta para {firstPals}.
+## Regras
+- Poções não valem e ninguém se cura. A vida do time tem que durar até o fim.
+- Se todos desmaiam, ou se você desiste, fica com os baús que já ganhou.
+- Ali não se captura.
+- São três cenários, um por dia. O cenário e os chefes mudam à meia-noite de Brasília.
+- O [[titles|título]] vem do andar mais fundo que você já venceu, e o ranking recomeça na segunda-feira.
+## Os baús
+Cada baú também dá as moedas de {chestKills} Pals daquele andar.
+@chests
+## Quem aparece
+@caves`],
+    en: ['Dungeons', `
+{depth} floors, **one entry a day**, always from the [[base|Base]]. They are on the phone, under Battles.
+## How it works
+1. Choose how deep to go. The deeper, the more tokens: from {costMin} to {costMax}.
+2. Defeat every Pal on the floor to move on. There are {firstPals} on the first, and the number grows up to {lastPals} on the ninth.
+3. Every 10 floors there is a **boss**. From floor {pairFrom} on, there are two at once.
+4. Beating the boss opens a **chest**. After it the count goes back to {firstPals}.
+## Rules
+- Potions do not work and nobody heals. Your team's health has to last until the end.
+- If all of them faint, or if you give up, you keep the chests you already won.
+- You cannot capture in there.
+- There are three settings, one per day. The setting and the bosses change at midnight in Brasília.
+- Your [[titles|title]] comes from the deepest floor you ever cleared, and the ranking restarts on Monday.
+## The chests
+Each chest also gives the coins of {chestKills} Pals from that floor.
+@chests
+## Who shows up
+@caves`],
+  },
+  equipment: {
+    pt: ['Equipamento', `
+Abra pela **armadura** no painel do personagem. O que você veste aparece no personagem e dá bônus a **todos os seus Pals**.
+- São {slots} vagas: cabeça, dois colares, escudo, corpo, roupa de baixo, arma e dois anéis.
+- Os bônus são em porcentagem: ataque, defesa, vida, moedas, chance de achar itens, chance de captura, e dano ou proteção de um elemento.
+- Cada peça pede um nível do seu personagem.
+## Raridade
+Uma peça pode existir em até cinco: Comum, Incomum, Raro, Épico e Lendário. O bônus cresce até 80% do Comum para o Lendário.
+## De onde vêm
+- **Áreas:** 1 em cada {areaOdds} selvagens deixa uma peça da área.
+- **Alguns Pals:** 1 em cada {speciesOdds} deixa a peça que é só dele.
+- **Chefes:** {bossOdds}% de chance, com raridade melhor.
+- **Baús das Masmorras:** quanto mais fundo, maior a chance.
+- **Criação:** {craftable} das {pieces} peças também podem ser feitas. Veja [[crafting|Criação]].
+## Vender
+Dá para vender o que sobra. "Vender repetidos" deixa uma de cada, ou duas de colares e anéis, e nunca vende as lendárias.
+Veja [[pieces|Todas as peças]].`],
+    en: ['Equipment', `
+Open it with the **armor** in the character panel. What you wear shows on the character and gives a bonus to **all your Pals**.
+- There are {slots} slots: head, two necklaces, shield, body, underwear, weapon and two rings.
+- Bonuses are percentages: attack, defense, health, coins, chance to find items, capture chance, and damage or protection for an element.
+- Each piece asks for a level of your character.
+## Rarity
+A piece can exist in up to five: Common, Uncommon, Rare, Epic and Legendary. The bonus grows up to 80% from Common to Legendary.
+## Where they come from
+- **Areas:** 1 in {areaOdds} wild Pals leaves a piece of the area.
+- **Certain Pals:** 1 in {speciesOdds} leaves the piece that only it has.
+- **Bosses:** {bossOdds}% chance, with better rarity.
+- **Dungeon chests:** the deeper, the higher the chance.
+- **Crafting:** {craftable} of the {pieces} pieces can also be made. See [[crafting|Crafting]].
+## Selling
+You can sell what you do not need. "Sell duplicates" keeps one of each, or two for necklaces and rings, and never sells legendaries.
+See [[pieces|All pieces]].`],
+  },
+  pieces: {
+    pt: ['Todas as peças', `
+São {pieces} peças, e {variants} contando cada raridade. Clique em uma para ver o bônus, de onde cai e a receita.
+@pieces`],
+    en: ['All pieces', `
+There are {pieces} pieces, or {variants} counting each rarity. Click one to see the bonus, where it drops and the recipe.
+@pieces`],
+  },
+  materials: {
+    pt: ['Todos os materiais', `
+São {materials} materiais. Eles vêm sozinhos para o **armário de Recursos**, na [[base|Base]]. Clique em um para ver quem o deixa e o que se faz com ele.
+- Selvagens comuns deixam às vezes. Lucky, Predadores e chefes deixam bem mais.
+- Peças com "chance de achar itens" ajudam aqui também.
+- Dá para vender, mas veja antes se uma receita não vai precisar.
+- Também pagam as melhorias da base, e uma [[raid|Invasão]] pode levar uma parte.
+@materials`],
+    en: ['All materials', `
+There are {materials} materials. They go by themselves to the **Resources cabinet**, in the [[base|Base]]. Click one to see who leaves it and what it makes.
+- Common wild Pals leave them sometimes. Lucky ones, Predators and bosses leave them far more often.
+- Pieces with "chance to find items" help here too.
+- You can sell them, but check first if a recipe will need them.
+- They also pay for the base upgrades, and a [[raid|Raid]] can take part of them.
+@materials`],
+  },
+  crafting: {
+    pt: ['Criação', `
+A bancada de Criação fica na [[base|Base]]. Ali os materiais viram peças.
+- Dá para fazer {craftable} peças e {made} materiais.
+- A peça gasta **materiais e moedas**, e pede o nível dela.
+- Cada raridade tem a sua receita. Acima da primeira, ela gasta também **uma peça da raridade anterior**. A que você está vestindo não é gasta.
+- Clique em um material que falta para ver como conseguir.
+- "Só o que dá para criar" esconde o resto.
+## Por onde começar
+1. Cace em áreas do seu nível até juntar o básico, como [[mat:wood|Madeira]], [[mat:stone|Pedra]] e [[mat:ore|Minério Metálico]].
+2. Escolha uma peça do seu nível em [[pieces|Todas as peças]] e veja a receita.
+3. Transforme os materiais brutos na aba Materiais da bancada.
+4. Faça a Comum, vista, e vá melhorando a raridade.
+Peças de chefe e de baú pedem materiais que só chefes deixam.
+## Materiais que a bancada faz
+@made`],
+    en: ['Crafting', `
+The Crafting bench is in the [[base|Base]]. That is where materials become pieces.
+- You can make {craftable} pieces and {made} materials.
+- A piece costs **materials and coins**, and asks for its level.
+- Each rarity has its own recipe. Above the first, it also uses up **one piece of the previous rarity**. The one you are wearing is not used.
+- Click a missing material to see how to get it.
+- "Only what I can craft" hides the rest.
+## Where to start
+1. Hunt in areas of your level until you have the basics, like [[mat:wood|Wood]], [[mat:stone|Stone]] and [[mat:ore|Ore]].
+2. Pick a piece of your level in [[pieces|All pieces]] and check the recipe.
+3. Turn raw materials into others in the bench's Materials tab.
+4. Make the Common one, wear it, and keep raising its rarity.
+Boss and chest pieces ask for materials that only bosses leave.
+## Materials the bench makes
+@made`],
+  },
+  titles: {
+    pt: ['Títulos', `
+O título aparece em cima do seu personagem. Você ganha pelo andar mais fundo que já venceu nas [[dungeon|Masmorras]] e pelas vitórias contra os [[leaders|Líderes]]. O título é seu para sempre.
+@titles
+Para usar, abra o [[equipment|Equipamento]] e clique em "Escolher título".`],
+    en: ['Titles', `
+The title shows above your character. You earn it by the deepest floor you ever cleared in the [[dungeon|Dungeons]] and by winning against the [[leaders|Leaders]]. The title is yours forever.
+@titles
+To use one, open [[equipment|Equipment]] and click "Choose a title".`],
+  },
+  base: {
+    pt: ['Base', `
+O botão Base, no menu, leva você até lá. Não há selvagens, então ninguém luta e a caçada para.
+- **Bancada de medicina:** cura o time todo, de graça.
+- **Baú:** o depósito. É o **único lugar** para colocar ou tirar Pals do time.
+- **Armário:** os seus [[materials|Recursos]].
+- **Bancada de Criação:** faz peças e materiais. Veja [[crafting|Criação]].
+- **Incubadora:** choca os seus ovos. Veja [[incubator|Ovos e Incubadora]].
+Clique em cada coisa para abrir, de qualquer distância. Para passear, use as setas da tela ou do teclado.
+Clique no botão de novo para voltar à caçada. É daqui também que se entra nas [[dungeon|Masmorras]].
+A partir do nível {raidLevel}, outros jogadores podem invadir. Veja [[raid|Invasão]].`],
+    en: ['Base', `
+The Base button, in the menu, takes you there. There are no wild Pals, so nobody fights and the hunt stops.
+- **Medicine bench:** heals the whole team, for free.
+- **Chest:** the storage. It is the **only place** to add or remove Pals from the team.
+- **Cabinet:** your [[materials|Resources]].
+- **Crafting bench:** makes pieces and materials. See [[crafting|Crafting]].
+- **Incubator:** hatches your eggs. See [[incubator|Eggs and Incubator]].
+Click each thing to open it, from any distance. To walk around, use the arrows on the screen or keyboard.
+Click the button again to go back to the hunt. This is also where you enter the [[dungeon|Dungeons]] from.
+From level {raidLevel} on, other players can raid it. See [[raid|Raid]].`],
+  },
+  friends: {
+    pt: ['Amigos e chat', `
+## Amigos
+- Abra pelo botão Amigos, no painel do personagem. Convide pelo **nickname**. Vocês viram amigos quando a pessoa aceita.
+- Cabem 100, contando os convites enviados.
+- Em "Perfil" você vê o time e as estatísticas da pessoa.
+- Os seus amigos veem o seu nickname, nível, personagem, time, estatísticas e se você está online. Quem não é amigo não vê isso, só o que o [[pvp|PvP]] e a [[raid|Invasão]] mostram.
+- Dá para chamar um amigo online para [[party|lutar em grupo]].
+## Chat
+- A aba **Global** é pública: todo mundo lê. **Não escreva dados pessoais**, como nome completo, telefone, endereço ou senha.
+- A aba **Avisos** mostra só o que aconteceu no seu jogo. O botão Mutar desliga esses avisos.
+- A aba Guilda é a conversa da sua [[guild|guilda]]. Só os membros leem.`],
+    en: ['Friends and chat', `
+## Friends
+- Open it with the Friends button, in the character panel. Invite by **nickname**. You become friends when the person accepts.
+- There is room for 100, counting the invites you sent.
+- Under "Profile" you see that person's team and statistics.
+- Your friends see your nickname, level, character, team, statistics and whether you are online. Nobody else sees that, only what [[pvp|PvP]] and [[raid|Raids]] show.
+- You can call an online friend to [[party|fight in a group]].
+## Chat
+- The **Global** tab is public: everyone reads it. **Do not write personal data**, such as your full name, phone, address or password.
+- The **Alerts** tab only shows what happened in your game. The Mute button turns those alerts off.
+- The Guild tab is the chat of your [[guild|guild]]. Only members read it.`],
+  },
+  settings: {
+    pt: ['Configurações', `
+Abra pela engrenagem no painel do personagem. Cada opção tem um **?** que explica o que ela faz.
+- **Áudio:** o volume e que sons tocar, como o de Lucky.
+- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, atalhos de 1 a 5 e o tamanho dos painéis.
+- **Desempenho:** se o computador ou o celular sofre, ligue o Modo otimizado. O **Modo Economia** troca o mapa por números, e o **Ultra Economia** deixa só texto. A caçada continua nos três.
+- **Suporte:** mande um pedido e leia a resposta ali mesmo. Dá para ter 3 esperando resposta.
+- **Segurança:** ainda está vazia.
+As opções ficam guardadas neste aparelho.`],
+    en: ['Settings', `
+Open it with the gear in the character panel. Each option has a **?** that explains what it does.
+- **Audio:** the volume and which sounds play, like the Lucky one.
+- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, keys 1 to 5 and the size of the panels.
+- **Performance:** if your computer or phone struggles, turn on the Optimized mode. The **Economy Mode** swaps the map for numbers, and the **Ultra Economy** leaves only text. The hunt goes on in all three.
+- **Support:** send a request and read the answer right there. You can have 3 waiting.
+- **Security:** still empty.
+The options are kept on this device.`],
+  },
+  guild: {
+    pt: ['Guilda', `
+Um grupo de jogadores que cresce junto. Abra pelo ícone da guilda, no painel do personagem.
+## Entrar
+- Em **Achar**, procure pelo nome ou pela sigla. Nas abertas você entra na hora. Nas outras, manda um pedido.
+- Os oficiais também podem convidar você pelo nickname. O aviso aparece no ícone.
+- Dá para estar em uma guilda por vez, com qualquer nível.
+## Criar
+Precisa de nível {guildLevel} e de {guildCost} moedas. Escolha nome, sigla, texto e bandeira. O nome e a sigla não mudam depois.
+## Nível da guilda
+Vai de 1 a {guildTop}. Cada nível dá mais {guildCoins}% de moedas por Pal derrotado a todos os membros, e mais {guildSeatsEach} vagas. Começa com {guildSeats} vagas. Os pontos vêm de:
+- **Caçar:** 1 ponto a cada {killsPoint} Pals derrotados e a cada {catchesPoint} capturados.
+- **Doar:** 1 ponto a cada {coinsPoint} moedas, até {donateDay} pontos por dia por pessoa.
+- **Metas da semana:** {goalPoints} pontos cada.
+## Metas da semana
+São {goals}, de segunda a domingo: derrotar, capturar e doar. O tamanho depende de quantos membros a guilda tinha quando a semana começou, contando no mínimo {goalPeople}.
+Quando a guilda cumpre uma, quem ajudou recebe em **Metas** {goalDoge} Dogecoins e as moedas de {goalKills} Pals do seu nível. Ajudar é derrotar {helpKills}, capturar {helpCatches} ou doar {helpPoints} pontos na semana. Cada prêmio vale uma vez por semana, mesmo trocando de guilda.
+## Cargos
+- **Membro:** conversa, doa e recebe os prêmios.
+- **Oficial:** convida, responde pedidos, tira membros e escreve o recado.
+- **Líder:** tudo isso, e também dá cargos, muda a bandeira e pode acabar com a guilda.
+Para sair, quem lidera passa a liderança antes. Se quem lidera ficar {leaderAway} dias sem jogar, um oficial pode assumir.
+## Conversa
+Fica na aba **Guilda** do chat. Só os membros leem, e as mensagens somem em até 2 horas. Não passe senha nem dados pessoais.`],
+    en: ['Guild', `
+A group of players that grows together. Open it from the guild icon, in the character panel.
+## Joining
+- In **Find**, search by name or tag. You join open ones right away. For the others, you send a request.
+- Officers can also invite you by nickname. The notice shows on the icon.
+- You can be in one guild at a time, at any level.
+## Creating
+It needs level {guildLevel} and {guildCost} coins. Pick a name, a tag, a text and a flag. The name and the tag do not change later.
+## Guild level
+It goes from 1 to {guildTop}. Each level gives {guildCoins}% more coins per defeated Pal to every member, and {guildSeatsEach} more seats. It starts with {guildSeats} seats. Points come from:
+- **Hunting:** 1 point for every {killsPoint} Pals defeated and every {catchesPoint} captured.
+- **Donating:** 1 point for every {coinsPoint} coins, up to {donateDay} points per day per person.
+- **Weekly goals:** {goalPoints} points each.
+## Weekly goals
+There are {goals}, from Monday to Sunday: defeat, capture and donate. Their size depends on how many members the guild had when the week started, counting at least {goalPeople}.
+When the guild reaches one, whoever helped collects in **Goals** {goalDoge} Dogecoins and the coins of {goalKills} Pals of their level. Helping means defeating {helpKills}, capturing {helpCatches} or donating {helpPoints} points in the week. Each reward counts once a week, even if you change guilds.
+## Roles
+- **Member:** chats, donates and collects the rewards.
+- **Officer:** invites, answers requests, removes members and writes the message.
+- **Leader:** all of that, and also gives roles, changes the flag and can end the guild.
+To leave, the leader hands over leadership first. If the leader goes {leaderAway} days without playing, an officer can take over.
+## Chat
+It is in the **Guild** tab of the chat. Only members read it, and messages are gone within 2 hours. Do not share passwords or personal data.`],
+  },
+  account: {
+    pt: ['Conta e privacidade', `
+## Progresso
+- Fica salvo na sua conta, a cada poucos segundos. Entre nela em qualquer navegador e continue.
+- Só uma aba joga por vez. Se abrir em outra, a primeira avisa e para.
+- O servidor confere cada avanço. O que não caberia no tempo jogado é recusado, e o jogo volta ao progresso salvo logo antes. Se acontecer sem motivo, confira a data e a hora do aparelho e fale com o Suporte.
+## O que o Palidle guarda de você
+- O **usuário**, a **senha** (embaralhada, ninguém consegue ler) e o **nickname**. Ele não pede e-mail, nome real nem telefone.
+- O seu progresso no jogo, os seus amigos e os convites.
+- Quantos avanços o servidor recusou, e o último motivo.
+- Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
+- Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
+- Convites sem resposta somem depois de 180 dias.
+- A guilda em que você está, o seu cargo e quanto você ajudou. Pedidos e convites sem resposta somem em {guildAskDays} dias.
+- As mensagens do chat Global e as da guilda ficam no máximo 2 horas.
+- O histórico das invasões e as suas últimas partidas do PvP ficam {historyDays} dias.
+- Um cookie, só para manter você dentro da conta.
+## Quem vê
+- Os amigos veem o que está em [[friends|Amigos e chat]].
+- Quem está na sua [[guild|guilda]] vê o seu nickname, nível, personagem, cargo, quanto você ajudou e se você está online.
+- No ranking das Masmorras aparecem só o nickname, o andar e o tempo.
+- No [[pvp|PvP]] e na [[raid|Invasão]], quem joga vê o seu nickname, nível, personagem, poder e os Pals da formação.
+- Quem administra o jogo pode ver o seu progresso, para dar suporte e enviar presentes.
+## Os seus direitos
+Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Configurações, na aba Suporte, com o assunto "Problema com a conta".
+## Cuide da conta
+- Use uma senha que você não usa em outro lugar.
+- Nunca passe a senha para ninguém. O suporte nunca pede.
+- Em um computador de outra pessoa, saia pela porta, no alto da tela.`],
+    en: ['Account and privacy', `
+## Progress
+- It is saved to your account every few seconds. Log in from any browser and carry on.
+- Only one tab plays at a time. If you open another, the first one warns you and stops.
+- The server checks every gain. What would not fit the time played is refused, and the game goes back to what was saved just before. If it happens for no reason, check the date and time on your device and contact Support.
+## What Palidle keeps about you
+- Your **username**, your **password** (scrambled, nobody can read it) and your **nickname**. It does not ask for e-mail, real name or phone.
+- Your progress in the game, your friends and the invites.
+- How many gains the server refused, and the last reason.
+- The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
+- The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.
+- Unanswered invites disappear after 180 days.
+- The guild you are in, your role and how much you helped. Unanswered requests and invites disappear in {guildAskDays} days.
+- Global chat and guild messages stay for 2 hours at most.
+- The raid history and your latest PvP matches stay for {historyDays} days.
+- One cookie, only to keep you logged in.
+## Who sees it
+- Your friends see what is listed in [[friends|Friends and chat]].
+- The people in your [[guild|guild]] see your nickname, level, character, role, how much you helped and whether you are online.
+- The Dungeon ranking shows only the nickname, the floor and the time.
+- In [[pvp|PvP]] and [[raid|Raids]], players see your nickname, level, character, power and the Pals in the formation.
+- Whoever runs the game can see your progress, to give support and send gifts.
+## Your rights
+Under the LGPD, the Brazilian data law, you can ask to see, correct or delete your data. Use Settings, in the Support tab, with the subject "Account problem".
+## Take care of your account
+- Use a password you do not use anywhere else.
+- Never give your password to anyone. Support never asks for it.
+- On someone else's computer, log out with the door at the top of the screen.`],
+  },
+  soon: {
+    pt: ['Em breve', `
+Estas coisas já têm um lugar na tela, mas **ainda não funcionam**:
+- **Segurança**, nas Configurações.
+- **Habilidades de parceiro:** a ficha mostra, mas elas ainda não mudam a luta.
+Quando uma delas chegar, aparece nas novidades, na exclamação no alto da tela.`],
+    en: ['Coming soon', `
+These things already have a place on the screen, but **do not work yet**:
+- **Security**, in Settings.
+- **Partner skills:** the sheet shows them, but they do not change the fight yet.
+When one of them arrives, it shows in the news, on the exclamation mark at the top of the screen.`],
+  },
+}
+
+export const PAGE_IDS = GROUPS.flatMap(({ pages }) => pages)
+export const groupOf = (page) => GROUPS.find(({ pages }) => pages.includes(page))?.id

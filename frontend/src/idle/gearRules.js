@@ -14,6 +14,7 @@ export const MATERIAL_MAX = 1e6
 const GROWTH = [1, 1.15, 1.3, 1.5, 1.8]
 const LEVELS = ['cold', 'heat'] // níveis de proteção, e não %: não crescem
 const tenth = (n) => Math.round(n * 10) / 10
+const cents = (n) => Math.round(n * 100) / 100
 
 const cache = new Map()
 // { id, rarity, slot, level, bonus, ... } ou null se a chave não existe.
@@ -34,12 +35,13 @@ export function pieceOf(key) {
 export const ALL_GEAR = Object.entries(GEAR).flatMap(([id, { rars }]) => rars.map((r) => `${id}_${r}`))
 
 // A soma de tudo o que está vestido, em % (cold e heat, em níveis: ver climate.js). el e res são por elemento: dano a mais com ele e dano a menos vindo dele.
-export function totalOf(worn) {
-  const total = { atk: 0, def: 0, hp: 0, coins: 0, loot: 0, catch: 0, cold: 0, heat: 0, el: {}, res: {} }
-  for (const key of Object.values(worn)) {
-    for (const [stat, value] of Object.entries(pieceOf(key)?.bonus ?? {})) {
-      if (Array.isArray(value)) total[stat][value[0]] = tenth((total[stat][value[0]] ?? 0) + value[1])
-      else total[stat] = tenth(total[stat] + value)
+// others são os bônus que não vêm de peças: os da estátua de Anubis e o do Bless (de potion em diante, só eles dão).
+export function totalOf(worn, others = []) {
+  const total = { atk: 0, def: 0, hp: 0, coins: 0, loot: 0, catch: 0, cold: 0, heat: 0, el: {}, res: {}, potion: 0, boost: 0, climate: 0, xp: 0, sphere: 0, talent: 0, speed: 0 }
+  for (const bonus of [...Object.values(worn).map((key) => pieceOf(key)?.bonus ?? {}), ...others]) {
+    for (const [stat, value] of Object.entries(bonus)) {
+      if (Array.isArray(value)) total[stat][value[0]] = cents((total[stat][value[0]] ?? 0) + value[1])
+      else total[stat] = cents(total[stat] + value)
     }
   }
   return total

@@ -1,5 +1,5 @@
 """Gera o mapa da base do Palidle, com a bancada de medicina, o baú do depósito, o armário de recursos (arte própria, sobre uma
-referência) e a bancada de criação (reduzida de todos/base/bancada_criacao.png).
+referência), a bancada de criação e a incubadora (as duas reduzidas de todos/base/).
 
 Uso: python scripts/palidle_base.py src/idle/map      (precisa de pillow e numpy)
 
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
 
 import palidle_bag as bag
 import palidle_map as pm
@@ -24,9 +24,11 @@ BENCH = (640, 330)
 CHEST = (490, 315)
 CABINET = (790, 315)
 CRAFTER = (578, 505)
+INCUBATOR = (338, 258)
 CHEST_FOOT = [(31, -1), (-7, 17), (-31, 1), (7, -17)]  # cantos do pé, a partir do centro dele
 CABINET_FOOT = [(-27, -7), (6, 8), (27, -6), (-6, -21)]
 CRAFTER_FOOT = [(-48, -11), (25, 26), (48, 11), (-25, -26)]
+INCUBATOR_FOOT = [(54, -1), (-27, 27), (-54, 1), (27, -27)]
 
 WOOD = ramp('#2c1c1e', '#4a2f2a', '#6b4636', '#8a5f44', '#a87a56')
 GREEN = ramp('#0c5a34', '#17a24a', '#4ce070', '#c4ffc0')
@@ -180,6 +182,13 @@ def crafter(rng, theme):
     return px, (63, 70)
 
 
+def incubator(rng, theme):
+    """A incubadora, do mesmo jeito, espelhada para o vidro ficar virado para a direita. Escurecida antes, porque shrink clareia e o branco perderia os detalhes."""
+    art = ImageEnhance.Brightness(Image.open(ROOT / 'todos/base/incubadora.png')).enhance(0.84)
+    px = np.asarray(shrink(art, 112, 30))[:, ::-1]
+    return px, (px.shape[1] - 1 - 57, 78)
+
+
 def foot_shadow(ground, center, foot, dx, dy):
     """Baú e armário estão em diagonal: a sombra segue o pé deles, deslocada em (dx, dy), e não uma oval."""
     im = Image.new('L', SIZE)
@@ -204,7 +213,7 @@ def yard_place(rng, t, kinds, mask):
     w, h = SIZE
     x0, y0, yw, yh = YARD
     x1, y1 = x0 + yw, y0 + yh
-    items = [('bench', *BENCH), ('chest', *CHEST), ('cabinet', *CABINET), ('crafter', *CRAFTER)]
+    items = [('bench', *BENCH), ('chest', *CHEST), ('cabinet', *CABINET), ('crafter', *CRAFTER), ('incubator', *INCUBATOR)]
     trees = ['round'] * 6 + ['pine']
     for row, y in enumerate(range(20, h + 70, 38)):
         for x in range(-10 + (row % 2) * 24, w + 40, 48):
@@ -233,9 +242,10 @@ if __name__ == '__main__':
     pm.MAKERS['chest'], pm.SHADOW['chest'] = (chest_prop, 1), (CHEST, CHEST_FOOT, 6, 1)
     pm.MAKERS['cabinet'], pm.SHADOW['cabinet'] = (cabinet, 1), (CABINET, CABINET_FOOT, -1, 5)  # para a frente, encostada no rodapé
     pm.MAKERS['crafter'], pm.SHADOW['crafter'] = (crafter, 1), (CRAFTER, CRAFTER_FOOT, 2, 3)
+    pm.MAKERS['incubator'], pm.SHADOW['incubator'] = (incubator, 1), (INCUBATOR, INCUBATOR_FOOT, 2, 3)
     oval = pm.shade
-    pm.shade = lambda ground, x, y, *size: foot_shadow(ground, *size) if size[0] in (CHEST, CABINET, CRAFTER) else oval(ground, x, y, *size)
-    pm.THEMES['base'] = {**pm.THEMES['meadow'], 'seed': 29, 'mix': dict(round=1, pine=1, bush=1, rock=1, stump=1, bench=1, chest=1, cabinet=1, crafter=1)}
+    pm.shade = lambda ground, x, y, *size: foot_shadow(ground, *size) if size[0] in (CHEST, CABINET, CRAFTER, INCUBATOR) else oval(ground, x, y, *size)
+    pm.THEMES['base'] = {**pm.THEMES['meadow'], 'seed': 29, 'mix': dict(round=1, pine=1, bush=1, rock=1, stump=1, bench=1, chest=1, cabinet=1, crafter=1, incubator=1)}
     index = target / 'maps.json'
     data = json.loads(index.read_text())
     data['base'] = pm.build('base', target)

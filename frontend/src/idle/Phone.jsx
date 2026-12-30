@@ -25,7 +25,7 @@ function Clock({ clock: { minutes, night, left } }) {
   const two = (n) => String(n).padStart(2, '0')
   return (
     <time className="ph-clock" title={`${t(night ? 'dawnIn' : 'duskIn')} ${left} min`}>
-      <Icon name={night ? 'moon' : 'sun'} size={18} alt={t(night ? 'night' : 'day')} />{two(Math.floor(minutes / 60))}:{two(minutes % 60)}
+      <Icon name={night ? 'moon' : 'sun'} size={18} alt={t(night ? 'nightTime' : 'day')} />{two(Math.floor(minutes / 60))}:{two(minutes % 60)}
     </time>
   )
 }
@@ -129,41 +129,37 @@ function Journal({ game, tab, onTab, seen, unread, muted, onMute }) {
   )
 }
 
-function AppIcon({ id, unread, onClick }) {
+function AppIcon({ id, unread, label, onClick }) {
   const { t } = useIdleText()
   const { icon, size = 40 } = APPS[id]
   return (
     <button className="ph-app-icon" title={t(`tip_${id}`)} onClick={onClick}>
       <span className={`ph-tile ph-tile-${id}`}>
         <Icon name={icon} size={size} />
-        <Badge count={unread} />
+        <Badge count={unread} label={label} />
       </span>
       {t(id)}
     </button>
   )
 }
 
-function Battles({ onOpen }) {
-  return <div className="ph-folder">{appsIn('battles').map((id) => <AppIcon key={id} id={id} onClick={() => onOpen(id)} />)}</div>
-}
-
-// O PvP ainda não existe: a tela só avisa.
-function BattleSoon({ id }) {
-  const { t } = useIdleText()
-  return <div className="ph-chat-soon"><Icon name={APPS[id].icon} size={90} /><strong>{t('bagSoon')}</strong><p>{t(`${id}Text`)}</p></div>
+function Battles({ game, onOpen }) {
+  return <div className="ph-folder">{appsIn('battles').map((id) => <AppIcon key={id} id={id} unread={id === 'raid' && game.unguarded ? 1 : 0} label="raidUnguarded" onClick={() => onOpen(id)} />)}</div>
 }
 
 // Um app novo no celular é só uma linha aqui. Sem Content, ele abre uma janela por cima do mapa.
 // Com parent, o ícone fica dentro daquele app, e o voltar leva a ele.
 const APPS = {
   automations: { icon: 'card', size: 56, Content: Automations },
-  journal: { icon: 'journal', Content: Journal },
-  shop: { icon: 'shop' },
+  journal: { icon: 'journal', size: 56, Content: Journal },
+  shop: { icon: 'shop', size: 56 },
   battles: { icon: 'swords', size: 54, Content: Battles },
   boss: { icon: 'boss', size: 54, parent: 'battles' },
   tower: { icon: 'tower', size: 54, parent: 'battles' },
+  leaders: { icon: 'leaders', size: 56, parent: 'battles' },
   dungeon: { icon: 'cave', size: 54, parent: 'battles' },
-  pvp: { icon: 'pvp', size: 54, parent: 'battles', Content: BattleSoon },
+  pvp: { icon: 'pvp', size: 54, parent: 'battles' },
+  raid: { icon: 'raid', size: 54, parent: 'battles' },
 }
 const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)
 
@@ -179,7 +175,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow }) {
     captures: muted ? 0 : game.notices.captures - seen.notices.captures,
     combat: muted ? 0 : game.notices.combat - seen.notices.combat,
   }
-  const appUnread = { journal: unread.captures + unread.combat }
+  const appUnread = { journal: unread.captures + unread.combat, battles: game.unguarded ? 1 : 0 }
 
   const event = muted ? undefined : game.log.findLast((m) => m.key !== 'defeated')
   const eventTab = event && (LOG_TABS.captures(event) ? 'captures' : 'combat')
@@ -236,7 +232,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow }) {
         </div>
       ) : (
         <div className="ph-home">
-          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} onClick={() => openApp(id)} />)}
+          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} label={id === 'battles' ? 'raidUnguarded' : undefined} onClick={() => openApp(id)} />)}
           {event && (
             <button className="ph-news" title={t('tipNews')} onClick={() => openApp('journal', eventTab)}>
               <small>{t(eventTab)} · {clock(event.at)}</small>

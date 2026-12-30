@@ -221,7 +221,7 @@ const t = {
   authRegisterConfirmNo: 'Não',
   authError_password_mismatch: 'As senhas não coincidem.',
   authError_invalid_username: 'Usuário deve ter 3-24 letras, números ou _.',
-  authError_invalid_password: 'Senha deve ter no mínimo 8 caracteres.',
+  authError_invalid_password: 'Use uma senha com 8 caracteres ou mais, diferente do nome e que não seja comum.',
   authError_username_taken: 'Esse usuário já existe.',
   authError_invalid_credentials: 'Usuário ou senha incorretos.',
   authError_too_many_attempts: 'Muitas tentativas. Aguarde um pouco e tente de novo.',

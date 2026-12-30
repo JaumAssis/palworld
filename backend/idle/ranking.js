@@ -4,7 +4,8 @@ const KEEP_MS = 60 * 1000; // ler todos os progressos é caro: a mesma lista val
 
 // A mesma conta de frontend/src/idle/missionRules.js: vira na segunda-feira, à meia-noite de Brasília.
 const DAY_MS = 24 * 60 * 60 * 1000;
-const weekNow = () => Math.floor((Math.floor((Date.now() - 3 * 60 * 60 * 1000) / DAY_MS) + 3) / 7);
+const dayNow = () => Math.floor((Date.now() - 3 * 60 * 60 * 1000) / DAY_MS);
+const weekNow = () => Math.floor((dayNow() + 3) / 7);
 
 function createRanking(db) {
   const read = db.prepare(`
@@ -32,4 +33,4 @@ function createRanking(db) {
   };
 }
 
-module.exports = { createRanking };
+module.exports = { createRanking, dayNow, weekNow };

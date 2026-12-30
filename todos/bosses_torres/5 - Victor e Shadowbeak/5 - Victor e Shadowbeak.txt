@@ -1,0 +1,67 @@
+﻿VICTOR E SHADOWBEAK
+Chefe da Unidade de Pesquisas Genéticas
+
+Ordem na história: 5 de 9
+Local: Torre da Unidade de Pesquisas Genéticas
+Coordenadas: -148, 447
+Elemento: Sombra
+Fraqueza: Dragão (dano x1,5)
+Resiste a: Normal (dano x0,66)
+
+--- NORMAL ---
+Nível: 50
+Vida: 105.000
+Multiplicadores: vida x28 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Divino Desastre                   Sombra        Poder 400  Recarga 20 s
+  Fogo-Fátuo Negro                  Sombra        Poder 600  Recarga 30 s
+  Espalhamento de Escuridão         Sombra        Poder 60   Recarga 4 s
+  Bola de Pesadelos                 Sombra        Poder 300  Recarga 16 s
+  Laser Negro                       Sombra        Poder 450  Recarga 20 s
+  Chuva de Veneno                   Sombra        Poder 160  Recarga 8 s
+  Chama de Espíritos                Sombra        Poder 200  Recarga 12 s
+  Canhão Negro                      Sombra        Poder 70   Recarga 4 s
+Recompensas:
+  Esfera-Chave da Gula (100%)
+  Traje de Disfarce de Victor (100%)
+
+--- DIFÍCIL ---
+Nível: 80
+Vida: 570.000
+Multiplicadores: vida x100 | dano que causa x12 | dano que recebe x0,25 | recarga dos golpes x2
+Golpes:
+  Divino Desastre                   Sombra        Poder 400  Recarga 20 s
+  Divino Desastre II                Sombra        Poder 600  Recarga 30 s
+  Laser Negro                       Sombra        Poder 450  Recarga 20 s
+  Apocalipse                        Sombra        Poder 400  Recarga 20 s
+  Laser Executor                    Eletricidade  Poder 600  Recarga 30 s
+  Queda de Diamantes                Gelo          Poder 600  Recarga 30 s
+  Aguilhão de Nevasca               Gelo          Poder 450  Recarga 20 s
+  Linha de Sincelos                 Gelo          Poder 300  Recarga 16 s
+  Parede de Gelo                    Gelo          Poder 200  Recarga 12 s
+Recompensas:
+  Esfera-Chave da Gula (100%)
+  Traje de Disfarce de Victor (100%)
+  Chapéu de Disfarce de Victor (100%)
+  Cristal de Prática (100%)
+  Lótus de Poder (G) (20%)
+  Esquema de Armadura Antiga Acalentadora 4 (10%)
+
+--- DICAS ---
+- A cabeça do Shadowbeak é ponto fraco e recebe dano extra.
+- O perigo são os ataques à distância: ande sempre e desvie dos mais carregados.
+- Xenolord e Blazamut Ryu são os melhores; Elphidran é a opção barata.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "Experimento de fusão de Pals" e depois fazer as missões secundárias que começam em "Observação necessária".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "Experiência de aumento de capacidades" (entregar 25 Fulgorita da Escuridão).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Victor
+lider_corpo.png: Victor de corpo quase inteiro
+pal.png: Shadowbeak sozinho
+
+Sprite de andar no projeto: shadowbeak.png
+
+Fontes: https://paldb.cc/pt/PAL_Genetic_Research_Unit_Commander_Victor_%26_Shadowbeak e https://www.palworld.tools/tower-bosses/victor-and-shadowbeak

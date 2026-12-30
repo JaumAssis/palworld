@@ -1,0 +1,72 @@
+﻿ESTÁTUA DE HERBIL
+Nome em inglês: Herbil Effigy
+Id no jogo: Relic_05
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Capacidade de planar
+Você plana mais rápido e gasta menos fôlego com o planador.
+Bônus no máximo: +30%
+Níveis: 20
+Estatuetas para o máximo: 20
+
+QUANTAS EXISTEM
+30 no total: 30 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +1,5%
+2      1      2      +3%
+3      1      3      +4,5%
+4      1      4      +6%
+5      1      5      +7,5%
+6      1      6      +9%
+7      1      7      +10,5%
+8      1      8      +12%
+9      1      9      +13,5%
+10     1      10     +15%
+11     1      11     +16,5%
+12     1      12     +18%
+13     1      13     +19,5%
+14     1      14     +21%
+15     1      15     +22,5%
+16     1      16     +24%
+17     1      17     +25,5%
+18     1      18     +27%
+19     1      19     +28,5%
+20     1      20     +30%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-702, 261       Dancing Sakura Shrine
+-671, 183       Dancing Sakura Shrine
+-628, 190       Dancing Sakura Shrine
+-615, 282       Dancing Sakura Shrine
+-594, 233       Dancing Sakura Shrine
+-584, 162       Dancing Sakura Shrine
+-583, 205       Dancing Sakura Shrine
+-554, 101       Isle of Silence
+-639, 7         No. 2 Wildlife Sanctuary
+-535, 158       Sakurajima - Mushroom Wetlands
+-523, 131       Sakurajima - Mushroom Wetlands
+-516, 181       Sakurajima - Mushroom Wetlands
+-497, 190       Sakurajima - Mushroom Wetlands
+-493, 102       Sakurajima - Mushroom Wetlands
+-483, 186       Sakurajima - Mushroom Wetlands
+-454, 229       Sakurajima - Mushroom Wetlands
+-447, 149       Sakurajima - Mushroom Wetlands
+-447, 183       Sakurajima - Mushroom Wetlands
+-405, 187       Sakurajima - Mushroom Wetlands
+-387, 180       Sakurajima - Mushroom Wetlands
+-382, 128       Sakurajima - Mushroom Wetlands
+-369, 150       Sakurajima - Mushroom Wetlands
+-358, 132       Sakurajima - Mushroom Wetlands
+-334, 127       Sakurajima - Mushroom Wetlands
+-582, 334       Sakurajima - Northern Rock Field
+-534, 342       Sakurajima - Northern Rock Field
+-707, 184       Sakurajima - Southern Sandbar
+-694, 86        Sakurajima - Southern Sandbar
+-687, 180       Sakurajima - Southern Sandbar
+-634, 104       Sakurajima - Southern Sandbar
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

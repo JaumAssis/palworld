@@ -1,0 +1,72 @@
+﻿ESTÁTUA DE LAMBALL
+Nome em inglês: Lamball Effigy
+Id no jogo: Relic_01
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Saciedade
+Você demora mais para sentir fome.
+Bônus no máximo: +50%
+Níveis: 20
+Estatuetas para o máximo: 20
+
+QUANTAS EXISTEM
+30 no total: 30 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +2,5%
+2      1      2      +5%
+3      1      3      +7,5%
+4      1      4      +10%
+5      1      5      +12,5%
+6      1      6      +15%
+7      1      7      +17,5%
+8      1      8      +20%
+9      1      9      +22,5%
+10     1      10     +25%
+11     1      11     +27,5%
+12     1      12     +30%
+13     1      13     +32,5%
+14     1      14     +35%
+15     1      15     +37,5%
+16     1      16     +40%
+17     1      17     +42,5%
+18     1      18     +45%
+19     1      19     +47,5%
+20     1      20     +50%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-103, -355      Ancient Ritual Site
+-90, -314       Ancient Ritual Site
+-58, -261       Ancient Ritual Site
+-13, -351       Ancient Ritual Site
+62, -300        Autumn Rocks
+-263, -395      Bamboo Groves
+-247, -426      Bamboo Groves
+-182, -263      Bamboo Groves
+-51, -163       Crescent Moon Shore
+-393, -115      Deep Bamboo Thicket
+-325, -233      Deep Bamboo Thicket
+-267, -97       Deep Bamboo Thicket
+-376, -256      Foot of the Volcano
+24, 11          Frostbound Mountains
+73, 118         Frostbound Mountains
+193, 71         Frostbound Mountains
+241, 135        Frostbound Mountains
+291, 38         Frostbound Mountains
+172, -202       Gobfin's Turf
+203, -142       Gobfin's Turf
+281, -173       Gobfin's Turf
+224, -269       Rayne Syndicate Test Drilling Rig
+392, 52         Scars of War
+401, -41        Scars of War
+-276, -508      Sea Breeze Archipelago
+-148, -505      Sea Breeze Archipelago
+-89, -133       Twilight Dunes
+-11, -82        Twilight Dunes
+-4, -85         Twilight Dunes
+127, -34        Verdant Stream
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

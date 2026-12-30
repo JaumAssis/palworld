@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { titlesOf } from './dungeonRules'
+import { earnedTitles } from './titleRules'
 import { useIdleText } from './strings'
 
 // Lista só com os títulos que a pessoa já ganhou. Fecha no X, no Esc, clicando fora ou escolhendo um.
-function TitleList({ record, title, onChoose, onClose }) {
+function TitleList({ record, won, title, onChoose, onClose }) {
   const { t } = useIdleText()
   const ref = useRef(null)
-  const earned = titlesOf(record)
+  const earned = earnedTitles(record, won)
 
   useEffect(() => {
     if (!ref.current.open) ref.current.showModal()
@@ -38,7 +38,7 @@ function TitleList({ record, title, onChoose, onClose }) {
 }
 
 // O título em uso: "Nenhum" e, ao lado, o escolhido, que abre a lista para trocar.
-export default function TitlePicker({ record, title, onChoose }) {
+export default function TitlePicker({ record, won, title, onChoose }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(false)
   return (
@@ -46,7 +46,7 @@ export default function TitlePicker({ record, title, onChoose }) {
       <span>{t('titlePick')}:</span>
       <button className="ph-btn" title={t('tipNoTitle')} aria-pressed={!title} onClick={() => onChoose('')}>{t('noTitle')}</button>
       <button className="ph-btn" title={t('tipPickTitle')} aria-pressed={Boolean(title)} aria-haspopup="dialog" onClick={() => setOpen(true)}>{t(title ? `title_${title}` : 'pickTitle')}</button>
-      {open && <TitleList record={record} title={title} onChoose={onChoose} onClose={() => setOpen(false)} />}
+      {open && <TitleList record={record} won={won} title={title} onChoose={onChoose} onClose={() => setOpen(false)} />}
     </div>
   )
 }

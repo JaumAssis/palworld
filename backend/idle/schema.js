@@ -4,6 +4,7 @@ const firstAdmin = require('./firstAdmin');
 const { cleanNick, nickKey } = require('./nicks');
 
 const KEEP_DAYS = 180; // depois disso o histórico do admin, os presentes já entregues, os pedidos de suporte respondidos e os convites sem resposta são apagados (LGPD: guardar só o necessário)
+const RAID_DAYS = 30; // o mesmo para o histórico das invasões e das partidas do PvP, que citam o nickname de outra pessoa; igual a HISTORY_DAYS de raidRules.js
 
 function prepareSchema(db) {
   db.exec(`
@@ -68,6 +69,106 @@ function prepareSchema(db) {
       PRIMARY KEY (from_id, to_id)
     );
     CREATE INDEX IF NOT EXISTS idx_idle_friends_to ON idle_friends(to_id, accepted);
+    -- PvP e Invasão: o poder de cada um, para achar oponentes, e o que já usou no dia. Datas em ms.
+    CREATE TABLE IF NOT EXISTS idle_arena (
+      player_id INTEGER PRIMARY KEY,
+      level INTEGER NOT NULL,
+      team INTEGER NOT NULL,      -- da equipe, que é quem invade
+      guard INTEGER NOT NULL,     -- da defesa da base
+      day INTEGER NOT NULL DEFAULT 0,
+      raids INTEGER NOT NULL DEFAULT 0,
+      rating INTEGER NOT NULL DEFAULT 0,  -- pontos do PvP
+      wins INTEGER NOT NULL DEFAULT 0,
+      losses INTEGER NOT NULL DEFAULT 0,
+      thief INTEGER NOT NULL DEFAULT 0,   -- até quando está com o debuff Ladrão
+      shield INTEGER NOT NULL DEFAULT 0,  -- até quando a base não pode ser invadida
+      seen INTEGER NOT NULL               -- última vez que jogou, com folga de minutos
+    );
+    CREATE TABLE IF NOT EXISTS idle_raids (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      from_id INTEGER NOT NULL,
+      to_id INTEGER NOT NULL,
+      won INTEGER NOT NULL,       -- quem invadiu venceu
+      items TEXT NOT NULL,
+      day INTEGER NOT NULL,
+      at INTEGER NOT NULL,        -- apagado depois de RAID_DAYS
+      avenged INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_raids_from ON idle_raids(from_id, day);
+    CREATE INDEX IF NOT EXISTS idx_idle_raids_to ON idle_raids(to_id, from_id);
+    -- As últimas partidas do PvP, como cada pessoa as viu: uma linha para cada lado. Só as KEEP_DUELS mais novas ficam (queue.js).
+    CREATE TABLE IF NOT EXISTS idle_duels (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      player_id INTEGER NOT NULL,
+      foe_id INTEGER NOT NULL,
+      won INTEGER NOT NULL,
+      change INTEGER NOT NULL,    -- pontos ganhos ou perdidos
+      at INTEGER NOT NULL         -- em ms; apagado depois de RAID_DAYS
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_duels_player ON idle_duels(player_id, id);
+    -- Guildas (guilds.js). name_key e tag_key: sem acento, maiúscula nem espaço, para não haver duas iguais.
+    CREATE TABLE IF NOT EXISTS idle_guilds (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      name_key TEXT NOT NULL UNIQUE,
+      tag TEXT NOT NULL,
+      tag_key TEXT NOT NULL UNIQUE,
+      emblem TEXT NOT NULL,
+      about TEXT NOT NULL DEFAULT '',
+      notice TEXT NOT NULL DEFAULT '',  -- só os membros veem
+      open INTEGER NOT NULL DEFAULT 0,
+      points REAL NOT NULL DEFAULT 0,
+      week INTEGER NOT NULL,            -- a semana das contas abaixo
+      size INTEGER NOT NULL,            -- membros quando ela começou
+      defeated INTEGER NOT NULL DEFAULT 0,
+      captured INTEGER NOT NULL DEFAULT 0,
+      donated INTEGER NOT NULL DEFAULT 0,
+      reached INTEGER NOT NULL DEFAULT 0, -- metas cumpridas, um bit cada
+      created_at INTEGER NOT NULL
+    );
+    -- Quem está ou já esteve em uma guilda. A linha fica depois de sair (guild_id nulo) para o limite do dia e os prêmios da semana valerem uma vez só.
+    CREATE TABLE IF NOT EXISTS idle_guild_people (
+      player_id INTEGER PRIMARY KEY,
+      guild_id INTEGER,
+      role INTEGER NOT NULL DEFAULT 0,  -- 0 membro, 1 oficial, 2 líder
+      joined_at INTEGER NOT NULL,
+      week INTEGER NOT NULL DEFAULT 0,
+      defeated INTEGER NOT NULL DEFAULT 0,
+      captured INTEGER NOT NULL DEFAULT 0,
+      donated INTEGER NOT NULL DEFAULT 0,
+      claimed INTEGER NOT NULL DEFAULT 0,
+      day INTEGER NOT NULL DEFAULT 0,
+      given INTEGER NOT NULL DEFAULT 0, -- pontos doados no dia
+      total REAL NOT NULL DEFAULT 0     -- pontos que já deu a esta guilda
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_guild_people ON idle_guild_people(guild_id);
+    -- Pedidos de entrada (invited 0) e convites (1), apagados depois de ASK_DAYS.
+    CREATE TABLE IF NOT EXISTS idle_guild_asks (
+      guild_id INTEGER NOT NULL,
+      player_id INTEGER NOT NULL,
+      invited INTEGER NOT NULL,
+      at INTEGER NOT NULL,
+      PRIMARY KEY (guild_id, player_id)
+    );
+    -- Pals anunciados no Mercado Clandestino. Enquanto está aqui, o Pal não está no progresso de ninguém.
+    CREATE TABLE IF NOT EXISTS idle_market (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      seller_id INTEGER NOT NULL,
+      pal TEXT NOT NULL,          -- espécie, nível, XP, talentos, nível de captura e se é Lucky
+      coins INTEGER NOT NULL,
+      doge INTEGER NOT NULL,
+      at INTEGER NOT NULL         -- em ms; depois de LISTING_DAYS (marketRules.js) o Pal volta para o dono
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_market_seller ON idle_market(seller_id);
+    -- O que cada conta ainda pode ganhar (guard.js) e quantas gravações foram recusadas. Some quando a conta é reiniciada.
+    CREATE TABLE IF NOT EXISTS idle_guard (
+      player_id INTEGER PRIMARY KEY,
+      at INTEGER NOT NULL,        -- última gravação aceita, ou quando o jogo foi aberto; em ms
+      ledger TEXT NOT NULL,
+      refused INTEGER NOT NULL DEFAULT 0,
+      reason TEXT,
+      refused_at INTEGER
+    );
   `);
   // Só uma vez por banco (user_version marca): um admin apagado de propósito não volta sozinho.
   if (db.pragma('user_version', { simple: true }) < 1) {
@@ -88,6 +189,17 @@ function prepareSchema(db) {
       db.pragma('user_version = 2');
     })();
   }
+  // O PvP deixou de ser por semana e contra times gravados: os pontos continuam, e o resto sai.
+  if (db.prepare("SELECT 1 FROM pragma_table_info('idle_arena') WHERE name = 'points'").get()) {
+    db.exec(`ALTER TABLE idle_arena RENAME COLUMN points TO rating;
+      ALTER TABLE idle_arena ADD COLUMN wins INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE idle_arena ADD COLUMN losses INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE idle_arena DROP COLUMN arena; ALTER TABLE idle_arena DROP COLUMN fights; ALTER TABLE idle_arena DROP COLUMN week;`);
+  }
+  // De onde veio cada item da fila: '' é presente do admin; os outros, da Invasão (arena.js), do Mercado (market.js) e da guilda (guilds.js).
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_gifts') WHERE name = 'source'").get()) db.exec("ALTER TABLE idle_gifts ADD COLUMN source TEXT NOT NULL DEFAULT ''");
+  db.prepare("DELETE FROM idle_gifts WHERE source <> '' AND delivered_at < datetime('now', ?)").run(`-${RAID_DAYS} days`);
+  for (const table of ['idle_raids', 'idle_duels']) db.prepare(`DELETE FROM ${table} WHERE at < ?`).run(Date.now() - RAID_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_friends WHERE accepted = 0 AND created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_tickets WHERE answered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);

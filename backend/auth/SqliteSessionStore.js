@@ -25,7 +25,10 @@ class SqliteSessionStore extends session.Store {
     this._destroy = db.prepare('DELETE FROM sessions WHERE sid = ?');
     this._touch = db.prepare('UPDATE sessions SET expires = ? WHERE sid = ?');
 
-    db.prepare('DELETE FROM sessions WHERE expires < ?').run(Date.now());
+    // Sessão vencida não fica guardada.
+    const forget = db.prepare('DELETE FROM sessions WHERE expires < ?');
+    forget.run(Date.now());
+    setInterval(() => forget.run(Date.now()), 60 * 60 * 1000).unref();
   }
 
   get(sid, callback) {

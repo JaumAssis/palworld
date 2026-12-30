@@ -23,7 +23,7 @@ export function levelAt(depth) {
 // Cada cenário junta as masmorras do Palworld que combinam com ele, da mais fácil para a mais difícil.
 // to: até que andar vale aquela parte.
 const list = (names) => names.split(' ')
-const DUNGEONS = {
+export const DUNGEONS = {
   cave: [
     { to: 20, commons: list('killamari daedream mau turtacle'), bosses: list('caprity cattiva celaray clovee daedream dinossom direhowl eikthyrdeer foxparks fuack gumoss hoocrates jolthog melpaca pengullet rooby rushoar tanzee tombat vixy') },
     { to: 40, commons: list('nox daedream mau turtacle'), bosses: list('arsox galeclaw hangyu jellroy kelpsea mozzarina nox ribbuny surfent sweepa tocotoco univolt woolipop') },
@@ -47,7 +47,7 @@ export const dungeonOn = (day) => DUNGEON_IDS[day % DUNGEON_IDS.length]
 const partOf = (day, floor) => DUNGEONS[dungeonOn(day)].find(({ to }) => floor <= to)
 
 // Os chefes de um dia: { 10: ['caprity'], ..., 40: ['nox', 'surfent'], ... }. Do andar PAIR_FROM em diante são dois.
-const PAIR_FROM = 40
+export const PAIR_FROM = 40
 function drawBosses(day) {
   let seed = (day * 7919 + 17) % 2147483647
   const next = (n) => {
@@ -106,7 +106,6 @@ const CHESTS = [
 ]
 export const CHEST_KILLS = 100
 export const chestOf = (floor) => CHESTS[floor / BLOCK - 1]
-export const eggsUntil = (goal) => CHESTS.slice(0, goal / BLOCK).flat().filter((item) => item.kind === 'egg').length
 
 // Títulos, pelo andar mais fundo que a pessoa já venceu.
 export const TITLES = [{ id: 'explorer', at: 20 }, { id: 'pathfinder', at: 60 }, { id: 'lord', at: DEPTH }]

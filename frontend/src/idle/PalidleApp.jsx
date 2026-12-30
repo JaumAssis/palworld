@@ -1,7 +1,12 @@
 import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { socket } from '../socket'
 import { createEngine } from './engine'
+import { createDuels } from './duels'
+import { createGuild } from './guildDeals'
+import { createMarket } from './marketDeals'
+import { createParty } from './party'
 import { openStore } from './saveStore'
 import { BeforeLeave, useLeave } from './session'
 import { useIdleText } from './strings'
@@ -10,9 +15,11 @@ import Hud from './Hud'
 import Landing from './Landing'
 import NickGate from './NickGate'
 import Welcome from './Welcome'
+import { PAGE } from './page'
 import { useSettings } from './preferences'
 import { listenGame, listenRequests } from './sounds'
 import { useEngineClock } from './useEngineClock'
+import { usePageMeta } from './usePageMeta'
 import './palidle.css'
 
 const Admin = lazy(() => import('./Admin')) // só quem abre o painel baixa
@@ -48,6 +55,10 @@ function Outdated() {
 function Play({ store }) {
   const { t } = useIdleText()
   const [engine] = useState(() => createEngine({ storage: store }))
+  const [party] = useState(() => createParty(engine, socket))
+  const [duels] = useState(() => createDuels(socket))
+  const [guilds] = useState(() => createGuild(engine, store, socket))
+  const [market] = useState(() => createMarket(engine, store))
   const [beforeLeave] = useState(() => () => {
     engine.persist()
     return store.flush()
@@ -56,12 +67,21 @@ function Play({ store }) {
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
   const requests = useSyncExternalStore(store.subscribe, store.getRequests)
 
+  const people = useSyncExternalStore(store.subscribe, store.getOnline)
+  const guild = useSyncExternalStore(store.subscribe, store.getGuild)
   const answers = useSyncExternalStore(store.subscribe, store.getAnswers)
   const { eco, ultra } = useSettings()
-  const resting = ultra && game.active && game.tour
+  const { phase } = useSyncExternalStore(duels.subscribe, duels.getSnapshot)
+  const resting = ultra && game.active && game.tour && phase === 'idle' // sem as telas, ninguém veria o oponente chegar
 
   // Sem o mapa, a tela não precisa mudar 20 vezes por segundo.
   useEngineClock(engine, resting ? 10000 : eco ? 250 : 50)
+  useEffect(() => party.connect(), [party])
+  useEffect(() => duels.connect(), [duels])
+  useEffect(() => guilds.chat.connect(), [guilds])
+  const { id: guildId, level: guildLevel = 0 } = guild.guild ?? {}
+  useEffect(() => { guilds.chat.refresh() }, [guilds, guildId])
+  useEffect(() => engine.setGuild(guildLevel), [engine, guildLevel])
   useEffect(() => listenGame(engine), [engine])
   useEffect(() => listenRequests(store), [store])
   useEffect(() => store.listenGifts(engine.receive), [engine, store])
@@ -80,7 +100,7 @@ function Play({ store }) {
 
   return (
     <BeforeLeave value={beforeLeave}>
-      {resting ? <UltraEconomy game={game} /> : game.active ? <Hud engine={engine} game={game} requests={requests} onRequests={store.setRequests} answers={answers} onAnswers={store.readAnswers} /> : <Welcome engine={engine} nick={store.getNick()} />}
+      {resting ? <UltraEconomy game={game} /> : game.active ? <Hud engine={engine} game={game} onSync={beforeLeave} party={party} duels={duels} market={market} guilds={guilds} guild={guild} people={people} requests={requests} onRequests={store.setRequests} answers={answers} onAnswers={store.readAnswers} /> : <Welcome engine={engine} nick={store.getNick()} />}
       {status === 'offline' && <p className="pi-unsaved" role="alert">{t('unsaved')}</p>}
     </BeforeLeave>
   )
@@ -93,6 +113,7 @@ function Opened({ store, onReopen }) {
   if (status === 'outdated') return <Outdated />
   if (status === 'banned') return <Banned reason={store.getBanReason()} />
   if (status === 'reset') return <Notice text="accountReset" action="playHere" onAction={onReopen} />
+  if (status === 'refused') return <Notice text="progressRefused" action="keepPlaying" onAction={onReopen} />
   if (status === 'out') return <SessionEnded />
   return needsNick ? <NickGate onDone={store.setNick} /> : <Play store={store} />
 }
@@ -127,6 +148,8 @@ function RequireAccount({ children }) {
 }
 
 export default function PalidleApp() {
+  const { t } = useIdleText()
+  usePageMeta({ title: t('ld_title'), description: t('ld_description'), path: PAGE.path })
   return (
     <Routes>
       <Route index element={<Landing />} />

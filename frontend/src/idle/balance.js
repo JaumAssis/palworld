@@ -46,7 +46,7 @@ export const LAST_HUNT = HUNT_IDS.at(-1) // sem teto: acompanha o nível do joga
 const RARE_SHARE = [0, 0.4, 0.35, 0.3, 0.27, 0.24, 0.2, 0.16, 0.12, 0.08, 0.05]
 export const rareShare = (rare) => RARE_SHARE[Math.min(10, SPECIES[rare].rarity)]
 // Chance de captura com a esfera comum, pela raridade da espécie.
-const CATCH_RATE = [0, 0.08, 0.065, 0.05, 0.04, 0.025, 0.02, 0.015, 0.009, 0.006, 0.004]
+export const CATCH_RATE = [0, 0.08, 0.065, 0.05, 0.04, 0.025, 0.02, 0.015, 0.009, 0.006, 0.004]
 export const catchRate = (id) => CATCH_RATE[Math.min(10, SPECIES[id].rarity)]
 export const CATCH_MAX = 0.6
 // Até ter 5 capturas, a chance é maior, para montar a primeira equipe.
@@ -70,14 +70,45 @@ export const countersOf = (elements) => ELEMENTS.filter((e) => typeMult([e], ele
 export const xpOf = (level) => 6 + 2 * level + 0.4 * level ** 2
 export const xpToNext = (level) => Math.round((10 + 5.5 * level) * xpOf(level))
 export const coinsOf = (level) => 4 * level ** 0.75
+// O nome da raridade de uma espécie, que nos dados é um número.
+export const rarityOf = (id) => {
+  const { rarity } = SPECIES[id]
+  return rarity <= 4 ? 'common' : rarity <= 7 ? 'rare' : rarity <= 10 ? 'epic' : 'legendary'
+}
 export const rarityBonus = (id) => 1 + Math.min(10, SPECIES[id].rarity) * 0.05
 
-// Talentos: [vida, ataque, defesa], de 0 a 100, sorteados em cada Pal. 100 vale +30% no atributo.
-// Pal de antes dos talentos conta como 50 em todos.
+// Talentos: [vida, ataque, defesa], de 0 a 100, sorteados em cada Pal.
+// TALENT_STEPS: [talento, % a mais no atributo]. Abaixo do primeiro não há bônus; entre dois, ele cresce aos poucos.
+// Pal de antes dos talentos ficou com 50 em todos; ao abrir o jogo ele ganha um sorteio (engine.js, loadSave).
 export const TALENT_MAX = 100
+export const TALENT_STEPS = [[70, 5], [80, 10], [90, 20], [100, 30]]
+export function talentBonus(value) {
+  const n = TALENT_STEPS.findLastIndex(([at]) => value >= at)
+  if (n < 0) return 0
+  const [at, bonus] = TALENT_STEPS[n]
+  const [nextAt, nextBonus] = TALENT_STEPS[n + 1] ?? [at + 1, bonus]
+  return bonus + ((value - at) / (nextAt - at)) * (nextBonus - bonus)
+}
 const OLD_TALENTS = [50, 50, 50]
+// TALENT_ODDS: [de, até, % das vezes]. Dentro de cada faixa, todos os números têm a mesma chance.
+export const TALENT_ODDS = [[0, 69, 85], [70, 79, 8], [80, 89, 4], [90, TALENT_MAX, 3]]
+// low: o menor que pode sair, no Lucky e no ovo. Cortar os de baixo deixa os altos mais prováveis.
+export function rollTalents(random, low = 0) {
+  const each = TALENT_ODDS.map(([from, to, share]) => [Math.max(from, low), to, share / (to - from + 1)]).filter(([from, to]) => from <= to)
+  const total = each.reduce((sum, [from, to, weight]) => sum + (to - from + 1) * weight, 0)
+  return OLD_TALENTS.map(() => {
+    let left = random() * total
+    for (const [from, to, weight] of each) {
+      const size = (to - from + 1) * weight
+      if (left < size) return from + Math.floor(left / weight)
+      left -= size
+    }
+    return TALENT_MAX
+  })
+}
+export const hasOldTalents = ({ iv }) => !Array.isArray(iv) || OLD_TALENTS.every((old, n) => iv[n] === old)
 export const talentsOf = (pal) => pal.iv ?? OLD_TALENTS
-const talent = (pal, n) => 1 + (talentsOf(pal)[n] / TALENT_MAX) * 0.3
+const talent = (pal, n) => 1 + talentBonus(talentsOf(pal)[n]) / 100
 const special = (pal, stat) => (pal.kind === 'lucky' ? LUCKY[stat] : 1)
 
 export const maxHpOf = (pal) => Math.round((40 + 10 * pal.level) * (SPECIES[pal.species].hp / 100) * talent(pal, 0) * special(pal, 'hp'))

@@ -8,7 +8,7 @@ const SPARKS = [[1, 3], [15, 7], [2, 11]] // floquinhos no frio, faíscas no cal
 const Thermometer = memo(function Thermometer({ degrees, felt, feel, loss }) {
   const { t } = useIdleText()
   const dressed = felt !== degrees
-  const label = `${t('temperature')}: ${degrees} °C${dressed ? `. ${t('feltWith')} ${felt} °C` : ''}, ${t(`feel_${feel}`)}. ${loss > 0 ? `${t('climateLoss').replace('{n}', loss)} ` : ''}${t('temperatureNote')}`
+  const label = `${t('temperature')}: ${degrees} °C${dressed ? `. ${t('feltWith')} ${felt} °C` : ''}, ${t(`feel_${feel}`)}. ${loss > 0 ? `${t('climateLoss').replace('{n}', loss.toLocaleString(t('locale')))} ` : ''}${t('temperatureNote')}`
   return (
     <span className={`ph-square ph-temp ph-temp-${feel}${loss > 0 ? ' ph-temp-bad' : ''}`} role="img" title={label} aria-label={label}>
       <svg width="36" height="36" viewBox="0 0 18 18" shapeRendering="crispEdges" aria-hidden="true">

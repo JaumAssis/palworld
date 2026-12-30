@@ -247,7 +247,7 @@ export const MADE = {
   bio_coolant: {"gives": 1, "needs": {"pal_fluids": 1, "ice_organ": 1}},
   ai_core: {"gives": 1, "needs": {"computer": 5, "soralite_ingot": 10, "hyperthermic_core": 2, "ancient_civilization_core": 1}},
   hyperthermic_core: {"gives": 1, "needs": {"flame_organ": 4, "coal": 8, "corrosive_solvent": 2, "hexolite": 2}},
-  cloth: {"gives": 1, "needs": {"wool": 2}},
+  cloth: {"gives": 1, "needs": {"wool": 5}},
   high_quality_cloth: {"gives": 1, "needs": {"wool": 10, "leather": 1}},
   plasteel: {"gives": 1, "needs": {"crude_oil": 2, "ore": 5}},
   polymer: {"gives": 1, "needs": {"high_quality_pal_oil": 2, "sulfur": 1}},

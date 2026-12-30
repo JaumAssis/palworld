@@ -24,6 +24,7 @@ const roguelikeEvents = require('./game/roguelikeEvents');
 const { createAuthRouter } = require('./auth/routes');
 const { unusableHash, verifyPassword } = require('./auth/passwords');
 const SqliteSessionStore = require('./auth/SqliteSessionStore');
+const { createOriginCheck, apiLimiter, limitSocket, handleErrors } = require('./security');
 
 if (!process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET não configurado — defina em backend/.env (veja .env.example).');
@@ -60,7 +61,11 @@ app.set('trust proxy', 1);
 // de carregar as imagens das cartas servidas pelo back (porta 3001) — são origens diferentes
 // de propósito nesse projeto, então relaxamos só essa política.
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+const fromHere = createOriginCheck(CLIENT_ORIGIN);
 app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
+app.use('/api', apiLimiter);
+// Outro site aberto no navegador da pessoa não pode agir em nome dela.
+app.use((req, res, next) => (fromHere(req) ? next() : res.status(403).json({ error: 'wrong_origin' })));
 app.use('/api/idle/save', express.json({ limit: '200kb' })); // o progresso do Palidle, com o depósito e a mochila cheios
 app.use(express.json());
 
@@ -94,7 +99,8 @@ const sessionMiddleware = session({
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.COOKIE_SECURE === 'true',
+    // 'auto': no HTTPS o cookie só viaja por HTTPS; no computador de quem desenvolve, sem HTTPS, continua funcionando.
+    secure: process.env.COOKIE_SECURE === 'true' ? true : 'auto',
     maxAge: 1000 * 60 * 60 * 24 * 7 // 7 dias
   }
 });
@@ -163,14 +169,22 @@ try {
 // /idle (Palidle): progresso por conta, em banco próprio (backend/idle/). Mesmo isolamento do /learning.
 // O painel do admin (/idle/admin) tem entrada própria e só recebe daqui o nome e a data das contas.
 let idleBanOf = () => undefined;
+let attachParty = () => {}; // salas do Palidle (backend/idle/parties.js)
+let attachQueue = () => {}; // e a fila do PvP (backend/idle/queue.js)
+let attachGuild = () => {}; // e a conversa das guildas (backend/idle/guilds.js)
 try {
   const { createIdleRouter, createBanCheck } = require('./idle/routes');
   const { createIdleAdminRouter } = require('./idle/admin');
   const { createAccounts } = require('./idle/accounts');
   const idleDb = require('./idle/db');
   app.use('/api/idle/admin', createIdleAdminRouter(idleDb, createAccounts(db)));
-  app.use('/api/idle', createIdleRouter(idleDb));
+  const guard = require('./idle/guard').createGuard(idleDb);
+  const idleRouter = createIdleRouter(idleDb, guard);
+  app.use('/api/idle', idleRouter);
+  attachGuild = idleRouter.attachGuild;
   idleBanOf = createBanCheck(idleDb);
+  attachParty = require('./idle/parties').createParties(idleDb, idleBanOf, guard.group);
+  attachQueue = require('./idle/queue').createQueue(idleDb, idleBanOf);
 } catch (err) {
   console.error('[idle] rota desativada:', err.message);
 }
@@ -287,8 +301,11 @@ const io = new Server(server, {
     origin: CLIENT_ORIGIN,
     methods: ['GET', 'POST'],
     credentials: true
-  }
+  },
+  maxHttpBufferSize: 200 * 1000, // nenhuma mensagem do site chega perto disso
+  allowRequest: (req, callback) => callback(null, fromHere(req))
 });
+io.on('connection', limitSocket);
 // Compartilha a mesma sessão de login com o socket.io — assim `socket.request.session` dá
 // o playerId confiável (vindo do cookie), em vez de confiar em algo que o cliente mandasse.
 io.engine.use(sessionMiddleware);
@@ -3755,7 +3772,7 @@ app.post('/api/arena/pick-card', requirePlayer, (req, res) => {
 // scrypt (mesmo formato/força de auth/passwords.js) — nunca em texto puro no código-fonte. Gerado
 // 1x com hashPassword('...') num script à parte e colado aqui; comparado com verifyPassword
 // (timingSafeEqual), nunca por igualdade direta de string.
-const ADMIN_PASSWORD_HASH = 'a5db2fbd22c0072a208ad0342f2aed8a:16e9d9483e0a5c7c8197d47400fac1ca74b679c384731751705c90fb9806341a91ab11696d33cef9c26fc4b69711fd86e29ae1fc1b8cd649f142d8d1ab902754';
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || 'a5db2fbd22c0072a208ad0342f2aed8a:16e9d9483e0a5c7c8197d47400fac1ca74b679c384731751705c90fb9806341a91ab11696d33cef9c26fc4b69711fd86e29ae1fc1b8cd649f142d8d1ab902754';
 
 // Mesma proteção de força bruta do /api/auth/login (10 tentativas por 15min por IP).
 const adminLoginLimiter = rateLimit({
@@ -3766,20 +3783,29 @@ const adminLoginLimiter = rateLimit({
   message: { error: 'too_many_attempts' }
 });
 
+// O acesso de admin acaba antes da sessão de jogador, que dura 7 dias.
+const ADMIN_SESSION_MS = 8 * 60 * 60 * 1000;
+const isAdminNow = (req) => Boolean(req.session.isAdmin) && req.session.adminUntil > Date.now();
+
 function requireAdmin(req, res, next) {
-  if (!req.session.isAdmin) return res.status(403).json({ error: 'not_admin' });
+  if (!isAdminNow(req)) return res.status(403).json({ error: 'not_admin' });
   next();
 }
 
-app.post('/api/admin/login', adminLoginLimiter, async (req, res) => {
+app.post('/api/admin/login', adminLoginLimiter, async (req, res, next) => {
   const { password } = req.body || {};
-  if (typeof password !== 'string') return res.status(400).json({ error: 'invalid_password' });
+  if (typeof password !== 'string' || password.length > 200) return res.status(400).json({ error: 'invalid_password' });
 
   const valid = await verifyPassword(password, ADMIN_PASSWORD_HASH);
   if (!valid) return res.status(401).json({ error: 'invalid_password' });
 
-  req.session.isAdmin = true;
-  res.json({ isAdmin: true });
+  // Sessão nova ao ganhar o poder de admin; as entradas de jogador e do painel do /idle continuam.
+  const { userId, idleAdmin } = req.session;
+  req.session.regenerate((err) => {
+    if (err) return next(err);
+    Object.assign(req.session, { userId, idleAdmin, isAdmin: true, adminUntil: Date.now() + ADMIN_SESSION_MS });
+    res.json({ isAdmin: true });
+  });
 });
 
 app.post('/api/admin/logout', (req, res) => {
@@ -3788,7 +3814,7 @@ app.post('/api/admin/logout', (req, res) => {
 });
 
 app.get('/api/admin/status', (req, res) => {
-  res.json({ isAdmin: !!req.session.isAdmin });
+  res.json({ isAdmin: isAdminNow(req) });
 });
 
 // Acha a run de Arena ativa (se houver) de um jogador pelo username — pra admin conferir antes de
@@ -4518,6 +4544,9 @@ io.on('connection', (socket) => {
   // Sobrescreve de propósito se já havia um socket antigo pra esse playerId (2ª aba/reconexão) —
   // o socket mais recente é o que deve receber desafios/mensagens dali pra frente.
   connectedSockets.set(playerId, socket);
+  attachParty(socket, playerId);
+  attachQueue(socket, playerId);
+  attachGuild(socket, playerId);
 
   // Instrumenta automaticamente todo handler match:*/bot:* registrado nessa conexão daqui pra frente
   // com um log interno de execução (debug trace) — sem precisar tocar em cada handler individualmente.
@@ -5605,6 +5634,8 @@ io.on('connection', (socket) => {
     socket.emit('pong', { time: new Date().toISOString() });
   });
 });
+
+app.use(handleErrors); // por último: pega o que as rotas acima deixarem escapar
 
 const PORT = 3001;
 server.listen(PORT, () => {

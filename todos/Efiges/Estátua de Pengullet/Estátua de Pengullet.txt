@@ -1,0 +1,72 @@
+﻿ESTÁTUA DE PENGULLET
+Nome em inglês: Pengullet Effigy
+Id no jogo: Relic_02
+Raridade: Raro
+
+O QUE FAZ
+Melhora: Nado
+Você nada mais rápido e gasta menos fôlego na água.
+Bônus no máximo: +100%
+Níveis: 20
+Estatuetas para o máximo: 20
+
+QUANTAS EXISTEM
+30 no total: 30 em Palpagos e 0 na Árvore Mundial
+
+CUSTO POR NÍVEL
+Nível  Custo  Total  Bônus
+1      1      1      +5%
+2      1      2      +10%
+3      1      3      +15%
+4      1      4      +20%
+5      1      5      +25%
+6      1      6      +30%
+7      1      7      +35%
+8      1      8      +40%
+9      1      9      +45%
+10     1      10     +50%
+11     1      11     +55%
+12     1      12     +60%
+13     1      13     +65%
+14     1      14     +70%
+15     1      15     +75%
+16     1      16     +80%
+17     1      17     +85%
+18     1      18     +90%
+19     1      19     +95%
+20     1      20     +100%
+
+ONDE FICAM EM PALPAGOS
+Coordenadas     Lugar (nome em inglês)
+-1165, -1920    Bicornis Islet
+-805, -632      Dry Sandy Beach
+-679, -726      Dry Sandy Beach
+-674, -639      Dry Sandy Beach
+-592, -727      Dry Sandy Beach
+-577, -609      Dry Sandy Beach
+-531, -733      Fisherman's Point
+-481, -679      Fisherman's Point
+-411, -593      Fisherman's Point
+-376, -657      Fisherman's Point
+773, 447        Flamepulse Islet
+-475, -298      Foot of the Volcano
+-456, -406      Foot of the Volcano
+-362, -380      Foot of the Volcano
+-333, -431      Foot of the Volcano
+-828, -528      Mount Obsidian
+-603, -436      Mount Obsidian
+-602, -400      Mount Obsidian
+-542, -474      Mount Obsidian
+-452, -536      Mount Obsidian
+-828, -418      Phantom Isle
+-800, -323      Phantom Isle
+-764, -259      Phantom Isle
+-636, -327      Ruined Fortress City
+-611, -225      Ruined Fortress City
+-606, -285      Ruined Fortress City
+-537, -238      Ruined Fortress City
+-521, -190      Ruined Fortress City
+-486, -262      Ruined Fortress City
+-302, -530      Sea Breeze Archipelago
+
+Fontes: https://paldb.cc/pt/Statue_of_Power e https://pindrop.gg/palworld/statue-of-power

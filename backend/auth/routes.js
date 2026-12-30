@@ -1,6 +1,6 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const { hashPassword, verifyPassword } = require('./passwords');
+const { hashPassword, verifyPassword, needsRehash, unusableHash, PASSWORD_MAX } = require('./passwords');
 
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,24}$/;
 
@@ -12,6 +12,10 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'too_many_attempts' }
 });
+
+// As senhas que todo robô tenta primeiro, e o próprio nome da conta.
+const COMMON = new Set(['12345678', '123456789', '1234567890', '87654321', '11111111', '00000000', 'password', 'password1', 'password123', 'senha123', 'senha1234', 'senhasenha', 'qwerty123', 'qwertyuiop', 'abc12345', 'iloveyou', 'palworld', 'palworld1', 'palidle1', 'brasil123']);
+const isWeak = (password, username) => password.length < 8 || password.length > PASSWORD_MAX || COMMON.has(password.toLowerCase()) || password.toLowerCase() === username.toLowerCase();
 
 function safeUser(row) {
   return { id: row.id, username: row.username };
@@ -68,7 +72,7 @@ function createAuthRouter(db, { onUserCreated }) {
       if (typeof username !== 'string' || !USERNAME_RE.test(username)) {
         return res.status(400).json({ error: 'invalid_username' });
       }
-      if (typeof password !== 'string' || password.length < 8) {
+      if (typeof password !== 'string' || isWeak(password, username)) {
         return res.status(400).json({ error: 'invalid_password' });
       }
 
@@ -104,10 +108,12 @@ function createAuthRouter(db, { onUserCreated }) {
     }
   });
 
+  const nobody = unusableHash(); // conta que não existe também confere uma senha, para a demora da resposta não revelar os nomes
+  const setHash = db.prepare('UPDATE users SET password_hash = ? WHERE id = ?');
   router.post('/login', authLimiter, async (req, res, next) => {
     try {
       const { username, password } = req.body || {};
-      if (typeof username !== 'string' || typeof password !== 'string') {
+      if (typeof username !== 'string' || typeof password !== 'string' || password.length > PASSWORD_MAX) {
         return res.status(400).json({ error: 'invalid_credentials' });
       }
 
@@ -116,10 +122,10 @@ function createAuthRouter(db, { onUserCreated }) {
       // Mesma resposta de erro tanto pra "usuário não existe" quanto "senha errada" — não
       // dá pra um atacante distinguir as duas coisas. Conta de bot cai no mesmo erro genérico,
       // de propósito: não existe combinação de usuário+senha que logue nela (ver unusableHash).
-      if (!user || user.is_bot) return res.status(401).json({ error: 'invalid_credentials' });
+      const valid = await verifyPassword(password, user?.password_hash ?? nobody);
+      if (!user || user.is_bot || !valid) return res.status(401).json({ error: 'invalid_credentials' });
 
-      const valid = await verifyPassword(password, user.password_hash);
-      if (!valid) return res.status(401).json({ error: 'invalid_credentials' });
+      if (needsRehash(user.password_hash)) setHash.run(await hashPassword(password), user.id);
 
       req.session.regenerate((err) => {
         if (err) return next(err);

@@ -1,4 +1,4 @@
-"""Gera os itens do Palidle: os ícones em pixel art, os chapéus que aparecem no personagem e a lista com os números.
+"""Gera os itens do Palidle: os ícones em pixel art, as armas que aparecem no personagem e a lista com os números.
 
 Uso, em frontend/: python scripts/palidle_items.py      (precisa de pillow e numpy)
 
@@ -20,7 +20,7 @@ ITEMS = ROOT / 'todos' / 'itens'
 OUT = ROOT / 'frontend' / 'src' / 'idle' / 'gear'
 
 ICON, COLUMNS = 32, 24
-WEAR, HEAD_AT = 44, 18  # lado do quadro do chapéu e a linha dele em que fica o topo da cabeça
+WEAR = 44  # lado do quadro das armas e dos escudos vestidos; as peças de cabeça são de palidle_hats.py
 WEAR_COLUMNS = 12
 BACK, HIP = 34, 15  # tamanho da arma nas costas e o do que fica preso no quadril
 INK = (24, 18, 34)
@@ -98,83 +98,6 @@ def centered(image, side):
     cell = Image.new('RGBA', (side, side))
     cell.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
     return cell
-
-
-# Como cada peça de cabeça fica no personagem. A cabeça tem uns 23 px de largura e 23 de altura; os olhos ficam na linha 15.
-#   largura do desenho, linha em que ele termina (contada do topo da cabeça), para que lado a figura olha (r, l ou f)
-#   e o jeito: cap = cobre o cabelo; face = cobre a cabeça e deixa o rosto à mostra; full = cobre tudo; band = só pousa em cima.
-CAP, BRIM = (27, 12, 'f', 'cap'), (36, 12, 'f', 'cap')
-HATS = {
-    'Adorno de Ghangler': (13, 8, 'r', 'band'), 'Adorno de Plumas': (15, 6, 'r', 'band'), 'Capacete': (27, 14, 'r', 'cap'),
-    'Capacete Consagrado': (26, 13, 'l', 'band'), 'Capacete de Xenolord': (36, 13, 'l', 'cap'), 'Capacete para Virar Depresso': (30, 22, 'l', 'face'),
-    'Capelo Universitário': (34, 9, 'f', 'cap'), 'Capuz Consagrado': (32, 23, 'l', 'face'), 'Capuz de Leezpunk': (27, 13, 'r', 'cap'),
-    'Cartola': (31, 9, 'f', 'cap'), 'Chapéu de Bruxa': (37, 11, 'f', 'cap'), 'Chapéu de Cattiva': (33, 12, 'l', 'cap'),
-    'Chapéu de Cawgnito': (38, 22, 'l', 'face'), 'Chapéu de Chikipi': (28, 12, 'l', 'cap'), 'Chapéu de Croajiro': (30, 11, 'l', 'cap'),
-    'Chapéu de Dandilord': (30, 10, 'f', 'cap'), 'Chapéu de Dazzi': (30, 13, 'l', 'cap'), 'Chapéu de Disfarce de Axel': (30, 14, 'l', 'cap'),
-    'Chapéu de Disfarce de Björn': (31, 25, 'l', 'face'), 'Chapéu de Disfarce de Lily': (33, 24, 'l', 'face'),
-    'Chapéu de Disfarce de Marcus': (30, 24, 'l', 'face'), 'Chapéu de Disfarce de Saya': (30, 27, 'l', 'face'),
-    'Chapéu de Disfarce de Victor': (30, 24, 'l', 'face'), 'Chapéu de Disfarce de Zoe': (33, 27, 'l', 'face'),
-    'Chapéu de Explorador': (34, 12, 'l', 'cap'), 'Chapéu de Fantasia de Auri': (31, 26, 'l', 'face'), 'Chapéu de Fantasia de Zenara': (28, 27, 'l', 'face'),
-    'Chapéu de Fazendeiro': (36, 12, 'f', 'cap'), 'Chapéu de Feltro': (37, 12, 'f', 'cap'), 'Chapéu de Gloopie': (31, 24, 'l', 'face'),
-    'Chapéu de Gumoss': (27, 11, 'f', 'cap'), 'Chapéu de Icelyn': (36, 18, 'l', 'face'), 'Chapéu de Jelliette': (30, 11, 'f', 'cap'),
-    'Chapéu de Katress': (37, 13, 'l', 'cap'), 'Chapéu de Killamari': (32, 17, 'l', 'face'), 'Chapéu de Penking': (37, 12, 'f', 'cap'),
-    'Chapéu de Shroomer': (34, 11, 'f', 'cap'), 'Chapéu de Sibelyx': (35, 11, 'f', 'cap'), 'Chapéu de Splatterina': (33, 20, 'l', 'face'),
-    'Chapéu de Swee': (30, 17, 'f', 'face'), 'Chapéu de Tarantriss': (28, 13, 'l', 'cap'), 'Chapéu de Tocotoco': (36, 14, 'l', 'cap'),
-    'Chapéu de Tocotoco Sorridente': (36, 14, 'l', 'cap'), 'Chapéu de Turtacle': (32, 13, 'r', 'cap'), 'Chapéu-coco': (31, 11, 'f', 'cap'),
-    'Chifre do Conquistador': (31, 7, 'f', 'band'), 'Coroa Real': (24, 7, 'f', 'band'), 'Coroa da Salvação': (37, 15, 'l', 'cap'),
-    'Coroa de Bruxa': (24, 7, 'f', 'band'), 'Coroa de Ouro': (25, 7, 'f', 'band'), 'Elmo Antigo': (28, 19, 'l', 'visor'),
-    'Elmo Consagrado': (29, 22, 'l', 'face'), 'Elmo de Dumud': (33, 20, 'l', 'face'), 'Elmo de Exolita': (28, 21, 'l', 'visor'),
-    'Elmo de Lamball': (32, 18, 'f', 'face'), 'Elmo de Metal': (27, 18, 'l', 'visor'), 'Elmo de Metal Pal': (28, 21, 'l', 'visor'),
-    'Elmo de Metal Refinado': (27, 18, 'l', 'visor'), 'Elmo de Plastiaço': (28, 21, 'l', 'visor'), 'Grinalda de Lyleen': (15, 8, 'f', 'band'),
-    'Máscara Consagrada': (28, 24, 'l', 'full'), 'Máscara do Olho de Cthulhu': (34, 22, 'l', 'full'), 'Máscara do Senhor da Lua': (26, 26, 'l', 'full'),
-    'Tiara de Herbil': (24, 6, 'f', 'band'), 'Tiara de Kingpaca': (24, 6, 'f', 'band'), 'Tiara de Orelhas Longas': (25, 9, 'f', 'band'),
-    'Tiara de Ribbuny': (22, 6, 'f', 'band'), 'Tricórnio': (36, 12, 'l', 'cap'),
-}
-
-
-def smooth_back(image):
-    """A parte de trás do chapéu: a mesma silhueta, sem olhos nem detalhes."""
-    data = np.asarray(image).copy()
-    solid = data[..., 3] > 0
-    ink = solid & (data[..., :3].astype(int) == INK).all(2)
-    paint = solid & ~ink
-    source = data[..., :3].astype(float)
-    result = data.copy()
-    for y, x in zip(*np.nonzero(paint)):
-        box = (slice(max(0, y - 4), y + 5), slice(max(0, x - 5), x + 6))
-        result[y, x, :3] = np.median(source[box][paint[box]], 0)
-    return Image.fromarray(result)
-
-
-def visor_back(image):
-    """Por trás, um visor é só a tira que o prende."""
-    colors = np.asarray(image)
-    colors = colors[(colors[..., 3] > 0) & (colors[..., :3].sum(2) > 150)][:, :3]
-    tone = tuple(int(v) for v in np.median(colors, 0))
-    cell = Image.new('RGBA', (24, 5), (*INK, 255))
-    cell.paste((*tone, 255), (0, 1, 24, 4))
-    cell.paste((*(min(255, v + 40) for v in tone), 255), (0, 1, 24, 2))
-    return cell
-
-
-def hat_cells(item):
-    """Os três quadros do chapéu: de frente, virado para a direita e por trás."""
-    width, bottom, looks, way = HATS[item['name']]
-    source = Image.open(item['art']).convert('RGBA')
-    box = source.getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox()
-    longest = width * max(1, (box[3] - box[1]) / (box[2] - box[0]))
-    art = shrink(item['art'], round(longest), 12)
-    if art.height > HEAD_AT + bottom:
-        art = art.crop((0, art.height - HEAD_AT - bottom, art.width, art.height)) if way != 'cap' else shrink(item['art'], HEAD_AT + bottom, 12)
-    flipped = art.transpose(Image.FLIP_LEFT_RIGHT)
-    back = visor_back(art) if way == 'visor' else smooth_back(flipped) if way != 'band' else flipped
-    cells = []
-    for view, image in (('front', art), ('right', flipped if looks == 'l' else art), ('back', back)):
-        cell = Image.new('RGBA', (WEAR, WEAR))
-        low = 13 if way == 'visor' and view == 'back' else bottom
-        cell.paste(image, ((WEAR - image.width) // 2, HEAD_AT + low - image.height))
-        cells.append(cell)
-    return cells
 
 
 # ---------------------------------------------------------------- números
@@ -346,7 +269,7 @@ def body_icons(ids):
 
 
 def build():
-    gear, materials, hats, icons = {}, {}, [], []
+    gear, materials, worn, icons = {}, {}, [], []
     recipes, made = {}, {}
 
     def icon(item):
@@ -357,17 +280,12 @@ def build():
         key = slug(en)
         assert key not in gear and len(key) < 30, key
         entry = {'slot': slot, 'name': item['name'], 'en': en, 'level': level, 'rars': rarities, 'bonus': bonus, 'from': source, 'icon': icon(item)}
-        if item['name'] in HATS:
-            entry['wear'] = len(hats)
-            if HATS[item['name']][3] == 'face':
-                entry['face'] = True
-            hats.extend(hat_cells(item))
-        elif slot in ('weapon', 'shield'):
+        if slot in ('weapon', 'shield'):
             hip = slot == 'shield' or item['kind'] in ('Pistola', 'Arremesso', 'Gancho') or item['name'] in ('Cutelo', 'Brilho Noturno')
-            entry['wear'] = len(hats)
+            entry['wear'] = len(worn)
             if hip and slot == 'weapon':
                 entry['hip'] = True
-            hats.append(centered(shrink(item['art'], HIP if hip else BACK, 9 if hip else 14), WEAR))
+            worn.append(centered(shrink(item['art'], HIP if hip else BACK, 9 if hip else 14), WEAR))
         gear[key] = entry
         steps = {rarity: needs for rarity, pairs in zip(rarities, item['steps'] or [item['needs']]) if pairs and (needs := recipe(item, pairs, rarity, source))}
         if steps:
@@ -403,14 +321,15 @@ def build():
         assert drops or needs or 'pals' not in source, item['name']
         rarity = item['rarity']
         materials[slug(MATERIALS_EN[item['name']])] = {'name': item['name'], 'en': MATERIALS_EN[item['name']], 'rarity': list(FLOOR_PRICE).index(rarity), 'price': max(FLOOR_PRICE[rarity], round(item['price'] ** 0.5)), **source, 'icon': icon(item)}
+    made['cloth']['needs'] = {'wool': 5}  # no jogo são 2, mas aqui a lã vem muito mais depressa
     for key, one in made.items():  # fabricar para vender não dá lucro
         cost = sum(materials[part]['price'] * amount for part, amount in one['needs'].items())
         materials[key]['price'] = max(1, min(materials[key]['price'], cost // one['gives']))
     print('Pals citados que o jogo não tem:', sorted(lost))
 
     OUT.mkdir(exist_ok=True)
-    wear = Image.new('RGBA', (WEAR_COLUMNS * WEAR, -(-len(hats) // WEAR_COLUMNS) * WEAR))
-    for n, cell in enumerate(hats):
+    wear = Image.new('RGBA', (WEAR_COLUMNS * WEAR, -(-len(worn) // WEAR_COLUMNS) * WEAR))
+    for n, cell in enumerate(worn):
         wear.paste(cell, (n % WEAR_COLUMNS * WEAR, n // WEAR_COLUMNS * WEAR))
     wear.save(OUT / 'wear.png', optimize=True)
 
@@ -418,7 +337,7 @@ def build():
     (OUT / 'gear.js').write_text(
         '// Gerado por scripts/palidle_items.py a partir de todos/itens; não edite à mão.\n'
         f'export const ICONS = {{ size: {ICON}, columns: {COLUMNS}, count: {len(icons)} }}\n'
-        f'export const WEAR = {{ size: {WEAR}, columns: {WEAR_COLUMNS}, head: {HEAD_AT} }}\n'
+        f'export const WEAR = {{ size: {WEAR}, columns: {WEAR_COLUMNS} }}\n'
         f'export const GEAR = {{\n{table(gear)}}}\n'
         f'export const MATERIALS = {{\n{table(materials)}}}\n', encoding='utf-8')
     (OUT / 'recipes.js').write_text(
@@ -432,7 +351,7 @@ def build():
     for n, cell in enumerate(icons):
         sheet.paste(cell, (n % COLUMNS * ICON, n // COLUMNS * ICON))
     sheet.save(OUT / 'icons.png', optimize=True)
-    print(len(gear), 'peças,', len(materials), 'materiais,', len(recipes), 'peças com receita,', len(made), 'materiais fabricáveis,', len(hats), 'quadros de roupa,', sheet.size, wear.size)
+    print(len(gear), 'peças,', len(materials), 'materiais,', len(recipes), 'peças com receita,', len(made), 'materiais fabricáveis,', len(worn), 'quadros de roupa,', sheet.size, wear.size)
 
 
 if __name__ == '__main__':

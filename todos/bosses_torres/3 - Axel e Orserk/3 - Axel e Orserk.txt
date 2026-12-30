@@ -1,0 +1,69 @@
+﻿AXEL E ORSERK
+Líder Espiritual dos Amigos da Chama Eterna
+
+Ordem na história: 3 de 9
+Local: Torre dos Amigos da Chama Eterna
+Coordenadas: -589, -518
+Elemento: Dragão / Eletricidade
+Fraqueza: Gelo ou Terra (dano x1,5)
+Resiste a: Água e Sombra (dano x0,66)
+
+--- NORMAL ---
+Nível: 30
+Vida: 53.750
+Multiplicadores: vida x25 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Keravnos                          Eletricidade  Poder 250  Recarga 12 s
+  Trovão Triplo                     Eletricidade  Poder 200  Recarga 12 s
+  Estouro de Dragão                 Dragão        Poder 80   Recarga 4 s
+  Cometa                            Dragão        Poder 180  Recarga 8 s
+  Trovão Linear                     Eletricidade  Poder 160  Recarga 8 s
+  Chuva Ácida                       Água          Poder 120  Recarga 8 s
+  Ação especial do Axel *           Eletricidade  Poder -    Recarga 30 s
+Recompensas:
+  Esfera-Chave da Preguiça (100%)
+  Traje de Disfarce de Axel (100%)
+
+--- DIFÍCIL ---
+Nível: 76
+Vida: 514.800
+Multiplicadores: vida x110 | dano que causa x10 | dano que recebe x0,15 | recarga dos golpes x2,5
+Golpes:
+  Ação especial do Axel *           Eletricidade  Poder -    Recarga 30 s
+  Polikeravnos                      Eletricidade  Poder 600  Recarga 30 s
+  Trovão a Todo Alcance             Eletricidade  Poder 500  Recarga 24 s
+  Trilho de Trovão                  Eletricidade  Poder 600  Recarga 30 s
+  Cometa                            Dragão        Poder 180  Recarga 8 s
+  Raio Fatiador                     Dragão        Poder 350  Recarga 16 s
+  Canhão Carregado                  Dragão        Poder 400  Recarga 20 s
+  Vento Cruzado                     Folha         Poder 500  Recarga 24 s
+  Folha Refletora                   Folha         Poder 400  Recarga 20 s
+  Gume de Vento                     Folha         Poder 200  Recarga 12 s
+Recompensas:
+  Esfera-Chave da Preguiça (100%)
+  Traje de Disfarce de Axel (100%)
+  Chapéu de Disfarce de Axel (100%)
+  Cristal de Prática (100%)
+  Lótus de Fôlego (G) (20%)
+  Esquema de Elmo Antigo 4 (10%)
+
+* O jogo não dá nome a esse golpe. O nome aqui é descritivo, feito a partir do código interno.
+
+--- DICAS ---
+- O ponto fraco é o próprio Axel: atirar nele, e não no Orserk, causa mais dano.
+- Pals de Gelo resistem aos golpes de Dragão, e os de Terra aos de Eletricidade; vale alternar.
+- Mammorest Cryst cobre os dois tipos sozinho. Anubis também é ótimo.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "Obsessão pela vitória perfeita" e depois fazer as missões secundárias que começam em "Uma alma reacesa".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "A novas alturas" (entregar 25 Fulgorita do Dragão).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Axel
+lider_corpo.png: Axel de corpo quase inteiro
+pal.png: Orserk sozinho
+
+Sprite de andar no projeto: orserk.png
+
+Fontes: https://paldb.cc/pt/Brothers_of_the_Eternal_Pyre_Soul_Leader_Axel_%26_Orserk e https://www.palworld.tools/tower-bosses/axel-and-orserk

@@ -1,0 +1,74 @@
+﻿BJÖRN E BASTIGOR
+Chefe do Povo Decaído
+
+Ordem na história: 7 de 9
+Local: Torre do Povo Decaído
+Coordenadas: -1294, -1669
+Elemento: Gelo
+Fraqueza: Fogo (dano x1,5)
+Resiste a: Dragão (dano x0,66)
+
+--- NORMAL ---
+Nível: 60
+Vida: 310.000
+Multiplicadores: vida x62 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Garras Ferozes de Gelo            Gelo          Poder 300  Recarga 16 s
+  Manto de Gelo Devastador          Gelo          Poder 650  Recarga 30 s
+  Parede de Gelo                    Gelo          Poder 200  Recarga 12 s
+  Projétil de Sincelo               Gelo          Poder 250  Recarga 12 s
+  Aguilhão de Nevasca               Gelo          Poder 450  Recarga 20 s
+  Queda de Diamantes                Gelo          Poder 600  Recarga 30 s
+  Baforada Gélida                   Gelo          Poder 160  Recarga 8 s
+  Estouro de Rochas                 Terra         Poder 300  Recarga 16 s
+  Batida de Pedra                   Terra         Poder 600  Recarga 30 s
+Recompensas:
+  Esfera-Chave da Ira (100%)
+  Traje de Disfarce de Björn (100%)
+
+--- DIFÍCIL ---
+Nível: 80
+Vida: 487.500
+Multiplicadores: vida x75 | dano que causa x10 | dano que recebe x0,18 | recarga dos golpes x2
+Golpes:
+  Garras Ferozes de Gelo            Gelo          Poder 300  Recarga 16 s
+  Manto de Gelo Devastador          Gelo          Poder 650  Recarga 30 s
+  Queda de Diamantes                Gelo          Poder 600  Recarga 30 s
+  Duplo Aguilhão de Nevasca         Gelo          Poder 700  Recarga 30 s
+  Geada Absoluta                    Gelo          Poder 700  Recarga 30 s
+  Erupção de Colunas de Água        Água          Poder 600  Recarga 30 s
+  Corrente Hídrica                  Água          Poder 450  Recarga 20 s
+  Pico Aquático                     Água          Poder 500  Recarga 24 s
+  Batida de Pedra                   Terra         Poder 600  Recarga 30 s
+  Chama de Espíritos                Sombra        Poder 200  Recarga 12 s
+Recompensas:
+  Esfera-Chave da Ira (100%)
+  Traje de Disfarce de Björn (100%)
+  Chapéu de Disfarce de Björn (100%)
+  Cristal de Prática (100%)
+  Lótus de Vida (G) (6%)
+  Lótus de Fôlego (G) (6%)
+  Lótus de Poder (G) (6%)
+  Lótus de Velocidade (G) (6%)
+  Lótus de Carga (G) (6%)
+  Esquema de Armadura Antiga Leve 4 (10%)
+
+--- DICAS ---
+- O caminho até a torre é gelado: leve armadura contra frio.
+- Não encoste na borda da arena, senão ele encurrala e congela.
+- Os ataques marcam o chão antes de explodir.
+- Jormuntide Ignis é o melhor Pal para essa luta.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "Aquele que carrega todo o fardo" e depois fazer as missões secundárias que começam em "Um rei de verdade".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "Avante, juntos" (entregar 25 Fulgorita do Gelo).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Björn
+lider_corpo.png: Björn de corpo quase inteiro
+pal.png: Bastigor sozinho
+
+Sprite de andar no projeto: bastigor.png
+
+Fontes: https://paldb.cc/pt/Jarl_of_Feybreak_Bjorn_%26_Bastigor e https://www.palworld.tools/tower-bosses/bjorn-and-bastigor

@@ -1,0 +1,69 @@
+﻿MARCUS E FALERIS
+Líder da Milícia Popular de Palpagos
+
+Ordem na história: 4 de 9
+Local: Torre da Milícia Popular
+Coordenadas: 557, 335
+Elemento: Fogo
+Fraqueza: Água (dano x1,5)
+Resiste a: Folha e Gelo (dano x0,66)
+
+--- NORMAL ---
+Nível: 40
+Vida: 72.900
+Multiplicadores: vida x27 | dano que causa x1 | dano que recebe x1 | recarga dos golpes x2
+Golpes:
+  Onda Voadora da Fênix             Fogo          Poder 320  Recarga 16 s
+  Flecha de Fulgor                  Fogo          Poder 120  Recarga 8 s
+  Baforada de Fogo                  Fogo          Poder 160  Recarga 8 s
+  Parede de Chamas                  Fogo          Poder 250  Recarga 12 s
+  Funil de Chamas                   Fogo          Poder 300  Recarga 16 s
+  Inferno                           Fogo          Poder 500  Recarga 24 s
+  Fogo Fendido                      Fogo          Poder 80   Recarga 4 s
+  Chuva Vulcânica                   Fogo          Poder 450  Recarga 20 s
+Recompensas:
+  Esfera-Chave da Avareza (100%)
+  Traje de Disfarce de Marcus (100%)
+
+--- DIFÍCIL ---
+Nível: 78
+Vida: 526.900
+Multiplicadores: vida x110 | dano que causa x8 | dano que recebe x0,15 | recarga dos golpes x2,5
+Golpes:
+  Onda Intensa da Fênix Flamejante  Fogo          Poder 650  Recarga 30 s
+  Funil de Chamas                   Fogo          Poder 300  Recarga 16 s
+  Bola de Fogo                      Fogo          Poder 600  Recarga 30 s
+  Parede de Chamas                  Fogo          Poder 250  Recarga 12 s
+  Chuva Vulcânica                   Fogo          Poder 450  Recarga 20 s
+  Trilho de Trovão                  Eletricidade  Poder 600  Recarga 30 s
+  Chuva de Trovão                   Eletricidade  Poder 400  Recarga 20 s
+  Tempestade de Trovões             Eletricidade  Poder 600  Recarga 30 s
+  Trovão a Todo Alcance             Eletricidade  Poder 500  Recarga 24 s
+  Lâmina de Ar                      Normal        Poder 160  Recarga 8 s
+Recompensas:
+  Esfera-Chave da Avareza (100%)
+  Traje de Disfarce de Marcus (100%)
+  Chapéu de Disfarce de Marcus (100%)
+  Cristal de Prática (100%)
+  Lótus de Carga (G) (20%)
+  Esquema de Armadura Antiga Refrescante 4 (5%)
+  Esquema de Armadura Antiga Acalentadora 4 (5%)
+
+--- DICAS ---
+- Os ataques de Fogo cobrem uma área grande: não fique parado.
+- Marcus vai montado no Faleris e fica exposto a luta toda; atire nele enquanto seu Pal distrai a ave.
+- Azurobe e Finsider são boas escolhas. O ideal é chegar no nível 45.
+
+--- COMO RECRUTAR ---
+Terminar a missão principal "Regente do Areal" e depois fazer as missões secundárias que começam em "O regente aprisionado".
+Versão mais forte: depois de chegar à Árvore Mundial, missão "A lei do mais forte" (entregar 25 Fulgorita do Fogo).
+
+--- IMAGENS ---
+dupla.png: os dois juntos
+lider_rosto.png: rosto de Marcus
+lider_corpo.png: Marcus de corpo quase inteiro
+pal.png: Faleris sozinho
+
+Sprite de andar no projeto: faleris.png
+
+Fontes: https://paldb.cc/pt/PIDF_Commander_Marcus_%26_Faleris e https://www.palworld.tools/tower-bosses/marcus-and-faleris

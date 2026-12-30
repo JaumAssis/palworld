@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react'
-import { KINDS, RARITIES, SLOTS, canWear, extraOf, kindOf, pieceOf, priceOf, spareOf } from './gearRules'
+import { KINDS, RARITIES, SLOTS, canWear, extraOf, kindOf, pieceOf, priceOf, spareOf, totalOf } from './gearRules'
 import { bonusLines, gearName, oddsText, sourceOf } from './gearText'
 import { GEAR } from './gear/gear'
 import { useIdleText } from './strings'
@@ -97,7 +97,7 @@ export default function Equipment({ engine, game }) {
   const [turn, setTurn] = useState(0)
   const { gear, worn } = game
   const piece = chosen && pieceOf(chosen)
-  const total = bonusLines(game.bonus, t)
+  const total = bonusLines(totalOf(worn), t)
   const extras = Object.keys(gear).filter((key) => pieceOf(key).rarity < 4).map((key) => extraOf(game, key) * priceOf(key)).reduce((a, b) => a + b, 0)
 
   // Com a janela aberta, o que chega já foi visto.
@@ -127,7 +127,7 @@ export default function Equipment({ engine, game }) {
           <button className="ph-btn" title={t('tipTurn')} onClick={() => setTurn((turn + 1) % TURNS.length)}>{t('turnAround')}</button>
         </div>
       </section>
-      <TitlePicker record={game.dungeon.record} title={game.title} onChoose={engine.setTitle} />
+      <TitlePicker record={game.dungeon.record} won={game.leaders} title={game.title} onChoose={engine.setTitle} />
       <section className="ph-card">
         <strong>{t('gearTotal')}</strong>
         {total.length === 0 ? <p>{t('gearTotalNone')}</p> : <ul className="ph-tags">{total.map((line) => <li key={line}>{line}</li>)}</ul>}

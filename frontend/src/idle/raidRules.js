@@ -1,0 +1,82 @@
+import { fighterOf, placed, vigor } from './duelRules.js'
+
+// Invasão: o time de alguém contra a base de outra pessoa. A luta em si está em duelRules.js.
+export const RAID_LEVEL = 50 // até lá ninguém invade nem é invadido
+export const RAID_DAILY = 3
+export const RAID_TIME = 120
+export const STEAL = 0.2 // parte de cada material que o invasor leva
+export const THIEF = { hours: 2, loss: 10 } // quem perde a invasão: % a menos de itens
+export const SHIELD_HOURS = 8 // depois de roubada, a base descansa
+export const FIRST_SHIELD_HOURS = 24 // ao chegar em RAID_LEVEL
+export const RANGE = [0.75, 1.5] // só bases com um poder nesta faixa do seu
+export const REVENGE_DAYS = 3
+export const HISTORY_DAYS = 30
+
+export const POSTS = ['wall1', 'wall2', 'tower1', 'tower2', 'patrol']
+export const postKind = (post) => post.replace(/\d/, '')
+export const FORT = ['wall', 'tower', 'vault'] // o que se melhora
+export const FORT_MAX = 10
+export const TIERS = ['wood', 'stone', 'metal']
+export const tierOf = (level) => (level >= 8 ? 2 : level >= 4 ? 1 : 0)
+export const WALL_WEAK = ['fire', 'ground', 'electric'] // o elemento que mais fere o muro de cada material
+export const GUARD_TAKEN = 0.9 // quem está na muralha recebe menos dano
+const RAIDER_TAKEN = 0.79 // sem isso, quem se defende em casa quase nunca perderia
+export const PATROL_SLOW = 0.7 // velocidade dos invasores enquanto a patrulha está de pé
+const WALL_EACH = 0.6
+const TOWER_EACH = 0.05
+const VAULT_EACH = 0.04
+export const wallBonus = (level) => 1 + WALL_EACH * level
+export const towerBonus = (level) => 1 + TOWER_EACH * level
+export const vaultSafe = (level) => VAULT_EACH * level // parte do que seria roubado que o cofre guarda
+
+// O que cada nível custa. Os materiais mudam com o nível: madeira, pedra e, no fim, metal.
+const COSTS = {
+  wall: [{ wood: 150 }, { wood: 300 }, { wood: 600, nail: 60 }, { stone: 800 }, { stone: 1200, cement: 60 }, { stone: 1800, cement: 120 }, { stone: 2600, cement: 200 }, { ingot: 300, cement: 300 }, { refined_ingot: 400 }, { plasteel: 300 }],
+  tower: [{ wood: 120, fiber: 60 }, { wood: 250, fiber: 120 }, { wood: 500, nail: 80 }, { stone: 700, wood: 300 }, { stone: 1000, wood: 500 }, { stone: 1500, gunpowder: 60 }, { stone: 2200, gunpowder: 120 }, { ingot: 250, gunpowder: 200 }, { refined_ingot: 350, polymer: 60 }, { plasteel: 250, polymer: 120 }],
+  vault: [{ wood: 200, nail: 30 }, { wood: 400, nail: 60 }, { wood: 700, nail: 120 }, { stone: 900, ingot: 60 }, { stone: 1300, ingot: 100 }, { stone: 1900, ingot: 160 }, { stone: 2800, ingot: 250 }, { ingot: 400, cement: 200 }, { refined_ingot: 450 }, { plasteel: 350 }],
+}
+const COINS = [2000, 5000, 12000, 25000, 50000, 90000, 150000, 250000, 400000, 700000]
+// { needs, coins } do próximo nível, ou null no máximo.
+export const fortCost = (id, level) => (level >= FORT_MAX ? null : { needs: COSTS[id][level], coins: COINS[level] })
+export const fortLevel = (save, id) => Math.min(FORT_MAX, Math.max(0, Math.floor(save.fort?.[id] ?? 0)))
+export function canUpgrade(save, id) {
+  const cost = fortCost(id, fortLevel(save, id))
+  return Boolean(cost) && save.coins >= cost.coins && Object.entries(cost.needs).every(([material, n]) => (save.mats[material] ?? 0) >= n)
+}
+
+export const guardOf = (save) => placed(save, POSTS, save.guard)
+export const needsGuard = (save) => save.level >= RAID_LEVEL && guardOf(save).length === 0
+
+// A vida do muro cresce com o nível do dono, com o do muro e com quem está nele.
+function wallHp(save) {
+  const guards = guardOf(save).filter(([post]) => postKind(post) === 'wall').map(([, pal]) => fighterOf(pal))
+  return Math.round(vigor(40 + 10 * save.level) * 0.2 * wallBonus(fortLevel(save, 'wall')) + guards.reduce((sum, { hp, def }) => sum + hp * def, 0) * 0.15)
+}
+
+// O cenário vai de 0, a torre, a 20, de onde vêm os invasores. y é a distância da câmera.
+const SPOTS = { wall1: [7.2, -0.6], wall2: [7.6, 0.7], tower1: [1.4, -0.4], tower2: [2.6, 0.6], patrol: [9.4, 0.1] }
+export const WALL_AT = 4.6
+export function raidSetup(raider, owner, seed) {
+  const wall = fortLevel(owner, 'wall')
+  const guards = guardOf(owner)
+  const patrol = guards.some(([post]) => post === 'patrol')
+  const extra = {
+    wall: { still: true, taken: GUARD_TAKEN },
+    tower: { still: true, far: true, dealt: towerBonus(fortLevel(owner, 'tower')) },
+    patrol: {},
+  }
+  return {
+    seed, limit: RAID_TIME, holds: 1, tower: tierOf(fortLevel(owner, 'tower')), wall: tierOf(wall),
+    units: [
+      ...(raider?.team ?? []).map((pal, n) => ({ ...fighterOf(pal, raider.caught?.[pal.species]), side: 0, taken: RAIDER_TAKEN, x: 16.5 + (n % 2) * 1.4 + n * 0.3, y: [0, -0.8, 0.8, -0.4, 0.4][n], ...(patrol && { pace: PATROL_SLOW }) })),
+      { wall: true, side: 1, x: WALL_AT, y: 0, hp: wallHp(owner), atk: 0, def: 1, moves: [], weak: WALL_WEAK[tierOf(wall)] },
+      ...guards.map(([post, pal]) => ({ ...fighterOf(pal, owner.caught?.[pal.species]), ...extra[postKind(post)], post, side: 1, x: SPOTS[post][0], y: SPOTS[post][1] })),
+    ],
+  }
+}
+
+// O que sai do armário: { material: quantidade }. taken é o que já foi roubado e o jogo da pessoa ainda não descontou.
+export function lootOf(save, taken = {}) {
+  const share = STEAL * (1 - vaultSafe(fortLevel(save, 'vault')))
+  return Object.fromEntries(Object.entries(save.mats ?? {}).map(([id, n]) => [id, Math.floor(Math.max(0, n - (taken[id] ?? 0)) * share)]).filter(([, n]) => n > 0))
+}

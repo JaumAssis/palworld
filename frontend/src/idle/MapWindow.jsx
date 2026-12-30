@@ -11,7 +11,7 @@ function Pair({ ids, time, seen }) {
   const known = (id) => seen.includes(id)
   return (
     <span className="ph-pair">
-      <Icon name={time === 'night' ? 'moon' : 'sun'} size={18} alt={t(time)} />
+      <Icon name={time === 'night' ? 'moon' : 'sun'} size={18} alt={t(time === 'night' ? 'nightTime' : 'day')} />
       {ids.map((id) => <PalSprite key={id} id={id} size={48} locked={!known(id)} label={known(id) ? undefined : t('neverSeen')} />)}
       <small>{ids.map((id) => (known(id) ? PAL_NAMES[id] : '???')).join(', ')}</small>
     </span>

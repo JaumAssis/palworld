@@ -3,6 +3,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { verifyPassword, unusableHash } = require('../auth/passwords');
 const { prepareSchema, RESET_SESSION } = require('./schema');
+const { createLeave } = require('./guilds');
 const { cleanText, TEXT_MAX } = require('./support');
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -25,6 +26,7 @@ function cleanItem(raw) {
   if (kind === 'coins' || kind === 'doge') return whole(amount, 1e9) ? { kind, amount } : null;
   if (kind === 'token') return whole(amount, 999) ? { kind, amount } : null; // ficha de entrada do Boss
   if (kind === 'sphere' || kind === 'potion') return isId(id) && whole(amount, 1e4) ? { kind, id, amount } : null;
+  if (kind === 'egg') return isId(id) && whole(amount, 100) ? { kind, id, amount } : null;
   if (kind === 'boost') return ['playerXp', 'palXp', 'capture'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
   if (kind === 'pal') return isId(species) && whole(level, 99999) ? { kind, species, level, lucky: raw.lucky === true } : null;
   return null;
@@ -49,7 +51,7 @@ function createIdleAdminRouter(db, accounts) {
     FROM idle_saves WHERE player_id = ?
   `);
   const banOf = db.prepare('SELECT reason, created_at AS at FROM idle_bans WHERE player_id = ?');
-  const giftsOf = db.prepare('SELECT id, items, note, created_at AS at, delivered_at AS deliveredAt FROM idle_gifts WHERE player_id = ? ORDER BY id DESC LIMIT ?');
+  const giftsOf = db.prepare("SELECT id, items, note, created_at AS at, delivered_at AS deliveredAt FROM idle_gifts WHERE player_id = ? AND source = '' ORDER BY id DESC LIMIT ?");
   const logOf = db.prepare('SELECT id, admin, action, created_at AS at FROM idle_admin_log WHERE player_id = ? ORDER BY id DESC LIMIT ?');
   const addLog = db.prepare('INSERT INTO idle_admin_log (admin, player_id, action) VALUES (?, ?, ?)');
   const addBan = db.prepare('INSERT INTO idle_bans (player_id, reason) VALUES (?, ?) ON CONFLICT(player_id) DO UPDATE SET reason = excluded.reason');
@@ -57,6 +59,17 @@ function createIdleAdminRouter(db, accounts) {
   const addGift = db.prepare('INSERT INTO idle_gifts (player_id, items, note) VALUES (?, ?, ?)');
   const clearSave = db.prepare('UPDATE idle_saves SET data = NULL, updated_at = NULL, session = ? WHERE player_id = ?');
   const cancelGifts = db.prepare('DELETE FROM idle_gifts WHERE player_id = ? AND delivered_at IS NULL');
+
+  const clearArena = db.prepare('DELETE FROM idle_arena WHERE player_id = ?');
+  const clearRaids = db.prepare('DELETE FROM idle_raids WHERE from_id = @id OR to_id = @id');
+  const { leave: leaveGuild, dissolve } = createLeave(db);
+  const guildOf = db.prepare('SELECT g.id, g.name, g.tag, g.about, p.role FROM idle_guild_people p JOIN idle_guilds g ON g.id = p.guild_id WHERE p.player_id = ?');
+  const clearAsks = db.prepare('DELETE FROM idle_guild_asks WHERE player_id = ?');
+  const clearMarket = db.prepare('DELETE FROM idle_market WHERE seller_id = ?');
+  const clearDuels = db.prepare('DELETE FROM idle_duels WHERE player_id = @id OR foe_id = @id');
+
+  const guardOf = db.prepare("SELECT refused, reason, datetime(refused_at / 1000, 'unixepoch') AS at FROM idle_guard WHERE player_id = ? AND refused > 0");
+  const clearGuard = db.prepare('DELETE FROM idle_guard WHERE player_id = ?');
 
   const router = express.Router();
   router.use((req, res, next) => {
@@ -155,6 +168,8 @@ function createIdleAdminRouter(db, accounts) {
   const profile = ({ id, username, since }) => ({
     id, username, since, ...summary.get(id), ...details.get(id),
     ban: banOf.get(id) ?? null,
+    guild: guildOf.get(id) ?? null,
+    refused: guardOf.get(id) ?? null, // gravações que guard.js recusou
     gifts: giftsOf.all(id, HISTORY).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
     log: logOf.all(id, HISTORY)
   });
@@ -187,7 +202,21 @@ function createIdleAdminRouter(db, accounts) {
     act(req, res, 'reset', () => {
       clearSave.run(RESET_SESSION, req.target.id);
       cancelGifts.run(req.target.id);
+      clearArena.run(req.target.id);
+      clearGuard.run(req.target.id);
+      clearRaids.run({ id: req.target.id });
+      clearDuels.run({ id: req.target.id });
+      clearMarket.run(req.target.id);
+      clearAsks.run(req.target.id);
+      leaveGuild(req.target.id);
     });
+  });
+
+  // Para um nome ou texto ofensivo: acaba com a guilda inteira. A sigla precisa vir junto.
+  router.post('/players/:id/guild', (req, res) => {
+    const guild = guildOf.get(req.target.id);
+    if (!guild || !isObject(req.body) || req.body.confirm !== guild.tag) return res.status(400).json({ error: 'confirm_mismatch' });
+    act(req, res, 'guild', () => dissolve(guild.id));
   });
 
   router.post('/players/:id/gifts', (req, res) => {
