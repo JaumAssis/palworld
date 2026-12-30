@@ -20,6 +20,8 @@ GOLD = ramp('#4e2c12', '#875217', '#c08a24', '#ecc044', '#fff0a0')
 BRONZE = ramp('#3e1f14', '#74401f', '#ac6a34', '#dca05c', '#ffdca0')
 COPPER = ramp('#4a2016', '#7e3c22', '#b46236', '#e09a5e')
 GLASS = ramp('#3e4a50', '#6e7e82', '#a2b2b2', '#d2dedc', '#ffffff')
+AMBER = ramp('#6a2c08', '#a8540c', '#dc8a14', '#f8bc30', '#ffec84')
+PEWTER = ramp('#2c2a2c', '#56524c', '#8c867a', '#c0baa8', '#f0ecdc')
 GEM = ramp('#1a7c9c', '#46c8e0', '#c8fbff')
 
 
@@ -156,8 +158,42 @@ def crown():
     return a
 
 
-# Da mais fraca para a mais forte, com o mesmo id do jogo.
-POTIONS = {'small': amphora, 'medium': flask, 'large': lotus, 'full': crown}
+def tilt(x, y, angle=0.42):
+    """Um ponto da garrafa em pé, já com ela tombada para a direita em volta do bojo."""
+    c, s = np.cos(angle), np.sin(angle)
+    dx, dy = x * 0.93, (y - 40) * 0.93
+    return CX - 4 + dx * c - dy * s, 41 + dx * s + dy * c
+
+
+def sins():
+    """Poção dos pecados: garrafa tombada, líquido âmbar com brilhos e tampa com uma flor dourada."""
+    a = Art()
+    lean = lambda *points: poly([tilt(w, y) for w, y in points] + [tilt(-w, y) for w, y in reversed(points)])
+    path = lambda *points: line([tilt(x, y) for x, y in points])
+    a.fill(lean((3.5, 50), (4, 52), (8, 54), (8.5, 57), (6, 58)), GLASS)
+    glass = lean((4, 12), (4, 22), (6, 27), (11, 33), (13.5, 39), (13, 45), (9.5, 50), (4, 52))
+    a.fill(glass, GLASS, volume(glass, 3, 8))
+    # O líquido fica nivelado, mesmo com a garrafa tombada.
+    inner = lean((2.4, 12), (2.6, 22), (4.6, 27.5), (9.4, 33.6), (11.8, 39.4), (11.4, 44.4), (8.4, 48.6), (3, 50.4)) & (YY >= 23)
+    glow = np.clip(1 - np.hypot((XX - CX + 3) / 10, (YY - 40) / 9), 0, 1) * 0.5
+    a.fill(inner, AMBER, np.clip(volume(inner, 3, 8) * 0.68 + glow, 0, 0.99), outline=False)
+    a.flat(inner & (YY == 23), AMBER[4])
+    a.flat(path((-9.5, 37), (-8, 33.5), (-4.5, 29)) & inner, AMBER[4])
+    a.flat(path((-10.5, 40), (-10, 43)) & inner, AMBER[4])
+    dots(a, [(-6, 38), (-1, 36), (-3, 41), (2, 40), (-8, 43), (0, 44), (4, 36), (1, 32), (-4, 46), (5, 42)], AMBER[4], inner)
+    dots(a, [(-2, 38), (-5, 42), (2, 43)], ramp('#fffbe0')[0], inner)
+    a.fill(lean((6, 9.5), (6.5, 11), (6, 13), (4, 13.5)), PEWTER)
+    x, y = tilt(0, 6)
+    a.fill(ellipse(x, y, 4, 3.8), PEWTER)
+    petals = poly([tilt(*p) for p in ((-8, 6), (-6, 2.5), (-1.5, 1), (1.5, 1), (6, 2.5), (8, 6), (4.6, 4.6), (2.2, 7), (0, 4.6), (-2.2, 7), (-4.6, 4.6))])
+    a.fill(petals, GOLD)
+    x, y = tilt(0, 0.6)
+    a.fill(ellipse(x, y, 1.7, 1.5), GOLD[1:])
+    return a
+
+
+# Da mais fraca para a mais forte, com o mesmo id do jogo. A dos pecados não cura: tira um debuff.
+POTIONS = {'small': amphora, 'medium': flask, 'large': lotus, 'full': crown, 'sin': sins}
 
 if __name__ == '__main__':
     out = Path(sys.argv[1])

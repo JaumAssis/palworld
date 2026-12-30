@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useState } from 'react'
 import { MATERIALS } from './gear/gear'
-import { BUTCHER, FRIGHT, HEADS_MAX, HEADS_MIN, ITEMS_EACH, OUTCOMES, PAUSE_MS, SPIN_MS, canOffer, itemsFrom, oddsOf } from './sacrificeRules'
+import { BUTCHER, FRIGHT, HEADS_MAX, HEADS_MIN, ITEMS_EACH, OUTCOMES, PAUSE_MS, RITUAL_HOURS, SPIN_MS, canOffer, itemsFrom, oddsOf } from './sacrificeRules'
 import { PAL_NAMES, talentText, useIdleText } from './strings'
 import ItemIcon from './ItemIcon'
 import PalSprite from './PalSprite'
@@ -154,7 +154,7 @@ export default function Sacrifice({ engine, game }) {
           <Species groups={groups} onChoose={choose} />
         </>
       ))}
-      <p className="ph-card">{t('sacNote').replace('{min}', HEADS_MIN).replace('{max}', HEADS_MAX).replace('{each}', ITEMS_EACH)}</p>
+      <p className="ph-card">{t('sacNote').replace('{min}', HEADS_MIN).replace('{max}', HEADS_MAX).replace('{each}', ITEMS_EACH).replace('{hours}', RITUAL_HOURS)}</p>
     </div>
   )
 }

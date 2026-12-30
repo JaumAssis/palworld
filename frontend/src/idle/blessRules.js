@@ -14,6 +14,7 @@ export const BLESSINGS = {
 export const TIER_MAX = 5
 export const TIER_ODDS = [50, 27, 15, 6, 2] // % de cada quantidade de estrelas
 export const BLESS_HOURS = 24 // tempo real, mesmo com o jogo fechado
+export const BLESS_MAX_DAYS = 3 // sair a mesma bênção, com as mesmas estrelas, soma o tempo até aqui
 export const BLESS_COST = 3 // Dogecoins de cada sorteio depois do grátis do dia
 
 const STATS = Object.keys(BLESSINGS)
@@ -22,6 +23,8 @@ export function drawBless(random) {
   const tier = 1 + Math.max(0, TIER_ODDS.findIndex((odds) => (left -= odds) < 0))
   return { stat: STATS[Math.floor(random() * STATS.length)], tier }
 }
+// Quando acaba a que saiu agora. Igual à que está valendo: soma. Outra: vale a nova, desde o começo.
+export const blessUntil = (old, { stat, tier }, now) => Math.min(now + BLESS_MAX_DAYS * 24 * 3600000, (old.stat === stat && old.tier === tier ? Math.max(old.until, now) : now) + BLESS_HOURS * 3600000)
 export const costNow = (bless, now) => (bless.day === dayOf(now) ? BLESS_COST : 0)
 // O bônus que está valendo, no formato das peças: { atk: 10 }.
 export const blessBonus = ({ stat, tier, until }, now) => (until > now ? { [stat]: BLESSINGS[stat][tier - 1] } : {})
@@ -31,6 +34,6 @@ export const newBless = () => ({ day: 0, stat: '', tier: 0, until: 0 })
 export function loadBless(raw, now) {
   const day = Number.isFinite(raw?.day) ? Math.min(dayOf(now), Math.max(0, Math.floor(raw.day))) : 0
   const good = STATS.includes(raw?.stat) && Number.isInteger(raw.tier) && raw.tier >= 1 && raw.tier <= TIER_MAX && raw.until > now
-  // Nunca além de uma bênção inteira, para o relógio adiantado do aparelho não a esticar.
-  return good ? { day, stat: raw.stat, tier: raw.tier, until: Math.min(raw.until, now + BLESS_HOURS * 3600000) } : { ...newBless(), day }
+  // Nunca além do máximo, para o relógio adiantado do aparelho não a esticar.
+  return good ? { day, stat: raw.stat, tier: raw.tier, until: Math.min(raw.until, now + BLESS_MAX_DAYS * 24 * 3600000) } : { ...newBless(), day }
 }

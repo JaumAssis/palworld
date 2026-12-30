@@ -3,9 +3,10 @@ import { useIdleText } from './strings'
 import full from './potions/full.png'
 import large from './potions/large.png'
 import medium from './potions/medium.png'
+import sin from './potions/sin.png'
 import small from './potions/small.png'
 
-const ART = { small, medium, large, full }
+const ART = { small, medium, large, full, sin }
 
 export default function PotionIcon({ id, small: half = false }) {
   const { t } = useIdleText()

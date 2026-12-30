@@ -62,7 +62,7 @@ export default function MapWindow({ engine, game, onClose }) {
         <select value={biome} title={t('environment')} onChange={(e) => setBiome(e.target.value)}>
           {BIOMES.map((id) => {
             const ids = HUNT_IDS.filter((h) => HUNTS[h].biome === id)
-            return <option key={id} value={id}>{t(id)} ({ids.filter((h) => HUNTS[h].minLevel <= game.level).length}/{ids.length})</option>
+            return <option key={id} value={id}>{t(id)} · {t('level')} {HUNTS[ids[0]].levels[0]}{ids.includes(LAST_HUNT) ? '+' : `–${HUNTS[ids.at(-1)].levels[1]}`} ({ids.filter((h) => HUNTS[h].minLevel <= game.level).length}/{ids.length})</option>
           })}
         </select>
       </label>

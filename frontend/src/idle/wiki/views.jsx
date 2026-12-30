@@ -12,7 +12,7 @@ import { DAILY, WEEKLY } from '../missionRules'
 import { DEPTH, DUNGEONS, TITLES, chestOf, levelAt } from '../dungeonRules'
 import { GRADES, KEYS, LEADERS, LEADER_FOES, LEADER_TITLES } from '../leaderRules'
 import { LeaderFace, LeaderKey } from '../LeaderArt'
-import { BOOSTS, POTIONS, SPHERES, SPHERE_PACK } from '../engine'
+import { BOOSTS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_PACK } from '../engine'
 import { GEAR, MATERIALS } from '../gear/gear'
 import { MADE } from '../gear/recipes'
 import { KINDS, RARITIES } from '../gearRules'
@@ -231,8 +231,8 @@ export function ShopTable() {
       />
       <h3>{t('potions')}</h3>
       <Table
-        head={[t('wk_item'), t('wk_price'), t('heals')]}
-        rows={Object.entries(POTIONS).map(([id, { cost, heal }]) => ({ key: id, cells: [named(<PotionIcon id={id} small />, t(`potion_${id}`)), num(cost), `${heal * 100}% ${t('ofHp')}`] }))}
+        head={[t('wk_item'), t('wk_price'), t('wk_effect')]}
+        rows={Object.entries(POTION_COSTS).map(([id, cost]) => ({ key: id, cells: [named(<PotionIcon id={id} small />, t(`potion_${id}`)), num(cost), id === SIN_POTION ? t('sinText') : `${t('heals')} ${POTIONS[id].heal * 100}% ${t('ofHp')}`] }))}
       />
       <h3>{t('boosts')}</h3>
       <Table

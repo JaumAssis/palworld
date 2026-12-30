@@ -139,7 +139,7 @@ function createGuard(db) {
     save.gear = only(save.gear, (key) => r.pieceOf(key));
     save.mats = only(save.mats, (id) => Object.hasOwn(r.MATERIALS, id));
     save.spheres = only(save.spheres, (id) => Object.hasOwn(r.SPHERES, id));
-    save.potions = only(save.potions, (id) => Object.hasOwn(r.POTIONS, id));
+    save.potions = only(save.potions, (id) => Object.hasOwn(r.POTION_COSTS, id));
     save.caught = only(save.caught, (id) => Object.hasOwn(r.SPECIES, id));
     save.eggs = only(save.eggs, (id) => r.EGG_KEYS.includes(id));
     save.nests = save.nests.map((nest) => (nest && r.EGG_KEYS.includes(nest.egg) ? nest : null));
@@ -198,7 +198,7 @@ function createGuard(db) {
         else if (kind === 'doge') grant.doge += amount;
         else if (kind === 'token') grant.tokens += amount;
         else if (kind === 'sphere') grant.wealth += (r.SPHERES[key]?.cost ?? 0) * amount;
-        else if (kind === 'potion') grant.wealth += (r.POTIONS[key]?.cost ?? 0) * amount;
+        else if (kind === 'potion') grant.wealth += (r.POTION_COSTS[key] ?? 0) * amount;
         else if (kind === 'boost') grant.wealth += boostWorth(key) * amount * 60;
         else if (kind === 'egg') grant.eggs[(key ? r.eggOf(key).rare : rare) ? 1 : 0] += amount;
         else if (kind === 'material') add(grant.mats, key, amount);
@@ -413,8 +413,14 @@ function createGuard(db) {
     const gone = {};
     for (const pal of palsIn(prev)) if (!nextIds.has(pal.id) && r.canOffer(pal)) add(gone, pal.species, 1);
     const offered = Object.entries(gone).filter(([, n]) => n >= r.HEADS_MIN);
-    if (next.ritual.butcher > prev.ritual.butcher && offered.length === 0 && !long) refuse('ritual');
-    if (next.ritual.butcher > now + SKEW_MS) refuse('ritual');
+    // Cada giro soma uma duração do Açougueiro, até o máximo. Em uma ausência longa, também entram Pals capturados nela.
+    const heads = sum(offered.map(([, n]) => n)) + (long ? sum(Object.entries(next.caught).map(([species, n]) => Math.max(0, n - count(prev.caught, species)))) : 0);
+    const spins = Math.floor(heads / r.HEADS_MIN);
+    if (next.ritual.butcher > prev.ritual.butcher) {
+      if (spins === 0 && !long) refuse('ritual');
+      if (next.ritual.butcher > Math.max(prev.ritual.butcher, now + SKEW_MS) + spins * r.BUTCHER.minutes * 60 * 1000) refuse('ritual');
+    }
+    if (next.ritual.butcher > now + r.RITUAL_HOURS * HOUR + SKEW_MS) refuse('ritual');
     for (const [species, n] of offered) {
       const own = r.itemsFrom(species);
       grant.any.push({ has: own.length > 0 ? (mat) => own.includes(mat) : () => true, amount: n * r.ITEMS_EACH });
@@ -424,11 +430,15 @@ function createGuard(db) {
     let spentDoge = 0;
     const { bless } = next;
     if (bless.tier > 0 && (bless.until > prev.bless.until + 60 * 1000 || bless.tier !== prev.bless.tier || bless.stat !== prev.bless.stat)) {
-      if (bless.until > now + r.BLESS_HOURS * HOUR + SKEW_MS || bless.day > lastDay) refuse('bless');
+      if (bless.until > now + r.BLESS_MAX_DAYS * 24 * HOUR + SKEW_MS || bless.day > lastDay) refuse('bless');
+      // Uma igual soma o tempo: quantos sorteios, no mínimo, dão esse prazo.
+      const from = bless.tier === prev.bless.tier && bless.stat === prev.bless.stat ? Math.max(prev.bless.until, now) : now;
+      const draws = Math.max(1, Math.ceil((bless.until - SKEW_MS - from) / (r.BLESS_HOURS * HOUR)));
+      spentDoge += (draws - 1) * r.BLESS_COST;
       if (bless.day > (ledger.bless ?? prev.bless.day)) ledger.bless = bless.day;
       else spentDoge += r.BLESS_COST;
-      take('bless4', 0.16, bless.tier >= 4 ? 1 : 0, 'bless');
-      take('bless5', 0.04, bless.tier >= 5 ? 1 : 0, 'bless');
+      take('bless4', 0.16, bless.tier >= 4 ? draws : 0, 'bless');
+      take('bless5', 0.04, bless.tier >= 5 ? draws : 0, 'bless');
     }
     for (let n = prev.nests.length; n < next.nests.length; n++) spentDoge += r.NEST_COSTS[n];
     if (next.nests.length < prev.nests.length) refuse('nest');
@@ -470,6 +480,7 @@ function createGuard(db) {
     const drops = merge([...places, ...(diveDrops ? [diveDrops] : [])]);
     const loot = 1 + bonus.loot / 100;
     let spentCoins = 0;
+    if (prev.thief > now + 60 * 1000 && next.thief < prev.thief - 60 * 1000) spentCoins += r.POTION_COSTS[r.SIN_POTION]; // deixou de ser Ladrão antes da hora
     let base = {};
     for (const part of r.FORT) {
       for (let level = count(prev.fort, part); level < count(next.fort, part); level++) {
@@ -582,7 +593,7 @@ function createGuard(db) {
     // ---- Moedas e tudo o que se compra e vende por elas, em uma conta só.
     const wealthOf = (save) => save.coins
       + sum(Object.entries(save.spheres).map(([key, n]) => (r.SPHERES[key]?.cost ?? 0) * n))
-      + sum(Object.entries(save.potions).map(([key, n]) => (r.POTIONS[key]?.cost ?? 0) * n))
+      + sum(Object.entries(save.potions).map(([key, n]) => (r.POTION_COSTS[key] ?? 0) * n))
       + sum(r.BOOST_EFFECTS.map((key) => boostWorth(key) * count(save.boosts, key)))
       + sum(Object.entries(save.mats).map(([key, n]) => (r.MATERIALS[key]?.price ?? 0) * n))
       + sum(Object.entries(save.gear).map(([key, n]) => (r.pieceOf(key) ? r.priceOf(key) : 0) * n));
@@ -619,6 +630,7 @@ function createGuard(db) {
     }
     const wild = new Map(); // espécie -> maior nível em que aparece
     for (const { id: hunt, species } of places) for (const one of species) wild.set(one, Math.max(wild.get(one) ?? 0, topOf(hunt, next.level)));
+    const reserves = (long ? r.TEAM_MAX : Math.max(prev.team.length, next.team.length)) - 1; // também ganham uma parte
     let gained = 0;
     const between = (level, xp, pal) => {
       if (pal.level - level > LEVELS_AT_ONCE) refuse('pals');
@@ -677,7 +689,7 @@ function createGuard(db) {
     for (const species of Object.keys(caught)) if (!wild.has(species) && !r.STARTERS.includes(species) && !newOnes[species] && !grant.pals.some((one) => one.fits(species))) refuse('pals', `${species} fora da área`);
     take('caught', fielded * r.CATCH_MAX * 1.1, sum(Object.values(caught)) - grant.caught, 'pals');
     take('lucky', fielded * r.LUCKY.chance * LUCK, luckies, 'lucky');
-    take('pal', fielded * LUMPS + extra.xp / bestXp(next.level), gained / (bestXp(next.level) * boosted('palXp')), 'palLevel');
+    take('pal', fielded * LUMPS + extra.xp / bestXp(next.level), gained / (bestXp(next.level) * boosted('palXp') * (1 + r.SHARED_XP * reserves)), 'palLevel');
     // Talentos altos são raros: 90 ou mais sai em 3% dos sorteios (um pouco mais no Lucky, no ovo e com a estátua).
     if (fresh.length > 0) {
       const high = fresh.map((pal) => talents(pal.iv ?? []));

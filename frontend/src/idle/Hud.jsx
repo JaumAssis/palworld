@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } fro
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { xpToNext } from './balance'
-import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX, boostFits } from './engine'
+import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX, boostFits } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { PATCH_NOTES } from './patchNotes'
@@ -292,12 +292,12 @@ function SphereShop({ engine, game }) {
 
 function PotionShop({ engine, game }) {
   const { t } = useIdleText()
-  return Object.entries(POTIONS).map(([id, { cost, heal }]) => (
+  return Object.entries(POTION_COSTS).map(([id, cost]) => (
     <div key={id} className="ph-card ph-entry">
       <PotionIcon id={id} />
       <div>
         <strong>{t(`potion_${id}`)}</strong>
-        <small>{t('heals')} {heal * 100}% {t('ofHp')} · {t('owned')}: {game.potions[id] ?? 0}</small>
+        <small>{id === SIN_POTION ? t('sinText') : `${t('heals')} ${POTIONS[id].heal * 100}% ${t('ofHp')}`} · {t('owned')}: {game.potions[id] ?? 0}</small>
       </div>
       <button className="ph-btn" title={`${t('buy')} ${t(`potion_${id}`)}: ${cost} ${t('coins')}`} disabled={game.coins < cost} onClick={() => engine.buyPotion(id)}><Price cost={cost} /></button>
     </div>

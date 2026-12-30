@@ -11,7 +11,9 @@ export const PAUSE_MS = 800 // parada, antes de o resultado aparecer e o efeito 
 // O que cada resultado faz. O tempo é real e passa com o jogo fechado, como o do Bless.
 export const FRIGHT = { minutes: 60, loss: 5 } // Pals espantados: % de dano a menos
 export const BUTCHER = { minutes: 30, atk: 10, xp: 20 } // Açougueiro: % a mais
+export const RITUAL_HOURS = 10 // o tempo dos dois soma, até aqui, como nos reforços da Loja
 const LASTS = { fright: FRIGHT.minutes * 60000, butcher: BUTCHER.minutes * 60000 }
+const LONGEST = RITUAL_HOURS * 3600000
 export const OUTCOMES = ['fright', 'butcher', 'items'] // na ordem em que ficam na roleta
 
 // % de cada fatia com HEADS_MIN cabeças, e quanto muda a cada uma a mais.
@@ -48,13 +50,16 @@ export function spinWheel(species, heads, random) {
   return { at, outcome, heads, ...(outcome === 'items' && { item: drawItem(species, random), amount: heads * ITEMS_EACH }) }
 }
 
-// Progresso salvo: até quando vale cada efeito, em ms. Enquanto a roleta gira falta mais que a duração inteira, e o efeito ainda não conta.
+// Progresso salvo: até quando vale cada efeito, em ms.
 export const newRitual = () => ({ fright: 0, butcher: 0 })
-export const endOf = (outcome, now, wait) => now + wait + LASTS[outcome]
+// Quando acaba um efeito que saiu agora; wait: quanto falta para a roleta parar. Sair de novo soma o tempo, até o máximo.
+export const endOf = (ritual, outcome, now, wait) => {
+  const start = now + wait
+  return Math.min(start + LONGEST, Math.max(start, ritual[outcome]) + LASTS[outcome])
+}
 export function ritualLeft(ritual, id, now) {
-  const left = ritual[id] - now
-  return left > 0 && left <= LASTS[id] ? left : 0
+  return Math.max(0, ritual[id] - now)
 }
 export const ritualBonus = (ritual, now) => (ritualLeft(ritual, 'butcher', now) > 0 ? { atk: BUTCHER.atk, xp: BUTCHER.xp } : {})
 export const frightLoss = (ritual, now) => (ritualLeft(ritual, 'fright', now) > 0 ? FRIGHT.loss : 0)
-export const loadRitual = (raw, now) => Object.fromEntries(Object.keys(LASTS).map((id) => [id, Number.isFinite(raw?.[id]) && raw[id] > now ? Math.min(Math.floor(raw[id]), now + LASTS[id]) : 0]))
+export const loadRitual = (raw, now) => Object.fromEntries(Object.keys(LASTS).map((id) => [id, Number.isFinite(raw?.[id]) && raw[id] > now ? Math.min(Math.floor(raw[id]), now + LONGEST) : 0]))

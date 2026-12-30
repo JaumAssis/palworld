@@ -1,7 +1,7 @@
 import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NEST_MAX } from './eggRules'
-import { BOX_MAX, POTIONS, POTION_IDS, SPHERE_IDS, TEAM_MAX } from './engine'
+import { BOX_MAX, POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import { HEADS_MIN, canOffer } from './sacrificeRules'
 import { offersOf } from './statueRules'
@@ -30,7 +30,10 @@ import sacrificeArt from './bag/sacrifice.png'
 
 function Items({ engine, game, spheres, potions }) {
   const { t } = useIdleText()
-  if (spheres.length + potions.length === 0) return <p>{t('emptyBag')}</p>
+  const [cured, setCured] = useState(null) // o debuff que a última Poção dos pecados tirou
+  const heals = potions.filter((id) => POTION_IDS.includes(id))
+  const clean = game.debuffs.length === 0
+  if (spheres.length + potions.length === 0 && !cured) return <p>{t('emptyBag')}</p>
   const blocked = game.dungeon.run ? 'noPotionHere' : game.fainted ? 'potionFainted' : game.hp >= game.maxHp && 'potionFull'
   return (
     <>
@@ -43,15 +46,24 @@ function Items({ engine, game, spheres, potions }) {
           </button>
         ))}
       </div>
-      {potions.length > 0 && <p>{t(blocked || 'potionHint')}</p>}
+      {heals.length > 0 && <p>{t(blocked || 'potionHint')}</p>}
       <div className="ph-slots">
-        {potions.map((id) => (
+        {heals.map((id) => (
           <button key={id} className="ph-slot" disabled={Boolean(blocked)} title={`${t('use')}: ${t(`potion_${id}`)} (+${POTIONS[id].heal * 100}% ${t('ofHp')})`} onClick={() => engine.usePotion(id)}>
             <PotionIcon id={id} />
             <strong>{game.potions[id]}</strong>
           </button>
         ))}
       </div>
+      {(potions.includes(SIN_POTION) || cured) && <p role="status">{cured && clean ? t(`sinDone_${cured}`) : cured ? `${t(`sinDone_${cured}`)} ${t('sinHint')}` : t(clean ? 'sinNone' : 'sinHint')}</p>}
+      {potions.includes(SIN_POTION) && (
+        <div className="ph-slots">
+          <button className="ph-slot" disabled={clean} title={`${t(`potion_${SIN_POTION}`)}: ${t(clean ? 'sinNone' : 'sinText')}`} onClick={() => setCured(engine.useSinPotion())}>
+            <PotionIcon id={SIN_POTION} />
+            <strong>{game.potions[SIN_POTION]}</strong>
+          </button>
+        </div>
+      )}
     </>
   )
 }
@@ -230,7 +242,7 @@ export default function Inventory({ engine, game, market, onInfo }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const spheres = SPHERE_IDS.filter((id) => game.spheres[id] > 0)
-  const potions = POTION_IDS.filter((id) => game.potions[id] > 0)
+  const potions = Object.keys(POTION_COSTS).filter((id) => game.potions[id] > 0)
   const itemCount = game.sphereCount + potions.reduce((sum, id) => sum + game.potions[id], 0)
 
   if (open) {

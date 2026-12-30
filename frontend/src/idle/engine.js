@@ -3,7 +3,7 @@
 
 import {
   BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LEVEL_MAX, LUCKY, NEWCOMER, PREDATOR, SPECIES, SPECIES_IDS, STARTERS, arenaOf, catchRate, coinsOf,
-  MOVE_DIVISOR, MOVE_SLOTS, defenseOf, gameClock, hasOldTalents, hitEvery, learnedMoves, maxHpOf, moveWait, movesOf, palStats, rareShare, rarityBonus, rollTalents, talentsOf, typeMult, toggleMove, underLevel, wildAttack, wildHp, xpOf, xpToNext,
+  MOVE_DIVISOR, SHARED_XP, MOVE_SLOTS, defenseOf, gameClock, hasOldTalents, hitEvery, learnedMoves, maxHpOf, moveWait, movesOf, palStats, rareShare, rarityBonus, rollTalents, talentsOf, typeMult, toggleMove, underLevel, wildAttack, wildHp, xpOf, xpToNext,
 } from './balance.js'
 import { climateOf } from './climate.js'
 import { canCraft, recipeOf, timesFor } from './craftRules.js'
@@ -23,7 +23,7 @@ import { EGG_KEYS, EGG_MAX, NEST_COSTS, drawEgg, hatch, hatchTime, loadEggs, loa
 import { coinBonus } from './guildRules.js'
 import { bornOf } from './marketRules.js'
 import { HEADS_MAX, HEADS_MIN, canOffer, endOf, frightLoss, loadRitual, newRitual, ritualBonus, ritualLeft, spinWheel } from './sacrificeRules.js'
-import { BLESS_HOURS, blessBonus, costNow, drawBless, loadBless, newBless } from './blessRules.js'
+import { blessBonus, blessUntil, costNow, drawBless, loadBless, newBless } from './blessRules.js'
 import { EFFIGY_IDS, MIMOG_AT, loadEffigies, loadStatue, offerOf, statueBonuses, wildEffigies } from './statueRules.js'
 import { MISSION_IDS, dayOf, missionsOn, rewardOf, timeLeft, weekOf } from './missionRules.js'
 
@@ -56,6 +56,9 @@ export const POTIONS = {
 }
 export const POTION_AT = { min: 10, max: 90, step: 10 } // % de vida em que a automação usa a poção
 export const POTION_IDS = Object.keys(POTIONS)
+// A Poção dos pecados não cura: tira um debuff de tempo, sorteado. Por isso fica fora de POTIONS, que a automação de cura usa.
+export const SIN_POTION = 'sin'
+export const POTION_COSTS = { ...Object.fromEntries(Object.entries(POTIONS).map(([id, { cost }]) => [id, cost])), [SIN_POTION]: 400 }
 // Cada boost à venda soma BOOST_SECONDS a um ou mais efeitos. O tempo só corre com o jogo rodando.
 export const BOOST_SECONDS = 30 * 60
 export const BOOST_MAX = 10 * 60 * 60 // quanto dá para acumular de cada efeito
@@ -220,7 +223,7 @@ function loadSave(storage, now, random) {
   // Antes havia um tipo só de esfera, guardado como número.
   const bag = typeof raw.spheres === 'number' ? { pal: raw.spheres } : raw.spheres
   for (const id of SPHERE_IDS) save.spheres[id] = int(bag?.[id], 0, 1e6, 0)
-  for (const id of POTION_IDS) save.potions[id] = int(raw.potions?.[id], 0, 1e6, 0)
+  for (const id of Object.keys(POTION_COSTS)) save.potions[id] = int(raw.potions?.[id], 0, 1e6, 0)
   save.sphere = SPHERE_IDS.find((id) => id === raw.sphere) ?? 'pal'
   save.trainer = TRAINERS.find((id) => id === raw.trainer) ?? TRAINERS[0]
   save.nick = cleanNick(raw.nick)
@@ -264,7 +267,7 @@ function loadSave(storage, now, random) {
 }
 
 // Tudo o que soma nos Pals: as peças vestidas, a estátua de Anubis, a bênção e o Açougueiro que estiverem valendo.
-const bonusOf = (save, now) => totalOf(save.worn, [...statueBonuses(save.statue), blessBonus(save.bless, now), ritualBonus(save.ritual, now)])
+const bonusOf = (save, now, ritual = save.ritual) => totalOf(save.worn, [...statueBonuses(save.statue), blessBonus(save.bless, now), ritualBonus(ritual, now)])
 
 const PLACES = { arena: CELLS, guard: POSTS }
 const AUTO = { arena: AUTO_CELLS, guard: ['wall1', 'tower1', 'wall2', 'tower2', 'patrol'] }
@@ -310,11 +313,15 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   const session = { seconds: 0, xp: 0, coins: 0, defeated: 0, captured: 0, luckySeen: 0, luckyCaught: 0 } // desde que abriu, sem contar o tempo na base
   let loot = [] // o que os baús desta descida já deram, para mostrar no fim
   let inbox = [] // presentes recebidos que a pessoa ainda não viu; só em memória
-  let omen = null // o que a roleta do Sacrifício deu, para avisar só quando ela parar: { at, key, value }
+  let omen = null // o que a roleta do Sacrifício deu, para avisar só quando ela parar: { at, key, value, before }
+  // Os efeitos do Sacrifício que já apareceram: enquanto a roleta gira, os de antes dela (before), para o tempo não entregar o resultado.
+  const ritual = () => (omen && omen.at > now() ? omen.before : save.ritual)
+  // Os debuffs de tempo. O frio e o calor não entram: passam ao sair do lugar.
+  const debuffs = () => [ritualLeft(ritual(), 'fright', now()) > 0 && 'fright', save.thief > now() && 'thief'].filter(Boolean)
   let snapshot = null
   let guildLevel = 0 // 0: sem guilda. Vem do servidor, e não do progresso
   const allBonuses = () => {
-    const total = bonusOf(save, now())
+    const total = bonusOf(save, now(), ritual())
     return guildLevel > 0 ? { ...total, coins: total.coins + coinBonus(guildLevel) } : total
   }
   let bonus = allBonuses() // em %
@@ -328,7 +335,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   }
   const lifeMax = (p) => lifeOf(p, bonus)
 
-  let butchering = ritualLeft(save.ritual, 'butcher', now()) > 0 // o Açougueiro já está em bonus?
+  let butchering = ritualLeft(ritual(), 'butcher', now()) > 0 // o Açougueiro já está em bonus?
 
   function tellOmen() {
     say(omen.key, save.trainer, omen.value)
@@ -338,7 +345,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   // Depois de vestir ou tirar algo, ou de mudar outro bônus: a vida de cada Pal não passa do novo máximo.
   function redress() {
     bonus = allBonuses()
-    butchering = ritualLeft(save.ritual, 'butcher', now()) > 0
+    butchering = ritualLeft(ritual(), 'butcher', now()) > 0
     dressed = dress()
     const fit = (p) => (p.hp > lifeMax(p) ? { ...p, hp: lifeMax(p) } : p)
     save.team = save.team.map(fit)
@@ -353,7 +360,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   const maxHp = () => lifeMax(pal())
   const heroSpeed = () => SPECIES[pal().species].speed * (1 + bonus.speed / 100)
   const waitFor = (id) => Math.max(0, (readyAt.get(`${save.active}:${id}`) ?? 0) - clockTime)
-  const attackPower = () => palStats(pal(), save.caught[pal().species]).power * (1 + bonus.atk / 100) * (1 - climate().loss / 100) * (1 - frightLoss(save.ritual, now()) / 100)
+  const attackPower = () => palStats(pal(), save.caught[pal().species]).power * (1 + bonus.atk / 100) * (1 - climate().loss / 100) * (1 - frightLoss(ritual(), now()) / 100)
 
   // Progresso das missões. A lista muda na virada do dia; as semanais, na da semana.
   let missions = missionsOn(save.missions.day)
@@ -541,8 +548,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     snapshot = {
       ...save,
       bless: { ...save.bless, left: Math.max(0, Math.ceil((save.bless.until - now()) / 1000)), cost: costNow(save.bless, now()) },
-      ritual: Object.fromEntries(Object.keys(save.ritual).map((id) => [id, Math.ceil(ritualLeft(save.ritual, id, now()) / 1000)])), // segundos
+      ritual: Object.fromEntries(Object.keys(save.ritual).map((id) => [id, Math.ceil(ritualLeft(ritual(), id, now()) / 1000)])), // segundos
       nests,
+      debuffs: debuffs(),
       thiefLeft: Math.max(0, Math.ceil((save.thief - now()) / 1000)),
       unguarded: needsGuard(save),
       eggsReady: nests.filter((nest) => nest?.left === 0).length,
@@ -954,6 +962,19 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
   }
 
+  // Os outros do time que estão de pé ganham SHARED_XP. O aviso sai uma vez só, com o nível em que cada um parou.
+  function shareXp(xp, team) {
+    for (const mate of team) {
+      if (mate === pal() || mate.hp <= 0) continue
+      const from = lifeMax(mate)
+      const { level } = mate
+      gainXp(mate, xp, () => {})
+      if (mate.level === level) continue
+      mate.hp += lifeMax(mate) - from
+      say('levelUp', mate.species, mate.level)
+    }
+  }
+
   function countKill({ species }) {
     const { day, night } = HUNTS[save.hunt]
     track('defeat')
@@ -1025,6 +1046,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     wild.moving = false
     if (wild.pool) wild.iv = rollTalents(random) // quem captura tem os próprios talentos
     if (run()) wild.dead = SHORT_BODY
+    const fought = [...save.team] // o filhote que o boss dá não lutou: nasce no nível 1
     if (wild.boss && battle) beatBoss(wild)
     else countKill(wild)
     if (wild.kind === 'predator') {
@@ -1047,6 +1069,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       hero.hp += maxHp() - lifeMax({ ...pal(), level: level - 1 }) // só o que a vida máxima cresceu
       say('levelUp', pal().species, level)
     })
+    shareXp(Math.round(xpFor('palXp') * SHARED_XP), fought)
     gainXp(save, xpFor('playerXp'), (level) => say('levelUp', save.trainer, level))
     if (run()) countFloor()
   }
@@ -1230,7 +1253,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (kind === 'coins' || kind === 'doge') save[kind] = Math.min(1e12, save[kind] + amount)
     else if (kind === 'token') save.tokens = Math.min(TOKEN_MAX, save.tokens + amount)
     else if (kind === 'sphere' && Object.hasOwn(SPHERES, id)) save.spheres[id] = Math.min(1e6, (save.spheres[id] ?? 0) + amount)
-    else if (kind === 'potion' && Object.hasOwn(POTIONS, id)) save.potions[id] = Math.min(1e6, (save.potions[id] ?? 0) + amount)
+    else if (kind === 'potion' && Object.hasOwn(POTION_COSTS, id)) save.potions[id] = Math.min(1e6, (save.potions[id] ?? 0) + amount)
     else if (kind === 'gear' && pieceOf(id)) addGear(id, amount)
     else if (kind === 'egg' && EGG_KEYS.includes(id)) addEgg(id, amount)
     else if (kind === 'material' && Object.hasOwn(MATERIALS, id)) addMaterial(id, amount)
@@ -1453,7 +1476,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
         save.bless = { ...newBless(), day: save.bless.day }
         redress()
       }
-      if (butchering !== ritualLeft(save.ritual, 'butcher', now()) > 0) redress() // começou ou acabou
+      if (butchering !== ritualLeft(ritual(), 'butcher', now()) > 0) redress() // começou ou acabou
       if (omen && omen.at <= now()) tellOmen()
       while (pending >= STEP) {
         step(STEP)
@@ -1637,12 +1660,13 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       inbox = [...inbox, { id: `egg${nextId++}`, items: [{ kind: 'pal', species: born.species, level: born.level }], noteKey: 'eggHatched' }]
       commit()
     },
-    // Sorteia uma bênção, no lugar da que houver: a primeira do dia é grátis.
+    // Sorteia uma bênção, no lugar da que houver; uma igual soma o tempo: a primeira do dia é grátis.
     drawBless() {
       const cost = costNow(save.bless, now())
       if (!save.active || save.doge < cost) return
       save.doge -= cost
-      save.bless = { ...drawBless(random), day: dayOf(now()), until: now() + BLESS_HOURS * 3600000 }
+      const drawn = drawBless(random)
+      save.bless = { ...drawn, day: dayOf(now()), until: blessUntil(save.bless, drawn, now()) }
       redress()
       commit()
     },
@@ -1652,11 +1676,12 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       const heads = Array.isArray(ids) ? save.box.filter((p) => ids.includes(p.id) && canOffer(p)) : []
       if (!save.active || heads.length !== ids?.length || heads.length < HEADS_MIN || heads.length > HEADS_MAX || heads.some((p) => p.species !== heads[0].species)) return null
       if (omen) tellOmen()
+      const before = save.ritual
       const got = spinWheel(heads[0].species, heads.length, random)
       save.box = save.box.filter((p) => !heads.includes(p))
+      omen = { at: now() + wait, key: `sac_${got.outcome}`, value: got.item && [got.amount, got.item], before }
       if (got.item) addMaterial(got.item, got.amount)
-      else save.ritual = { ...save.ritual, [got.outcome]: endOf(got.outcome, now(), wait) }
-      omen = { at: now() + wait, key: `sac_${got.outcome}`, value: got.item && [got.amount, got.item] }
+      else save.ritual = { ...save.ritual, [got.outcome]: endOf(save.ritual, got.outcome, now(), wait) }
       redress()
       commit()
       return got
@@ -1837,13 +1862,26 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       commit()
     },
     buyPotion(id) {
-      if (!Object.hasOwn(POTIONS, id) || save.coins < POTIONS[id].cost) return
-      save.coins -= POTIONS[id].cost
+      if (!Object.hasOwn(POTION_COSTS, id) || save.coins < POTION_COSTS[id]) return
+      save.coins -= POTION_COSTS[id]
       save.potions[id] = (save.potions[id] ?? 0) + 1
       commit()
     },
     usePotion(id) {
       if (drink(id)) commit()
+    },
+    // Tira um dos debuffs de tempo, com todo o tempo somado dele. Devolve qual saiu, ou null.
+    useSinPotion() {
+      const list = debuffs()
+      if (!save.active || !save.potions[SIN_POTION] || list.length === 0 || (omen && omen.at > now())) return null
+      const id = list[Math.floor(random() * list.length)]
+      if (id === 'thief') save.thief = 0
+      else save.ritual = { ...save.ritual, [id]: 0 }
+      save.potions[SIN_POTION] -= 1
+      track('potion')
+      say(`sin_${id}`, save.trainer)
+      commit()
+      return id
     },
     // A poção que a automação usa, e com quantos % de vida.
     setAutoPotion({ potion = save.potion, at = save.potionAt }) {

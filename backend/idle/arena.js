@@ -61,10 +61,12 @@ function createArena(db, banOf) {
   const personOf = (id, save) => ({ nick: nickOf.get(id), level: save.level, trainer: save.trainer ?? null, look: save.look ?? null, worn: save.worn ?? null });
 
   // Guarda os poderes de quem acabou de gravar, para achar oponentes sem abrir todos os progressos.
-  function note(id, save) {
+  // before: o progresso anterior. Quem tomou a Poção dos pecados deixa de ser Ladrão aqui também, e já pode invadir.
+  function note(id, save, before) {
     if (!rules || !save.active) return;
     const now = Date.now();
     const row = rowOf.get(id);
+    if (row?.thief > now && before?.thief > now && before.thief >= row.thief - 60000 && !save.thief) setThief.run(0, id);
     const { guardOf, totalPower, RAID_LEVEL, FIRST_SHIELD_HOURS } = rules;
     const team = save.team.filter((pal) => pal.species && Object.hasOwn(rules.SPECIES, pal.species));
     const power = (list) => totalPower(save, list.map(([, pal]) => pal));

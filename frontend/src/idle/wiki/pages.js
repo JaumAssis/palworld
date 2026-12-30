@@ -416,7 +416,7 @@ Two Pals of the same species and level can be quite different. That is why captu
     pt: ['Time, caixa e coleção', `
 ## Time
 - Até **{team} Pals**, contando o que está em campo.
-- Só o Pal **em campo** ganha XP. Para treinar outro, coloque ele em campo.
+- O Pal **em campo** ganha a XP inteira. Os outros do time, se estiverem de pé, ganham {sharedXp}% dela, sem tirar nada de quem luta.
 - Trocar quem luta: arraste, use o botão Trocar ou as teclas de 1 a 5. Dá para fazer em qualquer hora.
 - Colocar ou tirar do time: só no **baú da [[base|Base]]**.
 ## Caixa
@@ -430,7 +430,7 @@ Two Pals of the same species and level can be quite different. That is why captu
     en: ['Team, box and collection', `
 ## Team
 - Up to **{team} Pals**, counting the one in the field.
-- Only the Pal **in the field** earns XP. To train another, put it in the field.
+- The Pal **in the field** earns the full XP. The others in the team, if they are standing, earn {sharedXp}% of it, taking nothing from the fighter.
 - Switching who fights: drag it, use the Switch button or keys 1 to 5. You can do it at any time.
 - Adding to or removing from the team: only at the **chest in the [[base|Base]]**.
 ## Box
@@ -447,7 +447,7 @@ Two Pals of the same species and level can be quite different. That is why captu
 Você e o Pal em campo ganham XP **juntos**, a mesma quantidade, cada um no seu nível.
 - O **seu** nível abre áreas e Bosses e permite vestir peças melhores.
 - O nível do **Pal** aumenta a vida e o ataque dele e ensina golpes.
-- Os outros Pals do time não ganham XP enquanto estão fora de campo.
+- **XP compartilhada:** os outros Pals do time que estão de pé ganham {sharedXp}% da XP de quem luta. Um reserva que só acompanha acaba ficando perto de {sharedPoint}% do nível dele. Para passar disso, coloque ele em campo.
 - O jogo não tem um nível final perto: a subida é longa de propósito.
 ## Como subir mais rápido
 - Cace na área mais forte que você **aguenta bem**. Vencer rápido vale mais que um selvagem forte que demora.
@@ -461,7 +461,7 @@ Quantos selvagens **do mesmo nível que você** são precisos para subir, sem co
 You and the Pal in the field earn XP **together**, the same amount, each at your own level.
 - **Your** level opens areas and Bosses and lets you wear better pieces.
 - The **Pal's** level raises its health and attack and teaches it moves.
-- The other Pals in the team earn no XP while out of the field.
+- **Shared XP:** the other Pals in the team that are standing earn {sharedXp}% of the fighter's XP. One that only tags along ends up near {sharedPoint}% of its level. To go beyond that, put it in the field.
 - There is no final level nearby: the climb is long on purpose.
 ## How to level faster
 - Hunt in the strongest area you can handle **well**. Winning fast is worth more than a strong wild one that takes long.
@@ -543,6 +543,7 @@ A **estátua de Jetragon**, no Inventário, dá uma bênção: um bônus para to
 - A bênção vale {blessHours} horas. O tempo passa mesmo com o jogo fechado.
 - O primeiro sorteio de cada dia é **grátis**. O dia vira à meia-noite de Brasília. Depois dele, cada sorteio custa {blessCost} [[money|Dogecoins]].
 - Só uma bênção vale por vez. A nova troca a anterior, mesmo que seja pior.
+- Se vier uma **igual**, com as mesmas estrelas, o tempo soma, até {blessMax} dias.
 - Ela soma com o [[equipment|equipamento]] e com as [[effigies|efígies]].
 @bless`],
     en: ['Bless', `
@@ -551,6 +552,7 @@ The **Jetragon statue**, in the Inventory, gives a blessing: a bonus for all you
 - A blessing lasts {blessHours} hours. Time runs even with the game closed.
 - The first draw of each day is **free**. The day changes at midnight in Brasília. After that, each draw costs {blessCost} [[money|Dogecoins]].
 - Only one blessing counts at a time. The new one replaces the old, even if it is worse.
+- If the **same** one comes, with the same stars, the time adds up, to {blessMax} days at most.
 - It adds up with your [[equipment|equipment]] and the [[effigies|effigies]].
 @bless`],
   },
@@ -566,7 +568,7 @@ Só entram Pals da **caixa**. Os da coleção, os do [[team|time]] e os [[specia
 - **Ato horripilante:** os seus Pals ficam espantados e causam {frightLoss}% menos dano por {frightTime} minutos.
 - **Açougueiro:** +{butcherAtk}% de ataque e +{butcherXp}% de XP por {butcherTime} minutos.
 - **Itens:** {headItems} de um [[materials|material]] por Pal. Sai um que a espécie deixa e que a [[crafting|bancada]] usa. Se ela não deixa nenhum assim, o material é sorteado.
-O tempo passa mesmo com o jogo fechado. Tirar o mesmo efeito de novo recomeça o tempo, e não soma.
+O tempo passa mesmo com o jogo fechado. Tirar o mesmo efeito de novo **soma o tempo**: duas vezes dão o dobro, até {butcherMax} horas. Isso vale para o bom e para o ruim. A Poção dos pecados, da [[shop|Loja]], pode tirar o ruim.
 ## As chances
 Cada Pal a mais melhora a roleta.
 @sacrifice`],
@@ -581,7 +583,7 @@ Only Pals from the **box** can go in. The ones in the collection, in the [[team|
 - **Horrifying act:** your Pals get scared and deal {frightLoss}% less damage for {frightTime} minutes.
 - **Butcher:** +{butcherAtk}% attack and +{butcherXp}% XP for {butcherTime} minutes.
 - **Items:** {headItems} of one [[materials|material]] per Pal. It is one that the species leaves and that the [[crafting|bench]] uses. If it leaves none like that, the material is random.
-Time runs even with the game closed. Getting the same effect again restarts its time and does not add up.
+Time runs even with the game closed. Getting the same effect again **adds up the time**: twice gives double, up to {butcherMax} hours. That goes for the good one and the bad one. The Potion of Sins, from the [[shop|Shop]], can remove the bad one.
 ## The chances
 Each extra Pal makes the wheel better.
 @sacrifice`],
@@ -613,7 +615,8 @@ Effigies are small Pal statues. Offer them to the **Anubis statue**, in the Inve
 A Loja fica no celular. Tudo é pago com moedas do jogo.
 - As esferas vêm em pacotes de {pack}.
 - **Boosts** duram {boostTime} minutos. Comprar de novo soma tempo, até {boostMax} horas. O tempo só passa durante a caçada: na Base e com o jogo fechado, ele para.
-- Poções curam o Pal em campo, e não valem nas Masmorras.
+- Poções de cura são para o Pal em campo, e não valem nas Masmorras.
+- A **Poção dos pecados** custa {sinCost} moedas e não cura: ela tira um debuff de tempo, **sorteado**, com tudo o que ele acumulou. Os debuffs de tempo são os Pals espantados, do [[sacrifice|Sacrifício]], e o Ladrão, da [[raid|Invasão]]. O frio e o calor não contam, porque passam ao sair do lugar. Ela fica no Inventário, em Itens.
 @shop
 ## O que comprar primeiro
 - No começo, Pal Sphere e Poção Pequena bastam.
@@ -624,7 +627,8 @@ A bandeira no alto da janela da Loja esconde o [[market|Mercado Clandestino]].`]
 The Shop is on the phone. Everything is paid with in-game coins.
 - Spheres come in packs of {pack}.
 - **Boosts** last {boostTime} minutes. Buying again adds time, up to {boostMax} hours. Time only runs during the hunt: in the Base and with the game closed, it stops.
-- Potions heal the Pal in the field, and do not work in the Dungeons.
+- Healing potions are for the Pal in the field, and do not work in the Dungeons.
+- The **Potion of Sins** costs {sinCost} coins and does not heal: it removes a **random** timed debuff, with all the time it had added up. Timed debuffs are the scared Pals, from the [[sacrifice|Sacrifice]], and the Thief, from the [[raid|Raid]]. Cold and heat do not count, because they go away when you leave the place. It is in the Inventory, under Items.
 @shop
 ## What to buy first
 - Early on, Pal Spheres and Small Potions are enough.
@@ -868,7 +872,7 @@ Pagas com moedas e [[materials|materiais]], até o nível {fortMax}.
 - Quem luta é o seu time de agora, com a vida cheia. São {raidDaily} invasões por dia, e não dá para repetir a mesma pessoa no dia.
 - Só aparecem bases com um poder entre {rangeLow}% e {rangeHigh}% do seu.
 - **Se vencer:** você leva {steal}% de cada material do [[base|armário]]. O cofre da pessoa diminui isso.
-- **Se perder:** você vira **Ladrão**: os Pals deixam {thiefLoss}% menos itens por {thiefHours} horas, e você não invade nesse tempo.
+- **Se perder:** você vira **Ladrão**: os Pals deixam {thiefLoss}% menos itens por {thiefHours} horas, e você não invade nesse tempo. A Poção dos pecados, da [[shop|Loja]], pode tirar isso antes.
 - Moedas, Dogecoins, ovos, peças e Pals **nunca** são roubados.
 ## Depois de ser invadido
 - A base ganha um escudo de {shieldHours} horas.
@@ -894,7 +898,7 @@ Paid with coins and [[materials|materials]], up to level {fortMax}.
 - Your current team fights, with full health. There are {raidDaily} raids a day, and you cannot repeat the same person on the same day.
 - Only bases with power between {rangeLow}% and {rangeHigh}% of yours show up.
 - **If you win:** you take {steal}% of each material in the [[base|cabinet]]. Their vault lowers that.
-- **If you lose:** you become a **Thief**: Pals leave {thiefLoss}% fewer items for {thiefHours} hours, and you cannot raid during that time.
+- **If you lose:** you become a **Thief**: Pals leave {thiefLoss}% fewer items for {thiefHours} hours, and you cannot raid during that time. The Potion of Sins, from the [[shop|Shop]], can remove it sooner.
 - Coins, Dogecoins, eggs, pieces and Pals are **never** stolen.
 ## After being raided
 - The base gets a {shieldHours}-hour shield.

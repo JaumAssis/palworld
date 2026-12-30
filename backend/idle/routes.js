@@ -153,7 +153,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
     checked.commit();
     guilds.note(playerId, before, checked.save);
     giftsDone.run(playerId, checked.save.giftId);
-    return { save: checked.save };
+    return { save: checked.save, before };
   });
   // Os ids dos Pals são refeitos aqui do mesmo jeito que o jogo faz ao abrir (engine.js, loadSave), para guard.js saber qual é qual.
   const openGame = db.transaction((playerId, session) => {
@@ -250,10 +250,10 @@ function createIdleRouter(db, guard = createGuard(db)) {
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
     const clean = { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' };
-    const { error, save: saved } = saveAndConfirm(req.playerId, session, clean);
+    const { error, save: saved, before } = saveAndConfirm(req.playerId, session, clean);
     if (error) return res.status(409).json({ error });
     lastSeen.set(req.playerId, Date.now());
-    arena.note(req.playerId, saved);
+    arena.note(req.playerId, saved, before);
     res.json({
       saved: true,
       online: onlineCount(),

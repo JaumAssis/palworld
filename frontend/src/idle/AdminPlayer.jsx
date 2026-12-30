@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SPECIES, SPECIES_IDS } from './balance'
-import { BOOST_EFFECTS, POTION_IDS, SPHERE_IDS } from './engine'
+import { BOOST_EFFECTS, POTION_COSTS, SPHERE_IDS } from './engine'
 import { EGG_KEYS } from './eggRules'
 import { eggName } from './gearText'
 import { useAdminText } from './adminText'
@@ -73,7 +73,7 @@ function Gift({ busy, onAct }) {
   const [note, setNote] = useState('')
   const options = {
     sphere: SPHERE_IDS.map((one) => [one, SPHERE_NAMES[one]]),
-    potion: POTION_IDS.map((one) => [one, game(`potion_${one}`)]),
+    potion: Object.keys(POTION_COSTS).map((one) => [one, game(`potion_${one}`)]),
     boost: BOOST_EFFECTS.map((one) => [one, game(`boost_${one}`)]),
     egg: EGG_KEYS.map((one) => [one, eggName(one, game)]),
     pal: BY_NAME.map((one) => [one, PAL_NAMES[one]]),
@@ -85,7 +85,7 @@ function Gift({ busy, onAct }) {
 
   function pickKind(next) {
     setKind(next)
-    setId({ sphere: SPHERE_IDS[0], potion: POTION_IDS[0], boost: BOOST_EFFECTS[0], egg: EGG_KEYS[0], pal: BY_NAME[0] }[next] ?? '')
+    setId({ sphere: SPHERE_IDS[0], potion: Object.keys(POTION_COSTS)[0], boost: BOOST_EFFECTS[0], egg: EGG_KEYS[0], pal: BY_NAME[0] }[next] ?? '')
     setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1', egg: '1' }[next] ?? '10')
   }
 

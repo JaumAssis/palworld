@@ -4,6 +4,10 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-30',
     pt: [
+      'XP compartilhada: os Pals do time que estão de pé agora ganham 20% da XP de quem luta, sem tirar nada dele.',
+      'Poção dos pecados: nova na Loja, por 400 moedas. Ela não cura, mas tira um debuff de tempo sorteado, como os Pals espantados ou o Ladrão.',
+      'Efeitos que somam: tirar o mesmo efeito de novo no Sacrifício, bom ou ruim, agora aumenta o tempo dele, até 10 horas. No Bless, uma bênção igual, com as mesmas estrelas, também soma, até 3 dias.',
+      'Mapa: a lista de ambientes mostra o nível dos selvagens de cada um.',
       'Guildas: crie a sua, com nome, sigla e bandeira, ou entre em uma. A guilda sobe de nível quando os membros caçam e doam moedas, e cada nível dá mais moedas por Pal derrotado a todos. Há três metas por semana com prêmios, cargos, ranking e uma conversa só dela no chat.',
       'Mercado Clandestino: clique na bandeira de pirata da Loja. Compre Pals de outros jogadores, anuncie os seus por moedas ou Dogecoins, ou venda os da caixa direto ao mercador. Ele paga pelo nível em que o Pal foi capturado, pela espécie e pela qualidade, e a ficha do Pal mostra quanto.',
       'Barra do topo: as suas fichas de chefe agora aparecem ao lado dos Dogecoins, e os atalhos do Bless e da estátua de Anubis foram para lá.',
@@ -28,6 +32,10 @@ export const PATCH_NOTES = [
       'Títulos: escolha um dos que ganhou nas Masmorras, na janela de equipamento, e ele aparece em cima do seu personagem.',
     ],
     en: [
+      'Shared XP: the Pals in the team that are standing now earn 20% of the fighter\'s XP, taking nothing from it.',
+      'Potion of Sins: new in the Shop, for 400 coins. It does not heal, but it removes a random timed debuff, such as the scared Pals or the Thief.',
+      'Effects that add up: getting the same effect again in the Sacrifice, good or bad, now extends its time, up to 10 hours. In the Bless, the same blessing with the same stars also adds up, to 3 days at most.',
+      'Map: the list of environments shows the level of the wild Pals in each one.',
       'Guilds: create your own, with a name, a tag and a flag, or join one. The guild levels up when members hunt and donate coins, and each level gives everyone more coins per defeated Pal. There are three weekly goals with rewards, roles, a ranking and its own chat.',
       'Black Market: click the pirate flag in the Shop. Buy Pals from other players, list yours for coins or Dogecoins, or sell the ones in the box straight to the merchant. He pays for the level the Pal was captured at, the species and the quality, and the Pal sheet shows how much.',
       'Top bar: your boss tokens now show next to your Dogecoins, and the shortcuts to Bless and the Anubis statue moved up there.',
