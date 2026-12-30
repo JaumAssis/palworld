@@ -33,7 +33,7 @@ export function playSound(id) {
   }
 }
 
-const EVENTS = { luckySeen: 'lucky', bossWon: 'boss', predatorWon: 'boss', ...Object.fromEntries(CAPTURE_EVENTS.filter((key) => key === 'captured' || key === 'stored').map((key) => [key, 'capture'])) }
+const EVENTS = { luckySeen: 'lucky', bossWon: 'boss', guestJoined: 'lucky', predatorWon: 'boss', ...Object.fromEntries(CAPTURE_EVENTS.filter((key) => ['captured', 'stored', 'autoKept'].includes(key)).map((key) => [key, 'capture'])) }
 
 // Toca conforme o jogo avisa. Devolve a função que para de ouvir.
 export function listenGame(engine) {

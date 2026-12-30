@@ -50,7 +50,7 @@ function createLeave(db) {
   return { leave, dissolve };
 }
 
-function createGuilds(db, banOf, isOnline) {
+function createGuilds(db, banOf, isOnline, tagOf = () => null) {
   let r = null;
   const ready = Promise.all(['balance', 'guildRules'].map((name) => import(`../../frontend/src/idle/${name}.js`))).then((parts) => { r = Object.assign({}, ...parts); });
   ready.catch((err) => console.error('[idle] guildas desligadas:', err.message));
@@ -375,6 +375,7 @@ function createGuilds(db, banOf, isOnline) {
   const used = new Map(); // conta -> { count, until }
   const guildOf = db.prepare('SELECT guild_id FROM idle_guild_people WHERE player_id = ?').pluck();
   const peopleOf = db.prepare('SELECT player_id FROM idle_guild_people WHERE guild_id = ?').pluck();
+  const roleOf = db.prepare('SELECT role FROM idle_guild_people WHERE player_id = ?').pluck();
   function talkOf(guildId) {
     const since = Date.now() - CHAT_MS;
     const talk = (talks.get(guildId) ?? []).filter(({ at }) => at > since).slice(-CHAT_KEPT);
@@ -398,7 +399,7 @@ function createGuilds(db, banOf, isOnline) {
       const mine = used.get(me)?.until > now ? used.get(me) : used.set(me, { count: 0, until: now + CHAT_LIMIT[1] }).get(me);
       mine.count += 1;
       if (mine.count > CHAT_LIMIT[0]) fail(429, 'too_many_requests');
-      const message = { id: nextId++, nick: nickOf.get(me), text, at: now };
+      const message = { id: nextId++, nick: nickOf.get(me), text, at: now, role: roleOf.get(me), title: tagOf(me)?.title ?? null };
       talks.set(guildId, [...talkOf(guildId), message]);
       for (const id of peopleOf.all(guildId)) here.get(id)?.emit('guild:message', message);
       return {};

@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { CHOICES, SOUNDS, setSetting, useAutoSize, useSettings } from './preferences'
 import { playSound } from './sounds'
 import { useIdleText } from './strings'
+import Accounts from './Accounts'
 import Icon from './Icon'
 import Support from './Support'
 
@@ -71,7 +72,7 @@ function Panels() {
   return (
     <>
       <Choice id="size" name={(value) => (value === 'auto' ? `${t('automatic')} (${auto}%)` : `${value}%`)} />
-      {['skillBar', 'mapNotices', 'darkPanels'].map((id) => <Switch key={id} id={id} />)}
+      {['skillBar', 'mapNotices', 'chatTags', 'darkPanels'].map((id) => <Switch key={id} id={id} />)}
     </>
   )
 }
@@ -84,11 +85,11 @@ function Security() {
   return <div className="ph-card ph-soon"><Icon name="shield" size={90} /><strong>{t('bagSoon')}</strong><p>{t('securityText')}</p></div>
 }
 
-const TABS = { audio: ['sound', Audio], interaction: ['pointer', Interaction], panels: ['screen', Panels], performance: ['gauge', Performance], security: ['shield', Security], support: ['ticket', Support] }
+const TABS = { audio: ['sound', Audio], interaction: ['pointer', Interaction], panels: ['screen', Panels], performance: ['gauge', Performance], accounts: ['person', Accounts], security: ['shield', Security], support: ['ticket', Support] }
 
-export default function Settings({ onClose, onAnswers, answers }) {
+export default function Settings({ onClose, onAnswers, answers, returned }) {
   const { t } = useIdleText()
-  const [tab, setTab] = useState(answers > 0 ? 'support' : 'audio')
+  const [tab, setTab] = useState(returned ? 'accounts' : answers > 0 ? 'support' : 'audio')
   const Content = TABS[tab][1]
   return (
     <div className="ph-settings">
@@ -99,7 +100,7 @@ export default function Settings({ onClose, onAnswers, answers }) {
       </nav>
       <section aria-label={t(`tab_${tab}`)}>
         <h3 className="ph-group">{t(`tab_${tab}`)}</h3>
-        <Content onClose={onClose} onAnswers={onAnswers} />
+        <Content onClose={onClose} onAnswers={onAnswers} returned={returned} />
       </section>
     </div>
   )

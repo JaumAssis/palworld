@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react'
+import { SPECIES } from './balance'
 import { byPower } from './duelRules'
 import { palName, useIdleText } from './strings'
-import { sortPals, typeOf, usePalSort } from './usePalSort'
+import { NO_FILTER, filterPals, sortPals, usePalSort } from './usePalSort'
+import CardStats from './CardStats'
+import Elements from './Elements'
 import Icon from './Icon'
 import Paged from './Paged'
+import PalFilter from './PalFilter'
 import PalSprite from './PalSprite'
-import SortButtons from './SortButtons'
 
 const PAGE = 24
-const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
 export function Power({ value }) {
   const { t, num } = useIdleText()
@@ -24,12 +26,9 @@ export default function PalPicker({ game, title, note, taken, used, full, dragga
     const list = byPower(game)
     return { pals: list.map(({ pal }) => pal), powers: new Map(list.map(({ pal, power }) => [pal.id, power])), caught: game.caught }
   })
-  const [query, setQuery] = useState('')
+  const [find, setFind] = useState(NO_FILTER)
   const [sort, choose] = usePalSort('palidle.pickSort.v1')
-  const found = useMemo(() => {
-    const words = plain(query)
-    return sortPals(words ? pals.filter((pal) => plain(palName(pal)).includes(words)) : pals, sort, caught, t)
-  }, [pals, caught, query, sort, t])
+  const found = useMemo(() => sortPals(filterPals(pals, find), sort, caught, t), [pals, caught, find, sort, t])
   return (
     <section className="ph-card ph-choose" aria-label={title}>
       <header>
@@ -39,11 +38,10 @@ export default function PalPicker({ game, title, note, taken, used, full, dragga
       </header>
       {(note || full) && <p className="ph-note">{note || t('arenaFull')}</p>}
       <div className="ph-market-tools">
-        <input type="search" value={query} maxLength={30} placeholder={t('searchPal')} aria-label={t('searchPal')} onChange={(e) => setQuery(e.target.value)} />
-        <SortButtons sort={sort} off="tipSortPower" onChoose={choose} />
+        <PalFilter find={find} sort={sort} off="tipSortPower" onFind={setFind} onChoose={choose} />
       </div>
       {found.length === 0 && <p className="ph-note" role="status">{t('noneFound')}</p>}
-      <Paged key={`${query} ${sort?.by} ${sort?.turned}`} list={found} each={PAGE}>
+      <Paged key={`${find.query} ${find.el} ${sort?.by} ${sort?.turned}`} list={found} each={PAGE}>
         {(part) => (
           <div className="ph-slots">
             {part.map((pal) => {
@@ -54,7 +52,8 @@ export default function PalPicker({ game, title, note, taken, used, full, dragga
                   <PalSprite id={pal.species} kind={pal.kind} size={56} />
                   <span>{name}</span>
                   <Power value={powers.get(pal.id)} />
-                  {sort?.by === 'type' && <small>{typeOf(pal, t)}</small>}
+                  <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>
+                  <CardStats pal={pal} caught={caught} by={sort?.by} />
                   {at && <small className="ph-slot-at">{at}</small>}
                 </button>
               )

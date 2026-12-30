@@ -44,6 +44,7 @@ const ICONS = {
   plus: ['..........', '...kkkk...', '...kwwk...', '.kkkwwkkk.', '.kwwwwwwk.', '.kwwwwwwk.', '.kkkwwkkk.', '...kwwk...', '...kkkk...', '..........'],
   minus: ['..........', '..........', '..........', '.kkkkkkkk.', '.kwwwwwwk.', '.kwwwwwwk.', '.kkkkkkkk.', '..........', '..........', '..........'],
   close: ['..........', '.kk....kk.', '.kwk..kwk.', '..kwkkwk..', '...kwwk...', '...kwwk...', '..kwkkwk..', '.kwk..kwk.', '.kk....kk.', '..........'],
+  person: ['...kkkk...', '..kppppk..', '..kppppk..', '..kppppk..', '...kkkk...', '..kkkkkk..', '.kbbbbbdk.', 'kbbbbbbddk', 'kbbbbbbddk', 'kkkkkkkkkk'],
   home: ['....kk....', '...krrk...', '..krrrrk..', '.krrrrrrk.', 'krrrrrrrrk', 'kkwwwwwwkk', '.kwwkkwwk.', '.kwwkpwwk.', '.kwwkpwwk.', '.kkkkkkkk.'],
 }
 

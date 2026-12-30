@@ -5,6 +5,7 @@ const { verifyPassword, unusableHash } = require('../auth/passwords');
 const { prepareSchema, RESET_SESSION, CHANGED_SESSION } = require('./schema');
 const { createLeave } = require('./guilds');
 const { cleanText, TEXT_MAX } = require('./support');
+const { createTitles, cleanTitle } = require('./titles');
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const PAGE = 20;
@@ -77,6 +78,8 @@ function createIdleAdminRouter(db, accounts) {
 
   const guardOf = db.prepare("SELECT refused, reason, datetime(refused_at / 1000, 'unixepoch') AS at FROM idle_guard WHERE player_id = ? AND refused > 0");
   const clearGuard = db.prepare('DELETE FROM idle_guard WHERE player_id = ?');
+
+  const titles = createTitles(db);
 
   const router = express.Router();
   router.use((req, res, next) => {
@@ -163,6 +166,29 @@ function createIdleAdminRouter(db, accounts) {
     res.json(waiting());
   });
 
+  // Títulos especiais. Quem usa um que foi apagado fica sem título.
+  const titleId = (raw) => (/^\d{1,9}$/.test(raw) ? Number(raw) : 0);
+  const everyTitle = (res) => res.json({ titles: titles.all() });
+  router.get('/titles', (_req, res) => everyTitle(res));
+  router.post('/titles', (req, res) => {
+    const title = cleanTitle(req.body);
+    if (!title) return res.status(400).json({ error: 'invalid_title' });
+    if (titles.full()) return res.status(409).json({ error: 'titles_full' });
+    titles.add(title);
+    everyTitle(res);
+  });
+  router.post('/titles/:title', (req, res) => {
+    const title = cleanTitle(req.body);
+    if (!title) return res.status(400).json({ error: 'invalid_title' });
+    if (!titles.change(titleId(req.params.title), title)) return res.status(404).json({ error: 'title_not_found' });
+    everyTitle(res);
+  });
+  router.post('/titles/:title/delete', (req, res) => {
+    if (!isObject(req.body)) return res.status(400).json({ error: 'invalid_request' });
+    if (!titles.remove(titleId(req.params.title))) return res.status(404).json({ error: 'title_not_found' });
+    everyTitle(res);
+  });
+
   // Toda ação é sobre uma conta que existe e já abriu o /idle.
   router.param('id', (req, res, next, raw) => {
     const id = /^\d{1,15}$/.test(raw) ? Number(raw) : 0;
@@ -179,6 +205,7 @@ function createIdleAdminRouter(db, accounts) {
     squad: squadOf(id),
     ban: banOf.get(id) ?? null,
     guild: guildOf.get(id) ?? null,
+    titles: titles.of(id),
     refused: guardOf.get(id) ?? null, // gravações que guard.js recusou
     gifts: giftsOf.all(id, HISTORY).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
     log: logOf.all(id, HISTORY)
@@ -255,6 +282,7 @@ function createIdleAdminRouter(db, accounts) {
       clearMember.run(req.target.id);
       clearFriends.run({ id: req.target.id });
       clearNick.run(req.target.id);
+      titles.clear(req.target.id);
     });
   });
 
@@ -270,6 +298,22 @@ function createIdleAdminRouter(db, accounts) {
     const items = list.map(cleanItem);
     if (items.length === 0 || items.length > ITEMS_MAX || items.includes(null)) return res.status(400).json({ error: 'invalid_gift' });
     act(req, res, 'gift', () => addGift.run(req.target.id, JSON.stringify(items), text(req.body.note)));
+  });
+
+  // Dar também manda um presente, que é como a pessoa fica sabendo.
+  router.post('/players/:id/title', (req, res) => {
+    const title = Number.isInteger(req.body?.title) ? titles.byId(req.body.title) : null;
+    if (!title) return res.status(404).json({ error: 'title_not_found' });
+    if (titles.of(req.target.id).some(({ id }) => id === `s${title.id}`)) return res.status(409).json({ error: 'title_has' });
+    act(req, res, 'title', () => {
+      titles.give(title.id, req.target.id);
+      addGift.run(req.target.id, JSON.stringify([{ kind: 'title', ...titles.card(title) }]), text(req.body.note));
+    });
+  });
+  router.post('/players/:id/untitle', (req, res) => {
+    const title = Number.isInteger(req.body?.title) ? req.body.title : 0;
+    if (!titles.of(req.target.id).some(({ id }) => id === `s${title}`)) return res.status(404).json({ error: 'title_not_found' });
+    act(req, res, 'untitle', () => titles.take(title, req.target.id));
   });
 
   return router;

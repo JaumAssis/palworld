@@ -55,4 +55,9 @@ export function lockOf(won, n, grade) {
 }
 export const loadLeaders = (raw) => Object.fromEntries(LEADERS.map(({ id, levels }) => [id, Math.min(levels.length, Math.max(0, Math.floor(raw?.[id]) || 0))]).filter(([, count]) => count > 0))
 
+// Vencido, o líder pode ser capturado, com uma esfera por vitória. A chance de base de cada dificuldade é bem menor que a dos chefes
+// (balance.js). O capturado vira um troféu que passeia pela base com o parceiro (guests.js).
+export const GUEST_CATCH = [0.005, 0.0075, 0.01]
+export const loadGuests = (raw, won) => Object.fromEntries(LEADERS.filter(({ id }) => raw?.[id] >= 1 && won[id] > 0).map(({ id }) => [id, 1]))
+
 export const LEADER_TITLES = [{ id: 'keeper', has: (won) => keysOf(won) === KEYS }, { id: 'calamity', has: (won) => won?.zenara > 0 }]

@@ -7,6 +7,7 @@
 //
 // Isto não prova que a pessoa jogou: um robô no ritmo máximo passa. Só impede o que ninguém conseguiria.
 const { prepareSchema } = require('./schema');
+const { createTitles } = require('./titles');
 
 const RULES = ['balance', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
@@ -26,8 +27,9 @@ const DONE = 0.8; // parte da meta de uma missão que o servidor precisa ter vis
 const OVER = 4; // até quantas vezes o nível do melhor Pal um inimigo pode ter, sem ajuda de amigos
 
 // Quanto cada saldo guarda no máximo e com quanto começa.
-const CAPS = { kills: [30, 30], dive: [30, 30], xp: [200, 60], pal: [200, 60], coin: [200, 60], caught: [15, 15], lucky: [4, 2], one90: [14, 8], two90: [6, 3], three90: [2, 1], egg: [3, 1], egg_rare: [2, 1], effigy: [5, 3], effigy_rare: [3, 1], bless4: [4, 2], bless5: [2, 1] };
+const CAPS = { kills: [30, 30], dive: [30, 30], xp: [200, 60], pal: [200, 60], coin: [200, 60], caught: [15, 15], sale: [20, 8], lucky: [4, 2], one90: [14, 8], two90: [6, 3], three90: [2, 1], egg: [3, 1], egg_rare: [2, 1], effigy: [5, 3], effigy_rare: [3, 1], bless4: [4, 2], bless5: [2, 1] };
 const GEAR_CAPS = [[20, 12], [14, 8], [10, 5], [6, 3], [3, 2]];
+const SOLD_TALENT = 85; // daí para cima a qualidade é Perfeita, que a Auto Venda não vende
 const DROPS = 12; // quantas vezes um material pode cair em seguida
 
 const sum = (list) => list.reduce((total, n) => total + n, 0);
@@ -40,6 +42,7 @@ const refuse = (reason, detail = '') => { throw Object.assign(new Refused(reason
 
 function createGuard(db) {
   prepareSchema(db);
+  const titles = createTitles(db);
   const rowOf = db.prepare('SELECT at, ledger FROM idle_guard WHERE player_id = ?');
   const setRow = db.prepare('INSERT INTO idle_guard (player_id, at, ledger) VALUES (@id, @at, @ledger) ON CONFLICT(player_id) DO UPDATE SET at = excluded.at, ledger = excluded.ledger');
   const addRefused = db.prepare(`INSERT INTO idle_guard (player_id, at, ledger, refused, reason, refused_at) VALUES (@id, @at, '{}', 1, @reason, @now)
@@ -118,7 +121,7 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: 0, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: 10 }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, fort: {}, space: {}, team: [], box: [] });
+  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
@@ -146,6 +149,7 @@ function createGuard(db) {
     save.bossAt = only(save.bossAt, (key) => foes.has(key));
     save.statue = r.loadStatue(save.statue);
     save.leaders = r.loadLeaders(save.leaders);
+    save.guests = r.loadGuests(save.guests, save.leaders);
     const worn = {};
     for (const slot of r.SLOTS) if (save.worn[slot] && r.canWear({ ...save, worn }, slot, save.worn[slot])) worn[slot] = save.worn[slot];
     save.worn = worn;
@@ -285,6 +289,7 @@ function createGuard(db) {
       const worth = foe.reward * r.rarityBonus(foe.species) * (first ? r.FIRST_CLEAR : 1);
       extra.xp += r.xpOf(foe.level) * worth * more + 1;
       grant.wealth += r.coinsOf(foe.level) * worth * richer + 1;
+      if (foe.leader !== undefined) (ledger.rivals ??= {})[r.LEADERS[foe.leader].id] = true; // pode ser capturado: a esfera costuma cair depois
       if (foe.leader === undefined) {
         bossDrops(foe.species);
         grant.pieces.push((from_) => from_.boss?.includes(key));
@@ -303,6 +308,13 @@ function createGuard(db) {
     r.LEADERS.forEach(({ id: leader }, n) => {
       for (let grade = count(prev.leaders, leader); grade < count(next.leaders, leader); grade++) if (!wins.some((foe) => foe.leader === n && foe.grade === grade)) refuse('boss');
     });
+
+    // Um líder só vai para a base depois de vencido aqui, uma vitória para cada um.
+    for (const leader of Object.keys(next.guests)) {
+      if (prev.guests[leader]) continue;
+      if (!ledger.rivals?.[leader]) refuse('boss');
+      delete ledger.rivals[leader];
+    }
 
     // ---- Masmorras: até que andar o tempo deixa chegar, e o que há até lá.
     // A descida pode ter começado e acabado sem o servidor ver: até onde ela ia, dizem as fichas gastas.
@@ -604,16 +616,7 @@ function createGuard(db) {
     Object.assign(left, settled);
     for (const key of Object.keys(left)) if (key.startsWith('m_') && !(key in settled)) delete left[key];
 
-    // ---- Moedas e tudo o que se compra e vende por elas, em uma conta só.
-    const wealthOf = (save) => save.coins
-      + sum(Object.entries(save.spheres).map(([key, n]) => (r.SPHERES[key]?.cost ?? 0) * n))
-      + sum(Object.entries(save.potions).map(([key, n]) => (r.POTION_COSTS[key] ?? 0) * n))
-      + sum(r.BOOST_EFFECTS.map((key) => boostWorth(key) * count(save.boosts, key)))
-      + sum(Object.entries(save.mats).map(([key, n]) => (r.MATERIALS[key]?.price ?? 0) * n))
-      + sum(Object.entries(save.gear).map(([key, n]) => (r.pieceOf(key) ? r.priceOf(key) : 0) * n));
-    const [had, has] = [wealthOf(prev), wealthOf(next)];
-    const earned = has - had + spentCoins - grant.wealth - found_.wealth - 100 - had * 1e-9;
-    take('coin', fielded * LUMPS, Math.max(0, earned) / bestCoins, 'coins');
+    // ---- Dogecoins e fichas.
     if (next.doge > prev.doge + grant.doge - spentDoge) refuse('doge');
     // A ficha do Boss sai no começo da luta, muitas vezes em uma gravação antes da vitória.
     const usedTokens = prev.tokens + grant.tokens - spentTokens - next.tokens;
@@ -715,6 +718,30 @@ function createGuard(db) {
     take('caught', fielded * r.CATCH_MAX * 1.1, sum(Object.values(caught)) - grant.caught, 'pals');
     take('lucky', fielded * r.LUCKY.chance * LUCK, luckies, 'lucky');
     take('pal', fielded * LUMPS + extra.xp / bestXp(next.level), gained / (bestXp(next.level) * boosted('palXp') * (1 + r.SHARED_XP * reserves)), 'palLevel');
+
+    // ---- Auto Venda: só de quem foi capturado agora numa área e não ficou, e pelo preço do mercador. Os que ela nunca vende: keepRules.js.
+    const sold = Math.max(0, next.sold.n - prev.sold.n);
+    const paidFor = Math.max(0, next.sold.coins - prev.sold.coins);
+    if (sold > 0 || paidFor > 0) {
+      const gone = Object.entries(caught).filter(([species]) => wild.has(species)).flatMap(([species, n]) => Array(Math.min(sold, Math.max(0, n - count(newOnes, species)))).fill(species));
+      const worthOf = (iv) => sum(gone.map((species) => r.valueOf({ species, level: wild.get(species), born: wild.get(species), iv: [iv, iv, iv] }) + 1).sort((one, two) => two - one).slice(0, sold));
+      if (gone.length < sold || paidFor > worthOf(SOLD_TALENT)) refuse('sale');
+      // Cada venda pode ter tido sorte nos talentos; muitas seguidas, não.
+      take('sale', sold * 1.15, (sold * paidFor) / worthOf(40), 'sale');
+      grant.wealth += paidFor;
+    }
+
+    // ---- Moedas e tudo o que se compra e vende por elas, em uma conta só.
+    const wealthOf = (save) => save.coins
+      + sum(Object.entries(save.spheres).map(([key, n]) => (r.SPHERES[key]?.cost ?? 0) * n))
+      + sum(Object.entries(save.potions).map(([key, n]) => (r.POTION_COSTS[key] ?? 0) * n))
+      + sum(r.BOOST_EFFECTS.map((key) => boostWorth(key) * count(save.boosts, key)))
+      + sum(Object.entries(save.mats).map(([key, n]) => (r.MATERIALS[key]?.price ?? 0) * n))
+      + sum(Object.entries(save.gear).map(([key, n]) => (r.pieceOf(key) ? r.priceOf(key) : 0) * n));
+    const [had, has] = [wealthOf(prev), wealthOf(next)];
+    const earned = has - had + spentCoins - grant.wealth - found_.wealth - 100 - had * 1e-9;
+    take('coin', fielded * LUMPS, Math.max(0, earned) / bestCoins, 'coins');
+
     // Talentos altos são raros: 90 ou mais sai em 3% dos sorteios (um pouco mais no Lucky, no ovo e com a estátua).
     if (fresh.length > 0) {
       const high = fresh.map((pal) => talents(pal.iv ?? []));
@@ -746,6 +773,7 @@ function createGuard(db) {
   function check(id, prevRaw, nextRaw, savedAt, now = Date.now()) {
     const row = rowOf.get(id);
     const next = tidy(nextRaw);
+    if (titles.owns(id, nextRaw.title)) next.title = nextRaw.title; // dado pelo admin: não se ganha jogando
     const from = row?.at ?? savedAt ?? now;
     try {
       const ledger = compare(id, full(prevRaw ?? {}), next, row ? JSON.parse(row.ledger) : {}, from, now);

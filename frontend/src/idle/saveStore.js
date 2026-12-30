@@ -1,4 +1,5 @@
 import { apiJson } from '../api'
+import { setSpecialTitles } from './specialTitles'
 
 // Progresso guardado na conta, no servidor. O motor lê e grava aqui como se fosse o localStorage;
 // os envios saem agrupados, no máximo um por segundo.
@@ -94,12 +95,13 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
       const text = savedBox && sent ? `${head},"save":${withoutBox()},"box":${JSON.stringify(boxChanges(savedBox, sent))}}` : `${head},"save":${data}}`
       const { body, headers } = text.length < ZIP_FROM ? { body: text } : await packed(text)
       // keepalive: o envio termina mesmo se a aba estiver fechando.
-      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
+      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
       savedBox = parts ? sent : null
       if (!ended()) setStatus('ok')
       setRequests(waiting)
       setAnswers(replies)
       setGuild(card)
+      setSpecialTitles(titles)
       setOnline(people)
       if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
     } catch (err) {
@@ -201,7 +203,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
 export function openStore() {
   const opening = last.catch(() => {}).then(() => apiJson('/api/idle/open', { method: 'POST' }))
   last = opening
-  return opening.then(({ save, session, version, nick, online = 1, guild }) => {
+  return opening.then(({ save, session, version, nick, online = 1, guild, titles = [] }) => {
     if (version !== SAVE_VERSION) throw Object.assign(new Error('outdated'), { code: 'outdated' })
     // Sobra de quando o progresso ficava no navegador, sem dono: qualquer conta o veria.
     try {
@@ -209,6 +211,7 @@ export function openStore() {
     } catch {
       // Armazenamento bloqueado: não há o que limpar.
     }
+    setSpecialTitles(titles)
     return createStore(save, session, nick, online, guild)
   })
 }

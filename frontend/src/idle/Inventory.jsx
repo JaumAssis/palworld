@@ -2,6 +2,7 @@ import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NEST_MAX } from './eggRules'
 import { POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
+import { SPECIES } from './balance'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import { HEADS_MIN, canOffer } from './sacrificeRules'
 import { offersOf } from './statueRules'
@@ -12,6 +13,7 @@ import Bless from './Bless'
 import Statue from './Statue'
 import Stars from './Stars'
 import CardStats from './CardStats'
+import Elements from './Elements'
 import Icon from './Icon'
 import Incubator from './Incubator'
 import Paged from './Paged'
@@ -19,11 +21,11 @@ import PalSprite from './PalSprite'
 import Resources from './Resources'
 import Sacrifice from './Sacrifice'
 import SellPals from './SellPals'
-import SortButtons from './SortButtons'
+import PalFilter from './PalFilter'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 import { usePalDrag } from './usePalDrag'
-import { sortPals, typeOf, usePalSort } from './usePalSort'
+import { NO_FILTER, filterPals, sortPals, usePalSort } from './usePalSort'
 // Arte gerada por scripts/palidle_bag.py; para mudar, edite o script e rode de novo.
 import anubisArt from './bag/anubis.png' // de palidle_statues.py
 import blessArt from './bag/bless.png'
@@ -81,7 +83,7 @@ function Items({ engine, game, spheres, potions, stocked }) {
 
 // Com onMove, tem a seta que passa o Pal da caixa para a coleção, ou de volta. Com onTeam, o botão que coloca no time.
 // from: de onde ele sai quando é arrastado; sem isso, não dá para arrastar.
-function PalSlot({ pal, caught, note, from, teamFull, onInfo, onMove, onTeam, children }) {
+function PalSlot({ pal, caught, by, from, teamFull, onInfo, onMove, onTeam, children }) {
   const { t } = useIdleText()
   const move = t(pal.kept ? 'tipToBox' : 'tipToCollection')
   const join = t(teamFull ? 'teamFull' : 'toTeam')
@@ -91,8 +93,8 @@ function PalSlot({ pal, caught, note, from, teamFull, onInfo, onMove, onTeam, ch
         <PalSprite id={pal.species} kind={pal.kind} />
         <strong>{t('level')} {pal.level}</strong>
         <span className="ph-slot-name">{palName(pal)}</span>
-        {note && <small>{note}</small>}
-        <CardStats pal={pal} caught={caught} />
+        <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>
+        <CardStats pal={pal} caught={caught} by={by} />
       </button>
       {onTeam && (
         <button className="ph-btn ph-slot-move ph-slot-join" disabled={teamFull} title={join} aria-label={`${join}: ${palName(pal)}`} onClick={() => onTeam(pal.id)}>
@@ -112,17 +114,19 @@ function PalSlot({ pal, caught, note, from, teamFull, onInfo, onMove, onTeam, ch
 // Os Pals guardados: os da caixa ou, com kept, os da coleção.
 // memo: o jogo redesenha 20 vezes por segundo, e aqui pode haver centenas de Pals parados.
 // caught vem como texto porque o objeto é outro a cada desenho.
-const Stored = memo(function Stored({ box, kept, sort, caught, teamFull, onInfo, onMove, onTeam }) {
+const Stored = memo(function Stored({ box, kept, find, sort, caught, teamFull, onInfo, onMove, onTeam }) {
   const { t } = useIdleText()
   const pals = box.filter((pal) => Boolean(pal.kept) === kept)
   if (pals.length === 0) return <p className="ph-card">{t(kept ? 'emptyCollection' : 'emptyBox')}</p>
+  const found = filterPals(pals, find)
+  if (found.length === 0) return <p className="ph-note" role="status">{t('noneFound')}</p>
   const counts = JSON.parse(caught)
   return (
-    <Paged key={`${kept} ${sort?.by} ${sort?.turned}`} list={sortPals(pals, sort, counts, t)}>
+    <Paged key={`${kept} ${find.query} ${find.el} ${sort?.by} ${sort?.turned}`} list={sortPals(found, sort, counts, t)}>
       {(part) => (
         <div className="ph-slots">
           {part.map((pal) => (
-            <PalSlot key={pal.id} pal={pal} caught={counts} note={sort?.by === 'type' && typeOf(pal, t)} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
+            <PalSlot key={pal.id} pal={pal} caught={counts} by={sort?.by} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
           ))}
         </div>
       )}
@@ -166,7 +170,8 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
   const { team, box } = game
   const [shelf, setShelf] = useState('boxed')
   const [selling, setSelling] = useState(false)
-  const [stored, choose] = usePalSort()
+  const [sort, choose] = usePalSort()
+  const [find, setFind] = useState(NO_FILTER)
   const [join] = useState(() => (id) => engine.recruit(id))
   const { drag, grabInside } = usePalDrag((pal, from, over) => {
     const slot = over === 'field' ? team.find((p) => p.id === game.active)?.slot : Number(over)
@@ -175,7 +180,6 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
     else if (over === 'field') engine.setActive(pal.id)
     else engine.moveInTeam(pal.id, slot)
   })
-  const sort = shelf === 'boxed' ? stored : null // só a caixa tem ordenação
   const kept = box.filter((pal) => pal.kept).length
   const count = { boxed: box.length - kept, collection: kept + team.length }
   const over = drag?.over ?? null
@@ -201,14 +205,14 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
           <h3 className="ph-group">{t('keptPals')}</h3>
         </>
       )}
-      {shelf === 'boxed' && count.boxed > 0 && (
+      {(shelf === 'boxed' ? count.boxed : kept) > 0 && (
         <div className="ph-market-tools">
-          {count.boxed > 1 && <SortButtons sort={sort} onChoose={choose} />}
-          <button className="ph-btn" title={t('tipSellBox')} onClick={() => setSelling(true)}><Icon name="coin" size={16} />{t('sellBox')}</button>
+          <PalFilter find={find} sort={sort} onFind={setFind} onChoose={choose} />
+          {shelf === 'boxed' && <button className="ph-btn" title={t('tipSellBox')} onClick={() => setSelling(true)}><Icon name="coin" size={16} />{t('sellBox')}</button>}
         </div>
       )}
       <div className="ph-stored" data-drop={locked ? undefined : 'box'} data-over={(over === 'box' && drag.from === 'team') || undefined}>
-        <Stored box={box} kept={shelf === 'collection'} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
+        <Stored box={box} kept={shelf === 'collection'} find={find} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
       </div>
       {/* Fora da janela, que tem transform: dentro dela, a posição fixa sairia do lugar do mouse. */}
       {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}

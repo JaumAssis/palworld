@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { earnedTitles } from './titleRules'
 import { useIdleText } from './strings'
+import { useTitles } from './specialTitles'
 
 // Lista só com os títulos que a pessoa já ganhou. Fecha no X, no Esc, clicando fora ou escolhendo um.
 function TitleList({ record, won, title, onChoose, onClose }) {
   const { t } = useIdleText()
   const ref = useRef(null)
-  const earned = earnedTitles(record, won)
+  const { special, showTitle } = useTitles()
+  const earned = [...special, ...earnedTitles(record, won)] // os especiais, dados pelo admin, vêm primeiro
 
   useEffect(() => {
     if (!ref.current.open) ref.current.showModal()
@@ -30,7 +32,7 @@ function TitleList({ record, won, title, onChoose, onClose }) {
         </header>
         {earned.length === 0 && <p>{t('noTitlesYet')}</p>}
         {earned.map(({ id }) => (
-          <button key={id} className="ph-btn" title={t('tipTitle')} aria-pressed={title === id} onClick={() => choose(id)}>{t(`title_${id}`)}</button>
+          <button key={id} className="ph-btn" title={t('tipTitle')} aria-pressed={title === id} style={{ color: title === id ? undefined : showTitle(id).color }} onClick={() => choose(id)}>{showTitle(id).text}</button>
         ))}
       </div>
     </dialog>
@@ -40,12 +42,14 @@ function TitleList({ record, won, title, onChoose, onClose }) {
 // O título em uso: "Nenhum" e, ao lado, o escolhido, que abre a lista para trocar.
 export default function TitlePicker({ record, won, title, onChoose }) {
   const { t } = useIdleText()
+  const { showTitle } = useTitles()
+  const worn = showTitle(title)
   const [open, setOpen] = useState(false)
   return (
     <div className="ph-sorts" role="group" aria-label={t('titlePick')}>
       <span>{t('titlePick')}:</span>
-      <button className="ph-btn" title={t('tipNoTitle')} aria-pressed={!title} onClick={() => onChoose('')}>{t('noTitle')}</button>
-      <button className="ph-btn" title={t('tipPickTitle')} aria-pressed={Boolean(title)} aria-haspopup="dialog" onClick={() => setOpen(true)}>{t(title ? `title_${title}` : 'pickTitle')}</button>
+      <button className="ph-btn" title={t('tipNoTitle')} aria-pressed={!worn} onClick={() => onChoose('')}>{t('noTitle')}</button>
+      <button className="ph-btn" title={t('tipPickTitle')} aria-pressed={Boolean(worn)} aria-haspopup="dialog" onClick={() => setOpen(true)}>{worn ? worn.text : t('pickTitle')}</button>
       {open && <TitleList record={record} won={won} title={title} onChoose={onChoose} onClose={() => setOpen(false)} />}
     </div>
   )

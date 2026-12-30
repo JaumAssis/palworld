@@ -6,6 +6,7 @@ import { useIdleText } from './strings'
 import Icon from './Icon'
 import ItemIcon from './ItemIcon'
 import TitlePicker from './TitlePicker'
+import { useTitles } from './specialTitles'
 import TrainerSprite from './TrainerSprite'
 
 const COLUMNS = [SLOTS.slice(0, 4), SLOTS.slice(4)]
@@ -89,6 +90,8 @@ function slotFor(kind, picked, worn) {
 }
 
 export default function Equipment({ engine, game }) {
+  const { showTitle } = useTitles()
+  const title = showTitle(game.title)
   const { t, num } = useIdleText()
   const [picked, pick] = useState(null) // vaga escolhida
   const [kind, setKind] = useState(null)
@@ -122,7 +125,7 @@ export default function Equipment({ engine, game }) {
           </div>
         ))}
         <div className="ph-doll-body">
-          <span className="ph-doll-title">{game.title && t(`title_${game.title}`)}</span>
+          <span className="ph-doll-title" style={{ color: title?.color }}>{title?.text}</span>
           <TrainerSprite trainer={game.trainer} look={game.look} size={192} walking dir={TURNS[turn]} />
           <button className="ph-btn" title={t('tipTurn')} onClick={() => setTurn((turn + 1) % TURNS.length)}>{t('turnAround')}</button>
         </div>

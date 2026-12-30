@@ -90,10 +90,13 @@ function createAuthRouter(db, { onUserCreated, social }) {
     return user;
   }
 
-  // Sessão nova a cada entrada.
-  function enter(req, user, done) {
+  // Sessão nova a cada entrada. entered: quando e como a pessoa provou ser a dona, para mudanças na conta (ver social.js).
+  function enter(req, user, done, byPassword = true) {
     req.session.regenerate((err) => {
-      if (!err) req.session.userId = user.id;
+      if (!err) {
+        req.session.userId = user.id;
+        req.session.entered = { at: Date.now(), byPassword };
+      }
       done(err);
     });
   }

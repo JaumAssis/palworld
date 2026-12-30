@@ -10,13 +10,14 @@ import PixelText from './PixelText'
 // O fim de uma luta vencida contra um chefe ou um líder: o que ela deu. Tudo já está com a pessoa, e a caçada segue atrás da janela.
 export default function VictoryWindow({ victory, onClose }) {
   const { t, num } = useIdleText()
-  const { foe, seconds, friends, items, first, coins, xp, caught } = victory
+  const { foe, seconds, friends, items, first, coins, xp, caught, person } = victory
   const { species, level } = foe
   const leader = LEADERS[foe.leader]
   const name = `${leader ? `${leader.name} ${t('and')} ` : ''}${PAL_NAMES[species]}`
   // Só quem se captura tem um destino para contar; o filhote dos outros já está na lista.
-  const fate = foe.catch && (caught ? 'winCaught' : caught === false ? 'winEscaped' : 'winLeft')
-  const loot = caught ? [{ kind: 'pal', species, level }, ...items] : items
+  const fates = person ? ['guestWon', 'guestLost', 'guestLeft'] : foe.catch && ['winCaught', 'winEscaped', 'winLeft']
+  const fate = fates && fates[caught ? 0 : caught === false ? 1 : 2]
+  const loot = caught && !person ? [{ kind: 'pal', species, level }, ...items] : items
   return (
     <div className="ph-panel ph-window ph-window-gift ph-victory" role="dialog" aria-label={`${t('winTitle')}: ${name}`}>
       <h2 className="ph-title"><PixelText>{t('winTitle')}</PixelText></h2>
@@ -25,7 +26,7 @@ export default function VictoryWindow({ victory, onClose }) {
           <PalSprite id={species} size={128} />
         </div>
         <p className="ph-win-name"><strong>{name}</strong> {t('level')} {num(level)}<br /><small>{t('winTime')} {stopwatch(seconds)}</small></p>
-        {fate && <p className={`ph-win-fate ph-win-${caught ? 'good' : 'bad'}`}>{t(fate)}</p>}
+        {fate && <p className={`ph-win-fate ph-win-${caught ? 'good' : 'bad'}`}>{t(fate).replaceAll('{name}', leader?.name)}</p>}
         <ul className="ph-win-sums">
           <li><Icon name="coin" size={24} /><b>+{num(coins)}</b> {t('coins')}</li>
           <li><Icon name="playerXp" size={28} /><b>+{num(xp)}</b> XP</li>

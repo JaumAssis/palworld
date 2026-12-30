@@ -2,7 +2,7 @@ import { setSetting } from './preferences'
 import { clock, stopwatch } from './clock'
 import { palName, useIdleText } from './strings'
 
-const CAUGHT = ['captured', 'stored', 'luckySeen', 'bossWon', 'predatorWon']
+const CAUGHT = ['captured', 'stored', 'autoKept', 'luckySeen', 'bossWon', 'predatorWon']
 const HISTORY = 8
 
 function Numbers({ session, perHour }) {

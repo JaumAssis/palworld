@@ -6,6 +6,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 
 const WAIT_MS = 10 * 60 * 1000; // para voltar do Google ou do Discord, e depois para escolher o nome da conta
+const FRESH_MS = 10 * 60 * 1000; // logo depois de entrar, mudar os vínculos não pede a senha de novo
 const TIMEOUT_MS = 10 * 1000;
 const SUBJECT_RE = /^[\w.-]{1,255}$/;
 
@@ -42,7 +43,7 @@ function settings(env) {
   return { site, api, ready: site ? ready : [] };
 }
 
-// checkPassword(username, password) devolve a conta ou null; createUser(username, vincular) cria uma conta sem senha; enter(req, conta, depois)
+// checkPassword(username, password) devolve a conta ou null; createUser(username, vincular) cria uma conta sem senha; enter(req, conta, depois, comSenha)
 // abre uma sessão nova. nameOk diz se o nome serve. limiter é o mesmo das tentativas de senha.
 function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limiter, env = process.env, fetch = globalThis.fetch }) {
   db.exec(`
@@ -57,6 +58,16 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
   `);
   const ownerOf = db.prepare('SELECT u.id, u.username FROM user_logins l JOIN users u ON u.id = l.user_id WHERE l.provider = ? AND l.subject = ? AND u.is_bot = 0');
   const link = db.prepare('INSERT INTO user_logins (provider, subject, user_id) VALUES (?, ?, ?)');
+  const linksOf = db.prepare('SELECT provider FROM user_logins WHERE user_id = ?').pluck();
+  const unlink = db.prepare('DELETE FROM user_logins WHERE provider = ? AND user_id = ?');
+  const byId = db.prepare('SELECT id, username FROM users WHERE id = ? AND is_bot = 0');
+  // Tira o vínculo da conta que ele abria e põe na de quem pediu. As duas coisas ou nenhuma.
+  const move = db.transaction(({ provider, subject, from }, userId) => {
+    if (ownerOf.get(provider, subject)?.id !== from) return false; // mudou enquanto a pessoa decidia
+    unlink.run(provider, from);
+    link.run(provider, subject, userId);
+    return true;
+  });
   const { site, api, ready } = settings(env);
   const backTo = (name) => `${api}/api/auth/social/${name}/callback`;
 
@@ -87,29 +98,34 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
     if (!req.session.userId && !req.session.idleAdmin) req.session.cookie.maxAge = WAIT_MS;
   };
 
-  router.get('/:provider/start', trips, (req, res) => {
-    const { provider: name } = req.params;
+  // Guarda a ida na sessão e devolve o endereço do Google ou do Discord. linkTo: a conta que vai ganhar o vínculo; sem ela, é para entrar.
+  function depart(req, name, linkTo) {
     const provider = PROVIDERS[name];
-    const trip = { provider: name, state: random(), verifier: random(), nonce: random(), until: Date.now() + WAIT_MS };
+    const trip = { provider: name, state: random(), verifier: random(), nonce: random(), until: Date.now() + WAIT_MS, linkTo };
     req.session.social = trip;
     delete req.session.socialNew;
+    delete req.session.socialMove;
     brief(req);
     const query = new URLSearchParams({
       response_type: 'code', client_id: env[provider.id], redirect_uri: backTo(name), scope: provider.scope, state: trip.state,
       code_challenge: crypto.createHash('sha256').update(trip.verifier).digest('base64url'), code_challenge_method: 'S256',
       ...(name === 'google' && { nonce: trip.nonce }), ...provider.extra
     });
-    res.redirect(`${provider.authorize}?${query}`);
-  });
+    return `${provider.authorize}?${query}`;
+  }
+
+  router.get('/:provider/start', trips, (req, res) => res.redirect(depart(req, req.params.provider)));
 
   router.get('/:provider/callback', trips, async (req, res) => {
     const { provider: name } = req.params;
     const provider = PROVIDERS[name];
     const trip = req.session.social;
     delete req.session.social; // vale uma vez só
-    const end = (result) => res.redirect(`${site}/idle?entrar=${result}`);
+    const linkTo = trip?.linkTo;
+    const end = (result) => res.redirect(linkTo ? `${site}/idle/app?contas=${result}` : `${site}/idle?entrar=${result}`);
     // Sem o state desta sessão, o pedido não começou aqui: pode ser alguém tentando pôr a pessoa na conta dele.
     if (!trip || trip.provider !== name || trip.until < Date.now() || !same(req.query.state, trip.state)) return end('erro');
+    if (linkTo && linkTo !== req.session.userId) return end('erro'); // saiu ou trocou de conta no meio do caminho
     if (req.query.iss !== undefined && req.query.iss !== provider.issuer) return end('erro');
     if (req.query.error === 'access_denied') return end('cancelado');
     if (typeof req.query.code !== 'string') return end('erro');
@@ -122,7 +138,17 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
       const subject = await provider.subject(tokens, { clientId, nonce: trip.nonce, ask });
       if (typeof subject !== 'string' || !SUBJECT_RE.test(subject)) throw new Error('resposta sem o número da conta');
       const user = ownerOf.get(name, subject);
-      if (user) return enter(req, user, (err) => (err ? end('erro') : res.redirect(`${site}/idle/app`)));
+      if (linkTo) {
+        if (user?.id === linkTo) return end('ok');
+        if (linksOf.all(linkTo).includes(name)) return end('tem');
+        if (user) {
+          req.session.socialMove = { provider: name, subject, from: user.id, username: user.username, to: linkTo, until: Date.now() + WAIT_MS };
+          return end('usada');
+        }
+        link.run(name, subject, linkTo);
+        return end('ok');
+      }
+      if (user) return enter(req, user, (err) => (err ? end('erro') : res.redirect(`${site}/idle/app`)), false);
       // Primeira vez: a pessoa escolhe o nome da conta, ou liga a uma que já tem.
       req.session.regenerate((err) => {
         if (err) return end('erro');
@@ -136,7 +162,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
     }
   });
 
-  const finish = (req, res, next, user) => enter(req, user, (err) => (err ? next(err) : res.json({ user: { id: user.id, username: user.username } })));
+  const finish = (req, res, next, user, byPassword) => enter(req, user, (err) => (err ? next(err) : res.json({ user: { id: user.id, username: user.username } })), byPassword);
   const needWaiting = (req, res, next) => {
     req.waiting = waiting(req);
     if (!req.waiting) return res.status(409).json({ error: 'social_expired' });
@@ -157,7 +183,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
       if (taken(err, 'user_logins.')) return res.status(409).json({ error: 'social_expired' });
       return next(err);
     }
-    finish(req, res, next, user);
+    finish(req, res, next, user, false);
   });
 
   // Ligar a uma conta que a pessoa já tem. A senha dela prova que é a dona.
@@ -172,10 +198,73 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
         if (taken(err, 'user_logins.')) return res.status(409).json({ error: 'social_linked' });
         throw err;
       }
-      finish(req, res, next, user);
+      finish(req, res, next, user, true);
     } catch (err) {
       next(err);
     }
+  });
+
+  // Daqui para baixo, os vínculos de quem já está dentro da conta (Configurações, aba Contas).
+  const mine = (req, res, next) => {
+    req.owner = req.session.userId ? byId.get(req.session.userId) : null;
+    if (!req.owner) return res.status(401).json({ error: 'not_authenticated' });
+    next();
+  };
+  const isFresh = (req) => req.session.entered?.at > Date.now() - FRESH_MS;
+  const moving = (req) => (req.session.socialMove?.until > Date.now() && req.session.socialMove.to === req.owner.id ? req.session.socialMove : null);
+  const state = (req) => {
+    const linked = linksOf.all(req.owner.id);
+    const wanted = moving(req);
+    return {
+      username: req.owner.username, fresh: isFresh(req), move: wanted && { provider: wanted.provider, username: wanted.username },
+      providers: Object.keys(PROVIDERS).map((id) => ({ id, ready: ready.includes(id), linked: linked.includes(id) }))
+    };
+  };
+
+  // Quem acha um navegador aberto não pode pôr o próprio Google na conta de outra pessoa: pede a senha, ou ter acabado de entrar.
+  // Conta criada pelo Google ou pelo Discord não tem senha; para ela, o caminho é sair e entrar de novo.
+  const prove = async (req, res, next) => {
+    try {
+      const password = req.body?.password;
+      if (password) {
+        if (!(await checkPassword(req.owner.username, password))) return res.status(401).json({ error: 'invalid_credentials' });
+        req.hasPassword = true;
+      } else if (!isFresh(req)) return res.status(403).json({ error: 'confirm_login' });
+      else req.hasPassword = req.session.entered.byPassword;
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  router.get('/mine', mine, (req, res) => res.json(state(req)));
+
+  router.post('/:provider/connect', limiter, mine, prove, (req, res) => {
+    const { provider } = req.params;
+    if (linksOf.all(req.owner.id).includes(provider)) return res.status(409).json({ error: 'social_linked' });
+    res.json({ url: depart(req, provider, req.owner.id) });
+  });
+
+  router.post('/:provider/disconnect', limiter, mine, prove, (req, res) => {
+    const { provider } = req.params;
+    // Sem senha e sem outro vínculo que funcione, ninguém mais entraria nesta conta.
+    if (!req.hasPassword && !linksOf.all(req.owner.id).some((other) => other !== provider && ready.includes(other))) return res.status(409).json({ error: 'last_login' });
+    unlink.run(provider, req.owner.id);
+    res.json(state(req));
+  });
+
+  // Aquela conta do Google ou do Discord já abria outra conta daqui. As duas são da pessoa: provou esta em connect, e a outra na volta de lá.
+  router.post('/move', limiter, mine, (req, res, next) => {
+    const wanted = moving(req);
+    delete req.session.socialMove;
+    if (!wanted) return res.status(409).json({ error: 'social_expired' });
+    if (req.body?.accept !== true) return res.json(state(req));
+    try {
+      if (!move(wanted, req.owner.id)) return res.status(409).json({ error: 'social_expired' });
+    } catch (err) {
+      return taken(err, 'user_logins.') ? res.status(409).json({ error: 'social_linked' }) : next(err);
+    }
+    res.json(state(req));
   });
 
   return router;

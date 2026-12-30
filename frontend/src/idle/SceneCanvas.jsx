@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { BASE, WORLD, BODY_SECONDS, SWAP_SECONDS } from './engine'
 import { loadMap } from './maps'
 import { darkness } from './balance'
@@ -9,6 +9,7 @@ import { HEAD, drawActor, drawBar, drawBlast, drawBurst, drawFainted, drawText, 
 import { ICONS } from './gear/gear'
 import { LEADERS } from './leaderRules'
 import { useIdleText } from './strings'
+import { useTitles } from './specialTitles'
 
 const NIGHT = [84, 94, 160] // a cor que cobre tudo à noite
 const BOSS_ZOOM = 2
@@ -60,9 +61,9 @@ const HAT_ROOM = 12 // espaço para o chapéu entre a cabeça e o título
 
 const leaderById = (id) => LEADERS.find((leader) => leader.id === id)
 
-// titleOf: o texto de um título, na língua do jogo.
+// titleOf: { text, color } de um título, na língua do jogo, ou null.
 function draw(ctx, images, map, scene, now, focus, titleOf) {
-  const { hero, trainer, avatar, look, title, leader: rival, wilds, throws, bursts = [], floats, blasts, active, kind, maxHp, allies = [] } = scene
+  const { hero, trainer, avatar, look, title, leader: rival, wilds, throws, bursts = [], floats, blasts, active, kind, maxHp, allies = [], guests = [] } = scene
   const { seeThrough, daylight, light } = getSettings()
   ctx.imageSmoothingEnabled = false
   const camera = cameraFor(scene, ctx.canvas, focus)
@@ -79,11 +80,20 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
   const props = map.props.filter(({ left, top, frame }) => (
     left < camera.x + width && left + frame.w > camera.x && top < camera.y + height && top + frame.h > camera.y
   ))
-  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => ({ who: w, species: w.species, kind: w.kind })), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: ally.kind, ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, avatar: leaderById(rival.id).trainer, look: leaderById(rival.id).look }] : [])]
+  const dressed = (id) => ({ avatar: leaderById(id).trainer, look: leaderById(id).look })
+  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => (w.person ? { who: w, ...dressed(w.person) } : { who: w, species: w.species, kind: w.kind })), ...guests.flatMap((guest) => [{ who: guest.pal, species: guest.species, isGuest: true }, { who: guest.person, ...dressed(guest.id) }]), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: ally.kind, ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, ...dressed(rival.id) }] : [])]
   actors.sort((a, b) => a.who.y - b.who.y)
   const bars = [] // desenhadas depois da noite, para continuarem legíveis
-  for (const { who, species, kind: variant, isHero, isProp, ally, avatar: person, look: clothes } of actors) {
+  const countdown = (who) => () => {
+    ctx.fillStyle = '#4fc3f7'
+    ctx.fillRect(Math.round(who.x) - 14, Math.round(who.y) + 4, Math.round(28 * (who.dead / BODY_SECONDS)), 2)
+  }
+  for (const { who, species, kind: variant, isHero, isProp, isGuest, ally, avatar: person, look: clothes } of actors) {
     if (person) {
+      if (who.dead > 0) { // um líder vencido, à espera de uma esfera
+        if (who.dead < 5 && Math.floor(now / 200) % 2) continue
+        bars.push(countdown(who))
+      }
       drawActor(ctx, trainerSheet(images[person], person, clothes, images.wear), TRAINER_SHEET, who, now)
       continue
     }
@@ -107,13 +117,11 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
     const sheet = lying ? null : palSheet(species, variant)
     if (lying) drawFainted(ctx, species, who, zoom)
     else if (sheet) drawActor(ctx, sheet.img, sheet, who, now, zoom)
+    if (isGuest) continue
     if (ally && !lying) bars.push(() => drawBar(ctx, { ...who, hp: ally.hp }, 100, '#7cc4ff', sheet ? topOf(sheet) : HEAD))
     else if (!lying && !who.boss) bars.push(() => drawBar(ctx, who, isHero ? maxHp : who.maxHp, isHero ? '#5ee06a' : variant === 'lucky' ? '#ffd84a' : variant === 'predator' ? '#c060ff' : '#ff6b5b', sheet ? topOf(sheet) : HEAD))
     else if (!isHero && !ally) {
-      bars.push(() => {
-        ctx.fillStyle = '#4fc3f7'
-        ctx.fillRect(Math.round(who.x) - 14, Math.round(who.y) + 4, Math.round(28 * (who.dead / BODY_SECONDS)), 2)
-      })
+      bars.push(countdown(who))
     }
   }
   throws.forEach((one) => drawThrow(ctx, images.spheres[one.sphere], one))
@@ -123,11 +131,14 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
   ctx.translate(-camera.x, -camera.y)
   bars.forEach((bar) => bar())
   if (!light) blasts.forEach((blast) => drawBlast(ctx, blast))
-  if (!light) bursts.forEach((burst) => drawBurst(ctx, images.spheres[burst.sphere], burst, now))
+  if (!light) bursts.forEach((burst) => drawBurst(ctx, images.spheres[burst.sphere], burst, now, burst.person && { img: trainerSheet(images[dressed(burst.person).avatar], dressed(burst.person).avatar, dressed(burst.person).look, images.wear), sheet: TRAINER_SHEET }))
   ctx.font = 'bold 10px monospace'
   ctx.textAlign = 'center'
-  if (title) drawText(ctx, titleOf(title), Math.round(trainer.x), Math.round(trainer.y) - 74 - (look.head ? HAT_ROOM : 0), '#ffe08a')
+  const worn = titleOf(title)
+  if (worn) drawText(ctx, worn.text, Math.round(trainer.x), Math.round(trainer.y) - 74 - (look.head ? HAT_ROOM : 0), worn.color)
   if (rival) drawText(ctx, leaderById(rival.id).name, Math.round(rival.x), Math.round(rival.y) - 74 - HAT_ROOM, '#ffc0b0')
+  for (const w of wilds) if (w.person && !w.caged) drawText(ctx, leaderById(w.person).name, Math.round(w.x), Math.round(w.y) - 74 - HAT_ROOM, '#ffc0b0')
+  for (const { id, person } of guests) drawText(ctx, leaderById(id).name, Math.round(person.x), Math.round(person.y) - 74 - HAT_ROOM, '#ffe08a')
   for (const { nick, person, look: clothes } of allies) drawText(ctx, nick, Math.round(person.x), Math.round(person.y) - 74 - (clothes.head ? HAT_ROOM : 0), '#c8e6ff')
   for (const f of light ? [] : floats) {
     if (f.icon !== undefined) {
@@ -142,11 +153,18 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
   ctx.restore()
 }
 
+// Quanto a roda gira por nível de zoom, a pausa entre um e outro (ms), e quanto os dedos abrem ou fecham.
+const WHEEL_STEP = 40
+const WHEEL_WAIT = 160
+const PINCH = 1.3
+
 // Desenha a cena de um motor. hunt é a área ou 'base'; os children ficam presos ao mapa, cada um
 // em left/top = posição no mapa * var(--scale) px. zoom é sempre inteiro, para todo
-// pixel da arte sair do mesmo tamanho.
-export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY = 0.5, interactive = true, children }) {
+// pixel da arte sair do mesmo tamanho. onZoom(1 ou -1): a roda do mouse ou dois dedos pediram para aproximar ou afastar.
+// onFloor(n): o menor zoom que ainda cobre a tela.
+export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY = 0.5, interactive = true, onZoom, onFloor, children }) {
   const { t } = useIdleText()
+  const { showTitle } = useTitles()
   const canvasRef = useRef(null)
   const viewRef = useRef(null)
   const anchorRef = useRef(null)
@@ -180,7 +198,9 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
     const observer = new ResizeObserver(() => {
       const { clientWidth, clientHeight } = view
       if (!clientWidth || !clientHeight) return
-      const scale = Math.max(zoom, Math.ceil(clientWidth / world.w), Math.ceil(clientHeight / world.h))
+      const floor = Math.max(1, Math.ceil(clientWidth / world.w), Math.ceil(clientHeight / world.h))
+      const scale = Math.max(zoom, floor)
+      onFloor?.(floor)
       canvas.width = Math.ceil(clientWidth / scale)
       canvas.height = Math.ceil(clientHeight / scale)
       canvas.style.width = `${canvas.width * scale}px`
@@ -188,14 +208,57 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
     })
     observer.observe(view)
     return () => observer.disconnect()
-  }, [zoom, world])
+  }, [zoom, world, onFloor])
+
+  const askZoom = useEffectEvent((way) => onZoom(way))
+  const zoomable = Boolean(onZoom)
+  // Direto no elemento, e não em onWheel: só assim dá para impedir a página de rolar ou de ampliar junto.
+  useEffect(() => {
+    if (!zoomable) return undefined
+    const view = viewRef.current
+    let turned = 0
+    let last = 0
+    let spread = 0 // distância entre os dedos no último passo
+    const between = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+    const onWheel = (e) => {
+      const page = document.documentElement
+      // Na tela estreita, a roda continua rolando a página. A pinça do touchpad chega com ctrlKey e vale sempre.
+      if (!e.ctrlKey && page.scrollHeight > page.clientHeight + 1) return
+      e.preventDefault()
+      if (e.timeStamp - last < WHEEL_WAIT) return
+      const moved = e.deltaY * (e.deltaMode === 1 ? 20 : 1) * (e.ctrlKey ? 5 : 1)
+      turned = Math.sign(moved) === Math.sign(turned) ? turned + moved : moved
+      if (Math.abs(turned) < WHEEL_STEP) return
+      askZoom(turned < 0 ? 1 : -1)
+      turned = 0
+      last = e.timeStamp
+    }
+    const onTouch = (e) => {
+      if (e.touches.length !== 2) return
+      if (e.cancelable) e.preventDefault()
+      const now = between(e.touches)
+      if (e.type === 'touchstart') spread = now
+      else if (now > spread * PINCH || now < spread / PINCH) {
+        askZoom(now > spread ? 1 : -1)
+        spread = now
+      }
+    }
+    view.addEventListener('wheel', onWheel, { passive: false })
+    view.addEventListener('touchstart', onTouch, { passive: false })
+    view.addEventListener('touchmove', onTouch, { passive: false })
+    return () => {
+      view.removeEventListener('wheel', onWheel)
+      view.removeEventListener('touchstart', onTouch)
+      view.removeEventListener('touchmove', onTouch)
+    }
+  }, [zoomable])
 
   useEffect(() => {
     if (!images) return undefined
     const ctx = canvasRef.current.getContext('2d')
     let frame = requestAnimationFrame(function loop(now) {
       const scene = engine.getScene()
-      if (maps[scene.hunt]) draw(ctx, images, maps[scene.hunt], scene, now, { x: focusX, y: focusY }, (id) => t(`title_${id}`))
+      if (maps[scene.hunt]) draw(ctx, images, maps[scene.hunt], scene, now, { x: focusX, y: focusY }, showTitle)
       if (anchorRef.current) {
         const { canvas } = ctx
         const camera = cameraFor(scene, canvas, { x: focusX, y: focusY })
@@ -206,7 +269,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
       frame = requestAnimationFrame(loop)
     })
     return () => cancelAnimationFrame(frame)
-  }, [engine, images, maps, focusX, focusY, t])
+  }, [engine, images, maps, focusX, focusY, showTitle])
 
   function handleClick(e) {
     const canvas = e.currentTarget

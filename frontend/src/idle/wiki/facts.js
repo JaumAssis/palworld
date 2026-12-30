@@ -1,8 +1,8 @@
 import { ALL_GEAR, AREA_CHANCE, BOSS_CHANCE, SLOTS, SPECIES_CHANCE } from '../gearRules'
-import { BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, MOVE_SLOTS, NEWCOMER, PREDATOR, SHARED_XP, SPECIES_IDS, STARTER_LEVEL, TALENT_STEPS, typeMult } from '../balance'
+import { BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, MOVE_SLOTS, NEWCOMER, PREDATOR, SHARED_XP, SPECIES_IDS, STARTER_COINS, STARTER_LEVEL, STARTER_SPHERES, TALENT_STEPS, typeMult } from '../balance'
 import { BASE_LOCK, BODY_SECONDS, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, POTION_AT, POTION_COSTS, SIN_POTION, SPHERE_PACK, TEAM_MAX, XP_BOOST } from '../engine'
 import { CHEST_KILLS, DEPTH, GOALS, PAIR_FROM, TITLES, costOf, levelAt, needOn } from '../dungeonRules'
-import { KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
+import { GUEST_CATCH, KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
 import { PARTY_MAX } from '../partyRules'
 import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, ROW_BONUS } from '../arenaRules'
 import { FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, RANGE, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
@@ -31,7 +31,7 @@ export const FACTS = {
   pals: SPECIES_IDS.length, areas: HUNT_IDS.length, lastLevel: HUNTS[LAST_HUNT].minLevel, moves: Object.keys(MOVES).length, moveSlots: MOVE_SLOTS,
   team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, cabinet: SPACE.mats[0], spaceBox: SPACE.box.length, spaceMats: SPACE.mats.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
   strong: percent(typeMult(['fire'], ['grass']) - 1), weak: percent(1 - typeMult(['grass'], ['fire'])),
-  catchMax: percent(CATCH_MAX), starterLevel: STARTER_LEVEL, newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
+  catchMax: percent(CATCH_MAX), starterLevel: STARTER_LEVEL, starterCoins: STARTER_COINS, starterSpheres: STARTER_SPHERES, newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
   luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
   predatorOdds: Math.round(1 / PREDATOR.chance), predatorHp: PREDATOR.hp, predatorAtk: percent(PREDATOR.atk - 1), predatorReward: PREDATOR.reward,
   boostTime: BOOST_SECONDS / 60, xpBoost: percent(XP_BOOST), sharedXp: percent(SHARED_XP), sharedPoint: percent(SHARED_XP ** 0.25), sinCost: POTION_COSTS[SIN_POTION], catchBoost: CAPTURE_BOOST,
@@ -49,7 +49,7 @@ export const FACTS = {
   arenaTeam: ARENA_TEAM, arenaTime: ARENA_TIME, frontCut: percent(1 - ROW_BONUS.front.taken), backBonus: percent(ROW_BONUS.back.cast - 1), pointsLow: POINTS.low, pointsHigh: POINTS.high, duelRepeats: DUEL_REPEATS,
   raidLevel: RAID_LEVEL, raidPosts: POSTS.length, raidDaily: RAID_DAILY, defenseTime: RAID_TIME, steal: percent(STEAL), thiefLoss: THIEF.loss, thiefHours: THIEF.hours, shieldHours: SHIELD_HOURS,
   guardCut: percent(1 - GUARD_TAKEN), patrolSlow: percent(1 - PATROL_SLOW), fortMax: FORT_MAX, wallEach: percent(wallBonus(1) - 1), towerEach: percent(towerBonus(1) - 1), vaultEach: percent(vaultSafe(1)), rangeLow: percent(RANGE[0]), rangeHigh: percent(RANGE[1]), revengeDays: REVENGE_DAYS, historyDays: HISTORY_DAYS,
-  leaders: LEADERS.length, keys: KEYS, leaderLevel: LEADERS[0].levels[0], leaderWait: LEADER_FOES[0][0].wait / HOUR, orderEvery: ORDER.every, orderFury: ORDER.fury, orderWarning: ORDER.warning, orderPower: ORDER.power, orderDodge: percent(1 - ORDER.dodge),
+  leaders: LEADERS.length, keys: KEYS, leaderLevel: LEADERS[0].levels[0], leaderWait: LEADER_FOES[0][0].wait / HOUR, guestNormal: GUEST_CATCH[0] * 100, guestHard: GUEST_CATCH[1] * 100, guestExtreme: GUEST_CATCH[2] * 100, orderEvery: ORDER.every, orderFury: ORDER.fury, orderWarning: ORDER.warning, orderPower: ORDER.power, orderDodge: percent(1 - ORDER.dodge),
   depth: DEPTH, costMin: costOf(GOALS[0]), costMax: costOf(DEPTH), pairFrom: PAIR_FROM, chestKills: CHEST_KILLS, firstTitle: TITLES[0].at,
   pieces: Object.keys(GEAR).length, variants: ALL_GEAR.length, slots: SLOTS.length, craftable: Object.keys(RECIPES).length, materials: Object.keys(MATERIALS).length, made: Object.keys(MADE).length,
   areaOdds: Math.round(1 / AREA_CHANCE), speciesOdds: Math.round(1 / SPECIES_CHANCE), bossOdds: percent(BOSS_CHANCE),

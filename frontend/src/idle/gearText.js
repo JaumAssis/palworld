@@ -3,7 +3,7 @@ import { PROTECTION } from './climate.js'
 import { AREA_CHANCE, BOSS_CHANCE, MATERIAL_RATE, RARITIES, SPECIES_CHANCE, areasOf, chestChance, gearFrom, gearIn, pieceOf, rarityShare } from './gearRules'
 import { GEAR, MATERIALS } from './gear/gear'
 import { BOSSES, FLOORS, huntsOf } from './balance'
-import { leaderOfHat } from './leaderRules'
+import { LEADERS, leaderOfHat } from './leaderRules'
 import { PAL_NAMES } from './strings'
 
 // Textos do equipamento. t é o do useIdleText, que também sabe o nome de cada item (item_<id>).
@@ -38,7 +38,8 @@ export function eggName(key, t) {
   return `${t(`egg_${type}`)}${rare ? ` (${t('eggIsRare')})` : ''}`
 }
 
-const NAMED = { gearFound: gearName, eggFound: eggName, matFull: (id, t) => t(`item_${id}`), effigyFound: (id, t) => t(`effigy_${id}`), sac_items: ([amount, id], t) => `${amount}x ${t(`item_${id}`)}` }
+const leaderName = (id) => LEADERS.find((leader) => leader.id === id)?.name
+const NAMED = { guestJoined: leaderName, guestFled: leaderName, gearFound: gearName, eggFound: eggName, matFull: (id, t) => t(`item_${id}`), effigyFound: (id, t) => t(`effigy_${id}`), sac_items: ([amount, id], t) => `${amount}x ${t(`item_${id}`)}` }
 export const eventValue = ({ key, value }, t) => NAMED[key]?.(value, t) ?? value
 
 const LABELS = { atk: 'gearAtk', def: 'gearDef', hp: 'gearHp', coins: 'gearCoins', loot: 'gearLoot', catch: 'gearCatch' }

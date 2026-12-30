@@ -65,7 +65,7 @@
 @keyframes pi-spin-x { to { background-position-x: calc(var(--size) * -8); } }
 @keyframes pi-spin-y { to { background-position-y: calc(var(--size) * -4); } }
 .pi-view { position: relative; width: 100%; height: 100%; overflow: hidden; line-height: 0; background: #1d443f; }
-.pi-view canvas { display: block; image-rendering: pixelated; }
+.pi-view canvas { display: block; touch-action: pan-x pan-y; image-rendering: pixelated; }
 .pi-view-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #fff; line-height: 1.45; text-align: center; }
 
 .pi-login :where(p) { margin: 0; }

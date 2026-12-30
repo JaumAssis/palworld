@@ -4,16 +4,17 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { useLobbyChat } from '../live/LiveContext'
 import { useIdleText } from './strings'
 import Badge from './Badge'
+import ChatName from './ChatName'
 import EventList from './EventList'
 import GuildEmblem from './GuildEmblem'
 import { CHAT_MAX } from './guildRules'
 import Icon from './Icon'
 import PixelText from './PixelText'
 import UnreadLine from './unread'
-import { clock } from './clock'
 import { useStoredFlag } from './useStoredFlag'
 
 const TABS = ['global', 'guildChat', 'notices']
+const ROLES = [undefined, 'officer', 'leader'] // o cargo de quem escreve na guilda; membro comum não tem etiqueta
 const isNotice = (m) => m.key !== 'defeated'
 const MAX_MESSAGE = 200 // mesmo limite do servidor
 
@@ -90,7 +91,7 @@ function GlobalChat({ readAt, onReply, text, onText }) {
           <Fragment key={`${m.ts}-${m.playerId}`}>
             {m === unread[0] && <UnreadLine>{unread.length} {t(unread.length === 1 ? 'unreadOne' : 'unreadMany')}</UnreadLine>}
             <li className={m.author === user?.username ? 'ph-mine' : undefined}>
-              <small>{m.author} · {clock(m.ts)}</small>{m.text}
+              <ChatName name={m.author} tag={m.tag} at={m.ts} />{m.text}
             </li>
           </Fragment>
         ))}
@@ -137,7 +138,7 @@ function GuildChat({ guild, talk, chat, nick, text, onText, onOpen }) {
       <p className="ph-guild-line"><GuildEmblem emblem={guild.emblem} size={20} /> {guild.name}</p>
       <ul ref={listRef} className="ph-scroll ph-messages" onScroll={handleScroll}>
         {messages.length === 0 && <li>{t('guildQuiet')}</li>}
-        {messages.map((m) => <li key={m.id} className={m.nick === nick ? 'ph-mine' : undefined}><small>{m.nick} · {clock(m.at)}</small>{m.text}</li>)}
+        {messages.map((m) => <li key={m.id} className={m.nick === nick ? 'ph-mine' : undefined}><ChatName name={m.nick} tag={m} role={ROLES[m.role]} at={m.at} />{m.text}</li>)}
       </ul>
       {error && <p className="ph-chat-error" role="alert">{t(error)}</p>}
       <form className="ph-chat-form" onSubmit={handleSubmit}>

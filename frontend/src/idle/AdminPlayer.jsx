@@ -4,6 +4,7 @@ import { BOOST_EFFECTS, POTION_COSTS, SPHERE_IDS } from './engine'
 import { EGG_KEYS } from './eggRules'
 import { eggName } from './gearText'
 import { useAdminText } from './adminText'
+import { TitleTag } from './AdminTitles'
 import { giftText } from './giftText'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
@@ -59,6 +60,29 @@ function Levels({ player, busy, onAct }) {
         <LevelRow key={`${id} ${level}`} name={`${PAL_NAMES[species] ?? species}${lucky ? ' Lucky' : ''}`} level={level} busy={busy} onSet={(next) => onAct('pal', { pal: id, species, level: next })} />
       ))}
     </section>
+  )
+}
+
+// Dar e tirar títulos especiais. titles são todos os que existem; held, os da pessoa, com id "s" e o número.
+function Titles({ held, titles, busy, onAct }) {
+  const { t } = useAdminText()
+  const free = titles.filter(({ id }) => !held.some((one) => one.id === `s${id}`))
+  const [picked, setPicked] = useState('')
+  const chosen = free.find(({ id }) => String(id) === picked) ?? free[0]
+  return (
+    <form className="pa-box" onSubmit={(e) => { e.preventDefault(); onAct('title', { title: chosen.id }) }}>
+      <h3>{t('playerTitles')}</h3>
+      {held.length === 0 && <p>{t('noneHeld')}</p>}
+      <ul className="pa-items">
+        {held.map((title) => <li key={title.id}><TitleTag title={title} /> <button type="button" className="pi-btn pi-btn-small" title={`${t('takeTitle')}: ${title.pt}`} disabled={busy} onClick={() => onAct('untitle', { title: Number(title.id.slice(1)) })}>{t('takeTitle')}</button></li>)}
+      </ul>
+      {chosen ? (
+        <div className="pa-row">
+          <label>{t('which')}<select value={String(chosen.id)} onChange={(e) => setPicked(e.target.value)}>{free.map(({ id, pt }) => <option key={id} value={id}>{pt}</option>)}</select></label>
+          <button className="pi-btn" title={t('tipGiveTitle')} disabled={busy}>{t('giveTitle')}</button>
+        </div>
+      ) : <p>{t('noneToGive')}</p>}
+    </form>
   )
 }
 
@@ -160,7 +184,7 @@ function Gift({ busy, onAct }) {
 }
 
 // Ficha de um jogador. onAct(ação, dados) devolve true quando dá certo.
-export default function AdminPlayer({ player, busy, onAct }) {
+export default function AdminPlayer({ player, titles = [], busy, onAct }) {
   const { t, date } = useAdminText()
   const { t: game } = useIdleText()
   const facts = [
@@ -174,6 +198,7 @@ export default function AdminPlayer({ player, busy, onAct }) {
       <div className="pa-actions">
         <Gift busy={busy} onAct={onAct} />
         {player.squad.length > 0 && <Levels player={player} busy={busy} onAct={onAct} />}
+        <Titles held={player.titles ?? []} titles={titles} busy={busy} onAct={onAct} />
         <Ban player={player} busy={busy} onAct={onAct} />
         <Reset player={player} busy={busy} onAct={onAct} />
         {player.guild && <Guild guild={player.guild} busy={busy} onAct={onAct} />}

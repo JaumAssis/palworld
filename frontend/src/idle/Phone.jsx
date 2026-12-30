@@ -1,17 +1,16 @@
-import { Fragment, useState } from 'react'
-import { AUTOMATIONS, CAPTURE_EVENTS, POTION_AT, POTION_IDS, RESTOCK_MAX } from './engine'
+import { useState } from 'react'
+import { CAPTURE_EVENTS } from './engine'
 import { PAL_NAMES, useIdleText } from './strings'
 import Badge from './Badge'
 import EventList from './EventList'
 import { DuelNews } from './DuelResult'
+import FoldButton from './FoldButton'
 import Icon from './Icon'
+import { useStoredFlag } from './useStoredFlag'
 import PixelText from './PixelText'
-import PotionIcon from './PotionIcon'
-import SphereIcon from './SphereIcon'
 import { clock } from './clock'
 import { eventValue } from './gearText'
 
-const STEP = 5 // quanto o − e o + mudam
 const COMBAT = ['luckySeen', 'predatorSeen', 'predatorWon', 'bossWon', 'bossLost', 'bossTime', 'floorCleared', 'gearFound']
 const LOG_TABS = {
   all: () => true,
@@ -28,84 +27,6 @@ function Clock({ clock: { minutes, night, left } }) {
     <time className="ph-clock" title={`${t(night ? 'dawnIn' : 'duskIn')} ${left} min`}>
       <Icon name={night ? 'moon' : 'sun'} size={18} alt={t(night ? 'nightTime' : 'day')} />{two(Math.floor(minutes / 60))}:{two(minutes % 60)}
     </time>
-  )
-}
-
-// Número com − e +. O que está sendo digitado só vale quando é aceito pelo jogo.
-function Amount({ label, value, max, onSet }) {
-  const [draft, setDraft] = useState(null)
-  const set = (n) => onSet(Math.min(max, Math.max(1, n)))
-  return (
-    <div className="ph-amount" role="group" aria-label={label}>
-      <span>{label}</span>
-      <button className="ph-btn" title={`−${STEP}`} disabled={value <= 1} onClick={() => set(value - STEP)}>−</button>
-      <input
-        type="number"
-        min="1"
-        max={max}
-        value={draft ?? value}
-        aria-label={label}
-        onChange={(e) => { setDraft(e.target.value); onSet(Number(e.target.value)) }}
-        onBlur={() => setDraft(null)}
-      />
-      <button className="ph-btn" title={`+${STEP}`} disabled={value >= max} onClick={() => set(value + STEP)}>+</button>
-    </div>
-  )
-}
-
-function PotionSetup({ engine, game }) {
-  const { t } = useIdleText()
-  return (
-    <>
-      <div className="ph-potions" role="group" aria-label={t('whichPotion')}>
-        {POTION_IDS.map((id) => {
-          const active = id === game.potion
-          const owned = game.potions[id] ?? 0
-          return (
-            <button key={id} aria-pressed={active} title={`${t(active ? 'inUse' : 'use')}: ${t(`potion_${id}`)} (${owned})`} onClick={() => engine.setAutoPotion({ potion: id })}>
-              <PotionIcon id={id} small /><strong>{owned}</strong>
-            </button>
-          )
-        })}
-      </div>
-      <label className="ph-slider" title={t('potionAtHint')}>
-        <span>{t('potionAt')} <strong>{game.potionAt}%</strong></span>
-        <input
-          type="range"
-          {...POTION_AT}
-          value={game.potionAt}
-          style={{ '--fill': `${((game.potionAt - POTION_AT.min) / (POTION_AT.max - POTION_AT.min)) * 100}%` }}
-          onChange={(e) => engine.setAutoPotion({ at: Number(e.target.value) })}
-        />
-      </label>
-    </>
-  )
-}
-
-const AUTOMATION_ICONS = {
-  auto: (game) => <SphereIcon id={game.sphere} size={24} />,
-  restock: () => <Icon name="shop" />,
-  autoPotion: () => <Icon name="cross" />,
-  restockPotion: (game) => <PotionIcon id={game.potion} small />,
-}
-
-function Automations({ engine, game }) {
-  const { t } = useIdleText()
-  return (
-    <div className="ph-autos">
-      {AUTOMATIONS.map((key) => (
-        <Fragment key={key}>
-          <button role="switch" aria-checked={game[key]} title={t(`${key}Hint`)} onClick={() => engine.toggle(key)}>
-            {AUTOMATION_ICONS[key](game)}
-            <span>{t(key)}<small>{t(`${key}Hint`)}</small></span>
-            <i aria-hidden="true" />
-          </button>
-          {key === 'restock' && <Amount label={t('restockAmount')} value={game.restockAmount} max={RESTOCK_MAX} onSet={engine.setRestockAmount} />}
-          {key === 'restockPotion' && <Amount label={t('restockAmount')} value={game.potionAmount} max={RESTOCK_MAX} onSet={engine.setPotionAmount} />}
-          {key === 'autoPotion' && <PotionSetup engine={engine} game={game} />}
-        </Fragment>
-      ))}
-    </div>
   )
 }
 
@@ -151,7 +72,7 @@ function Battles({ game, onOpen }) {
 // Um app novo no celular é só uma linha aqui. Sem Content, ele abre uma janela por cima do mapa.
 // Com parent, o ícone fica dentro daquele app, e o voltar leva a ele.
 const APPS = {
-  automations: { icon: 'card', size: 56, Content: Automations },
+  automations: { icon: 'card', size: 56 },
   journal: { icon: 'journal', size: 56, Content: Journal },
   shop: { icon: 'shop', size: 56 },
   battles: { icon: 'swords', size: 54, Content: Battles },
@@ -170,6 +91,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews 
   const [tab, setTab] = useState(TABS[0])
   // Até onde cada aba foi lida. Só muda ao sair da aba, para a linha de não lidas não andar.
   const [seen, setSeen] = useState(() => ({ notices: game.notices, ids: { all: 0, captures: 0, combat: 0 } }))
+  const [folded, toggleFolded] = useStoredFlag('palidle.min.phone.v1')
   const Content = APPS[open]?.Content
 
   const unread = {
@@ -224,9 +146,14 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews 
   }
 
   return (
-    <section className="ph-phone" aria-label={t('phone')}>
-      <div className="ph-status"><Clock clock={game.clock} /><span aria-hidden="true"><i /><i /><i /><i /></span></div>
-      {Content ? (
+    <section className={folded ? 'ph-phone ph-phone-min' : 'ph-phone'} aria-label={t('phone')}>
+      <div className="ph-status">
+        <Clock clock={game.clock} />
+        {folded && <Badge count={appUnread.journal + appUnread.battles} />}
+        <span aria-hidden="true"><i /><i /><i /><i /></span>
+        <FoldButton name={t('phone')} folded={folded} onToggle={toggleFolded} />
+      </div>
+      {folded ? null : Content ? (
         <div className="ph-app">
           <h2><button className="ph-back" onClick={goBack} title={t('back')} aria-label={t('back')}>‹</button><PixelText>{t(open)}</PixelText></h2>
           <Content id={open} onOpen={openApp} engine={engine} game={game} tab={tab} onTab={changeTab} seen={seen} unread={unread} muted={muted} onMute={toggleMute} />
@@ -243,7 +170,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews 
         </div>
       )}
       {duelNews && <DuelNews news={duelNews} onOpen={() => onWindow('pvp')} />}
-      <button className="ph-home-bar" title={t('phoneHome')} onClick={goHome} aria-label={t('phoneHome')} disabled={!Content}><span /></button>
+      {!folded && <button className="ph-home-bar" title={t('phoneHome')} onClick={goHome} aria-label={t('phoneHome')} disabled={!Content}><span /></button>}
     </section>
   )
 }

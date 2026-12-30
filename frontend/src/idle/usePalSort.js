@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { SPECIES, palStats } from './balance'
-import { PAL_NAMES } from './strings'
+import { SPECIES, defenseOf, maxHpOf, palStats, talentsOf } from './balance'
+import { PAL_NAMES, palName } from './strings'
 
 // true = começa do maior para o menor.
-const DOWN = { name: false, level: true, type: false, attack: true }
+const DOWN = { name: false, level: true, type: false, attack: true, hp: true, defense: true, talent: true }
 export const SORTS = Object.keys(DOWN)
 const KEY = 'palidle.boxSort.v1'
 
@@ -33,9 +33,22 @@ export function usePalSort(key = KEY) {
 }
 
 export const isDown = ({ by, turned }) => DOWN[by] !== turned
-export const typeOf = (pal, t) => SPECIES[pal.species].el.map((id) => t(`el_${id}`)).join(' / ')
+const typeOf = (pal, t) => SPECIES[pal.species].el.map((id) => t(`el_${id}`)).join(' / ')
 // O mesmo número da ficha, já com as medalhas. caught: quantos de cada espécie a pessoa capturou.
 export const attackOf = (pal, caught) => Math.round(palStats(pal, caught[pal.species]).power)
+
+// Média dos três talentos.
+export const talentOf = (pal) => {
+  const talents = talentsOf(pal)
+  return talents.reduce((a, b) => a + b, 0) / talents.length
+}
+
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+export const NO_FILTER = { query: '', el: '' }
+export function filterPals(pals, { query, el }) {
+  const words = plain(query)
+  return pals.filter((pal) => (!words || plain(palName(pal)).includes(words)) && (!el || SPECIES[pal.species].el.includes(el)))
+}
 
 // Empate: o de nível maior primeiro e, depois, por nome.
 export function sortPals(pals, sort, caught, t) {
@@ -45,6 +58,9 @@ export function sortPals(pals, sort, caught, t) {
     level: (pal) => pal.level,
     type: (pal) => typeOf(pal, t),
     attack: (pal) => attackOf(pal, caught),
+    hp: maxHpOf,
+    defense: defenseOf,
+    talent: talentOf,
   }[sort.by]
   const compare = (a, b) => (typeof a === 'string' ? a.localeCompare(b) : a - b)
   const way = isDown(sort) ? -1 : 1

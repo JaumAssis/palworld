@@ -3,6 +3,7 @@ import { FLOORS, SPECIES, SPECIES_IDS } from './balance'
 import { KEYS, keysOf } from './leaderRules'
 import { errorText, loadProfile } from './social'
 import { palName, talentText, useIdleText } from './strings'
+import { useTitles } from './specialTitles'
 import CardStats from './CardStats'
 import GuildEmblem from './GuildEmblem'
 import Elements from './Elements'
@@ -12,6 +13,7 @@ import TrainerSprite from './TrainerSprite'
 // Perfil de um amigo. friend é o que a lista já sabia dele e aparece na hora; o resto chega do servidor.
 export default function FriendProfile({ friend }) {
   const { t, num } = useIdleText()
+  const { showTitle } = useTitles()
   const [profile, setProfile] = useState(null)
   const [error, setError] = useState(null)
   const { nick } = friend
@@ -26,6 +28,7 @@ export default function FriendProfile({ friend }) {
   }, [nick])
 
   const { level, trainer, look, online } = profile ?? friend
+  const title = showTitle(profile?.title)
   const stats = profile && {
     defeated: num(profile.defeated),
     capturesTotal: num(profile.captures),
@@ -44,7 +47,7 @@ export default function FriendProfile({ friend }) {
           <strong>{nick}</strong>
           <small>{t('level')} {level} · <span className="ph-presence">{t(online ? 'onlineState' : 'offlineState')}</span></small>
           {profile?.guild && <small className="ph-guild-line"><GuildEmblem emblem={profile.guild.emblem} size={20} /> {profile.guild.name} [{profile.guild.tag}]</small>}
-          {profile?.title && <small>{t(`title_${profile.title}`)}</small>}
+          {title && <small style={{ color: title.color }}>{title.text}</small>}
         </div>
       </div>
       {error && <p className="ph-chat-error" role="alert">{t(error)}</p>}

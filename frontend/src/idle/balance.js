@@ -7,6 +7,8 @@ export { SPECIES }
 export const SPECIES_IDS = Object.keys(SPECIES)
 export const STARTERS = ['lamball', 'cattiva', 'chikipi']
 export const STARTER_LEVEL = 5 // o nível em que o primeiro Pal começa
+export const STARTER_COINS = 2000 // o que todo jogador novo já tem
+export const STARTER_SPHERES = 20 // Pal Spheres
 
 // Maior nível possível, do jogador e dos Pals. Igual em backend/idle/routes.js e admin.js.
 export const LEVEL_MAX = 99999

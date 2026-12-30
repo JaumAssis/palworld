@@ -1,7 +1,7 @@
 import { apiJson } from '../api'
 import { SPECIES } from './balance'
 import { TRAINERS } from './engine'
-import { earnedTitles } from './titleRules'
+import { earnedTitles, isSpecial } from './titleRules'
 import { dressOf } from './gearRules'
 import { cleanLook, cleanNick } from './look'
 
@@ -41,7 +41,7 @@ const toList = ({ friends, received, sent }) => ({
 export const loadFriends = async () => toList(await apiJson('/api/idle/friends'))
 export async function loadProfile(nick) {
   const profile = known(await apiJson(`/api/idle/friends/profile/${encodeURIComponent(nick)}`))
-  const title = earnedTitles(profile.dungeon, profile.leaders).find(({ id }) => id === profile.title)?.id
+  const title = earnedTitles(profile.dungeon, profile.leaders).find(({ id }) => id === profile.title)?.id ?? (isSpecial(profile.title?.id) ? profile.title : undefined)
   return { ...profile, title, team: profile.team.filter((pal) => Object.hasOwn(SPECIES, pal.species)) }
 }
 // O ranking da semana nas Masmorras: { list: [{ nick, floor, time }], mine: { place, floor, time } ou null }.

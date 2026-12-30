@@ -39,7 +39,7 @@ function prepareSchema(db) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       admin TEXT NOT NULL,
       player_id INTEGER NOT NULL,
-      action TEXT NOT NULL,       -- ban | unban | reset | gift | ticket
+      action TEXT NOT NULL,       -- ban | unban | reset | gift | ticket | title | untitle
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE INDEX IF NOT EXISTS idx_idle_admin_log_player ON idle_admin_log(player_id);
@@ -160,6 +160,19 @@ function prepareSchema(db) {
       at INTEGER NOT NULL         -- em ms; depois de LISTING_DAYS (marketRules.js) o Pal volta para o dono
     );
     CREATE INDEX IF NOT EXISTS idx_idle_market_seller ON idle_market(seller_id);
+    -- Títulos especiais criados pelo admin (titles.js), e quem tem cada um.
+    CREATE TABLE IF NOT EXISTS idle_titles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,  -- nunca reaproveitado: um título apagado não vira outro
+      pt TEXT NOT NULL,
+      en TEXT NOT NULL,
+      color TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS idle_title_people (
+      title_id INTEGER NOT NULL,
+      player_id INTEGER NOT NULL,
+      PRIMARY KEY (title_id, player_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_title_people ON idle_title_people(player_id);
     -- O que cada conta ainda pode ganhar (guard.js) e quantas gravações foram recusadas. Some quando a conta é reiniciada.
     CREATE TABLE IF NOT EXISTS idle_guard (
       player_id INTEGER PRIMARY KEY,

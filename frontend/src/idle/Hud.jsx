@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { xpToNext } from './balance'
 import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
@@ -8,6 +8,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Arena from './Arena'
+import Automations from './Automations'
 import Badge from './Badge'
 import { BLESSINGS } from './blessRules'
 import { statLine } from './gearText'
@@ -32,6 +33,7 @@ import Guild from './Guild'
 import GuildEmblem from './GuildEmblem'
 import { createGuild } from './guildDeals'
 import { coinBonus } from './guildRules'
+import FoldButton from './FoldButton'
 import Icon from './Icon'
 import Inventory, { Pals as Deposit } from './Inventory'
 import LangButton from './LangButton'
@@ -62,6 +64,7 @@ import SphereIcon from './SphereIcon'
 import { useLeave } from './session'
 import { setSetting, useAutoSize, useSettings } from './preferences'
 import { usePalDrag } from './usePalDrag'
+import { HIDE_KEY, WINDOW_KEYS, keyFor, useHotkeys } from './useHotkeys'
 import { useStoredFlag } from './useStoredFlag'
 import Temperature from './Temperature'
 import Tour from './Tour'
@@ -85,6 +88,7 @@ function TopBar({ game, open, people, onOpen, onNews }) {
   return (
     <header className="pl-top ph-top" data-tour="top">
       <Link className="pl-brand" to="/idle" title={t('home')} aria-label={t('home')}><PixelTitle /></Link>
+      <p className="ph-fan">{site('fanDisclaimer')}</p>
       <div className="ph-chips">
         <p className="ph-chip" title={t('onlineNow')}><SphereIcon id="pal" size={28} /><strong>{num(people)}</strong> {t('online')}</p>
         <p className="ph-chip">{t('teamLevel')} <strong>{sum(game.team.map((pal) => pal.level))}</strong></p>
@@ -144,9 +148,19 @@ function Buffs({ boosts, bless, ritual, thief, climate: { feel, loss } }) {
 function Character({ game, requests, answers, guild: { guild, news }, onOpen }) {
   const { t } = useIdleText()
   const { user } = useAuth()
+  const [folded, toggle] = useStoredFlag('palidle.min.character.v1')
+  const title = (
+    <Title extra={
+      <>
+        {folded && <><span className="ph-fold-note">{t('level')} <b>{game.level}</b></span><Badge count={requests + news + answers + game.freshGear + game.quests.ready} /></>}
+        <FoldButton name={t('character')} folded={folded} onToggle={toggle} />
+      </>
+    }>{t('character')}</Title>
+  )
+  if (folded) return <section className="ph-panel ph-folded" data-tour="character">{title}</section>
   return (
     <section className="ph-panel" data-tour="character">
-      <Title>{t('character')}</Title>
+      {title}
       <div className="ph-character">
         <div className="ph-char-side">
           <span className="ph-portrait"><TrainerSprite trainer={game.trainer} look={game.look} walking={!game.fainted} /></span>
@@ -217,16 +231,25 @@ function Pals({ engine, game, onInfo }) {
   const swapTitle = next ? `${t('swapTo')} ${palName(next)} ${t('level')} ${next.level}` : t(team.length < 2 ? 'swapAlone' : 'swapNobody')
   const name = (p) => `${palName(p)} ${t('level')} ${p.level}`
   const over = (id) => drag?.over === String(id) || undefined
+  const [noField, toggleField] = useStoredFlag('palidle.min.field.v1')
+  const [noTeam, toggleTeam] = useStoredFlag('palidle.min.team.v1')
 
   return (
     <div className={`ph-pals${drag ? ' ph-dragging' : ''}`} data-tour="pals">
-      <section className="ph-panel">
+      <section className={noField ? 'ph-panel ph-folded' : 'ph-panel'}>
         <Title extra={
-          <button className="ph-btn ph-swap" disabled={!next} title={swapTitle} onClick={() => engine.setActive(next.id)}>
-            <Icon name="swap" size={16} />{t('swap')}
-          </button>
+          <>
+            {noField ? (
+              <span className="ph-fold-note" title={`${name(pal)}. ${game.hp}/${game.maxHp} ${t('hp')}`}>{palName(pal)} <b>{Math.ceil((game.hp / game.maxHp) * 100)}%</b></span>
+            ) : (
+              <button className="ph-btn ph-swap" disabled={!next} title={swapTitle} onClick={() => engine.setActive(next.id)}>
+                <Icon name="swap" size={16} />{t('swap')}
+              </button>
+            )}
+            <FoldButton name={t('inField')} folded={noField} onToggle={toggleField} />
+          </>
         }>{t('inField')}</Title>
-        <div className="ph-card ph-field" data-drop="field" data-over={over('field')}>
+        {!noField && <div className="ph-card ph-field" data-drop="field" data-over={over('field')}>
           <button key={pal.id} className="ph-grab" title={`${t('seeInfo')}. ${t('dragField')}`} {...grab(pal, 'field')} onClick={() => { if (!wasDragged()) onInfo(pal.id) }}><PalSprite id={pal.species} kind={pal.kind} walking={!game.fainted} /></button>
           <div>
             <strong>{name(pal)}</strong>
@@ -234,11 +257,11 @@ function Pals({ engine, game, onInfo }) {
             <Bar label={t('hp')} value={game.hp} max={game.maxHp} kind="hp" />
             <Bar label={t('xp')} value={pal.xp} max={xpToNext(pal.level)} kind="xp" />
           </div>
-        </div>
+        </div>}
       </section>
-      <section className="ph-panel">
-        <Title extra={<span>{team.length}/{TEAM_MAX}</span>}>{t('team')}</Title>
-        <div className="ph-team">
+      <section className={noTeam ? 'ph-panel ph-folded' : 'ph-panel'}>
+        <Title extra={<><span className="ph-fold-note">{team.length}/{TEAM_MAX}</span><FoldButton name={t('team')} folded={noTeam} onToggle={toggleTeam} /></>}>{t('team')}</Title>
+        {!noTeam && <div className="ph-team">
           {Array.from({ length: TEAM_MAX }, (_, n) => {
             const p = team.find((one) => one.slot === n)
             if (!p) return <span key={`free${n}`} className="ph-team-free" title={t('freeSlot')} data-drop={n} data-over={over(n)} />
@@ -263,7 +286,7 @@ function Pals({ engine, game, onInfo }) {
               </button>
             )
           })}
-        </div>
+        </div>}
       </section>
       {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}
     </div>
@@ -361,7 +384,7 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, automations: Automations, room: Room }
 
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
 const PASSAGE = { shop: 'market', market: 'shop' }
@@ -458,7 +481,11 @@ function QueueBar({ duel: { phase, seconds, count }, auto, onOpen, onLeave }) {
 // party: a sala de luta (party.js). Sem ela, uma sala que não chama ninguém. onSync grava o progresso no servidor na hora.
 export default function Hud({ engine, game, onSync, party: online, duels: arena, market: bazaar, guilds: society, guild = NO_GUILD, people = 1, requests = 0, onRequests, answers = 0, onAnswers }) {
   const { t } = useIdleText()
-  const [open, show] = useState(null)
+  // Quem volta do Google ou do Discord para vincular a conta chega com ?contas=, e as Configurações já abrem.
+  const [params, setParams] = useSearchParams()
+  const [returned, setReturned] = useState(() => params.get('contas'))
+  useEffect(() => { if (params.has('contas')) setParams({}, { replace: true }) }, [params, setParams])
+  const [open, show] = useState(returned ? 'settings' : null)
   const [offline] = useState(() => createParty(engine, null))
   const party = online ?? offline
   const lobby = useSyncExternalStore(party.subscribe, party.getSnapshot)
@@ -479,7 +506,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   const [openZoom] = useState(() => (pal) => setAbove((now) => [...now, { id: 'palZoom', key: 'zoom', pal }]))
   const [closeTop] = useState(() => () => setAbove((now) => now.slice(0, -1)))
   const [turn, setTurn] = useState(null) // { side: 'out' | 'in', to }
-  const [setOpen] = useState(() => (id) => { setAbove([]); setTurn(null); show(id) })
+  const [setOpen] = useState(() => (id) => { setAbove([]); setTurn(null); setReturned(null); show(id) })
   const passage = (to) => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? setOpen(to) : setTurn({ side: 'out', to }))
   useEffect(() => {
     if (!turn) return undefined
@@ -512,18 +539,6 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   const auto = useAutoSize()
   const alone = immersive && !touring // só o mapa na tela
 
-  // Teclas de 1 a 5: põem em campo o Pal daquela vaga.
-  useEffect(() => {
-    if (!hotkeys || touring) return undefined
-    const onKey = (e) => {
-      if (!/^[1-5]$/.test(e.key) || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select')) return
-      const pal = engine.getSnapshot().team.find((p) => p.slot === Number(e.key) - 1)
-      if (pal) engine.setActive(pal.id)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [engine, hotkeys, touring])
-
   const going = game.leaving && (game.leaving === 'base' ? 'base' : 'map') // o botão que mostra a saída marcada
   const locked = !game.base && !game.dungeon.run && (game.fighting || game.baseLock > 0)
 
@@ -549,6 +564,18 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
     else engine.goBase()
   }
 
+  // De 1 a 5, põe em campo o Pal daquela vaga. As letras abrem e fecham janelas, menos com uma luta ou uma sala na frente.
+  useHotkeys(hotkeys && !touring, (key) => {
+    if (/^[1-5]$/.test(key)) {
+      const pal = game.team.find((p) => p.slot === Number(key) - 1)
+      if (pal) engine.setActive(pal.id)
+      return
+    }
+    if (inRoom || watching || turn || duel.phase === 'fight' || duel.result) return
+    if (key === HIDE_KEY) setSetting('immersive', !immersive)
+    else if (Object.hasOwn(WINDOW_KEYS, key) && !(key === keyFor('base').toLowerCase() && game.dungeon.run)) handleMenu(WINDOW_KEYS[key])
+  })
+
   return (
     <>
     <main className={['ph-hud', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
@@ -561,6 +588,8 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
                 key={id}
                 disabled={id === 'base' && Boolean(game.dungeon.run)}
                 title={id === 'base' && game.dungeon.run ? t('inDungeon') : id === going ? `${t('leavingHint')}: ${t(game.leaving)}` : id !== 'base' ? t(`tip_${id}`) : t(game.base ? 'backToHunt' : locked ? 'baseLocked' : 'tip_base')}
+                data-key={hotkeys ? keyFor(id) : undefined}
+                aria-keyshortcuts={hotkeys ? keyFor(id) : undefined}
                 aria-pressed={id === going || (id === 'base' ? game.base : id === open)}
                 className={id === 'base' && locked && id !== going ? 'ph-held' : undefined}
                 onClick={() => handleMenu(id)}
@@ -587,7 +616,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
         {duel.result && !touring && <DuelResult fight={duel.result} onClose={duels.closeResult} />}
         {(duel.phase === 'queue' || (duelAuto && duel.phase === 'idle' && arena)) && open !== 'pvp' && !touring && <QueueBar duel={duel} auto={duelAuto} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
         {game.unguarded && (duel.phase !== 'queue' || duelAuto) && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
-        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} onClose={close} />}
+        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} />}
         {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}
       </div>

@@ -47,6 +47,10 @@ CLIENT_ORIGIN=https://paltcg.game-box.live
 
 Depois, reinicie o backend.
 
+## Vincular a uma conta que já existe
+
+Quem já tem usuário e senha vincula pelo jogo, em Configurações > Contas. Usa os mesmos endereços de retorno: não há nada a mais para cadastrar.
+
 ## O que fica guardado
 
-Só o número da conta no Google ou no Discord (tabela `user_logins`), para reconhecer a pessoa. E-mail não é pedido. Os tokens, o nome e a foto que o Discord manda não são gravados. Apagar a conta em `users` apaga o vínculo junto.
+Só o número da conta no Google ou no Discord (tabela `user_logins`), para reconhecer a pessoa. E-mail não é pedido. Os tokens, o nome e a foto que o Discord manda não são gravados. Apagar a conta em `users` apaga o vínculo junto, e desvincular apaga na hora.

@@ -3,6 +3,7 @@ import { apiJson } from '../api'
 import { useAdminText } from './adminText'
 import AdminPlayer from './AdminPlayer'
 import AdminTickets from './AdminTickets'
+import AdminTitles from './AdminTitles'
 import LangButton from './LangButton'
 import './admin.css'
 
@@ -48,6 +49,7 @@ function Panel({ onOut }) {
   const [query, setQuery] = useState({ search: '', page: 0, turn: 0 }) // turn: muda para carregar a lista de novo
   const [list, setList] = useState(null)
   const [player, setPlayer] = useState(null)
+  const [titles, setTitles] = useState([])
   const [error, setError] = useState(null)
   const [done, setDone] = useState('')
   const [busy, setBusy] = useState(false)
@@ -100,6 +102,7 @@ function Panel({ onOut }) {
   return (
     <div className="pa-panel">
       <AdminTickets api={api} onOpen={open} onOut={onOut} />
+      <AdminTitles api={api} titles={titles} onTitles={setTitles} onOut={onOut} />
       <section className="pa-list">
         <h2>{t('players')} {list && `(${list.total})`}</h2>
         <form className="pa-row" onSubmit={(e) => { e.preventDefault(); go({ search: draft, page: 0 }) }}>
@@ -131,7 +134,7 @@ function Panel({ onOut }) {
       <section className="pa-detail">
         {error && <p className="pi-error" role="alert">{errorText(error)}</p>}
         {done && <p className="pa-done" role="status">{done}</p>}
-        {player ? <AdminPlayer key={player.id} player={player} busy={busy} onAct={act} /> : <p>{t('pick')}</p>}
+        {player ? <AdminPlayer key={player.id} player={player} titles={titles} busy={busy} onAct={act} /> : <p>{t('pick')}</p>}
       </section>
     </div>
   )

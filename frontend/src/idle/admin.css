@@ -35,6 +35,10 @@
 .pa-danger:not(:disabled) { color: #fff; background: #a3262c; }
 .pa-danger:hover:not(:disabled) { background: #c23138; }
 .pa-items li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 8px; background: var(--deep); }
+.pa-page .ph-tag { display: inline-block; padding: 0 5px; color: #14213f; background: var(--tag, #ffe08a); font-size: 14px; font-weight: 700; line-height: 22px; overflow-wrap: anywhere; }
+.pa-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pa-colors button { width: 32px; height: 32px; padding: 0; border: 2px solid var(--ink); cursor: pointer; }
+.pa-colors button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--cream); }
 @media (max-width: 800px) {
   .pa-panel { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,10 +1,13 @@
 import { memo, useMemo, useState } from 'react'
-import { TALENT_MAX } from './balance'
+import { SPECIES, TALENT_MAX } from './balance'
 import { QUALITIES, averageOf, bornOf, canSell, qualityOf, valueOf } from './marketRules'
 import { errorText } from './social'
 import { palName, talentText, useIdleText } from './strings'
+import { NO_FILTER, filterPals, sortPals, usePalSort } from './usePalSort'
+import Elements from './Elements'
 import Icon from './Icon'
 import Paged from './Paged'
+import PalFilter from './PalFilter'
 import PalSprite from './PalSprite'
 
 export function Quality({ pal }) {
@@ -28,6 +31,7 @@ export const PalCards = memo(function PalCards({ pals, picked, hint, onToggle })
           <PalSprite id={pal.species} kind={pal.kind} />
           <strong>{t('level')} {pal.level}</strong>
           <span className="ph-slot-name">{palName(pal)}</span>
+          <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>
           <Quality pal={pal} />
           <small>{t('bornAt').replace('{n}', bornOf(pal))}</small>
           <Coins value={valueOf(pal)} />
@@ -38,13 +42,17 @@ export const PalCards = memo(function PalCards({ pals, picked, hint, onToggle })
 })
 
 // Vender ao mercador: escolhe vários da caixa, vê o total e confirma. onSold(moedas) avisa a tela do mercado.
-export default function SellPals({ game: { box }, market, onSold }) {
+export default function SellPals({ game: { box, caught }, market, onSold }) {
   const { t, num } = useIdleText()
   const [chosen, setChosen] = useState([])
   const [asking, ask] = useState(false)
   const [busy, setBusy] = useState(false)
   const [news, setNews] = useState(null) // { text } ou { error }
   const pals = useMemo(() => box.filter(canSell).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box])
+  const [medals] = useState(caught) // o objeto é outro a cada desenho, e quase não muda com a lista aberta
+  const [find, setFind] = useState(NO_FILTER)
+  const [sort, order] = usePalSort('palidle.sellSort.v1')
+  const shown = useMemo(() => sortPals(filterPals(pals, find), sort, medals, t), [pals, find, sort, medals, t])
   const picked = useMemo(() => { const ids = new Set(chosen); return pals.filter(({ id }) => ids.has(id)) }, [pals, chosen]) // um escolhido pode ter saído da caixa
   const ids = useMemo(() => picked.map(({ id }) => id), [picked])
   const total = picked.reduce((sum, pal) => sum + valueOf(pal), 0)
@@ -74,12 +82,14 @@ export default function SellPals({ game: { box }, market, onSold }) {
         <span>{t('pickMany')}:</span>
         {QUALITIES.slice(0, 3).map(({ id }, n) => {
           // Lucky nunca entra na escolha em grupo.
-          const group = pals.filter((pal) => !pal.kind && qualityOf(pal) <= n)
+          const group = shown.filter((pal) => !pal.kind && qualityOf(pal) <= n)
           return <button key={id} className="ph-btn" disabled={busy || group.length === 0} title={t('tipPickMany')} onClick={() => choose(group.map((pal) => pal.id))}>{t(n === 0 ? 'only' : 'upTo')} {t(`quality_${id}`)} ({group.length})</button>
         })}
         <button className="ph-btn" disabled={busy || ids.length === 0} title={t('tipPickNone')} onClick={() => choose([])}>{t('pickNone')}</button>
       </div>
-      <PalCards pals={pals} picked={ids} hint="tipPickPal" onToggle={toggle} />
+      <div className="ph-market-tools"><PalFilter find={find} sort={sort} off="tipSortValue" onFind={setFind} onChoose={order} /></div>
+      {shown.length === 0 && <p className="ph-note" role="status">{t('noneFound')}</p>}
+      <PalCards key={`${find.query} ${find.el} ${sort?.by} ${sort?.turned}`} pals={shown} picked={ids} hint="tipPickPal" onToggle={toggle} />
       <div className="ph-market-bar" aria-live="polite">
         {news && <p className={news.error ? 'ph-chat-error' : 'ph-friend-ok'} role="status">{news.text ?? t(news.error)}</p>}
         <span>{t('chosenPals')}: <b>{ids.length}</b> · <Coins value={total} /></span>

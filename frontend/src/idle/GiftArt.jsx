@@ -8,7 +8,7 @@ import PalSprite from './PalSprite'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 
-const ICONS = { coins: 'coin', doge: 'doge', token: 'token', egg: 'egg', thief: 'thief' }
+const ICONS = { coins: 'coin', doge: 'doge', token: 'token', egg: 'egg', thief: 'thief', title: 'leaders' }
 
 // A figura de um item de presente ou de prêmio.
 export default function GiftArt({ item: { kind, id, species, lucky } }) {

@@ -29,7 +29,7 @@ export default function BattlePanel({ engine, battle, onLeave }) {
     <div className="ph-panel ph-battle">
       <p><strong>{leader && `${leader.name} ${t('and')} `}{PAL_NAMES[foe.species]} {t('level')} {foe.level}</strong> <Elements ids={SPECIES[foe.species].el} /></p>
       {won
-        ? <p role="status">{t(spinning ? 'sphereSpins' : leader ? 'leaderDown' : foe.catch ? 'bossDown' : 'raidDown')}</p>
+        ? <p role="status">{t(spinning ? 'sphereSpins' : leader ? (battle.spoils.person && battle.spoils.caught === undefined ? 'leaderYields' : 'leaderDown') : foe.catch ? 'bossDown' : 'raidDown').replace('{name}', leader?.name)}</p>
         : <><Bar label={t('hp')} value={battle.hp} max={battle.maxHp} kind="boss" /><p>{t('timeLeft')}: {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</p></>}
       {order && <Order order={order} leader={leader} onDodge={engine.dodge} />}
       <button className="ph-btn" title={t('tipLeaveBattle')} onClick={onLeave}>{t('leaveBattle')}</button>

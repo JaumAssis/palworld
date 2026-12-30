@@ -1,6 +1,6 @@
 import { memo, useState } from 'react'
 import { FIRST_CLEAR, SPECIES, coinsOf, countersOf, rarityBonus, underLevel } from './balance'
-import { GRADES, KEYS, LEADERS, LEADER_FOES, ORDER, keysOf, lockOf } from './leaderRules'
+import { GRADES, GUEST_CATCH, KEYS, LEADERS, LEADER_FOES, ORDER, keysOf, lockOf } from './leaderRules'
 import { MOVES } from './moves'
 import { duration } from './duration'
 import { giftText } from './giftText'
@@ -15,8 +15,8 @@ import TrainerSprite from './TrainerSprite'
 
 const LOCKS = { keys: 'leaderNeedsKeys', before: 'leaderBefore', grade: 'leaderGrade' }
 
-// all são todos os líderes vencidos; waits, os minutos que faltam em cada dificuldade, em texto para o memo valer.
-const Leader = memo(function Leader({ n, all, waits, level, fighter, blocked, onFight }) {
+// all são todos os líderes vencidos; waits, os minutos que faltam em cada dificuldade, e chances, a de capturar em cada uma, em texto para o memo valer. home: já está na base.
+const Leader = memo(function Leader({ n, all, waits, chances, home, level, fighter, blocked, onFight }) {
   const { t, num } = useIdleText()
   const { id, name, species, trainer, look } = LEADERS[n]
   const won = all[id] ?? 0
@@ -53,6 +53,7 @@ const Leader = memo(function Leader({ n, all, waits, level, fighter, blocked, on
       </div>
       <p className="ph-els">{t('ordersOf')} <Elements ids={orderElements} /></p>
       <small><Icon name="coin" size={14} alt={t('coins')} /> {num(coins)}{first ? ` (${t('firstClear')})` : ''}</small>
+      <small className={home ? 'ph-friend-ok' : undefined}>{home ? t('guestHome') : `${t('guestChance')}: ${chances.split(' ')[grade]}%`}</small>
       {pain > 1 && <small className="ph-pain">{t('painTaken')} ×{num(pain)} {t('painTimes')}</small>}
       {first && (
         <ul className="ph-leader-prizes" aria-label={t('firstPrizes')}>
@@ -68,8 +69,8 @@ const Leader = memo(function Leader({ n, all, waits, level, fighter, blocked, on
 })
 
 // Janela dos Líderes: as chaves já ganhas e os nove, na ordem.
-export default function Leaders({ game, onRoom }) {
-  const { t } = useIdleText()
+export default function Leaders({ engine, game, onRoom }) {
+  const { t, num } = useIdleText()
   const blocked = game.dungeon.run ? 'inDungeon' : game.battle ? 'inBattle' : game.hp <= 0 ? 'swapFainted' : undefined
   const fighter = game.team.find((pal) => pal.id === game.active)
   const won = game.leaders
@@ -77,6 +78,7 @@ export default function Leaders({ game, onRoom }) {
   return (
     <>
       <p className="ph-card">{t('leaderRules')}</p>
+      <p className="ph-card">{t('guestRules')}</p>
       <p className="ph-card">{t('orderRules').replace('{n}', ORDER.warning)}</p>
       <section className="ph-card">
         <strong>{t('leaderKeys')}: {keysOf(won)}/{KEYS}</strong>
@@ -86,6 +88,7 @@ export default function Leaders({ game, onRoom }) {
         {LEADERS.map(({ id }, n) => (
           <Leader
             key={id} n={n} all={won} level={game.level} fighter={fighter.level} blocked={blocked} onFight={fight}
+            home={Boolean(game.guests[id])} chances={LEADER_FOES[n].map(({ species }, grade) => num(Math.round(engine.chanceOf(species, game.sphere, GUEST_CATCH[grade]) * 1000) / 10)).join(' ')}
             waits={LEADER_FOES[n].map(({ key }) => game.waits[key] ?? 0).join(' ')}
           />
         ))}

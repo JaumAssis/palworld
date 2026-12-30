@@ -3,7 +3,8 @@ import { THIEF } from './raidRules'
 import { PAL_NAMES, SPHERE_NAMES } from './strings'
 
 // Um item de presente por extenso. t é o do useIdleText.
-export function giftText({ kind, id, amount, species, level, lucky, rare }, t) {
+export function giftText({ kind, id, amount, species, level, lucky, rare, pt, en }, t) {
+  if (kind === 'title') return `${t('title')}: ${t('locale').startsWith('pt') ? pt : en}. ${t('titleWhere')}`
   if (kind === 'doge' && amount === 1) return '1 Dogecoin'
   if (kind === 'coins' || kind === 'doge') return `${amount} ${t(kind)}`
   if (kind === 'gear') return gearName(id, t)

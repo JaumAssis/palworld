@@ -13,6 +13,7 @@ const { createArena } = require('./arena');
 const { createGuilds } = require('./guilds');
 const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
+const { createTitles } = require('./titles');
 const { cleanNick, nickKey } = require('./nicks');
 const crypto = require('crypto');
 
@@ -72,6 +73,10 @@ function cleanSave(raw) {
     defeated: int(raw.defeated, 0, 1e9),
     auto: raw.auto === true,
     restock: raw.restock === true,
+    autoKeep: raw.autoKeep === true,
+    autoSell: raw.autoSell === true,
+    keep: map(raw.keep, (n) => int(n, 0, 100), 12), // regras da Auto Coleção
+    sold: { n: int(raw.sold?.n, 0, 1e9), coins: int(raw.sold?.coins, 0, 1e15) }, // o que a Auto Venda já vendeu; guard.js confere
     base: raw.base === true,
     ...(isObject(raw.at) && { at: { x: int(raw.at.x, 0, 1e4), y: int(raw.at.y, 0, 1e4) } }), // posição no mapa
     autoPotion: raw.autoPotion === true,
@@ -110,6 +115,7 @@ function cleanSave(raw) {
     ...(isObject(raw.bless) && { bless: { day: int(raw.bless.day, 0, 1e6), stat: id(raw.bless.stat) ?? '', tier: int(raw.bless.tier, 0, 5), until: int(raw.bless.until, 0, 1e14) } }),
     ...(isObject(raw.ritual) && { ritual: { fright: int(raw.ritual.fright, 0, 1e14), butcher: int(raw.ritual.butcher, 0, 1e14) } }), // até quando valem os efeitos do Sacrifício
     leaders: map(raw.leaders, (n) => int(n, 0, 3), 9), // quantas dificuldades de cada líder já venceu
+    guests: map(raw.guests, (n) => int(n, 0, 1), 9), // líderes capturados, que passeiam na base
     arena: map(raw.arena, (n) => int(n, 0, 1e9), CELLS), // PvP: casa do tabuleiro -> id do Pal
     guard: map(raw.guard, (n) => int(n, 0, 1e9), 5), // Invasão: posto da base -> id do Pal
     fort: map(raw.fort, (n) => int(n, 0, 10), 3), // nível do muro, da torre e do cofre
@@ -199,8 +205,9 @@ function createIdleRouter(db, guard = createGuard(db)) {
     for (const [playerId, at] of lastSeen) if (at < since) lastSeen.delete(playerId);
     return ONLINE_EXTRA + lastSeen.size;
   }
-  const guilds = createGuilds(db, banOf, isOnline);
-  const friends = createFriendsRouter(db, isOnline, guilds.badge);
+  const titles = createTitles(db);
+  const guilds = createGuilds(db, banOf, isOnline, titles.tagOf);
+  const friends = createFriendsRouter(db, isOnline, guilds.badge, titles.show);
 
   const router = express.Router();
   router.use((req, res, next) => {
@@ -227,7 +234,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
     const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, session, nick, online: onlineCount(), guild: guilds.card(req.playerId), save: save && { ...save, nick } });
+    res.json({ version: SAVE_VERSION, session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.of(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -252,6 +259,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
 
   router.use('/friends', friends.router);
   router.use('/guild', guilds.router);
+  router.tagOf = titles.tagOf; // a tag do nome no chat Global (server.js)
   router.attachGuild = guilds.attach; // a conversa da guilda, por socket (server.js)
 
   const support = createSupportRouter(db);
@@ -278,6 +286,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
       parts: true, // aceita só as mudanças do depósito (mergeBox); um servidor antigo não diz isto, e o jogo manda tudo
       online: onlineCount(),
       gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
+      titles: titles.of(req.playerId), // os especiais, dados pelo admin
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta
       answers: support.answers(req.playerId) // respostas do suporte ainda não lidas

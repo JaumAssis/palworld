@@ -176,6 +176,7 @@ try {
 let idleBanOf = () => undefined;
 let attachParty = () => {}; // salas do Palidle (backend/idle/parties.js)
 let attachQueue = () => {}; // e a fila do PvP (backend/idle/queue.js)
+let idleTagOf = () => null; // guilda e título ao lado do nome no chat (backend/idle/titles.js)
 let attachGuild = () => {}; // e a conversa das guildas (backend/idle/guilds.js)
 try {
   const { createIdleRouter, createBanCheck } = require('./idle/routes');
@@ -187,6 +188,7 @@ try {
   const idleRouter = createIdleRouter(idleDb, guard);
   app.use('/api/idle', idleRouter);
   attachGuild = idleRouter.attachGuild;
+  idleTagOf = idleRouter.tagOf;
   idleBanOf = createBanCheck(idleDb);
   attachParty = require('./idle/parties').createParties(idleDb, idleBanOf, guard.group);
   attachQueue = require('./idle/queue').createQueue(idleDb, idleBanOf);
@@ -4633,7 +4635,7 @@ io.on('connection', (socket) => {
     }
     lobbyChatLastSent.set(playerId, now);
 
-    const message = { author: getUsernameForPlayer(playerId), text: trimmed, ts: now, playerId };
+    const message = { author: getUsernameForPlayer(playerId), text: trimmed, ts: now, playerId, tag: idleTagOf(playerId) };
     lobbyChatHistory.push(message);
     pruneLobbyChatHistory();
 

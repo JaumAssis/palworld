@@ -14,7 +14,7 @@ export const GROUPS = [
 export const PAGES = {
   first: {
     pt: ['Primeiros passos', `
-No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você escolhe onde caçar, quem luta e o que fazer com o que ganhou. O seu primeiro Pal já começa no nível {starterLevel}.
+No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você escolhe onde caçar, quem luta e o que fazer com o que ganhou. O seu primeiro Pal já começa no nível {starterLevel}, e você começa com {starterCoins} moedas e {starterSpheres} Pal Spheres.
 ## Faça nesta ordem
 1. **Capture até ter {team} Pals.** Clique em um Pal derrotado para jogar uma esfera. Até a sua captura de número {newUntil}, a chance é {newTimes} vezes maior. Veja [[catch|Captura]].
 2. **Ligue as Automações** no celular. Com "Esfera" e "Repor esferas" ligadas, o jogo captura sozinho. Veja [[automations|Automações]].
@@ -26,7 +26,7 @@ No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você e
 ## Depois disso
 A página [[plan|O que fazer em cada nível]] mostra o próximo objetivo. Se um nome parecer estranho, veja [[questions|Dúvidas e palavras do jogo]].`],
     en: ['First steps', `
-In Palidle your Pals hunt **on their own** while the tab is open. You choose where to hunt, who fights and what to do with what you earn. Your first Pal already starts at level {starterLevel}.
+In Palidle your Pals hunt **on their own** while the tab is open. You choose where to hunt, who fights and what to do with what you earn. Your first Pal already starts at level {starterLevel}, and you start with {starterCoins} coins and {starterSpheres} Pal Spheres.
 ## Do it in this order
 1. **Capture until you have {team} Pals.** Click a defeated Pal to throw a sphere. Up to your capture number {newUntil}, the chance is {newTimes} times higher. See [[catch|Capturing]].
 2. **Turn on Automations** on the phone. With "Sphere" and "Restock spheres" on, the game captures by itself. See [[automations|Automations]].
@@ -97,7 +97,8 @@ The level that counts here is **your character's**, in the left panel.
 - Por último, os atalhos do [[bless|Bless]] e da [[effigies|estátua de Anubis]].
 ## No meio: o mapa
 - Os Pals derrotados aparecem em uma lista. Clique em um para jogar a esfera.
-- O botão dourado mostra a **esfera ativa**. O + e o − aproximam e afastam.
+- O botão dourado mostra a **esfera ativa**. O zoom é pelo + e pelo −, pela roda do mouse ou com dois dedos, e fica guardado neste aparelho.
+- O botão da tela esconde todos os painéis e deixa só o mapa. Clique de novo para voltar.
 - Os quadradinhos embaixo são os [[moves|golpes]] do Pal em campo.
 ## Embaixo: o menu
 - **Base:** cura o time e abre o depósito, o armário, a incubadora e a bancada. Veja [[base|Base]].
@@ -107,7 +108,10 @@ The level that counts here is **your character's**, in the left panel.
 - **Wiki:** esta aqui.
 ## À direita: o celular
 - **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]] e [[raid|Invasão]].
-- Logo embaixo, o chat. A aba Avisos mostra capturas, níveis e desmaios.`],
+- Logo embaixo, o chat. Ao lado do nome aparecem a sigla da guilda e o [[titles|título]] de quem escreveu; dá para desligar em [[settings|Configurações]], Painéis. A aba Avisos mostra capturas, níveis e desmaios.
+## Recolher e atalhos
+- O **−** no título de cada painel recolhe só ele, e o **+** abre de novo. O jogo lembra da sua escolha.
+- No teclado: **B** Base, **P** Palpédia, **M** Mapa, **I** Inventário, **L** Loja, **E** Equipamento, **Q** Missões, **H** esconde os painéis, **+** e **−** mudam o zoom, e de 1 a 5 troca quem luta. A mesma tecla fecha a janela.`],
     en: ['Where everything is', `
 ## At the top
 - **Coins, Dogecoins and Boss tokens:** what you have. See [[money|Coins and tokens]].
@@ -122,7 +126,8 @@ The level that counts here is **your character's**, in the left panel.
 - Last, the shortcuts to the [[bless|Bless]] and the [[effigies|Anubis statue]].
 ## In the middle: the map
 - Defeated Pals show up in a list. Click one to throw a sphere.
-- The golden button shows your **active sphere**. The + and − zoom in and out.
+- The golden button shows your **active sphere**. Zoom with + and −, the mouse wheel or two fingers. It is kept on this device.
+- The screen button hides every panel and leaves only the map. Click it again to go back.
 - The small squares below are the [[moves|moves]] of the Pal in the field.
 ## At the bottom: the menu
 - **Base:** heals the team and opens the storage, the cabinet, the incubator and the bench. See [[base|Base]].
@@ -132,7 +137,10 @@ The level that counts here is **your character's**, in the left panel.
 - **Wiki:** this one.
 ## On the right: the phone
 - **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]] and [[raid|Raid]] are inside Battles.
-- Right below it, the chat. The Alerts tab shows captures, levels and faints.`],
+- Right below it, the chat. Next to the name you see the guild tag and the [[titles|title]] of whoever wrote; you can turn it off in [[settings|Settings]], Panels. The Alerts tab shows captures, levels and faints.
+## Collapsing and shortcuts
+- The **−** in each panel title collapses just that one, and the **+** opens it again. The game remembers your choice.
+- On the keyboard: **B** Base, **P** Palpedia, **M** Map, **I** Inventory, **L** Shop, **E** Equipment, **Q** Missions, **H** hides the panels, **+** and **−** change the zoom, and 1 to 5 switch who fights. The same key closes the window.`],
   },
   questions: {
     pt: ['Dúvidas e palavras do jogo', `
@@ -422,10 +430,10 @@ Two Pals of the same species and level can be quite different. That is why captu
 ## Caixa
 - Com o time cheio, os próximos Pals capturados vão para a caixa. Ela fica no Inventário, em Pals.
 - Caixa e coleção juntas guardam **{box}**, e até **{boxTop}** com as [[storage|melhorias]].
-- Dá para ordenar por nome, nível, tipo ou ataque.
+- Dá para procurar pelo nome, mostrar só um elemento e ordenar por nome, nível, tipo, ataque, vida, defesa ou talentos. Vale para a caixa, a coleção, a venda e a escolha do time.
 - Com tudo cheio, a captura conta para as [[talents|medalhas]], mas o Pal é solto.
 ## Coleção
-- É onde ficam os Pals que você quer **manter**. Passe o mouse em um Pal da caixa e clique na seta para mandar para lá.
+- É onde ficam os Pals que você quer **manter**. Passe o mouse em um Pal da caixa e clique na seta para mandar para lá, ou deixe a [[automations|Auto Coleção]] fazer isso.
 - Quando chega um Lucky ou um presente e está tudo cheio, sai um Pal comum da caixa. Os da coleção nunca saem.`],
     en: ['Team, box and collection', `
 ## Team
@@ -436,10 +444,10 @@ Two Pals of the same species and level can be quite different. That is why captu
 ## Box
 - With a full team, the next captured Pals go to the box. It is in the Inventory, under Pals.
 - Box and collection together hold **{box}**, and up to **{boxTop}** with [[storage|upgrades]].
-- You can sort by name, level, type or attack.
+- You can search by name, show only one element and sort by name, level, type, attack, health, defense or talents. It works in the box, the collection, the sale and the team choice.
 - When everything is full, the capture counts for the [[talents|medals]], but the Pal is released.
 ## Collection
-- It holds the Pals you want to **keep**. Hover a Pal in the box and click the arrow to send it there.
+- It holds the Pals you want to **keep**. Hover a Pal in the box and click the arrow to send it there, or let [[automations|Auto Collection]] do it.
 - When a Lucky or a gift arrives and everything is full, a common Pal leaves the box. The ones in the collection never leave.`],
   },
   levels: {
@@ -682,21 +690,51 @@ The Pal sheet shows the value. For Pals you had before the market existed, it us
   },
   automations: {
     pt: ['Automações', `
-Ficam no celular. Com as quatro ligadas, o jogo segue sozinho.
+Clique em Automações no celular: abre uma janela com a lista de um lado e os ajustes do outro. Com as quatro primeiras ligadas, o jogo segue sozinho.
+## Na caçada
 - **Esfera:** joga a esfera ativa em cada Pal derrotado.
 - **Repor esferas:** compra a esfera ativa quando ela acaba. Você escolhe quantas.
 - **Usar poção:** cura o Pal em campo quando a vida chega na porcentagem que você escolher, de {potionMin}% a {potionMax}%.
 - **Repor poções:** compra a poção escolhida quando ela acaba.
+## Auto Coleção
+Quando você captura um Pal com o [[team|time]] cheio, ele iria para a caixa. Se passar em **uma** das regras ligadas, vai direto para a coleção:
+- **Chefes:** capturados de um [[boss|Boss ou da Torre]].
+- **Lucky:** todo [[special|Lucky]].
+- **Espécie nova:** o primeiro que você captura de cada espécie.
+- **Raridade:** do número que você escolher para cima.
+- **Qualidade:** a média dos três [[talents|talentos]], de Comum a Perfeita.
+- **Talentos:** um mínimo para vida, ataque e defesa. O Pal precisa alcançar todos os que você marcar.
+Mude as regras e clique em **Salvar**. O botão **Guardar agora** leva os que já estão na caixa e passam nelas.
+## Auto Venda
+Vende na hora, pelo [[market|preço do mercador]], os Pals capturados que iriam para a caixa. Um Pal vendido não volta, então ajuste antes as regras da Auto Coleção.
+- Nunca vende Lucky, chefes, qualidade Perfeita, o primeiro de cada espécie, presentes e Pals de ovos.
+- Não mexe em quem já está na caixa.
+- As capturas continuam contando para as [[talents|medalhas]].
 ## Cuidados
 - A reposição gasta as suas moedas sem perguntar. Se quiser juntar, desligue.
 - A esfera automática usa a esfera **ativa**, inclusive as caras. Troque a ativa no botão dourado do mapa.
 - As automações não funcionam com a aba fechada.`],
     en: ['Automations', `
-They are on the phone. With all four on, the game goes on by itself.
+Click Automations on the phone: it opens a window with the list on one side and the settings on the other. With the first four on, the game goes on by itself.
+## While hunting
 - **Sphere:** throws the active sphere at every defeated Pal.
 - **Restock spheres:** buys the active sphere when it runs out. You choose how many.
 - **Use potion:** heals the Pal in the field when its health reaches the percentage you choose, from {potionMin}% to {potionMax}%.
 - **Restock potions:** buys the chosen potion when it runs out.
+## Auto Collection
+When you capture a Pal with a full [[team|team]], it would go to the box. If it passes **one** of the rules that are on, it goes straight to the collection:
+- **Bosses:** captured from a [[boss|Boss or the Tower]].
+- **Lucky:** every [[special|Lucky]].
+- **New species:** the first one you capture of each species.
+- **Rarity:** from the number you choose up.
+- **Quality:** the average of the three [[talents|talents]], from Common to Perfect.
+- **Talents:** a minimum for health, attack and defense. The Pal must reach every one you set.
+Change the rules and click **Save**. The **Keep them now** button takes the ones already in the box that pass them.
+## Auto Sale
+Sells right away, at the [[market|merchant's price]], the captured Pals that would go to the box. A sold Pal does not come back, so set the Auto Collection rules first.
+- Never sells Lucky, bosses, Perfect quality, the first of each species, gifts and Pals from eggs.
+- Does not touch whoever is already in the box.
+- Captures still count for the [[talents|medals]].
 ## Watch out
 - Restocking spends your coins without asking. If you want to save up, turn it off.
 - The automatic sphere uses the **active** one, expensive ones included. Change it on the golden button on the map.
@@ -919,7 +957,7 @@ People looking for bases can see your nickname, level, character, power, the Pal
 São {leaders} treinadores, no celular, em Batalhas. Cada um luta com um Pal parceiro e fica atrás dele, dando ordens. **Não gasta ficha.**
 - Vencer um líder no Normal abre o próximo e dá a **chave** dele. A última, Zenara, pede as {keys} chaves.
 - Você precisa ter o nível do parceiro para lutar. O time todo luta, e poções valem.
-- O parceiro não se captura e não deixa materiais.
+- O parceiro não deixa materiais.
 - Dá para repetir uma luta vencida depois de {leaderWait} horas. Cada dificuldade conta a sua espera.
 ## As ordens
 A cada {orderEvery} segundos, mais ou menos, o líder manda o parceiro usar um golpe forte. Abaixo de metade da vida, a cada {orderFury}.
@@ -933,12 +971,18 @@ A cada {orderEvery} segundos, mais ou menos, o líder manda o parceiro usar um g
 - **Difícil:** abre depois do Normal. O líder usa golpes de outros elementos, para pegar de surpresa quem só leva a fraqueza dele. Dá o disfarce do líder, um ovo raro e mais Dogecoins.
 - **Extremo:** só Zenara tem, e abre depois do Difícil.
 - Esses prêmios vêm uma vez só, na primeira vitória, que também paga {firstClear} vezes mais moedas e XP.
+## Capturar um líder
+Vencido, ele fica parado à espera de **uma** esfera. É bem mais difícil que capturar um [[boss|chefe]].
+- A chance de base é {guestNormal}% no Normal, {guestHard}% no Difícil e {guestExtreme}% no Extremo. A [[catch|esfera]], o equipamento e os boosts de captura aumentam.
+- Se ele escapar, é só vencer de novo depois da espera.
+- O capturado vai morar na sua [[base|Base]] com o parceiro. Os dois são **troféus**: passeiam por lá, e não lutam, não trabalham e não dão bônus.
+- Cada líder é capturado uma vez. As lutas contra ele continuam abertas.
 @leaders`],
     en: ['Leaders', `
 There are {leaders} trainers, on the phone, under Battles. Each fights with a partner Pal and stands behind it, giving orders. **It costs no token.**
 - Beating a leader on Normal opens the next one and gives you their **key**. The last one, Zenara, asks for the {keys} keys.
 - You need to be at the partner's level to fight. The whole team fights, and potions work.
-- The partner cannot be captured and leaves no materials.
+- The partner leaves no materials.
 - You can repeat a fight you won after {leaderWait} hours. Each difficulty has its own wait.
 ## The orders
 Every {orderEvery} seconds or so, the leader orders the partner to use a strong move. Below half health, every {orderFury}.
@@ -952,6 +996,12 @@ Every {orderEvery} seconds or so, the leader orders the partner to use a strong 
 - **Hard:** opens after Normal. The leader uses moves of other elements, to surprise anyone who only brings their weakness. It gives the leader's disguise, a rare egg and more Dogecoins.
 - **Extreme:** only Zenara has it, and it opens after Hard.
 - These rewards come only once, on the first win, which also pays {firstClear} times more coins and XP.
+## Capturing a leader
+Once beaten, the leader stands still waiting for **one** sphere. It is much harder than capturing a [[boss|boss]].
+- The base chance is {guestNormal}% on Normal, {guestHard}% on Hard and {guestExtreme}% on Extreme. The [[catch|sphere]], equipment and capture boosts increase it.
+- If the leader escapes, just win again after the wait.
+- The captured one moves into your [[base|Base]] with the partner. Both are **trophies**: they stroll around, and do not fight, work or give bonuses.
+- Each leader is captured once. The fights against them stay open.
 @leaders`],
   },
   dungeon: {
@@ -1088,11 +1138,13 @@ Boss and chest pieces ask for materials that only bosses leave.
     pt: ['Títulos', `
 O título aparece em cima do seu personagem. Você ganha pelo andar mais fundo que já venceu nas [[dungeon|Masmorras]] e pelas vitórias contra os [[leaders|Líderes]]. O título é seu para sempre.
 @titles
-Para usar, abra o [[equipment|Equipamento]] e clique em "Escolher título".`],
+Existem também os títulos **especiais**, que só a administração do jogo dá. Se você ganhar um, chega como presente.
+Para usar, abra o [[equipment|Equipamento]] e clique em "Escolher título". O título em uso aparece também ao lado do seu nome no chat, com a sigla da sua [[guild|guilda]]. Para esconder o seu, escolha "Nenhum".`],
     en: ['Titles', `
 The title shows above your character. You earn it by the deepest floor you ever cleared in the [[dungeon|Dungeons]] and by winning against the [[leaders|Leaders]]. The title is yours forever.
 @titles
-To use one, open [[equipment|Equipment]] and click "Choose a title".`],
+There are also **special** titles, which only the game's administration gives. If you get one, it arrives as a gift.
+To use one, open [[equipment|Equipment]] and click "Choose a title". The title in use also shows next to your name in the chat, with your [[guild|guild]] tag. To hide yours, choose "None".`],
   },
   base: {
     pt: ['Base', `
@@ -1105,6 +1157,7 @@ O botão Base, no menu, leva você até lá. Não há selvagens, então ninguém
 - **Incubadora:** choca os seus ovos. Veja [[incubator|Ovos e Incubadora]].
 Clique em cada coisa para abrir, de qualquer distância. Para passear, use as setas da tela ou do teclado.
 Clique no botão de novo para voltar à caçada. É daqui também que se entra nas [[dungeon|Masmorras]].
+Os [[leaders|Líderes]] que você capturar passeiam por ali com o parceiro.
 A partir do nível {raidLevel}, outros jogadores podem invadir. Veja [[raid|Invasão]].`],
     en: ['Base', `
 The Base button, in the menu, takes you there. There are no wild Pals, so nobody fights and the hunt stops.
@@ -1116,6 +1169,7 @@ The Base button, in the menu, takes you there. There are no wild Pals, so nobody
 - **Incubator:** hatches your eggs. See [[incubator|Eggs and Incubator]].
 Click each thing to open it, from any distance. To walk around, use the arrows on the screen or keyboard.
 Click the button again to go back to the hunt. This is also where you enter the [[dungeon|Dungeons]] from.
+The [[leaders|Leaders]] you capture stroll around here with their partner.
 From level {raidLevel} on, other players can raid it. See [[raid|Raid]].`],
   },
   storage: {
@@ -1162,16 +1216,18 @@ In the [[base|Base]], the green arrow next to the chest and the cabinet opens th
     pt: ['Configurações', `
 Abra pela engrenagem no painel do personagem. Cada opção tem um **?** que explica o que ela faz.
 - **Áudio:** o volume e que sons tocar, como o de Lucky.
-- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, atalhos de 1 a 5 e o tamanho dos painéis.
+- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, atalhos do teclado e o tamanho dos painéis.
 - **Desempenho:** se o computador ou o celular sofre, ligue o Modo otimizado. O **Modo Economia** troca o mapa por números, e o **Ultra Economia** deixa só texto. A caçada continua nos três.
+- **Contas:** vincule o Google ou o Discord à sua conta, para entrar nela sem digitar a senha. Veja [[account|Conta e privacidade]].
 - **Suporte:** mande um pedido e leia a resposta ali mesmo. Dá para ter 3 esperando resposta.
 - **Segurança:** ainda está vazia.
 As opções ficam guardadas neste aparelho.`],
     en: ['Settings', `
 Open it with the gear in the character panel. Each option has a **?** that explains what it does.
 - **Audio:** the volume and which sounds play, like the Lucky one.
-- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, keys 1 to 5 and the size of the panels.
+- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, keyboard shortcuts and the size of the panels.
 - **Performance:** if your computer or phone struggles, turn on the Optimized mode. The **Economy Mode** swaps the map for numbers, and the **Ultra Economy** leaves only text. The hunt goes on in all three.
+- **Accounts:** link Google or Discord to your account, to log in without typing the password. See [[account|Account and privacy]].
 - **Support:** send a request and read the answer right there. You can have 3 waiting.
 - **Security:** still empty.
 The options are kept on this device.`],
@@ -1230,9 +1286,14 @@ It is in the **Guild** tab of the chat. Only members read it, and messages are g
 - Fica salvo na sua conta, a cada poucos segundos. Entre nela em qualquer navegador e continue.
 - Só uma aba joga por vez. Se abrir em outra, a primeira avisa e para.
 - O servidor confere cada avanço. O que não caberia no tempo jogado é recusado, e o jogo volta ao progresso salvo logo antes. Se acontecer sem motivo, confira a data e a hora do aparelho e fale com o Suporte.
+## Entrar com o Google ou o Discord
+- Já tem conta com usuário e senha? Em Configurações, na aba **Contas**, clique em Vincular. Depois disso, o botão do Google ou do Discord na tela de login abre a mesma conta, com o mesmo progresso.
+- Cada conta aceita um Google e um Discord. O usuário e a senha continuam valendo.
+- Para vincular ou desvincular, o jogo pede a sua senha, a não ser que você tenha acabado de entrar.
+- Desvincular apaga o número que estava guardado.
 ## O que o Palidle guarda de você
 - O **usuário**, a **senha** (embaralhada, ninguém consegue ler) e o **nickname**. Ele não pede e-mail, nome real nem telefone.
-- Se você entra com o **Google** ou o **Discord**: o número da sua conta de lá, só para reconhecer você. O Discord também manda o nome e a foto, que são descartados na hora. Nesse caso, não há senha nossa.
+- Se você entra com o **Google** ou o **Discord**: o número da sua conta de lá, só para reconhecer você. O Discord também manda o nome e a foto, que são descartados na hora. Se a conta foi criada por eles, não há senha nossa.
 - O seu progresso no jogo, os seus amigos e os convites.
 - Quantos avanços o servidor recusou, e o último motivo.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
@@ -1260,9 +1321,14 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - It is saved to your account every few seconds. Log in from any browser and carry on.
 - Only one tab plays at a time. If you open another, the first one warns you and stops.
 - The server checks every gain. What would not fit the time played is refused, and the game goes back to what was saved just before. If it happens for no reason, check the date and time on your device and contact Support.
+## Logging in with Google or Discord
+- Already have an account with a username and password? In Settings, in the **Accounts** tab, click Link. After that, the Google or Discord button on the login screen opens the same account, with the same progress.
+- Each account takes one Google and one Discord. The username and password keep working.
+- To link or unlink, the game asks for your password, unless you have just logged in.
+- Unlinking deletes the number that was kept.
 ## What Palidle keeps about you
 - Your **username**, your **password** (scrambled, nobody can read it) and your **nickname**. It does not ask for e-mail, real name or phone.
-- If you log in with **Google** or **Discord**: the number of your account there, only to recognize you. Discord also sends the name and picture, which are thrown away at once. In that case there is no password of ours.
+- If you log in with **Google** or **Discord**: the number of your account there, only to recognize you. Discord also sends the name and picture, which are thrown away at once. If the account was created through them, there is no password of ours.
 - Your progress in the game, your friends and the invites.
 - How many gains the server refused, and the last reason.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
