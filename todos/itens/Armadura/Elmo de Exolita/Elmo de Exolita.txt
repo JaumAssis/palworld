@@ -1,0 +1,54 @@
+ELMO DE EXOLITA
+
+Nome em inglês: Hexolite Helmet
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 60
+Peso: 15
+Pontos de tecnologia: 5
+Preço de venda: 18.936
+Id no jogo: SFHelmet
+
+O QUE É
+Elmo feito de exolita.
+Possui tanto rigidez quanto leveza inacreditáveis.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 350
+Vida: 800
+Durabilidade: 20.000
+Preço: 189.360
+Fabricação: 40 Exolita, 15 Plastiaço
+
+RARIDADE: INCOMUM
+Defesa: 385
+Vida: 880
+Durabilidade: 30.000
+Preço: 239.230
+Fabricação: 50 Exolita, 18 Plastiaço, 4 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 402
+Vida: 920
+Durabilidade: 40.000
+Preço: 288.530
+Fabricação: 60 Exolita, 22 Plastiaço, 5 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 420
+Vida: 960
+Durabilidade: 60.000
+Preço: 337.820
+Fabricação: 70 Exolita, 26 Plastiaço, 6 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 455
+Vida: 1.040
+Durabilidade: 80.000
+Preço: 387.120
+Fabricação: 80 Exolita, 30 Plastiaço, 7 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Hexolite_Helmet

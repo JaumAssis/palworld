@@ -1,0 +1,19 @@
+ARCO DE CINCO TIROS
+
+ATENÇÃO: nunca foi lançado no jogo.
+O nome em português é uma tradução livre, não o oficial do jogo.
+
+Nome em inglês: Five Shot Bow
+Tipo: Arma
+Peso: 8
+
+O QUE É
+Arco que dispara cinco flechas ao mesmo tempo gastando só uma.
+
+NÚMEROS
+Ataque: 30
+Durabilidade: 350
+Tiros por carga: 1
+
+Fonte: https://palworld.fandom.com/wiki/Five_Shot_Bow
+Imagem: o jogo usa provisoriamente o ícone de outra arma.

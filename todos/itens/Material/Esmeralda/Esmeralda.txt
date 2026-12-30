@@ -1,0 +1,18 @@
+ESMERALDA
+
+Tipo: Material
+Raridade: Raro
+Preço: 40000
+Id no jogo: Eemerald
+
+O QUE É
+Joia com um brilho verde.
+Comerciantes podem comprá-la por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Tetroise Primo: 1 a 2 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,19 @@
+TENTÁCULO DE KILLAMARI
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_NegativeOctopus
+
+O QUE É
+Tentáculo que caiu de um Killamari.
+De textura singular, é usado como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Killamari: 1 a 1 (chance 50%)
+- Killamari Primo: 1 a 1 (chance 50%)
+
+Fonte: https://palworld.gg/pt-BR/items

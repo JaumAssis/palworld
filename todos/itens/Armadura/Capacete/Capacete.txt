@@ -1,0 +1,23 @@
+CAPACETE
+
+Nome em inglês: Helmet
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 8
+Preço de venda: 696
+Id no jogo: Head006
+
+O QUE É
+Elmo para proteger bem a cabeça.
+Dizem que foi criado por haver muitos casos de pessoas
+que caíram de cabeça de um Eikthyrdeer.
+
+RARIDADE: COMUM
+Defesa: 30
+Vida: 80
+Durabilidade: 600
+Preço: 6.960
+Efeitos: Redução de Dano Elétrico Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Helmet

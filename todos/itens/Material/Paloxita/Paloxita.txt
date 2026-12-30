@@ -1,0 +1,23 @@
+PALOXITA
+
+Tipo: Material
+Raridade: Comum
+Preço: 3000
+Id no jogo: WorldTreeOre
+
+O QUE É
+Energia que escapou da Árvore Mundial e se cristalizou ao longo de muitas eras.
+Quem tocar nisto sem nenhuma proteção acabará se ressequindo e morrendo em um único instante.
+Apenas aqueles capazes de controlar seu poder delicado poderão atingir o ápice da tecnologia antiga.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Máscara de Névoa Corrosiva (usa 30)
+- Lingote de Paloxita (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,55 @@
+ELMO DE METAL REFINADO
+
+Nome em inglês: Refined Metal Helm
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 37
+Peso: 12
+Pontos de tecnologia: 3
+Preço de venda: 1.854
+Id no jogo: IronHelmet
+
+O QUE É
+Elmo feito de metal de qualidade.
+O brilho do metal lustroso faz aumentar o valor até do usuário.
+
+ONDE CONSEGUIR
+- O esquema lendário pode cair do Alfa Menasting.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 100
+Vida: 250
+Durabilidade: 1.500
+Preço: 18.540
+Fabricação: 20 Lingote de Metal Refinado, 15 Fragmento de Palúdio
+
+RARIDADE: INCOMUM
+Defesa: 130
+Vida: 325
+Durabilidade: 3.900
+Preço: 24.310
+Fabricação: 25 Lingote de Metal Refinado, 18 Fragmento de Palúdio, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 140
+Vida: 350
+Durabilidade: 4.500
+Preço: 30.170
+Fabricação: 30 Lingote de Metal Refinado, 22 Fragmento de Palúdio, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 150
+Vida: 375
+Durabilidade: 5.100
+Preço: 36.020
+Fabricação: 35 Lingote de Metal Refinado, 26 Fragmento de Palúdio, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 160
+Vida: 400
+Durabilidade: 6.000
+Preço: 41.880
+Fabricação: 40 Lingote de Metal Refinado, 30 Fragmento de Palúdio, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Refined_Metal_Helm

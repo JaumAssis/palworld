@@ -1,0 +1,24 @@
+CHAPÉU DE GUMOSS
+
+Nome em inglês: Gumoss Cap
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 50
+Id no jogo: Head015
+
+O QUE É
+Chapéu inspirado em um Gumoss.
+
+ONDE CONSEGUIR
+- O esquema é vendido por 500 de ouro pelo Mercador Errante em Small Settlement.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 500
+Efeitos: Redução de Dano de Grama Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Gumoss_Cap

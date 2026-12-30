@@ -1,0 +1,27 @@
+CORROSIVO
+
+Tipo: Material
+Raridade: Comum
+Preço: 720
+Nível de tecnologia: 37
+Id no jogo: Corrosive_Solvent
+
+O QUE É
+Perigoso solvente químico com capacidade de decomposição poderosa.
+É empregado em processos de alta precisão e tratamento especial de materiais.
+Você pode fazê-lo na Fábrica de Linha.
+
+COMO FABRICAR
+- 1 Glândula de Veneno
+- 1 Enxofre
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Núcleo Hipertérmico (usa 2)
+- Sela de Astegon (usa 10)
+- Sela de Shadowbeak (usa 15)
+- Módulo Deslizante (usa 8)
+
+Fonte: https://palworld.gg/pt-BR/items

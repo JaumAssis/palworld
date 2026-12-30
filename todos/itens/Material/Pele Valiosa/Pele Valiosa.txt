@@ -1,0 +1,18 @@
+PELE VALIOSA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 5000
+Id no jogo: PalItem_ToSell_05
+
+O QUE É
+Pele que esvoaça ao vento com suavidade, coletada de um Pal.
+Comerciantes podem comprá-la por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

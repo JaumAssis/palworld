@@ -1,0 +1,55 @@
+PISTOLA
+
+Nome em inglês: Handgun
+Tipo: Arma
+Categoria: Pistola
+Nível de tecnologia: 28
+Peso: 8
+Pontos de tecnologia: 3
+Preço de venda: 1.980
+Id no jogo: HandGun_Default
+
+O QUE É
+Uma pistola de capacidade de munição e cadência de tiros melhoradas.
+Tem dano por segundo maior que Pistola de Sucata.
+
+ONDE CONSEGUIR
+- O esquema lendário pode cair do Alfa Beakon.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 250
+Durabilidade: 400
+Tiros por carga: 8
+Preço: 19.800
+Fabricação: 50 Lingote de Metal, 15 Óleo de Pal Requintado
+
+RARIDADE: INCOMUM
+Ataque: 437
+Durabilidade: 1.200
+Tiros por carga: 10
+Preço: 24.340
+Fabricação: 62 Lingote de Metal, 18 Óleo de Pal Requintado
+
+RARIDADE: RARO
+Ataque: 500
+Durabilidade: 1.600
+Tiros por carga: 12
+Preço: 29.520
+Fabricação: 75 Lingote de Metal, 22 Óleo de Pal Requintado
+
+RARIDADE: ÉPICO
+Ataque: 562
+Durabilidade: 2.000
+Tiros por carga: 14
+Preço: 35.620
+Fabricação: 87 Lingote de Metal, 26 Óleo de Pal Requintado, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 625
+Durabilidade: 2.400
+Tiros por carga: 16
+Preço: 42.000
+Fabricação: 100 Lingote de Metal, 30 Óleo de Pal Requintado, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Handgun

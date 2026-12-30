@@ -1,0 +1,21 @@
+FIBRA ANTIEXPLOSÃO
+
+Tipo: Material
+Raridade: Nível 5 (o site não dá nome a essa raridade)
+Preço: 5000
+Id no jogo: UniqueMaterial_Mothman
+
+O QUE É
+Fibra extraída da superfície do corpo do Silvance.
+É capaz de atenuar o impacto de explosões.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Roupa de Baixo Antiexplosão (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

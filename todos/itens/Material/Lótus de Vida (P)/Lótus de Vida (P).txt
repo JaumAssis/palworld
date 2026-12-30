@@ -1,0 +1,22 @@
+LÓTUS DE VIDA (P)
+
+Tipo: Material
+Raridade: Raro
+Preço: 20000
+Id no jogo: Lotus_hp_01
+
+O QUE É
+Pequena flor verde da sorte, raramente encontrada.
+Serve como matéria-prima para o Elixir de Viço.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Elixir de Viço (usa 4)
+- Fruto de Vida (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

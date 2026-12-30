@@ -1,0 +1,18 @@
+GARRA VALIOSA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 7500
+Id no jogo: PalItem_ToSell_04
+
+O QUE É
+Garra bastante afiada coletada de um Pal.
+Comerciantes podem comprá-la por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,8 +1,11 @@
+import { useIdleText } from './strings'
+
 export default function Bar({ label, value, max, kind }) {
+  const { num } = useIdleText()
   return (
     <div className={`ph-bar ph-bar-${kind}`}>
       <div style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
-      <span>{value} / {max} {label}</span>
+      <span>{num(value)} / {num(max)} {label}</span>
     </div>
   )
 }

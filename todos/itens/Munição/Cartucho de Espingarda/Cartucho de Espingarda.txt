@@ -1,0 +1,21 @@
+CARTUCHO DE ESPINGARDA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 330
+Nível de tecnologia: 39
+Id no jogo: ShotgunBullet
+
+O QUE É
+Projétil usado com espingarda e armas similares.
+Você pode fazê-lo na Fábrica de Armas.
+
+COMO FABRICAR
+- 2 Lingote de Metal Refinado
+- 3 Pólvora
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

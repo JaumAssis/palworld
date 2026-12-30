@@ -1,0 +1,19 @@
+OVO COMUM
+
+Tipo: Material
+Raridade: Incomum
+Preço: 10
+Id no jogo: PalEgg_Normal_02
+
+O QUE É
+Ovo Comum.
+É possível sentir os leves movimentos do filhotinho.
+Coloque em uma Incubadora de Ovos para fazê-lo chocar.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

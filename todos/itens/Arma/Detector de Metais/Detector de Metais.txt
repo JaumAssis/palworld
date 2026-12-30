@@ -1,0 +1,22 @@
+DETECTOR DE METAIS
+
+Nome em inglês: Metal Detector
+Tipo: Arma
+Categoria: Detector de metais
+Nível de tecnologia: 58
+Peso: 25
+Pontos de tecnologia: 3
+Preço de venda: 52.704
+Id no jogo: MetalDetector
+
+O QUE É
+Permite detectar minérios escondidos nos arredores quando empunhado.
+Se usado ao lado de algum minério, cria uma marca sobre o metal.
+Contudo, a marca desaparece quando você se afasta.
+
+RARIDADE: ÉPICO
+Durabilidade: 400
+Preço: 527.040
+Fabricação: 30 Plastiaço, 100 Fragmento de Palúdio, 15 Computador, 20 Areia Estelar
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Metal_Detector

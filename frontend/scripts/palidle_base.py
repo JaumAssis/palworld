@@ -1,4 +1,4 @@
-"""Gera o mapa da base do Palidle, com a bancada de medicina e o baú do depósito (arte própria, sobre uma referência).
+"""Gera o mapa da base do Palidle, com a bancada de medicina, o baú do depósito e o armário de recursos (arte própria, sobre uma referência).
 
 Uso: python scripts/palidle_base.py src/idle/map      (precisa de pillow e numpy)
 
@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+import palidle_bag as bag
 import palidle_map as pm
 from palidle_bag import H as AH, W as AW, Art, chest, ellipse, line, poly, ramp
 
@@ -19,7 +20,9 @@ SIZE = (1200, 800)
 YARD = (250, 190, 640, 440)
 BENCH = (640, 330)
 CHEST = (490, 315)
+CABINET = (790, 315)
 CHEST_FOOT = [(31, -1), (-7, 17), (-31, 1), (7, -17)]  # cantos do pé, a partir do centro dele
+CABINET_FOOT = [(-27, -7), (6, 8), (27, -6), (-6, -21)]
 
 WOOD = ramp('#2c1c1e', '#4a2f2a', '#6b4636', '#8a5f44', '#a87a56')
 GREEN = ramp('#0c5a34', '#17a24a', '#4ce070', '#c4ffc0')
@@ -29,6 +32,9 @@ BONE = ramp('#8a7c72', '#c4b6a4', '#ece2d0', '#fffbf0')
 HERB = ramp('#2c4a24', '#4c7a30', '#7ca844', '#c4d870')
 BOOK = ramp('#12301f', '#1f5034', '#2f7048')
 CORK = ramp('#7c5230', '#b07c48', '#d8a86c')
+PLATE = ramp('#14141c', '#22242e', '#363a46', '#525866', '#7c8492')
+PAINT = ramp('#7a3c1c', '#b8611c', '#e88a1c', '#ffae24', '#ffd060')
+WORN = ramp('#8a4c34', '#bc7448', '#dc9a68', '#f0b888')
 
 
 def bottle(a, x, y, colors):
@@ -86,10 +92,88 @@ def chest_prop(rng, theme):
     return pm.crop(chest().px[:, ::-1], 44)
 
 
-def chest_shadow(ground):
-    """Ele está em diagonal: a sombra segue o pé dele, um pouco para a direita, e não uma oval."""
+def cabinet(rng, theme):
+    """Armário de metal alto, de duas portas e tampo laranja, virado para a esquerda. Traçado sobre uma referência."""
+    size = bag.W, bag.H
+    bag.W, bag.H = 72, 104  # mais alto que a tela dos outros objetos
+    bag.YY, bag.XX = np.mgrid[0:bag.H, 0:bag.W]
+    try:
+        return pm.crop(draw_cabinet(), 86)
+    finally:
+        bag.W, bag.H = size
+        bag.YY, bag.XX = np.mgrid[0:bag.H, 0:bag.W]
+
+
+def draw_cabinet():
+    a = Art()
+    put = lambda x, y: ((x - 340) * 0.146 + 36, (y - 64) * 0.146 + 8)
+    grain = bag.smooth(bag.rng.random((bag.H, bag.W)), 0.8)
+    grain = (grain - grain.mean()) / grain.std()
+
+    def face(pts, colors, tone, rough=0.08):
+        mask = poly([put(*p) for p in pts])
+        a.fill(mask, colors, np.clip(tone + grain * rough, 0, 0.99), outline=False)
+        return mask
+
+    def seam(*pts):
+        return line([tuple(round(v) for v in put(*p)) for p in pts])
+
+    # rodapé, corpo e lateral com a faixa laranja
+    face([(153, 524), (382, 618), (382, 648), (153, 546)], PAINT, 0.42, 0.14)
+    face([(382, 618), (526, 536), (526, 556), (382, 648)], PLATE, 0.62, 0.12)
+    a.flat(seam((388, 640), (522, 556)), PAINT[1])
+    face([(160, 508), (382, 600), (382, 620), (153, 526)], PLATE, 0.72)
+    face([(382, 600), (518, 520), (526, 538), (382, 620)], PLATE, 0.52)
+    front = face([(166, 160), (382, 250), (382, 606), (166, 516)], PLATE, 0.6)
+    side = face([(382, 250), (514, 176), (514, 528), (382, 606)], PLATE, 0.26)
+    stripe = face([(418, 226), (474, 196), (474, 552), (418, 584)], WORN, 0.62, 0.12)
+    a.flat(seam((474, 196), (474, 552)) & side, PAINT[3])
+    a.flat(seam((418, 226), (418, 584)) & side, PAINT[1])
+    a.flat(seam((418, 408), (474, 376)) & stripe, WORN[0])
+    # portas: três painéis fundos em cada, com as travessas em diagonal
+    for pts in (
+        [(188, 184), (260, 214), (260, 292), (188, 286)],
+        [(188, 320), (260, 322), (260, 440), (188, 386)],
+        [(188, 424), (260, 476), (260, 544), (188, 512)],
+        [(292, 228), (366, 260), (366, 366), (292, 302)],
+        [(292, 338), (366, 400), (366, 456), (292, 446)],
+        [(292, 482), (366, 494), (366, 588), (292, 558)],
+    ):
+        panel = face(pts, PLATE, 0.32, 0.1) & front
+        a.flat(seam(pts[0], pts[1]) & panel, PLATE[0])
+        a.flat(seam(pts[0], pts[3]) & panel, PLATE[0])
+        a.flat(seam(pts[3], pts[2]) & front, PLATE[4])
+    a.flat(seam((276, 208), (276, 560)) & front, PLATE[0])
+    a.flat(seam((268, 204), (268, 556)) & front, PLATE[3])
+    a.flat(seam((274, 366), (274, 404)), PLATE[4])
+    a.flat(seam((382, 256), (382, 606)), PLATE[3])
+    a.flat(seam((170, 166), (170, 514)) & front, PLATE[3])
+    for x, y in ((174, 256), (177, 430), (376, 336), (376, 514)):  # dobradiças
+        px, py = (round(v) for v in put(x, y))
+        a.px[py - 1:py + 2, px - 1:px + 1] = (*PAINT[3], 255)
+        a.px[py + 1, px - 1:px + 1] = (*PAINT[1], 255)
+    # tampo
+    face([(154, 150), (382, 246), (382, 264), (162, 170)], PLATE, 0.3)
+    face([(382, 246), (524, 160), (516, 182), (382, 264)], PLATE, 0.2)
+    face([(148, 138), (383, 236), (383, 252), (148, 154)], PAINT, 0.36, 0.12)
+    face([(383, 236), (529, 148), (529, 164), (383, 252)], PLATE, 0.45)
+    top = face([(297, 64), (529, 148), (383, 238), (148, 138)], PAINT, 0.7, 0.05)
+    rust = bag.smooth(top, 3.4) + bag.smooth(bag.rng.random((bag.H, bag.W)), 2.2) * 0.5  # gasto nas beiradas
+    a.fill(top & (rust < 0.92), WORN, np.clip(0.55 + grain * 0.14, 0, 0.99), outline=False)
+    a.flat(seam((148, 138), (383, 236), (529, 148)), PAINT[4])
+    for x, y in ((298, 92), (208, 134), (468, 152), (378, 200)):  # parafusos
+        px, py = (round(v) for v in put(x, y))
+        a.px[py, px - 1:px + 2] = (*PAINT[0], 255)
+        a.px[py - 1, px] = (*PAINT[4], 255)
+    solid = a.px[..., 3] > 0
+    a.flat(bag.edge(solid), np.array(bag.INK, np.uint8))
+    return a.px
+
+
+def foot_shadow(ground, center, foot, dx, dy):
+    """Baú e armário estão em diagonal: a sombra segue o pé deles, deslocada em (dx, dy), e não uma oval."""
     im = Image.new('L', SIZE)
-    corners = [(CHEST[0] + 6 + x * 1.12, CHEST[1] + 1 + y * 1.12) for x, y in CHEST_FOOT]
+    corners = [(center[0] + dx + x * 1.12, center[1] + dy + y * 1.12) for x, y in foot]
     ImageDraw.Draw(im).polygon(corners, fill=255)
     mask = np.asarray(im) > 0
     ground[mask] = (ground[mask] * np.array([0.58, 0.64, 0.78])).astype(np.uint8)
@@ -110,7 +194,7 @@ def yard_place(rng, t, kinds, mask):
     w, h = SIZE
     x0, y0, yw, yh = YARD
     x1, y1 = x0 + yw, y0 + yh
-    items = [('bench', *BENCH), ('chest', *CHEST)]
+    items = [('bench', *BENCH), ('chest', *CHEST), ('cabinet', *CABINET)]
     trees = ['round'] * 6 + ['pine']
     for row, y in enumerate(range(20, h + 70, 38)):
         for x in range(-10 + (row % 2) * 24, w + 40, 48):
@@ -136,10 +220,11 @@ if __name__ == '__main__':
     pm.FIELD = (40, 60, SIZE[0] - 80, SIZE[1] - 100)
     pm.paint_paths, pm.place = yard_paths, yard_place
     pm.MAKERS['bench'], pm.SHADOW['bench'] = (bench, 1), (44, 9)
-    pm.MAKERS['chest'], pm.SHADOW['chest'] = (chest_prop, 1), ()
+    pm.MAKERS['chest'], pm.SHADOW['chest'] = (chest_prop, 1), (CHEST, CHEST_FOOT, 6, 1)
+    pm.MAKERS['cabinet'], pm.SHADOW['cabinet'] = (cabinet, 1), (CABINET, CABINET_FOOT, -1, 5)  # para a frente, encostada no rodapé
     oval = pm.shade
-    pm.shade = lambda ground, x, y, *size: oval(ground, x, y, *size) if size else chest_shadow(ground)
-    pm.THEMES['base'] = {**pm.THEMES['meadow'], 'seed': 29, 'mix': dict(round=1, pine=1, bush=1, rock=1, stump=1, bench=1, chest=1)}
+    pm.shade = lambda ground, x, y, *size: foot_shadow(ground, *size) if size[0] in (CHEST, CABINET) else oval(ground, x, y, *size)
+    pm.THEMES['base'] = {**pm.THEMES['meadow'], 'seed': 29, 'mix': dict(round=1, pine=1, bush=1, rock=1, stump=1, bench=1, chest=1, cabinet=1)}
     index = target / 'maps.json'
     data = json.loads(index.read_text())
     data['base'] = pm.build('base', target)

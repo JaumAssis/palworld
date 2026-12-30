@@ -1,0 +1,19 @@
+PROVA DE CONQUISTA DE RECOMPENSA
+
+Tipo: Material
+Raridade: Épico
+Preço: 10
+Id no jogo: BountyProof_1
+
+O QUE É
+Prova de haver eliminado alguém sendo procurado.
+Entregue para a Milícia Popular em uma cidade ou povoado
+para trocá-la pela devida recompensa.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

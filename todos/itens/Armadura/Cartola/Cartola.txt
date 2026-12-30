@@ -1,0 +1,23 @@
+CARTOLA
+
+Nome em inglês: Silk Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 864
+Id no jogo: Head007
+
+O QUE É
+Um chapéu para cavalheiros.
+Aqueles feitos de material extraído de Sibelyx são considerados mais finos,
+mas existem muitos produtos inferiores feitos do material de Swee.
+
+RARIDADE: COMUM
+Defesa: 25
+Vida: 70
+Durabilidade: 300
+Preço: 8.640
+Efeitos: Redução de Dano de Fogo Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Silk_Hat

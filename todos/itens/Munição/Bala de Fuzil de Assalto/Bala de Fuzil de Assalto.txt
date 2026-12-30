@@ -1,0 +1,21 @@
+BALA DE FUZIL DE ASSALTO
+
+Tipo: Munição
+Raridade: Comum
+Preço: 90
+Nível de tecnologia: 45
+Id no jogo: AssaultRifleBullet
+
+O QUE É
+Projétil usado com Fuzil de Assalto e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas.
+
+COMO FABRICAR
+- 1 Lingote de Metal Refinado
+- 2 Pólvora
+Rende 20 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

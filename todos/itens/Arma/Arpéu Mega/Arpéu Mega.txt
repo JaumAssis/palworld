@@ -1,0 +1,21 @@
+ARPÉU MEGA
+
+Nome em inglês: Mega Grappling Gun
+Tipo: Arma
+Categoria: Gancho
+Nível de tecnologia: 17
+Peso: 1
+Pontos de tecnologia: 2 (Tecnologia Antiga)
+Preço de venda: 1.152
+Id no jogo: GrapplingGun2
+
+O QUE É
+Arpéu que permite movimento em alta velocidade.
+Dispare o gancho na direção de destino para puxar seu corpo até lá.
+Modelo melhorado, com maior alcance.
+
+RARIDADE: INCOMUM
+Preço: 11.520
+Fabricação: 20 Fragmento de Palúdio, 20 Lingote de Metal, 50 Fibra, 3 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Mega_Grappling_Gun

@@ -1,0 +1,33 @@
+ARMADURA V1
+
+Nome em inglês: V1 Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 32
+Id no jogo: Octavia001_Armor
+
+O QUE É
+[Colaboração com ULTRAKILL]
+Armadura criada usando como referência os mecanismos de um robô de guerra fabricado numa terra distante.
+Possui uma função que lhe permite se autorreparar ao causar dano.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 51
+Vida: 806
+Durabilidade: 1.450
+Preço: 14.040
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Combustível Sangrento
+Fabricação: 30 Lingote de Metal, 15 Óleo de Pal Requintado
+
+RARIDADE: LENDÁRIO
+Defesa: 608
+Vida: 2.112
+Durabilidade: 72.000
+Preço: 114.360
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Combustível Sangrento, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor (sem página no Fandom)

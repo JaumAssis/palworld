@@ -1,0 +1,21 @@
+BALA DE FUZIL DE SUPERAQUECIMENTO
+
+Tipo: Munição
+Raridade: Comum
+Preço: 920
+Nível de tecnologia: 64
+Id no jogo: OverheatRifleBullet
+
+O QUE É
+Projétil usado com Fuzil de Superaquecimento e armas similares.
+Você pode fazê-lo na Fábrica de Armas de Civilização Avançada.
+
+COMO FABRICAR
+- 1 Núcleo Hipertérmico
+- 1 Exolita
+Rende 20 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

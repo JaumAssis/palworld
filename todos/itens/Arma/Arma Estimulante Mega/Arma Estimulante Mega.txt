@@ -1,0 +1,24 @@
+ARMA ESTIMULANTE MEGA
+
+Nome em inglês: Megaboost Gun
+Tipo: Arma
+Categoria: Pistola
+Nível de tecnologia: 63
+Peso: 8
+Pontos de tecnologia: 3
+Preço de venda: 201.360
+Id no jogo: PalDopingShot_2
+
+O QUE É
+Fortalece ataque e defesa se disparada contra Pals amigos,
+mas causa dano se disparada contra inimigos. Graças a uma melhoria,
+apresenta maior intensidade e duração de fortalecimento, além de causar maior dano.
+
+RARIDADE: COMUM
+Ataque: 250
+Durabilidade: 400
+Tiros por carga: 8
+Preço: 2.013.600
+Fabricação: 150 Lingote de Marganês, 120 Exolita, 200 Fibra de Carbono, 100 Circuito Elétrico
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Megaboost_Gun

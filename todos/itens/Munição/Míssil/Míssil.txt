@@ -1,0 +1,22 @@
+MÍSSIL
+
+Tipo: Munição
+Raridade: Comum
+Preço: 3240
+Nível de tecnologia: 56
+Id no jogo: MissileBullet
+
+O QUE É
+Projétil usado com Lança-Mísseis e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 3 Lingote de Metal Pal
+- 1 Óleo cru
+- 1 Computador
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

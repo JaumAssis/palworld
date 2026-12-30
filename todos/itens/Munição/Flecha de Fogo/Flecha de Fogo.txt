@@ -1,0 +1,23 @@
+FLECHA DE FOGO
+
+Tipo: Munição
+Raridade: Comum
+Preço: 40
+Nível de tecnologia: 6
+Id no jogo: Arrow_Fire
+
+O QUE É
+Flecha de Fogo que pode ser disparada com arcos.
+Causa dano do elemento Fogo no alvo atingido.
+Você pode fazê-la na Bancada Primitiva.
+
+COMO FABRICAR
+- 2 Madeira
+- 2 Pedra
+- 1 Órgão de Ignição
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

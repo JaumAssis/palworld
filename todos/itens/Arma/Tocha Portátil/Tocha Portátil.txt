@@ -1,0 +1,22 @@
+TOCHA PORTÁTIL
+
+Nome em inglês: Hand-Held Torch
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 1
+Peso: 5
+Pontos de tecnologia: 1
+Preço de venda: 6
+Id no jogo: Torch
+
+O QUE É
+Ilumina as noites escuras e protege o corpo contra o frio.
+Também pode ser usada em combate à curta distância.
+
+RARIDADE: COMUM
+Ataque: 10
+Durabilidade: 100
+Preço: 60
+Fabricação: 2 Madeira, 2 Pedra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Hand-Held_Torch

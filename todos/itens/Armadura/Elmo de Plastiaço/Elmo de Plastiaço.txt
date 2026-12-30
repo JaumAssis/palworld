@@ -1,0 +1,54 @@
+ELMO DE PLASTIAÇO
+
+Nome em inglês: Plasteel Helmet
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 51
+Peso: 12
+Pontos de tecnologia: 4
+Preço de venda: 9.798
+Id no jogo: PlasticHelmet
+
+O QUE É
+Capacete feito de Plastiaço.
+Além da defesa melhorada, também conseguiram reduzir seu peso.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 260
+Vida: 600
+Durabilidade: 18.000
+Preço: 97.980
+Fabricação: 20 Plastiaço, 25 Lingote de Metal Pal
+
+RARIDADE: INCOMUM
+Defesa: 312
+Vida: 720
+Durabilidade: 27.000
+Preço: 125.700
+Fabricação: 25 Plastiaço, 31 Lingote de Metal Pal, 3 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 338
+Vida: 780
+Durabilidade: 36.000
+Preço: 151.020
+Fabricação: 30 Plastiaço, 37 Lingote de Metal Pal, 4 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 364
+Vida: 840
+Durabilidade: 54.000
+Preço: 176.340
+Fabricação: 35 Plastiaço, 43 Lingote de Metal Pal, 5 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 390
+Vida: 900
+Durabilidade: 72.000
+Preço: 203.160
+Fabricação: 40 Plastiaço, 50 Lingote de Metal Pal, 6 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Plasteel_Helmet

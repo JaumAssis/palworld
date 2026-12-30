@@ -1,0 +1,49 @@
+ESPADA DE LASER
+
+Nome em inglês: Laser Sword
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 73
+Peso: 10
+Pontos de tecnologia: 5
+Preço de venda: 144.386
+Id no jogo: SkyBeamSword
+
+O QUE É
+Espada de Raio criada usando lingotes de soralite.
+Arma de curto alcance que converte energia de alta potência em uma lâmina capaz de fatiar o alvo instantaneamente.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 2.000
+Durabilidade: 1.200
+Preço: 1.443.860
+Fabricação: 50 Lingote de Soralite, 250 Fragmento de Palúdio, 30 Biobateria, 3 Núcleo de IA
+
+RARIDADE: INCOMUM
+Ataque: 2.100
+Durabilidade: 1.800
+Preço: 1.578.680
+Fabricação: 62 Lingote de Soralite, 312 Fragmento de Palúdio, 37 Biobateria, 3 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 2.200
+Durabilidade: 2.400
+Preço: 2.022.430
+Fabricação: 75 Lingote de Soralite, 375 Fragmento de Palúdio, 45 Biobateria, 4 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 2.300
+Durabilidade: 3.600
+Preço: 2.454.780
+Fabricação: 87 Lingote de Soralite, 437 Fragmento de Palúdio, 52 Biobateria, 5 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 2.400
+Durabilidade: 4.800
+Preço: 2.898.530
+Fabricação: 100 Lingote de Soralite, 500 Fragmento de Palúdio, 60 Biobateria, 6 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Laser_Sword

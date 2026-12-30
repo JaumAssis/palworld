@@ -1,0 +1,19 @@
+CRISTA DE LEEZPUNK
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_LizardMan
+
+O QUE É
+Crista que caiu de um Leezpunk.
+Bastante pontuda, é usada como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Leezpunk: 1 a 1 (chance 50%)
+- Leezpunk Ignis: 1 a 1 (chance 50%)
+
+Fonte: https://palworld.gg/pt-BR/items

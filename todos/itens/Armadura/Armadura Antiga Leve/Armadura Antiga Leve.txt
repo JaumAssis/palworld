@@ -1,0 +1,59 @@
+ARMADURA ANTIGA LEVE
+
+Nome em inglês: Lightweight Ancient Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 79
+Peso: 35
+Pontos de tecnologia: 5
+Preço de venda: 275.110
+Id no jogo: AncientArmorWeight
+
+O QUE É
+Armadura Antiga melhorada.
+Graças a mecanismos de suporte antigos, pode carregar muito mais materiais.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 840
+Vida: 2.400
+Durabilidade: 25.000
+Preço: 2.751.100
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Peso Máximo Nv. 4
+Fabricação: 30 Lingote de Paloxita, 7 Núcleo de IA, 50 Corrosivo
+
+RARIDADE: INCOMUM
+Defesa: 924
+Vida: 2.640
+Durabilidade: 37.500
+Preço: 3.208.270
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Peso Máximo Nv. 4, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Lingote de Paloxita, 8 Núcleo de IA, 62 Corrosivo, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 966
+Vida: 2.760
+Durabilidade: 50.000
+Preço: 3.983.280
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Peso Máximo Nv. 4, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Lingote de Paloxita, 10 Núcleo de IA, 75 Corrosivo, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 1.008
+Vida: 2.880
+Durabilidade: 75.000
+Preço: 4.737.980
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Peso Máximo Nv. 4, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Lingote de Paloxita, 12 Núcleo de IA, 87 Corrosivo, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 1.092
+Vida: 3.120
+Durabilidade: 100.000
+Preço: 5.512.990
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Peso Máximo Nv. 4, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Lingote de Paloxita, 14 Núcleo de IA, 100 Corrosivo, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Lightweight_Ancient_Armor

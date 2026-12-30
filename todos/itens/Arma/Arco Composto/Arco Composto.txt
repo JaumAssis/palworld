@@ -1,0 +1,54 @@
+ARCO COMPOSTO
+
+Nome em inglês: Compound Bow
+Tipo: Arma
+Categoria: Arco
+Nível de tecnologia: 42
+Peso: 17
+Pontos de tecnologia: 3
+Preço de venda: 4.430
+Id no jogo: CompoundBow
+
+O QUE É
+Arco modernizado.
+É capaz de disparar flechas ainda mais poderosas.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 1.100
+Durabilidade: 400
+Tiros por carga: 1
+Preço: 44.300
+Fabricação: 50 Lingote de Metal Refinado, 40 Fibra, 10 Prego
+
+RARIDADE: INCOMUM
+Ataque: 1.265
+Durabilidade: 600
+Tiros por carga: 1
+Preço: 56.110
+Fabricação: 62 Lingote de Metal Refinado, 50 Fibra, 12 Prego, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 1.375
+Durabilidade: 800
+Tiros por carga: 1
+Preço: 68.860
+Fabricação: 75 Lingote de Metal Refinado, 60 Fibra, 15 Prego, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 1.485
+Durabilidade: 1.200
+Tiros por carga: 1
+Preço: 80.660
+Fabricação: 87 Lingote de Metal Refinado, 70 Fibra, 17 Prego, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 1.650
+Durabilidade: 1.600
+Tiros por carga: 1
+Preço: 93.410
+Fabricação: 100 Lingote de Metal Refinado, 80 Fibra, 20 Prego, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Compound_Bow

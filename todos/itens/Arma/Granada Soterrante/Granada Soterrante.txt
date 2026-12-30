@@ -1,0 +1,21 @@
+GRANADA SOTERRANTE
+
+Nome em inglês: Ground Grenade
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 38
+Peso: 0.1
+Pontos de tecnologia: 2
+Preço de venda: 78
+Id no jogo: FragGrenade_Ground
+
+O QUE É
+Granada Soterrante útil em combates à média distância.
+Depois de arremessada, ela explode em alguns segundos e causa dano de Terra.
+
+RARIDADE: COMUM
+Ataque: 750
+Preço: 780
+Fabricação: 1 Pólvora, 10 Pedra, 1 Minério Metálico
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Ground_Grenade

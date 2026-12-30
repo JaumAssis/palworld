@@ -1,0 +1,22 @@
+LANÇA DE PEDRA
+
+Nome em inglês: Stone Spear
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 3
+Peso: 10
+Pontos de tecnologia: 2
+Preço de venda: 35
+Id no jogo: Spear
+
+O QUE É
+Lança útil em combates à curta distância.
+De longo alcance, permite lutar mantendo-se um pouco distante.
+
+RARIDADE: COMUM
+Ataque: 35
+Durabilidade: 200
+Preço: 350
+Fabricação: 18 Madeira, 6 Pedra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Stone_Spear

@@ -1,0 +1,28 @@
+CIMENTO
+
+Tipo: Material
+Raridade: Comum
+Preço: 90
+Nível de tecnologia: 19
+Id no jogo: Cement
+
+O QUE É
+Cimento que serve como material de construção.
+Pode ser feito na Bancada de Alta Qualidade.
+
+COMO FABRICAR
+- 20 Pedra
+- 1 Osso
+- 1 Muco de Pal Aquático
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Anel de Selo Vazio (usa 15)
+- Apito do Apoio Não Elemental (usa 15)
+- Kit de Construção na Água (usa 30)
+- Módulo de Mira (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

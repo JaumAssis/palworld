@@ -1,0 +1,36 @@
+FULGORITA DO DRAGÃO
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Dragon
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Dracônico
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Elphidran: 10 a 20 (chance 100%)
+- Elphidran Aqua: 10 a 20 (chance 100%)
+- Relaxaurus: 10 a 20 (chance 100%)
+- Relaxaurus Lux: 10 a 20 (chance 100%)
+- Jormuntide: 10 a 20 (chance 100%)
+- Jormuntide Ignis: 10 a 20 (chance 100%)
+- Quivern: 10 a 20 (chance 100%)
+- Quivern Botan: 10 a 20 (chance 100%)
+- Blazamut Ryu: 10 a 20 (chance 100%)
+- Astegon: 10 a 20 (chance 100%)
+- Silvegis: 10 a 20 (chance 100%)
+- Eidrolon: 10 a 20 (chance 100%)
+- Eidrolon Ignis: 1 a 3 (chance 50%)
+- Aegidron: 1 a 3 (chance 50%)
+- Orserk: 10 a 20 (chance 100%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar Dracônico (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

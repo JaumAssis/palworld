@@ -1,0 +1,44 @@
+MADEIRA
+
+Tipo: Material
+Raridade: Comum
+Preço: 12
+Id no jogo: Wood
+
+O QUE É
+Pode servir de material para construções ou itens.
+Obtida sobretudo ao cortar árvores.
+Pode ser processada em Fibra com um Triturador.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Mega (usa 3)
+- Esfera Giga (usa 5)
+- Esfera Tera (usa 8)
+- Esfera Ultra (usa 10)
+- Flecha (usa 2)
+- Flecha de Veneno (usa 2)
+- Flecha de Fogo (usa 2)
+- Paraquedas Normal (usa 10)
+- Fibra (usa 1)
+- Tábua de Madeira (usa 10)
+- Tábua de Madeira Requintada (usa 10)
+- Carvão Vegetal (usa 2)
+- Lampião de Cintura (usa 10)
+- Lampião de Cintura Melhorado (usa 30)
+- Saco de Ração Pequeno (usa 5)
+- Saco de Ração Razoável (usa 10)
+- Saco de Ração Grande (usa 20)
+- Arreios e sela de Direhowl (usa 20)
+- Submetralhadora de Lifmunk (usa 20)
+- Fuzil de assalto de Tanzee (usa 15)
+- Fuzil de Assalto de Tanzee Ignis (usa 18)
+- Sela de Mammorest (usa 100)
+- Sela de Mammorest Cryst (usa 120)
+
+Fonte: https://palworld.gg/pt-BR/items

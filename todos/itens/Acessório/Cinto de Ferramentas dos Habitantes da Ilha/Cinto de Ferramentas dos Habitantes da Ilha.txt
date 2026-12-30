@@ -1,0 +1,21 @@
+CINTO DE FERRAMENTAS DOS HABITANTES DA ILHA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 58620
+Id no jogo: Accessory_WKMC_1
+
+O QUE É
+Acessório que aumenta bastante sua capacidade de carga.
+Também aumenta bastante a velocidade de trabalho.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 40 Couro
+- 35 Fragmento de Palúdio
+- 30 Casca de Árvore Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

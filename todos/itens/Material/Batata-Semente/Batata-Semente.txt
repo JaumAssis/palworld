@@ -1,0 +1,20 @@
+BATATA-SEMENTE
+
+Tipo: Material
+Raridade: Comum
+Preço: 50
+Id no jogo: PotatoSeeds
+
+O QUE É
+Batatas-sementes que permitem cultivar Batata.
+São necessárias para criar uma plantação.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Robinquill: 1 a 2 (chance 100%)
+- Robinquill Terra: 1 a 2 (chance 100%)
+- Petallia: 1 a 1 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

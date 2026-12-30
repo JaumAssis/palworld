@@ -1,0 +1,41 @@
+EXOLITA
+
+Tipo: Material
+Raridade: Comum
+Preço: 3000
+Nível de tecnologia: 58
+Id no jogo: StainlessSteel
+
+O QUE É
+Liga metálica contendo Cromita e Exoquartzo.
+Pode servir de material para construções ou equipamentos avançados.
+Você pode refiná-la na Forno Gigantesco.
+
+COMO FABRICAR
+- 1 Cromita
+- 1 Exoquartzo
+
+QUAIS PALS DERRUBAM
+- Paladius: 10 a 10 (chance 100%)
+- Necromus: 10 a 10 (chance 100%)
+- Neptilius: 10 a 10 (chance 100%)
+
+USADO PARA FABRICAR
+- Esfera da Infinidade (usa 1)
+- Foguete (usa 3)
+- Cartucho de Plasma (usa 2)
+- Bala de Fuzil de Superaquecimento (usa 1)
+- Cartucho de Espingarda de Energia (usa 2)
+- Botas de Pulo Triplo (usa 30)
+- Air Walker v1.0 (usa 20)
+- Air Walker v2.0 (usa 30)
+- Núcleo Hipertérmico (usa 2)
+- Ímã de Pesca Poderoso (usa 1)
+- Sela de Faleris (usa 5)
+- Sela de Faleris Aqua (usa 5)
+- Sela de Silvegis (usa 15)
+- Sela de Jormuntide Ignis (usa 28)
+- Sela de Paladius (usa 24)
+- Sela de Necromus (usa 24)
+
+Fonte: https://palworld.gg/pt-BR/items

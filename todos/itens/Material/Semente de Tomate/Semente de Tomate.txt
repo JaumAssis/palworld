@@ -1,0 +1,27 @@
+SEMENTE DE TOMATE
+
+Tipo: Material
+Raridade: Comum
+Preço: 30
+Id no jogo: TomatoSeeds
+
+O QUE É
+Sementes que permitem cultivar Tomate.
+São necessárias para criar uma plantação.
+Podem ser compradas de comerciantes.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Bristla: 1 a 2 (chance 100%)
+- Cinnamoth: 1 a 1 (chance 75%)
+- Vaelet: 1 a 1 (chance 50%)
+- Dinossom: 1 a 2 (chance 100%)
+- Dinossom Lux: 1 a 2 (chance 100%)
+- Braloha: 1 a 1 (chance 50%)
+
+USADO PARA FABRICAR
+- Anel de Vaelet (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

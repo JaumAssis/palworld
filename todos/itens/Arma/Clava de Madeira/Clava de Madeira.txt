@@ -1,0 +1,22 @@
+CLAVA DE MADEIRA
+
+Nome em inglês: Wooden Club
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 1
+Peso: 5
+Pontos de tecnologia: 1
+Preço de venda: 7
+Id no jogo: Bat
+
+O QUE É
+Clava de Madeira para combate à curta distância.
+Talvez ajude a derrotar Pals pequenos.
+
+RARIDADE: COMUM
+Ataque: 25
+Durabilidade: 150
+Preço: 70
+Fabricação: 5 Madeira
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Wooden_Club

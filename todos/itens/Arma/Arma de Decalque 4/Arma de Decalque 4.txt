@@ -1,0 +1,21 @@
+ARMA DE DECALQUE 4
+
+Nome em inglês: Decal Gun 4
+Tipo: Arma
+Categoria: Pistola
+Nível de tecnologia: 45
+Peso: 8
+Pontos de tecnologia: 1 (Tecnologia Antiga)
+Preço de venda: 2.646
+Id no jogo: DecalGun_4
+
+O QUE É
+Arma fantástica que desenha um Anubis no ponto alvejado.
+Divirta-se com ela pintando no chão e nas paredes.
+
+RARIDADE: COMUM
+Tiros por carga: 99
+Preço: 26.460
+Fabricação: 30 Lingote de Metal, 10 Polímero, 15 Fragmento de Palúdio, 3 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Decal_Gun_4

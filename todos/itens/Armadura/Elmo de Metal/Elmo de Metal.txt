@@ -1,0 +1,54 @@
+ELMO DE METAL
+
+Nome em inglês: Metal Helm
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 23
+Peso: 10
+Pontos de tecnologia: 2
+Preço de venda: 660
+Id no jogo: CopperHelmet
+
+O QUE É
+Elmo feito de metal.
+Uma peça de armadura que inspira confiança e tranquilidade, sempre protegendo seu juízo.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 50
+Vida: 100
+Durabilidade: 700
+Preço: 6.600
+Fabricação: 20 Lingote de Metal, 10 Fragmento de Palúdio
+
+RARIDADE: INCOMUM
+Defesa: 65
+Vida: 130
+Durabilidade: 1.820
+Preço: 8.210
+Fabricação: 25 Lingote de Metal, 12 Fragmento de Palúdio
+
+RARIDADE: RARO
+Defesa: 70
+Vida: 140
+Durabilidade: 2.100
+Preço: 9.900
+Fabricação: 30 Lingote de Metal, 15 Fragmento de Palúdio
+
+RARIDADE: ÉPICO
+Defesa: 75
+Vida: 150
+Durabilidade: 2.380
+Preço: 12.710
+Fabricação: 35 Lingote de Metal, 17 Fragmento de Palúdio, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 80
+Vida: 160
+Durabilidade: 2.800
+Preço: 15.600
+Fabricação: 40 Lingote de Metal, 20 Fragmento de Palúdio, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Metal_Helm

@@ -1,0 +1,81 @@
+MUCO DE PAL AQUÁTICO
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: PalFluid
+
+O QUE É
+Fluido extraído de Pals de água.
+É bastante útil graças à sua viscosidade.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Fuack: 1 a 1 (chance 100%)
+- Fuack Ignis: 1 a 1 (chance 100%)
+- Celaray: 1 a 2 (chance 100%)
+- Celaray Lux: 1 a 2 (chance 100%)
+- Croajiro: 1 a 2 (chance 100%)
+- Croajiro Noct: 1 a 2 (chance 100%)
+- Teafant: 1 a 1 (chance 100%)
+- Pengullet: 1 a 1 (chance 100%)
+- Pengullet Lux: 1 a 1 (chance 100%)
+- Killamari: 1 a 1 (chance 100%)
+- Killamari Primo: 1 a 2 (chance 100%)
+- Turtacle: 1 a 2 (chance 100%)
+- Turtacle Terra: 1 a 2 (chance 100%)
+- Azurobe: 2 a 4 (chance 100%)
+- Azurobe Cryst: 1 a 2 (chance 100%)
+- Kelpsea: 1 a 1 (chance 100%)
+- Jelliette: 1 a 2 (chance 100%)
+- Jellroy: 1 a 2 (chance 100%)
+- Amione: 2 a 2 (chance 100%)
+- Gloopie: 1 a 2 (chance 100%)
+- Gloopie Primo: 1 a 2 (chance 100%)
+- Gobfin: 1 a 1 (chance 100%)
+- Polapup Terra: 1 a 2 (chance 100%)
+- Surfent: 1 a 2 (chance 100%)
+- Surfent Terra: 1 a 2 (chance 100%)
+- Munchill: 1 a 2 (chance 100%)
+- Finsider: 1 a 2 (chance 100%)
+- Jormuntide: 2 a 4 (chance 100%)
+- Suzaku Aqua: 5 a 5 (chance 100%)
+- Skutlass: 1 a 2 (chance 100%)
+- Whalaska: 1 a 2 (chance 100%)
+- Whalaska Ignis: 1 a 2 (chance 100%)
+- Snock: 1 a 2 (chance 100%)
+- Slowatt: 1 a 1 (chance 100%)
+- Solmora: 2 a 2 (chance 100%)
+- Venusa: 2 a 3 (chance 100%)
+- Faleris Aqua: 2 a 4 (chance 100%)
+
+USADO PARA FABRICAR
+- Tinta de Decalque (usa 1)
+- Isca Simples (usa 2)
+- Isca Requintada (usa 3)
+- Anel de Selo de Água (usa 30)
+- Apito do Apoio de Água (usa 30)
+- Bastão de Comando da Realeza Marinha (usa 30)
+- Proteção de Neptilius (usa 30)
+- Anel de Faleris Aqua (usa 30)
+- Gelatina Atordoante de Jelliette (usa 2)
+- Poção Inferior (usa 2)
+- Poção (usa 5)
+- Suco Suspeito (usa 1)
+- Suco Esquisito (usa 2)
+- Suco de Cogumelo Misterioso (usa 5)
+- Limpador de Memória (usa 50)
+- Cimento (usa 1)
+- Material de Refrigeração Absoluta (usa 1)
+- Luvas de Celaray (usa 3)
+- Luvas de Killamari Primo (usa 4)
+- Sela de Surfent (usa 5)
+- Sela de Azurobe (usa 10)
+- Sela de Suzaku Aqua (usa 24)
+- Sela de Faleris Aqua (usa 30)
+- Sela de Ophydia (usa 15)
+- Sela de Neptilius (usa 80)
+
+Fonte: https://palworld.gg/pt-BR/items

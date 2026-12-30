@@ -1,0 +1,20 @@
+MÁSCARA DE NÉVOA CORROSIVA
+
+Tipo: Acessório
+Raridade: Lendário
+Preço: 168000
+Nível de tecnologia: 76
+Id no jogo: GasMask
+
+O QUE É
+Máscara com um mecanismo de filtragem especial.
+Anula o dano causado por névoa corrosiva.
+
+COMO FABRICAR
+- 10 Membrana Miásmica
+- 30 Paloxita
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,59 @@
+ARMADURA DE METAL REFINADO REFRESCANTE
+
+Nome em inglês: Heat Resistant Refined Metal Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 40
+Peso: 35
+Pontos de tecnologia: 4
+Preço de venda: 5.002
+Id no jogo: IronArmorHeat
+
+O QUE É
+Armadura de Metal Refinado melhorada.
+Proporciona elevada resistência ao calor.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 180
+Vida: 500
+Durabilidade: 3.000
+Preço: 50.020
+Efeitos: Resistência ao Calor Nv. 2, Resistência ao Frio Nv. 1, Redução de Dano de Fogo Nv. 1
+Fabricação: 40 Lingote de Metal Refinado, 20 Couro, 2 Pano Requintado, 12 Órgão de Ignição
+
+RARIDADE: INCOMUM
+Defesa: 234
+Vida: 650
+Durabilidade: 4.500
+Preço: 62.140
+Efeitos: Resistência ao Calor Nv. 2, Resistência ao Frio Nv. 1, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 50 Lingote de Metal Refinado, 25 Couro, 2 Pano Requintado, 15 Órgão de Ignição, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 252
+Vida: 700
+Durabilidade: 6.000
+Preço: 77.420
+Efeitos: Resistência ao Calor Nv. 2, Resistência ao Frio Nv. 1, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 60 Lingote de Metal Refinado, 30 Couro, 3 Pano Requintado, 18 Órgão de Ignição, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 270
+Vida: 750
+Durabilidade: 9.000
+Preço: 92.710
+Efeitos: Resistência ao Calor Nv. 2, Resistência ao Frio Nv. 1, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 70 Lingote de Metal Refinado, 35 Couro, 4 Pano Requintado, 21 Órgão de Ignição, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 288
+Vida: 800
+Durabilidade: 12.000
+Preço: 108.000
+Efeitos: Resistência ao Calor Nv. 2, Resistência ao Frio Nv. 1, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 80 Lingote de Metal Refinado, 40 Couro, 5 Pano Requintado, 24 Órgão de Ignição, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Heat_Resistant_Refined_Metal_Armor

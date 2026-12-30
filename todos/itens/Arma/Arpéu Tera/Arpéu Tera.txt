@@ -1,0 +1,21 @@
+ARPÉU TERA
+
+Nome em inglês: Hyper Grappling Gun
+Tipo: Arma
+Categoria: Gancho
+Nível de tecnologia: 49
+Peso: 1
+Pontos de tecnologia: 4 (Tecnologia Antiga)
+Preço de venda: 8.376
+Id no jogo: GrapplingGun4
+
+O QUE É
+Arpéu que permite movimento em alta velocidade.
+Dispare o gancho na direção de destino para puxar seu corpo até lá.
+Graças a muitas pesquisas, foi possível garantir uma mobilidade estarrecedora.
+
+RARIDADE: ÉPICO
+Preço: 83.760
+Fabricação: 40 Fragmento de Palúdio, 30 Lingote de Metal Refinado, 20 Fibra de Carbono, 20 Polímero, 7 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Hyper_Grappling_Gun

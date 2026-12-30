@@ -1,0 +1,26 @@
+TRICÓRNIO
+
+Nome em inglês: Tricorne
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 5
+Preço de venda: 50
+Id no jogo: Head008
+
+O QUE É
+Chapéu adorado por guerreiros.
+Dizem que um antigo usuário deste tipo de chapéu
+capturou um grande número de Azurobe.
+
+ONDE CONSEGUIR
+- O esquema é vendido por 500 de ouro pelo Mercador Errante em Duneshelter.
+
+RARIDADE: COMUM
+Defesa: 25
+Vida: 70
+Durabilidade: 375
+Preço: 500
+Efeitos: Redução de Dano de Água Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Tricorne

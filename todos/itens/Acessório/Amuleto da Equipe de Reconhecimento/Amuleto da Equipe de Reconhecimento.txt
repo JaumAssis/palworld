@@ -1,0 +1,22 @@
+AMULETO DA EQUIPE DE RECONHECIMENTO
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 103680
+Id no jogo: Accessory_HCHP_1
+
+O QUE É
+Acessório que oferece bastante resistência ao frio e ao calor.
+Também aumenta bastante seu PV.
+
+COMO FABRICAR
+- 30 Polímero
+- 30 Osso
+- 20 Órgão de Ignição
+- 20 Órgão de Congelamento
+- 30 Osso de Criatura Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

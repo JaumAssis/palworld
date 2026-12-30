@@ -1,0 +1,25 @@
+CHAPÉU DE EXPLORADOR
+
+Nome em inglês: Explorer Cap
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 3
+Preço de venda: 50
+Id no jogo: Head009
+
+O QUE É
+Chapéu usado por aventureiros.
+Tem o efeito de proteger contra o calor intenso do sol.
+
+ONDE CONSEGUIR
+- O esquema é vendido por 500 de ouro pelo Mercador Errante em Duneshelter.
+
+RARIDADE: COMUM
+Defesa: 25
+Vida: 70
+Durabilidade: 270
+Preço: 500
+Efeitos: Resistência ao Calor Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Explorer_Cap

@@ -1,0 +1,54 @@
+SUBMETRALHADORA DE COMBATE
+
+Nome em inglês: Combat SMG
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 68
+Peso: 15
+Pontos de tecnologia: 4
+Preço de venda: 169.363
+Id no jogo: SkySubmachineGun
+
+O QUE É
+Submetralhadora criada usando lingotes de soralite.
+Tem maior poder de supressão graças ao carregador e à munição melhorados.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 907
+Durabilidade: 8.000
+Tiros por carga: 42
+Preço: 1.693.630
+Fabricação: 50 Lingote de Soralite, 30 Fibra de Carbono, 20 Material de Refrigeração Absoluta, 4 Núcleo de IA
+
+RARIDADE: INCOMUM
+Ataque: 1.088
+Durabilidade: 12.000
+Tiros por carga: 44
+Preço: 2.119.420
+Fabricação: 62 Lingote de Soralite, 37 Fibra de Carbono, 25 Material de Refrigeração Absoluta, 5 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 1.224
+Durabilidade: 16.000
+Tiros por carga: 46
+Preço: 2.548.850
+Fabricação: 75 Lingote de Soralite, 45 Fibra de Carbono, 30 Material de Refrigeração Absoluta, 6 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 1.360
+Durabilidade: 24.000
+Tiros por carga: 48
+Preço: 2.968.630
+Fabricação: 87 Lingote de Soralite, 52 Fibra de Carbono, 35 Material de Refrigeração Absoluta, 7 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 1.587
+Durabilidade: 32.000
+Tiros por carga: 50
+Preço: 3.398.060
+Fabricação: 100 Lingote de Soralite, 60 Fibra de Carbono, 40 Material de Refrigeração Absoluta, 8 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Combat_SMG

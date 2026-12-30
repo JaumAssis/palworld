@@ -1,0 +1,22 @@
+EXOQUARTZO
+
+Tipo: Material
+Raridade: Comum
+Preço: 1000
+Id no jogo: RainbowCrystal
+
+O QUE É
+Cristal valioso que só pode ser encontrado na Terra Decaída.
+É formado por palúdio concentrado que mudou de forma após um longo período,
+passando a brilhar com as cores do arco-íris.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Celesdir: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Exolita (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

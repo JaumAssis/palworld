@@ -1,0 +1,20 @@
+VARA INTERMEDIÁRIA (CROAJIRO)
+
+Nome em inglês: Intermediate Fishing Rod (Croajiro)
+Tipo: Arma
+Categoria: Vara de pesca
+Peso: 5
+Preço de venda: 3.538
+Id no jogo: FishingRod_02_2
+
+O QUE É
+Vara de pesca para pegar Pals.
+É mais resistente e apresenta funcionalidade um pouco melhor que a Vara Intermediária (Cattiva).
+
+RARIDADE: RARO
+Ataque: 25
+Durabilidade: 360
+Preço: 35.380
+Fabricação: 60 Fragmento de Palúdio, 10 Óleo de Pal Requintado, 20 Cimento, 60 Fibra, 10 Minério de Marganês
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Intermediate_Fishing_Rod_%28Croajiro%29

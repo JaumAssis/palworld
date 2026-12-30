@@ -1,0 +1,44 @@
+FRAGMENTO DE ESCURIDÃO
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalDarkParts
+
+O QUE É
+Item deixado por certos Pals de Escuridão poderosos.
+Pode servir de material para certos acessórios igualmente poderosos.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Dazzi Noct: 1 a 1 (chance 100%)
+- Kitsun Noct: 1 a 2 (chance 100%)
+- Starryon: 1 a 2 (chance 100%)
+- Omascul: 1 a 2 (chance 100%)
+- Splatterina: 2 a 3 (chance 100%)
+- Celesdir Noct: 2 a 3 (chance 100%)
+- Solenne: 2 a 3 (chance 100%)
+- Bellanoir: 2 a 3 (chance 100%)
+- Bellanoir Libero: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Botas de Pulo Triplo (usa 50)
+- Botas de Corrida Aérea Dupla (usa 30)
+- Botas de Corrida Aérea Tripla (usa 50)
+- Air Walker v1.0 (usa 15)
+- Air Walker v2.0 (usa 25)
+- Air Walker v3.0 (usa 35)
+- Air Walker EX (usa 45)
+- Colar de Dazzi Noct (usa 10)
+- Sela de Dualith Noct (usa 20)
+- Espingarda de Nyafia (usa 30)
+- Sela de Starryon (usa 20)
+- Sela de Starryon Primo (usa 24)
+- Arreios de Smokie (usa 5)
+- Sela de Xenolord (usa 50)
+- Sela de Celesdir Noct (usa 20)
+- Módulo Rastreador (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

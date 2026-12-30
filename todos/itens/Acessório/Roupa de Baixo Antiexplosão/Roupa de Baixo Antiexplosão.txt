@@ -1,0 +1,21 @@
+ROUPA DE BAIXO ANTIEXPLOSÃO
+
+Tipo: Acessório
+Raridade: Lendário
+Preço: 120000
+Nível de tecnologia: 76
+Id no jogo: Accessory_ExplosionResist
+
+O QUE É
+Roupa de baixo feita com fibras especiais
+que são leves, porém resistentes.
+Anula o dano sofrido por explosões.
+
+COMO FABRICAR
+- 10 Fibra Antiexplosão
+- 50 Madeira Milagrosa
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

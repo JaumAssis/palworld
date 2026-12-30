@@ -1,0 +1,54 @@
+FUZIL DE ASSALTO DESGASTADO
+
+Nome em inglês: Makeshift Assault Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 31
+Peso: 15
+Pontos de tecnologia: 2
+Preço de venda: 2.794
+Id no jogo: MakeshiftAssaultRifle
+
+O QUE É
+Fuzil de assalto feito artesanalmente usando sucata.
+Apesar de possuir cadência de tiro superior e longo alcance, a potência de cada disparo é reduzida.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 170
+Durabilidade: 1.500
+Tiros por carga: 15
+Preço: 27.940
+Fabricação: 70 Lingote de Metal, 20 Óleo de Pal Requintado, 60 Fibra
+
+RARIDADE: INCOMUM
+Ataque: 204
+Durabilidade: 2.250
+Tiros por carga: 17
+Preço: 34.780
+Fabricação: 87 Lingote de Metal, 25 Óleo de Pal Requintado, 75 Fibra
+
+RARIDADE: RARO
+Ataque: 229
+Durabilidade: 3.000
+Tiros por carga: 19
+Preço: 41.900
+Fabricação: 105 Lingote de Metal, 30 Óleo de Pal Requintado, 90 Fibra
+
+RARIDADE: ÉPICO
+Ataque: 255
+Durabilidade: 4.500
+Tiros por carga: 21
+Preço: 49.940
+Fabricação: 122 Lingote de Metal, 35 Óleo de Pal Requintado, 105 Fibra, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 297
+Durabilidade: 6.000
+Tiros por carga: 23
+Preço: 58.270
+Fabricação: 140 Lingote de Metal, 40 Óleo de Pal Requintado, 120 Fibra, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Makeshift_Assault_Rifle

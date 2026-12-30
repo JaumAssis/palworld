@@ -1,0 +1,34 @@
+LINGOTE DE MARGANÊS
+
+Tipo: Material
+Raridade: Comum
+Preço: 6000
+Nível de tecnologia: 62
+Id no jogo: ManganeseIngot
+
+O QUE É
+Liga metálica feita de Minério de Marganês que repousa no fundo do mar.
+Com elevada resistência a energia, serve de material para armas.
+Você pode refiná-la na Forno Gigantesco.
+
+COMO FABRICAR
+- 2 Minério de Marganês
+- 5 Carvão Mineral
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Botas de Corrida Aérea Tripla (usa 30)
+- Air Walker v3.0 (usa 20)
+- Air Walker EX (usa 30)
+- Sela de Univolt Cryst (usa 5)
+- Sela de Moldron Cryst (usa 18)
+- Sela de Solmora (usa 10)
+- Sela de Solmora Lux (usa 12)
+- Sela de Frostallion (usa 36)
+- Sela de Frostallion Noct (usa 43)
+- Sela de Neptilius (usa 48)
+- Sela de Hartalis (usa 48)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,21 @@
+CARVÃO VEGETAL
+
+Tipo: Material
+Raridade: Comum
+Preço: 30
+Id no jogo: Charcoal
+
+O QUE É
+Carvão Vegetal produzido ao queimar Madeira.
+Pode ser combinado com Enxofre para produzir Pólvora.
+
+COMO FABRICAR
+- 2 Madeira
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Pólvora (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

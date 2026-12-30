@@ -1,0 +1,54 @@
+FUZIL LASER
+
+Nome em inglês: Laser Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 51
+Peso: 18
+Pontos de tecnologia: 5
+Preço de venda: 29.012
+Id no jogo: LaserRifle
+
+O QUE É
+Arma que dispara lasers.
+Possui poder de fogo elevado e é fácil de usar.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 1.250
+Durabilidade: 3.000
+Tiros por carga: 30
+Preço: 290.120
+Fabricação: 50 Lingote de Metal Pal, 40 Plastiaço, 5 Biobateria, 3 Computador
+
+RARIDADE: INCOMUM
+Ataque: 1.437
+Durabilidade: 4.500
+Tiros por carga: 30
+Preço: 343.440
+Fabricação: 62 Lingote de Metal Pal, 50 Plastiaço, 6 Biobateria, 3 Computador, 2 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 1.562
+Durabilidade: 6.000
+Tiros por carga: 30
+Preço: 423.980
+Fabricação: 75 Lingote de Metal Pal, 60 Plastiaço, 7 Biobateria, 4 Computador, 3 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 1.687
+Durabilidade: 9.000
+Tiros por carga: 30
+Preço: 503.030
+Fabricação: 87 Lingote de Metal Pal, 70 Plastiaço, 8 Biobateria, 5 Computador, 4 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 1.875
+Durabilidade: 12.000
+Tiros por carga: 30
+Preço: 586.250
+Fabricação: 100 Lingote de Metal Pal, 80 Plastiaço, 10 Biobateria, 6 Computador, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Laser_Rifle

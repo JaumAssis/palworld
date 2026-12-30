@@ -1,0 +1,21 @@
+CARTUCHO DE ESPINGARDA DE ENERGIA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 990
+Nível de tecnologia: 63
+Id no jogo: EnergyShotgunBullet
+
+O QUE É
+Projétil usado com Espingarda de Energia e armas similares.
+Você pode fazê-lo na Fábrica de Armas de Civilização Avançada.
+
+COMO FABRICAR
+- 1 Biobateria
+- 2 Exolita
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

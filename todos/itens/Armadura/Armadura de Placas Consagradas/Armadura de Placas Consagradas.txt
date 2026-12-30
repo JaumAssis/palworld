@@ -1,0 +1,58 @@
+ARMADURA DE PLACAS CONSAGRADAS
+
+Nome em inglês: Hallowed Plate Mail
+Tipo: Armadura
+Categoria: Corpo
+Peso: 37
+Preço de venda: 720
+Id no jogo: YakushimaArmor001
+
+O QUE É
+[Colaboração com Terraria]
+Armadura feita de Barra Consagrada.
+Dotada de uma força sagrada, diminui o dano causado por monstros da [Colaboração com Terraria].
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 200
+Vida: 650
+Durabilidade: 4.500
+Preço: 7.200
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Proteção Sagrada
+Fabricação: 20 Barra Consagrada
+
+RARIDADE: INCOMUM
+Defesa: 260
+Vida: 845
+Durabilidade: 6.000
+Preço: 10.800
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Proteção Sagrada, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 30 Barra Consagrada
+
+RARIDADE: RARO
+Defesa: 280
+Vida: 910
+Durabilidade: 7.500
+Preço: 21.600
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Proteção Sagrada, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 60 Barra Consagrada
+
+RARIDADE: ÉPICO
+Defesa: 300
+Vida: 975
+Durabilidade: 10.500
+Preço: 43.200
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Proteção Sagrada, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 120 Barra Consagrada
+
+RARIDADE: LENDÁRIO
+Defesa: 320
+Vida: 1.040
+Durabilidade: 13.500
+Preço: 86.400
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Proteção Sagrada, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 240 Barra Consagrada
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Hallowed_Plate_Mail

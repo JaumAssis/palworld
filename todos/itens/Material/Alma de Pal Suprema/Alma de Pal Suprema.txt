@@ -1,0 +1,21 @@
+ALMA DE PAL SUPREMA
+
+Tipo: Material
+Raridade: Lendário
+Preço: 10
+Id no jogo: PalUpgradeStone4
+
+O QUE É
+Alma deixada por um Pal bastante treinado.
+Ofereça-a a uma Estátua da Força para extrair as habilidades nela contidas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Aegidron: 1 a 1 (chance 100%)
+- Silvance: 1 a 1 (chance 100%)
+- Dandilord: 1 a 1 (chance 100%)
+- Panthalus: 1 a 1 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

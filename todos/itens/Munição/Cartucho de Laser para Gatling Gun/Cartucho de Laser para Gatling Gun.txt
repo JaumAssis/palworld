@@ -1,0 +1,21 @@
+CARTUCHO DE LASER PARA GATLING GUN
+
+Tipo: Munição
+Raridade: Comum
+Preço: 110
+Nível de tecnologia: 59
+Id no jogo: LaserGatlingBullet
+
+O QUE É
+Projétil usado com Gatling Gun Laser e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 1 Biobateria
+- 1 Plastiaço
+Rende 50 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,20 @@
+ANEL DE SELO DE ÁGUA
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 23880
+Id no jogo: Accessory_AquaResist_1
+
+O QUE É
+Acessório que reduz o dano por água.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Osso
+- 30 Muco de Pal Aquático
+- 30 Fragmento de Palúdio
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

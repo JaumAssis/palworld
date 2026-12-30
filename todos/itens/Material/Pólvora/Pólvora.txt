@@ -1,0 +1,33 @@
+PÓLVORA
+
+Tipo: Material
+Raridade: Comum
+Preço: 430
+Nível de tecnologia: 21
+Id no jogo: Gunpowder2
+
+O QUE É
+Pólvora para disparar projéteis.
+Necessária para criar balas.
+
+COMO FABRICAR
+- 2 Carvão Vegetal
+- 1 Enxofre
+
+QUAIS PALS DERRUBAM
+- Tocotoco: 1 a 1 (chance 100%)
+
+USADO PARA FABRICAR
+- Munição Inferior (usa 1)
+- Bala de Pistola (usa 1)
+- Bala de Fuzil (usa 2)
+- Cartucho de Espingarda (usa 3)
+- Bala de Fuzil de Assalto (usa 2)
+- Granada (usa 3)
+- Bala de Gatling (usa 3)
+- Munição de Submetralhadora de Combate (usa 6)
+- Cartucho de Espingarda-Protótipo (usa 8)
+- Munição de Fuzil de Assalto Pesado (usa 10)
+- Carga de Lança-Granadas Tático (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

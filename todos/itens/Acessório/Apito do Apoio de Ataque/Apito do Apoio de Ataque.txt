@@ -1,0 +1,20 @@
+APITO DO APOIO DE ATAQUE
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 21960
+Id no jogo: Otomo_Attack_up1
+
+O QUE É
+Acessório que aumenta o poder de ataque de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Chifre
+- 25 Enxofre
+- 2 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

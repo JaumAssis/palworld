@@ -1,0 +1,23 @@
+ESPADA PRIMITIVA
+
+Nome em inglês: Primitive Sword
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 17
+Peso: 10
+Pontos de tecnologia: 2
+Preço de venda: 516
+Id no jogo: BronzeSword
+
+O QUE É
+Espada para combate à curta distância.
+Seu gume não pode ser subestimado!
+Quanto mais você se aproximar do inimigo, maior o perigo.
+
+RARIDADE: COMUM
+Ataque: 180
+Durabilidade: 500
+Preço: 5.160
+Fabricação: 2 Tábua de Madeira, 15 Pedra, 15 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Primitive_Sword

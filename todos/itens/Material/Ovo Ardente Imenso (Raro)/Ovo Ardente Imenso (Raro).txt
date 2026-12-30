@@ -1,0 +1,19 @@
+OVO ARDENTE IMENSO
+
+Tipo: Material
+Raridade: Raro
+Preço: 10
+Id no jogo: PalEgg_Fire_03
+
+O QUE É
+Ovo Ardente Imenso.
+É possível sentir nele uma vibração fervorosa.
+Coloque em uma Incubadora de Ovos para fazê-lo chocar.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

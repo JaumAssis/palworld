@@ -1,0 +1,18 @@
+LÃ DE SWEE
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_MopBaby
+
+O QUE É
+Lã que caiu de um Swee.
+Bastante suave, é usada como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Swee: 1 a 1 (chance 50%)
+
+Fonte: https://palworld.gg/pt-BR/items

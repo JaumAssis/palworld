@@ -1,0 +1,22 @@
+COROA DA SALVAÇÃO
+
+Nome em inglês: Crown of Salvation
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 29
+Id no jogo: HeadEquip046
+
+O QUE É
+Permite sentir a força sinistra do Hartalis [Supremo].
+São pouquíssimos os que conseguem obter isto.
+
+RARIDADE: LENDÁRIO
+Defesa: 30
+Vida: 80
+Durabilidade: 5.000
+Preço: 290
+Efeitos: Redução de Dano Elétrico Nv. 1
+Fabricação: 1 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Crown_of_Salvation

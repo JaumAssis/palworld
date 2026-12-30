@@ -1,0 +1,24 @@
+CROMITA
+
+Tipo: Material
+Raridade: Comum
+Preço: 1500
+Id no jogo: Chromium
+
+O QUE É
+Metal contido no interior da terra.
+Pode ser detectado com um Detector de Metais
+e escavado em certas ilhas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Smokie: 1 a 2 (chance 100%)
+- Silvegis: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Emblema de Silvegis (usa 10)
+- Exolita (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

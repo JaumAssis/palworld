@@ -1,0 +1,22 @@
+TINTA DE DECALQUE
+
+Tipo: Munição
+Raridade: Comum
+Preço: 70
+Nível de tecnologia: 45
+Id no jogo: InkBullet
+
+O QUE É
+Projétil usado com uma arma de decalque.
+Usa tinta para fazer desenhos de Pals.
+Você pode fazê-lo na Fábrica de Armas.
+
+COMO FABRICAR
+- 1 Muco de Pal Aquático
+- 1 Óleo de Pal Requintado
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

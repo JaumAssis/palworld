@@ -1,0 +1,62 @@
+ÓRGÃO ELÉTRICO
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: ElectricOrgan
+
+O QUE É
+Material obtido de um Pal de Elétrico.
+Por conter eletricidade, é preciso cuidado ao manuseá-lo.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Jolthog: 1 a 1 (chance 100%)
+- Pengullet Lux: 1 a 2 (chance 100%)
+- Penking Lux: 1 a 3 (chance 100%)
+- Sparkit: 1 a 2 (chance 100%)
+- Univolt: 1 a 1 (chance 100%)
+- Puffolt: 1 a 1 (chance 100%)
+- Helzephyr Lux: 1 a 3 (chance 100%)
+- Fenglope Lux: 1 a 2 (chance 100%)
+- Dazzi: 1 a 1 (chance 100%)
+- Dazzi Noct: 1 a 1 (chance 100%)
+- Relaxaurus Lux: 2 a 3 (chance 100%)
+- Beakon: 1 a 2 (chance 100%)
+- Rayhound: 1 a 2 (chance 100%)
+- Mossanda Lux: 1 a 2 (chance 100%)
+- Prixter Lux: 4 a 5 (chance 100%)
+- Azurmane: 2 a 3 (chance 100%)
+- Snock: 1 a 2 (chance 100%)
+- Snock Terra: 1 a 2 (chance 100%)
+- Slowatt: 1 a 2 (chance 100%)
+- Solmora Lux: 2 a 2 (chance 100%)
+- Dynamoff: 2 a 2 (chance 100%)
+- Grizzbolt: 2 a 4 (chance 100%)
+- Orserk: 1 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Bala de Arma Estimulante (usa 1)
+- Anel de Selo de Raio (usa 10)
+- Apito do Apoio Elétrico (usa 10)
+- Bastão de Comando do Regente dos Raios (usa 10)
+- Proteção de Orserk (usa 10)
+- Anel de Fenglope Lux (usa 15)
+- Nuvens de Trovão do Regresso (usa 5)
+- Biobateria (usa 1)
+- Luvas de Celaray Lux (usa 5)
+- Luvas de Jolthog (usa 5)
+- Sela de Univolt (usa 10)
+- Lança-foguetes de Pengullet Lux (usa 20)
+- Sela de Helzephyr (usa 20)
+- Sela de Helzephyr Lux (usa 30)
+- Sela de Fenglope Lux (usa 20)
+- Sela de Beakon (usa 20)
+- Sela de Rayhound (usa 15)
+- Sela de Azurmane (usa 50)
+- Sela de Solmora Lux (usa 20)
+- Sela de Dynamoff (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

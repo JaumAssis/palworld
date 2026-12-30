@@ -1,0 +1,59 @@
+ARMADURA DE EXOLITA
+
+Nome em inglês: Hexolite Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 59
+Peso: 40
+Pontos de tecnologia: 5
+Preço de venda: 27.216
+Id no jogo: SFArmor
+
+O QUE É
+Armadura feita de exolita.
+Conta com defesa e durabilidade aterradora.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 580
+Vida: 1.750
+Durabilidade: 20.000
+Preço: 272.160
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2
+Fabricação: 50 Exolita, 20 Plastiaço, 10 Pano Requintado
+
+RARIDADE: INCOMUM
+Defesa: 638
+Vida: 1.925
+Durabilidade: 30.000
+Preço: 341.620
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 62 Exolita, 25 Plastiaço, 12 Pano Requintado, 4 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 667
+Vida: 2.012
+Durabilidade: 40.000
+Preço: 414.240
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 75 Exolita, 30 Plastiaço, 15 Pano Requintado, 5 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 696
+Vida: 2.100
+Durabilidade: 60.000
+Preço: 480.100
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 87 Exolita, 35 Plastiaço, 17 Pano Requintado, 6 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 754
+Vida: 2.275
+Durabilidade: 80.000
+Preço: 552.720
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 100 Exolita, 40 Plastiaço, 20 Pano Requintado, 7 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Hexolite_Armor

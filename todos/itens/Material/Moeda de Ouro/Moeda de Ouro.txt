@@ -1,0 +1,23 @@
+MOEDA DE OURO
+
+Tipo: Material
+Raridade: Comum
+Preço: 1
+Id no jogo: Money
+
+O QUE É
+Moeda usada na ilha de Palpagos.
+Ofereça a um comerciante para obter itens e Pals em troca.
+
+COMO FABRICAR
+- 30 Lingote de Metal
+Rende 20000 por fabricação.
+
+QUAIS PALS DERRUBAM
+- Mau: 100 a 200 (chance 50%)
+- Direhowl: 10 a 20 (chance 3%)
+- Vanwyrm: 10 a 40 (chance 10%)
+- Dumud Gild: 100 a 200 (chance 50%)
+- Mimog: 1000 a 2000 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

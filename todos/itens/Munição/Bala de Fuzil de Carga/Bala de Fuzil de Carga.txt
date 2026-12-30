@@ -1,0 +1,21 @@
+BALA DE FUZIL DE CARGA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 1740
+Nível de tecnologia: 65
+Id no jogo: ChargeLaserRifleBullet
+
+O QUE É
+Projétil usado com Fuzil de Carga e armas similares.
+Você pode fazê-lo na Fábrica de Armas de Civilização Avançada.
+
+COMO FABRICAR
+- 1 Biobateria
+- 1 Núcleo Hipertérmico
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

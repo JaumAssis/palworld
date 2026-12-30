@@ -1,0 +1,21 @@
+GRANADA DRACÔNICA
+
+Nome em inglês: Dragon Grenade
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 42
+Peso: 0.1
+Pontos de tecnologia: 2
+Preço de venda: 90
+Id no jogo: FragGrenade_Dragon
+
+O QUE É
+Granada Dracônica útil em combates à média distância.
+Depois de arremessada, ela explode em alguns segundos e causa dano de Dracônico.
+
+RARIDADE: COMUM
+Ataque: 750
+Preço: 900
+Fabricação: 1 Pólvora, 10 Pedra, 1 Chifre
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Dragon_Grenade

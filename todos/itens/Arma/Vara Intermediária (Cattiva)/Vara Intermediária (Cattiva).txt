@@ -1,0 +1,23 @@
+VARA INTERMEDIÁRIA (CATTIVA)
+
+Nome em inglês: Intermediate Fishing Rod (Cattiva)
+Tipo: Arma
+Categoria: Vara de pesca
+Nível de tecnologia: 29
+Peso: 5
+Pontos de tecnologia: 2
+Preço de venda: 569
+Id no jogo: FishingRod_02_1
+
+O QUE É
+Vara de pesca para pegar Pals.
+Se tiver iscas, você pode pescar usando a vara em corpos d’água com silhuetas submersas.
+Com funcionalidade ainda melhor, torna a pesca um pouco mais fácil.
+
+RARIDADE: INCOMUM
+Ataque: 25
+Durabilidade: 240
+Preço: 5.690
+Fabricação: 30 Fragmento de Palúdio, 5 Óleo de Pal Requintado, 10 Cimento, 30 Fibra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Intermediate_Fishing_Rod_%28Cattiva%29

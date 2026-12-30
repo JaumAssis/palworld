@@ -1,0 +1,49 @@
+LANÇA-RAIOS
+
+Nome em inglês: Beam Launcher
+Tipo: Arma
+Categoria: Lançador
+Nível de tecnologia: 80
+Peso: 30
+Pontos de tecnologia: 5
+Preço de venda: 513.708
+Id no jogo: BeamLauncher
+
+O QUE É
+Lançador que dispara raios altamente concentrados para causar explosões em grande área.
+É preciso tomar cuidado para não deixar que ele se sobreaqueça quando disparado continuamente.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 14.000
+Durabilidade: 3.500
+Preço: 5.137.080
+Fabricação: 100 Lingote de Paloxita, 50 Biobateria, 10 Núcleo de IA, 10 Núcleo da Civilização Antiga
+
+RARIDADE: INCOMUM
+Ataque: 14.700
+Durabilidade: 5.250
+Preço: 6.275.450
+Fabricação: 125 Lingote de Paloxita, 62 Biobateria, 12 Núcleo de IA, 12 Núcleo da Civilização Antiga, 7 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 15.400
+Durabilidade: 7.000
+Preço: 7.715.220
+Fabricação: 150 Lingote de Paloxita, 75 Biobateria, 15 Núcleo de IA, 15 Núcleo da Civilização Antiga, 8 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 16.100
+Durabilidade: 10.500
+Preço: 8.846.390
+Fabricação: 175 Lingote de Paloxita, 87 Biobateria, 17 Núcleo de IA, 17 Núcleo da Civilização Antiga, 9 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 16.800
+Durabilidade: 14.000
+Preço: 10.286.160
+Fabricação: 200 Lingote de Paloxita, 100 Biobateria, 20 Núcleo de IA, 20 Núcleo da Civilização Antiga, 10 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Beam_Launcher

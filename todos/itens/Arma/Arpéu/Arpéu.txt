@@ -1,0 +1,21 @@
+ARPÉU
+
+Nome em inglês: Grappling Gun
+Tipo: Arma
+Categoria: Gancho
+Nível de tecnologia: 12
+Peso: 1
+Pontos de tecnologia: 1 (Tecnologia Antiga)
+Preço de venda: 521
+Id no jogo: GrapplingGun
+
+O QUE É
+Arpéu que permite movimento em alta velocidade.
+Dispare o gancho na direção de destino para puxar seu corpo até lá.
+Com ele você pode deslocar-se facilmente inclusive entre alturas diferentes.
+
+RARIDADE: COMUM
+Preço: 5.210
+Fabricação: 10 Fragmento de Palúdio, 10 Lingote de Metal, 30 Fibra, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Grappling_Gun

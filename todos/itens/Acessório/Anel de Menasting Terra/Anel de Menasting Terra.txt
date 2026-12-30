@@ -1,0 +1,21 @@
+ANEL DE MENASTING TERRA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 41280
+Id no jogo: Accessory_Otomo_Earth_1
+
+O QUE É
+Acessório que reduz bastante o dano elétrico.
+Também fortalece bastante o dano de terra de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 15 Óleo cru
+- 10 Órgão de Ignição
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

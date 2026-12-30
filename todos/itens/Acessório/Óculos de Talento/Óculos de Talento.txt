@@ -1,0 +1,22 @@
+ÓCULOS DE TALENTO
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 51600
+Nível de tecnologia: 34
+Id no jogo: Accessory_TalentChecker
+
+O QUE É
+Óculos que permite conferir os talentos latentes de um Pal.
+Os valores de PV, Ataque e Defesa são exibidos em seu estado máximo.
+
+COMO FABRICAR
+- 30 Lingote de Metal Refinado
+- 20 Fragmento de Palúdio
+- 10 Peça da Civilização Antiga
+- 5 Núcleo da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

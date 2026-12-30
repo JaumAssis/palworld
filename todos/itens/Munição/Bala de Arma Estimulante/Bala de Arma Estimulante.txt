@@ -1,0 +1,21 @@
+BALA DE ARMA ESTIMULANTE
+
+Tipo: Munição
+Raridade: Comum
+Preço: 90
+Nível de tecnologia: 25
+Id no jogo: PalDopingShotBullet
+
+O QUE É
+Projétil usado com Arma Estimulante e armas similares.
+Você pode fazê-lo na Fábrica de Armas.
+
+COMO FABRICAR
+- 2 Lingote de Metal
+- 1 Órgão Elétrico
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

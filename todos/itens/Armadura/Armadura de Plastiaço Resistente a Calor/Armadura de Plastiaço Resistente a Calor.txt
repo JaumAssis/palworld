@@ -1,0 +1,59 @@
+ARMADURA DE PLASTIAÇO RESISTENTE A CALOR
+
+Nome em inglês: Heat Resistant Plasteel Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 53
+Peso: 35
+Pontos de tecnologia: 5
+Preço de venda: 15.876
+Id no jogo: PlasticArmorHeat
+
+O QUE É
+Armadura de Plastiaço melhorada.
+Proporciona elevada resistência ao calor.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 400
+Vida: 1.300
+Durabilidade: 18.000
+Preço: 158.760
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 2, Redução de Dano de Fogo Nv. 1
+Fabricação: 30 Plastiaço, 30 Lingote de Metal Pal, 5 Pano Requintado, 20 Órgão de Ignição
+
+RARIDADE: INCOMUM
+Defesa: 520
+Vida: 1.560
+Durabilidade: 27.000
+Preço: 199.000
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 2, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Plastiaço, 37 Lingote de Metal Pal, 6 Pano Requintado, 25 Órgão de Ignição, 3 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 560
+Vida: 1.690
+Durabilidade: 36.000
+Preço: 241.360
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 2, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Plastiaço, 45 Lingote de Metal Pal, 7 Pano Requintado, 30 Órgão de Ignição, 4 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 600
+Vida: 1.820
+Durabilidade: 54.000
+Preço: 279.190
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 2, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Plastiaço, 52 Lingote de Metal Pal, 8 Pano Requintado, 35 Órgão de Ignição, 5 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 640
+Vida: 1.950
+Durabilidade: 72.000
+Preço: 324.720
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 2, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Plastiaço, 60 Lingote de Metal Pal, 10 Pano Requintado, 40 Órgão de Ignição, 6 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Heat_Resistant_Plasteel_Armor

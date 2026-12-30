@@ -1,19 +1,20 @@
-import { Suspense, lazy, memo, useState } from 'react'
-import { xpToNext } from './balance'
+import { memo, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { defenseOf, maxHpOf, talentsOf } from './balance'
 import { BOX_MAX, POTIONS, POTION_IDS, SPHERE_IDS, TEAM_MAX } from './engine'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
+import { usePalDrag } from './usePalDrag'
+import { SORTS, attackOf, isDown, sortPals, typeOf, usePalSort } from './usePalSort'
 // Arte gerada por scripts/palidle_bag.py; para mudar, edite o script e rode de novo.
 import blessArt from './bag/bless.png'
 import chestArt from './bag/chest.png'
 import hatcheryArt from './bag/hatchery.png'
 import itemsArt from './bag/items.png'
 import sacrificeArt from './bag/sacrifice.png'
-
-const PalInfo = lazy(() => import('./PalInfo'))
 
 function Items({ engine, game, spheres, potions }) {
   const { t } = useIdleText()
@@ -43,105 +44,153 @@ function Items({ engine, game, spheres, potions }) {
   )
 }
 
-// Com onMove, tem a seta que passa o Pal da caixa para a coleção, ou de volta, sem abrir a ficha.
-function PalSlot({ pal, focus, onInfo, onMove }) {
+// Resumo dos números de um Pal, para comparar sem abrir a ficha.
+function CardStats({ pal, caught }) {
+  const { t, num } = useIdleText()
+  const talents = talentsOf(pal)
+  const stats = {
+    hp: num(maxHpOf(pal)),
+    atk: num(attackOf(pal, caught)),
+    def: Math.round(defenseOf(pal) * 100),
+    tal: `${Math.round(talents.reduce((a, b) => a + b, 0) / talents.length)}%`,
+  }
+  return <span className="ph-card-stats">{Object.entries(stats).map(([id, value]) => <span key={id} title={t(`card_${id}Hint`)}>{t(`card_${id}`)} <b>{value}</b></span>)}</span>
+}
+
+// Com onMove, tem a seta que passa o Pal da caixa para a coleção, ou de volta. Com onTeam, o botão que coloca no time.
+// from: de onde ele sai quando é arrastado; sem isso, não dá para arrastar.
+function PalSlot({ pal, caught, note, from, teamFull, onInfo, onMove, onTeam, children }) {
   const { t } = useIdleText()
   const move = t(pal.kept ? 'tipToBox' : 'tipToCollection')
+  const join = t(teamFull ? 'teamFull' : 'toTeam')
   return (
-    <div className="ph-slot-wrap">
-      <button className={`ph-slot ph-slot-pal${pal.kind ? ' ph-lucky' : ''}`} autoFocus={focus} title={`${palName(pal)}. ${talentText(pal, t)}. ${t('seeInfo')}`} onClick={() => onInfo(pal.id)}>
+    <div className="ph-slot-wrap" data-pal={from && pal.id} data-from={from}>
+      <button className={`ph-slot ph-slot-pal${pal.kind ? ' ph-lucky' : ''}`} title={`${palName(pal)}. ${talentText(pal, t)}. ${t('seeInfo')}`} onClick={() => onInfo(pal.id)}>
         <PalSprite id={pal.species} kind={pal.kind} />
         <strong>{t('level')} {pal.level}</strong>
-        <span>{palName(pal)}</span>
+        <span className="ph-slot-name">{palName(pal)}</span>
+        {note && <small>{note}</small>}
+        <CardStats pal={pal} caught={caught} />
       </button>
+      {onTeam && (
+        <button className="ph-btn ph-slot-move ph-slot-join" disabled={teamFull} title={join} aria-label={`${join}: ${palName(pal)}`} onClick={() => onTeam(pal.id)}>
+          <Icon name="plus" size={16} />
+        </button>
+      )}
       {onMove && (
         <button className={`ph-btn ph-slot-move${pal.kept ? ' ph-slot-back' : ''}`} title={move} aria-label={`${move}: ${palName(pal)}`} onClick={() => onMove(pal.id, !pal.kept)}>
           <Icon name="arrow" size={16} />
         </button>
       )}
+      {children}
     </div>
   )
 }
 
 // Os Pals guardados: os da caixa ou, com kept, os da coleção.
 // memo: o jogo redesenha 20 vezes por segundo, e aqui pode haver centenas de Pals parados.
-// last é o Pal da última ficha aberta: ao voltar, o foco e a rolagem param nele.
-const Stored = memo(function Stored({ box, kept, last, onInfo, onMove }) {
+// caught vem como texto porque o objeto é outro a cada desenho.
+const Stored = memo(function Stored({ box, kept, sort, caught, teamFull, onInfo, onMove, onTeam }) {
   const { t } = useIdleText()
   const pals = box.filter((pal) => Boolean(pal.kept) === kept)
   if (pals.length === 0) return <p className="ph-card">{t(kept ? 'emptyCollection' : 'emptyBox')}</p>
-  return <div className="ph-slots">{pals.map((pal) => <PalSlot key={pal.id} pal={pal} focus={pal.id === last} onInfo={onInfo} onMove={onMove} />)}</div>
+  const counts = JSON.parse(caught)
+  return (
+    <div className="ph-slots">
+      {sortPals(pals, sort, counts, t).map((pal) => (
+        <PalSlot key={pal.id} pal={pal} caught={counts} note={sort?.by === 'type' && typeOf(pal, t)} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
+      ))}
+    </div>
+  )
 })
 
-// Depósito em duas partes. A equipe faz parte da coleção.
-function Box({ engine, game, shelf, onShelf, last, onInfo }) {
+// As 5 vagas do time, sempre à vista em cima do depósito. Cada uma recebe um Pal arrastado.
+function TeamStrip({ engine, game, over, onInfo }) {
   const { t } = useIdleText()
-  const { team, box } = game
-  const kept = box.filter((pal) => pal.kept).length
-  const count = { boxed: box.length - kept, collection: kept + team.length }
+  const noRoom = game.box.length >= BOX_MAX
   return (
-    <>
-      <div className="ph-tabs ph-shelves">
-        {['boxed', 'collection'].map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === shelf} onClick={() => onShelf(id)}>{t(id)} ({count[id]})</button>)}
+    <section className="ph-strip">
+      <h3 className="ph-group">{t('squad')} ({game.team.length}/{TEAM_MAX})</h3>
+      <div>
+        {Array.from({ length: TEAM_MAX }, (_, n) => {
+          const pal = game.team.find((p) => p.slot === n)
+          const active = pal?.id === game.active
+          const why = active ? 'activeStays' : noRoom ? 'storageFull' : 'tipStore'
+          return (
+            <div key={n} data-drop={n} data-over={over === String(n) || undefined} aria-current={active || undefined}>
+              {pal ? (
+                <PalSlot pal={pal} caught={game.caught} from="team" onInfo={onInfo}>
+                  <button className="ph-btn ph-slot-move ph-slot-out" disabled={active || noRoom} title={t(why)} aria-label={`${t(why)}: ${palName(pal)}`} onClick={() => engine.store(pal.id)}>
+                    <Icon name="minus" size={16} />
+                  </button>
+                </PalSlot>
+              ) : <span className="ph-strip-free">{t('freeSlot')}</span>}
+            </div>
+          )
+        })}
       </div>
-      <p>{t(`${shelf}Hint`)} {t('depositCount')}: {box.length}/{BOX_MAX}.</p>
-      {shelf === 'collection' && (
-        <>
-          <h3 className="ph-group">{t('squad')}</h3>
-          <div className="ph-slots">{team.map((pal) => <PalSlot key={pal.id} pal={pal} focus={pal.id === last} onInfo={onInfo} />)}</div>
-          <h3 className="ph-group">{t('keptPals')}</h3>
-        </>
-      )}
-      <Stored box={box} kept={shelf === 'collection'} last={last} onInfo={onInfo} onMove={engine.collect} />
-    </>
+    </section>
   )
 }
 
-function TeamList({ engine, game }) {
+function SortButtons({ sort, onChoose }) {
   const { t } = useIdleText()
-  return Array.from({ length: TEAM_MAX }, (_, n) => {
-    const pal = game.team.find((p) => p.slot === n)
-    if (!pal) return <p key={`free${n}`} className="ph-card ph-free">{t('freeSlot')}</p>
-    const active = pal.id === game.active
-    return (
-      <div key={pal.id} className="ph-card ph-entry" aria-current={active || undefined}>
-        <PalSprite id={pal.species} kind={pal.kind} walking={active} />
-        <div>
-          <strong>{palName(pal)} {t('level')} {pal.level}</strong>
-          <small>{active ? t('inField') : pal.hp <= 0 ? t('faintedState') : `${pal.xp} / ${xpToNext(pal.level)} ${t('xp')}`}</small>
-        </div>
-        {!active && <button className="ph-btn" title={pal.hp > 0 ? `${t('swapHint')}: ${palName(pal)}` : t('swapFainted')} disabled={pal.hp <= 0} onClick={() => engine.setActive(pal.id)}>{t('swapHint')}</button>}
-        {!active && <button className="ph-btn" title={`${t('tipStore')}: ${palName(pal)}`} disabled={game.box.length >= BOX_MAX} onClick={() => engine.store(pal.id)}>{t('toDeposit')}</button>}
-      </div>
-    )
-  })
+  return (
+    <div className="ph-sorts" role="group" aria-label={t('sortBy')}>
+      <span>{t('sortBy')}:</span>
+      {SORTS.map((by) => {
+        const on = sort?.by === by
+        const next = !on ? 'tipSort' : sort.turned ? 'tipSortOff' : 'tipSortTurn'
+        return (
+          <button key={by} className={on && isDown(sort) ? 'ph-btn ph-sort-down' : 'ph-btn'} title={`${t(`sort_${by}`)}: ${t(next)}`} aria-pressed={on} onClick={() => onChoose(by)}>
+            {t(`sort_${by}`)}{on && <Icon name="arrow" size={12} alt={t(isDown(sort) ? 'sortDown' : 'sortUp')} />}
+          </button>
+        )
+      })}
+    </div>
+  )
 }
 
-// A janela do baú da base. Aberta pelo Inventário (locked), não deixa mexer no time.
-export function Pals({ engine, game, locked = false }) {
+// O depósito em duas partes: a caixa e a coleção, da qual a equipe faz parte. Aberto pelo Inventário (locked), não
+// deixa mexer no time; pelo baú da base, mostra as vagas dele para arrastar ou usar os botões.
+export function Pals({ engine, game, locked = false, onInfo }) {
   const { t } = useIdleText()
-  const [tab, setTab] = useState('deposit')
+  const { team, box } = game
   const [shelf, setShelf] = useState('boxed')
-  const [palId, setPalId] = useState(null) // de quem é a ficha aberta, ou a última
-  const [reading, setReading] = useState(false)
-  const [openInfo] = useState(() => (id) => { setPalId(id); setReading(true) })
-  if (reading) {
-    return (
-      <>
-        <button className="ph-btn ph-bag-back" autoFocus title={t('tipBackDeposit')} onClick={() => setReading(false)}>‹ {t('deposit')}</button>
-        <Suspense fallback={<p>{t('loading')}</p>}><PalInfo engine={engine} game={game} palId={palId} teamLocked={locked} /></Suspense>
-      </>
-    )
-  }
+  const [stored, choose] = usePalSort()
+  const [join] = useState(() => (id) => engine.recruit(id))
+  const { drag, grabInside } = usePalDrag((pal, from, over) => {
+    const slot = over === 'field' ? team.find((p) => p.id === game.active)?.slot : Number(over)
+    if (from === 'box') engine.recruit(pal.id, slot) // soltar na própria lista dá NaN, que o motor ignora
+    else if (over === 'box') engine.store(pal.id)
+    else if (over === 'field') engine.setActive(pal.id)
+    else engine.moveInTeam(pal.id, slot)
+  })
+  const sort = shelf === 'boxed' ? stored : null // só a caixa tem ordenação
+  const kept = box.filter((pal) => pal.kept).length
+  const count = { boxed: box.length - kept, collection: kept + team.length }
+  const over = drag?.over ?? null
   return (
-    <>
-      <div className="ph-tabs ph-shop-tabs">
-        <button className="ph-btn" title={t('tip_deposit')} aria-pressed={tab === 'deposit'} onClick={() => setTab('deposit')}>{t('deposit')}</button>
-        <button className="ph-btn" title={t(locked ? 'teamAtChest' : 'tip_squad')} aria-pressed={tab === 'squad'} disabled={locked} onClick={() => setTab('squad')}>{t('squad')}</button>
+    <div className={`ph-storage${drag ? ' ph-dragging' : ''}`} {...(!locked && grabInside((id) => team.find((p) => p.id === id) ?? box.find((p) => p.id === id)))}>
+      {locked ? <p className="ph-note">{t('teamAtChest')}</p> : <TeamStrip engine={engine} game={game} over={over} onInfo={onInfo} />}
+      <div className="ph-tabs ph-shelves">
+        {['boxed', 'collection'].map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === shelf} onClick={() => setShelf(id)}>{t(id)} ({count[id]})</button>)}
       </div>
-      {locked && <p className="ph-note">{t('teamAtChest')}</p>}
-      {tab === 'deposit' ? <Box engine={engine} game={game} shelf={shelf} onShelf={setShelf} last={palId} onInfo={openInfo} /> : <TeamList engine={engine} game={game} />}
-    </>
+      <p>{t(`${shelf}Hint`)} {!locked && `${t('dragHint')} `}{t('depositCount')}: {box.length}/{BOX_MAX}.</p>
+      {locked && shelf === 'collection' && (
+        <>
+          <h3 className="ph-group">{t('squad')}</h3>
+          <div className="ph-slots">{team.map((pal) => <PalSlot key={pal.id} pal={pal} caught={game.caught} onInfo={onInfo} />)}</div>
+          <h3 className="ph-group">{t('keptPals')}</h3>
+        </>
+      )}
+      {shelf === 'boxed' && count.boxed > 1 && <SortButtons sort={sort} onChoose={choose} />}
+      <div className="ph-stored" data-drop={locked ? undefined : 'box'} data-over={(over === 'box' && drag.from === 'team') || undefined}>
+        <Stored box={box} kept={shelf === 'collection'} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
+      </div>
+      {/* Fora da janela, que tem transform: dentro dela, a posição fixa sairia do lugar do mouse. */}
+      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}
+    </div>
   )
 }
 
@@ -157,7 +206,7 @@ function Pocket({ id, art, count, onOpen }) {
   )
 }
 
-export default function Inventory({ engine, game }) {
+export default function Inventory({ engine, game, onInfo }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const spheres = SPHERE_IDS.filter((id) => game.spheres[id] > 0)
@@ -168,7 +217,7 @@ export default function Inventory({ engine, game }) {
     return (
       <>
         <button className="ph-btn ph-bag-back" title={t('tipBackBag')} onClick={() => setOpen(null)}>‹ {t('inventory')}</button>
-        {open === 'items' ? <Items engine={engine} game={game} spheres={spheres} potions={potions} /> : <Pals engine={engine} game={game} locked />}
+        {open === 'items' ? <Items engine={engine} game={game} spheres={spheres} potions={potions} /> : <Pals engine={engine} game={game} locked onInfo={onInfo} />}
       </>
     )
   }

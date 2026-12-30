@@ -1,0 +1,22 @@
+TIARA DE HERBIL
+
+Nome em inglês: Herbil Headband
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 50
+Trocado por: 5 Prova de Conquista de Recompensa
+Id no jogo: HeadEquip050
+
+O QUE É
+Tiara inspirada em um Herbil.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 500
+Efeitos: Redução de Dano de Grama Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Herbil_Headband

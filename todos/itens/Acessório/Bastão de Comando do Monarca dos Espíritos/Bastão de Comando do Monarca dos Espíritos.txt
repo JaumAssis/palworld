@@ -1,0 +1,21 @@
+BASTÃO DE COMANDO DO MONARCA DOS ESPÍRITOS
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 39480
+Id no jogo: Otomo_ATLeaf_ElementBoost_1
+
+O QUE É
+Acessório que aumenta bastante o poder de ataque de Pals lutando ao seu lado.
+Também fortalece bastante o dano de grama dos Pals.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Chifre
+- 5 Bela Flor
+- 5 Núcleo da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

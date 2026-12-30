@@ -1,0 +1,21 @@
+ARMADURA PARA VIRAR DEPRESSO
+
+Nome em inglês: Depresso Armor
+Tipo: Armadura
+Categoria: Corpo
+Peso: 30
+Preço de venda: 7.452
+Id no jogo: Player_Outfit_Kigurumi001
+
+O QUE É
+Tronco de uma fantasia de Depresso.
+
+RARIDADE: ÉPICO
+Defesa: 50
+Vida: 100
+Durabilidade: 1.800
+Preço: 74.520
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1
+Fabricação: 15 Pano Requintado, 75 Glândula de Veneno
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Depresso_Armor

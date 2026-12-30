@@ -1,0 +1,71 @@
+CHIFRE
+
+Tipo: Material
+Raridade: Comum
+Preço: 200
+Id no jogo: Horn
+
+O QUE É
+Chifre obtido de um Pal.
+Pode ser usado para fazer remédios.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Eikthyrdeer: 2 a 2 (chance 100%)
+- Eikthyrdeer Terra: 2 a 2 (chance 100%)
+- Caprity: 1 a 2 (chance 100%)
+- Caprity Noct: 1 a 2 (chance 100%)
+- Univolt: 1 a 1 (chance 50%)
+- Univolt Cryst: 1 a 1 (chance 50%)
+- Arsox: 1 a 1 (chance 100%)
+- Elgrove: 2 a 3 (chance 100%)
+- Elgrove Cryst: 2 a 3 (chance 100%)
+- Fenglope: 2 a 2 (chance 100%)
+- Fenglope Lux: 2 a 2 (chance 100%)
+- Incineram: 1 a 1 (chance 100%)
+- Incineram Noct: 1 a 1 (chance 100%)
+- Reindrix: 2 a 2 (chance 100%)
+- Celesdir: 2 a 2 (chance 100%)
+- Celesdir Noct: 2 a 2 (chance 100%)
+- Hoodle: 1 a 2 (chance 100%)
+- Bakemi: 2 a 2 (chance 100%)
+- Shaolong: 1 a 1 (chance 100%)
+- Hartalis: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Pingente de Ataque (usa 20)
+- Anel de Transportador (usa 20)
+- Apito do Apoio Não Elemental (usa 20)
+- Apito do Apoio de Fogo (usa 20)
+- Apito do Apoio de Água (usa 20)
+- Apito do Apoio Elétrico (usa 20)
+- Apito do Apoio de Grama (usa 20)
+- Apito do Apoio de Gelo (usa 20)
+- Apito do Apoio de Terra (usa 20)
+- Apito do Apoio de Escuridão (usa 20)
+- Apito do Apoio Dracônico (usa 20)
+- Apito do Apoio de Ataque (usa 20)
+- Apito do Apoio de Defesa (usa 20)
+- Bastão de Comando da Ascensão (usa 30)
+- Bastão de Comando do Regente do Fogo (usa 30)
+- Bastão de Comando da Realeza Marinha (usa 30)
+- Bastão de Comando do Regente dos Raios (usa 30)
+- Bastão de Comando do Monarca dos Espíritos (usa 30)
+- Bastão de Comando do Regente do Gelo (usa 30)
+- Bastão de Comando do Regente da Terra (usa 30)
+- Bastão de Comando do Monarca do Breu (usa 30)
+- Proteção de Hartalis (usa 30)
+- Remédio Inferior (usa 2)
+- Remédio (usa 3)
+- Remédio Superior (usa 5)
+- Suco Suspeito (usa 3)
+- Suco Esquisito (usa 5)
+- Suco de Cogumelo Misterioso (usa 10)
+- Limpador de Memória (usa 50)
+- Sela de Eikthyrdeer (usa 3)
+- Sela de Eikthyrdeer Terra (usa 3)
+- Sela de Reindrix (usa 20)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,54 @@
+ESPINGARDA DE BOMBEAMENTO
+
+Nome em inglês: Pump-Action Shotgun
+Tipo: Arma
+Categoria: Espingarda
+Nível de tecnologia: 43
+Peso: 20
+Pontos de tecnologia: 4
+Preço de venda: 6.192
+Id no jogo: PumpActionShotgun
+
+O QUE É
+Espingarda mais poderosa, com maior capacidade de munição.
+Seu dano por segundo à curta distância é imbatível.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 220
+Durabilidade: 150
+Tiros por carga: 8
+Preço: 61.920
+Fabricação: 30 Lingote de Metal Refinado, 20 Polímero, 10 Fibra de Carbono
+
+RARIDADE: INCOMUM
+Ataque: 275
+Durabilidade: 500
+Tiros por carga: 9
+Preço: 77.660
+Fabricação: 37 Lingote de Metal Refinado, 25 Polímero, 12 Fibra de Carbono, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 308
+Durabilidade: 600
+Tiros por carga: 10
+Preço: 95.280
+Fabricação: 45 Lingote de Metal Refinado, 30 Polímero, 15 Fibra de Carbono, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 352
+Durabilidade: 700
+Tiros por carga: 11
+Preço: 111.020
+Fabricação: 52 Lingote de Metal Refinado, 35 Polímero, 17 Fibra de Carbono, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 385
+Durabilidade: 800
+Tiros por carga: 12
+Preço: 128.640
+Fabricação: 60 Lingote de Metal Refinado, 40 Polímero, 20 Fibra de Carbono, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Pump-Action_Shotgun

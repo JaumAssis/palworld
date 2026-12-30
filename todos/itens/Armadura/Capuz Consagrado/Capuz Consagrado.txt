@@ -1,0 +1,58 @@
+CAPUZ CONSAGRADO
+
+Nome em inglês: Hallowed Hood
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 13
+Preço de venda: 720
+Id no jogo: YakushimaHeadEquip004
+
+O QUE É
+[Colaboração com Terraria]
+Proteção para a cabeça feita de Barra Consagrada.
+Dotada de uma força sagrada, aumenta o dano causado por Terraprisma.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 140
+Vida: 320
+Durabilidade: 4.500
+Preço: 7.200
+Efeitos: Força Sagrada: Chamamento
+Fabricação: 20 Barra Consagrada
+
+RARIDADE: INCOMUM
+Defesa: 154
+Vida: 352
+Durabilidade: 6.000
+Preço: 10.800
+Efeitos: Força Sagrada: Chamamento
+Fabricação: 30 Barra Consagrada
+
+RARIDADE: RARO
+Defesa: 161
+Vida: 368
+Durabilidade: 7.500
+Preço: 21.600
+Efeitos: Força Sagrada: Chamamento
+Fabricação: 60 Barra Consagrada
+
+RARIDADE: ÉPICO
+Defesa: 168
+Vida: 384
+Durabilidade: 10.500
+Preço: 43.200
+Efeitos: Força Sagrada: Chamamento
+Fabricação: 120 Barra Consagrada
+
+RARIDADE: LENDÁRIO
+Defesa: 182
+Vida: 416
+Durabilidade: 13.500
+Preço: 86.400
+Efeitos: Força Sagrada: Chamamento
+Fabricação: 240 Barra Consagrada
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Hallowed_Hood

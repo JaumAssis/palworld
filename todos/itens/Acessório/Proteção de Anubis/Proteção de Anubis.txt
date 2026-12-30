@@ -1,0 +1,21 @@
+PROTEÇÃO DE ANUBIS
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 48480
+Id no jogo: Otomo_DFEarth_ElementBoost_1
+
+O QUE É
+Acessório que aumenta bastante a defesa de Pals lutando ao seu lado.
+Também fortalece bastante o dano de terra dos Pals.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Osso
+- 10 Fragmento de Meteorito
+- 10 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,98 @@
+FIBRA
+
+Tipo: Material
+Raridade: Comum
+Preço: 8
+Id no jogo: Fiber
+
+O QUE É
+Fibra extraída das árvores.
+Pode ser usada como material para fazer arcos e mais.
+Também pode ser obtida processando Madeira com um Triturador.
+
+COMO FABRICAR
+- 1 Madeira
+Rende 2 por fabricação.
+
+QUAIS PALS DERRUBAM
+- Hoocrates: 5 a 10 (chance 100%)
+- Hangyu: 5 a 10 (chance 100%)
+- Hangyu Cryst: 5 a 10 (chance 100%)
+- Tarantriss: 2 a 5 (chance 100%)
+- Needoll: 1 a 2 (chance 100%)
+- Needoll Noct: 1 a 2 (chance 100%)
+- Carnibora: 2 a 3 (chance 100%)
+- Bulldosu: 1 a 2 (chance 100%)
+- Tropicaw: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Granada (usa 20)
+- Roupa de Baixo Refrescante (usa 35)
+- Livro de Prática (G) (usa 10)
+- Tábua de Madeira (usa 5)
+- Saco de Ração Pequeno (usa 10)
+- Saco de Ração Razoável (usa 30)
+- Saco de Ração Grande (usa 50)
+- Saco de Ração Gigante (usa 90)
+- Saco de Ração Colossal (usa 200)
+- Colar de Daedream (usa 10)
+- Arreios e sela de Direhowl (usa 15)
+- Sela de Chillet (usa 20)
+- Sela de Chillet Ignis (usa 30)
+- Sela de Eikthyrdeer (usa 20)
+- Sela de Eikthyrdeer Terra (usa 24)
+- Sela de Arsox (usa 25)
+- Sela de Nitewing (usa 20)
+- Colar de Flopie (usa 20)
+- Luvas de Tocotoco (usa 15)
+- Luvas de Hangyu (usa 10)
+- Luvas de Hangyu Cryst (usa 12)
+- Sela de Elphidran (usa 20)
+- Sela de Elphidran Aqua (usa 24)
+- Sela de Tarantriss (usa 50)
+- Sela de Vanwyrm (usa 30)
+- Sela de Vanwyrm Cryst (usa 36)
+- Colar de Dazzi (usa 15)
+- Colar de Dazzi Noct (usa 30)
+- Sela de Kingpaca (usa 20)
+- Sela de Kingpaca Cryst (usa 24)
+- Luvas de Galeclaw (usa 30)
+- Sela de Azurobe (usa 30)
+- Sela de Azurobe Cryst (usa 36)
+- Sela de Dinossom (usa 30)
+- Sela de Dinossom Lux (usa 36)
+- Sela de Fenglope (usa 30)
+- Sela de Fenglope Lux (usa 30)
+- Sela de Polapup (usa 60)
+- Arreios de Herbil (usa 40)
+- Sela de Dazemu (usa 30)
+- Sela de Pyrin (usa 30)
+- Sela de Pyrin Noct (usa 36)
+- Sela de Mammorest (usa 70)
+- Sela de Mammorest Cryst (usa 84)
+- Sela de Rayhound (usa 40)
+- Sela de Rayhound Cryst (usa 48)
+- Sela de Blazehowl (usa 50)
+- Sela de Blazehowl Noct (usa 60)
+- Sela de Broncherry (usa 30)
+- Sela de Broncherry Aqua (usa 36)
+- Sela de Braloha (usa 30)
+- Sela de Maraith (usa 25)
+- Sela de Shroomer (usa 30)
+- Sela de Shroomer Noct (usa 30)
+- Sela de Yakumo (usa 50)
+- Sela de Wumpo (usa 50)
+- Sela de Wumpo Botan (usa 60)
+- Sela de Bulldosu (usa 24)
+- Sela de Polapup Terra (usa 72)
+- Arreios de Smokie (usa 50)
+- Sela de Jormuntide (usa 60)
+- Sela de Jormuntide Ignis (usa 72)
+- Suporte Adicional para Arma (usa 30)
+- Suporte Adicional para Arma 2 (usa 100)
+- Bolsa de Expansão Pequena (usa 20)
+- Bolsa de Expansão Mediana (usa 50)
+- Bolsa de Expansão Grande (usa 80)
+- Bolsa de Expansão Gigantesca (usa 120)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,59 @@
+ARMADURA DE METAL PAL
+
+Nome em inglês: Pal Metal Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 46
+Peso: 40
+Pontos de tecnologia: 4
+Preço de venda: 4.114
+Id no jogo: StealArmor
+
+O QUE É
+Armadura feita de Lingote de Metal Pal.
+Possui uma defesa tremenda, mas é bastante pesada.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 220
+Vida: 750
+Durabilidade: 5.000
+Preço: 41.140
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1
+Fabricação: 20 Lingote de Metal Pal, 20 Couro, 2 Pano Requintado
+
+RARIDADE: INCOMUM
+Defesa: 286
+Vida: 975
+Durabilidade: 14.000
+Preço: 52.240
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 25 Lingote de Metal Pal, 25 Couro, 2 Pano Requintado, 2 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 308
+Vida: 1.050
+Durabilidade: 18.000
+Preço: 65.300
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 30 Lingote de Metal Pal, 30 Couro, 3 Pano Requintado, 3 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 330
+Vida: 1.125
+Durabilidade: 22.000
+Preço: 78.370
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 35 Lingote de Metal Pal, 35 Couro, 4 Pano Requintado, 4 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 352
+Vida: 1.200
+Durabilidade: 26.000
+Preço: 91.440
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 40 Lingote de Metal Pal, 40 Couro, 5 Pano Requintado, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Pal_Metal_Armor

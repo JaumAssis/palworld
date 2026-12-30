@@ -7,6 +7,7 @@ import { BeforeLeave, useLeave } from './session'
 import { useIdleText } from './strings'
 import Hud from './Hud'
 import Landing from './Landing'
+import NickGate from './NickGate'
 import Welcome from './Welcome'
 import { useEngineClock } from './useEngineClock'
 import './palidle.css'
@@ -50,6 +51,7 @@ function Play({ store }) {
   })
   const game = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
+  const requests = useSyncExternalStore(store.subscribe, store.getRequests)
 
   useEngineClock(engine)
   useEffect(() => store.listenGifts(engine.receive), [engine, store])
@@ -68,7 +70,7 @@ function Play({ store }) {
 
   return (
     <BeforeLeave value={beforeLeave}>
-      {game.active ? <Hud engine={engine} game={game} /> : <Welcome engine={engine} />}
+      {game.active ? <Hud engine={engine} game={game} requests={requests} onRequests={store.setRequests} /> : <Welcome engine={engine} nick={store.getNick()} />}
       {status === 'offline' && <p className="pi-unsaved" role="alert">{t('unsaved')}</p>}
     </BeforeLeave>
   )
@@ -76,12 +78,13 @@ function Play({ store }) {
 
 function Opened({ store, onReopen }) {
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
+  const needsNick = useSyncExternalStore(store.subscribe, store.needsNick)
   if (status === 'taken') return <Notice text="openedElsewhere" action="playHere" onAction={onReopen} />
   if (status === 'outdated') return <Outdated />
   if (status === 'banned') return <Banned reason={store.getBanReason()} />
   if (status === 'reset') return <Notice text="accountReset" action="playHere" onAction={onReopen} />
   if (status === 'out') return <SessionEnded />
-  return <Play store={store} />
+  return needsNick ? <NickGate onDone={store.setNick} /> : <Play store={store} />
 }
 
 function Loader({ onReopen }) {

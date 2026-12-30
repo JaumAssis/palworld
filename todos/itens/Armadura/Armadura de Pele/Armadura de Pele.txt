@@ -1,0 +1,59 @@
+ARMADURA DE PELE
+
+Nome em inglês: Pelt Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 12
+Peso: 10
+Pontos de tecnologia: 2
+Preço de venda: 547
+Id no jogo: FurArmor
+
+O QUE É
+Armadura feita de Couro.
+Possui durabilidade e defesa melhoradas.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 35
+Vida: 140
+Durabilidade: 300
+Preço: 5.470
+Efeitos: Resistência ao Frio Nv. 1
+Fabricação: 10 Couro, 10 Lingote de Metal, 20 Fibra
+
+RARIDADE: INCOMUM
+Defesa: 45
+Vida: 182
+Durabilidade: 800
+Preço: 6.580
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 12 Couro, 12 Lingote de Metal, 25 Fibra
+
+RARIDADE: RARO
+Defesa: 49
+Vida: 196
+Durabilidade: 1.000
+Preço: 8.210
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 15 Couro, 15 Lingote de Metal, 30 Fibra
+
+RARIDADE: ÉPICO
+Defesa: 52
+Vida: 210
+Durabilidade: 1.200
+Preço: 9.310
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 17 Couro, 17 Lingote de Metal, 35 Fibra
+
+RARIDADE: LENDÁRIO
+Defesa: 56
+Vida: 224
+Durabilidade: 1.400
+Preço: 12.140
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 20 Couro, 20 Lingote de Metal, 40 Fibra, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Pelt_Armor

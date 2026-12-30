@@ -1,0 +1,65 @@
+PANO
+
+Tipo: Material
+Raridade: Comum
+Preço: 480
+Nível de tecnologia: 4
+Id no jogo: Cloth
+
+O QUE É
+Pano feito ao tecer Lã.
+Necessário para produzir armaduras.
+Você pode fazê-lo na Bancada Primitiva.
+
+COMO FABRICAR
+- 2 Lã
+
+QUAIS PALS DERRUBAM
+- Croajiro: 1 a 2 (chance 25%)
+- Croajiro Noct: 1 a 2 (chance 25%)
+- Azurobe: 1 a 3 (chance 100%)
+- Azurobe Cryst: 1 a 3 (chance 100%)
+- Felbat: 1 a 2 (chance 100%)
+- Gildra: 2 a 3 (chance 100%)
+- Bakemi: 1 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Roupa de Baixo Quente (usa 10)
+- Paraquedas Normal (usa 2)
+- Planador Mega (usa 20)
+- Luvas de Celaray (usa 5)
+- Luvas de Celaray Lux (usa 10)
+- Luvas de Jolthog (usa 5)
+- Luvas de Jolthog Cryst (usa 6)
+- Luvas de Killamari (usa 5)
+- Luvas de Killamari Primo (usa 6)
+- Sela de Chillet (usa 5)
+- Sela de Chillet Ignis (usa 10)
+- Sela de Nitewing (usa 10)
+- Luvas de Tocotoco (usa 10)
+- Luvas de Hangyu (usa 5)
+- Luvas de Hangyu Cryst (usa 6)
+- Sela de Sweepa (usa 8)
+- Luvas de Galeclaw (usa 20)
+- Sela de Azurobe (usa 10)
+- Sela de Azurobe Cryst (usa 12)
+- Sela de Helzephyr (usa 10)
+- Sela de Fenglope (usa 20)
+- Sela de Beakon (usa 10)
+- Sela de Beakon Cryst (usa 12)
+- Sela de Ghangler (usa 10)
+- Sela de Ragnahawk (usa 10)
+- Sela de Palumba (usa 30)
+- Sela de Braloha (usa 20)
+- Sela de Moldron (usa 20)
+- Sela de Quivern (usa 10)
+- Sela de Quivern Botan (usa 20)
+- Sela de Whalaska (usa 10)
+- Sela de Whalaska Ignis (usa 12)
+- Sela de Bulldosu (usa 15)
+- Sela de Kitsun (usa 10)
+- Sela de Solmora (usa 10)
+- Sela de Solmora Lux (usa 12)
+- Sela de Dynamoff (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

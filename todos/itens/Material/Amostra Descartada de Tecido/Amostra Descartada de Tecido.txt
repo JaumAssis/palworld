@@ -1,0 +1,19 @@
+AMOSTRA DESCARTADA DE TECIDO
+
+Tipo: Material
+Raridade: Comum
+Preço: 10
+Id no jogo: MeaninglessItem_ButcheringImportPal
+
+O QUE É
+Tecido biológico inutilizável.
+Resíduo gerado ao talhar um Pal restaurado geneticamente.
+Totalmente inútil, serve apenas para descarte ou venda.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,20 @@
+ANEL DA CONFIANÇA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 66120
+Id no jogo: Otomo_PalConfidence_Increase_1
+
+O QUE É
+Quando equipado, torna mais fácil ganhar a confiança dos Pals.
+
+COMO FABRICAR
+- 25 Lingote de Metal Refinado
+- 30 Fragmento de Palúdio
+- 10 Bela Flor
+- 30 Rocha de Lava Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

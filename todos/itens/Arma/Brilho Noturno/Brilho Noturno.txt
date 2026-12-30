@@ -1,0 +1,48 @@
+BRILHO NOTURNO
+
+Nome em inglês: Nightglow
+Tipo: Arma
+Categoria: Corpo a corpo
+Peso: 5
+Preço de venda: 4.800
+Id no jogo: YakushimaLantern001
+
+O QUE É
+[Colaboração com Terraria]
+Lampião místico que emite um brilho iridescente.
+Quando erguido, este lampião solta projéteis de luz que perseguem e atacam os inimigos várias vezes.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 50
+Durabilidade: 3.000
+Preço: 48.000
+Fabricação: 40 Barra Consagrada, 20 Lingote de Metal Pal, 3 Peça da Civilização Antiga
+
+RARIDADE: INCOMUM
+Ataque: 60
+Durabilidade: 3.000
+Preço: 72.600
+Fabricação: 60 Barra Consagrada, 30 Lingote de Metal Pal, 5 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 70
+Durabilidade: 4.000
+Preço: 141.600
+Fabricação: 120 Barra Consagrada, 60 Lingote de Metal Pal, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 80
+Durabilidade: 5.000
+Preço: 278.400
+Fabricação: 240 Barra Consagrada, 120 Lingote de Metal Pal, 10 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 100
+Durabilidade: 6.000
+Preço: 550.800
+Fabricação: 480 Barra Consagrada, 240 Lingote de Metal Pal, 15 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Nightglow

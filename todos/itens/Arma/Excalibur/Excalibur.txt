@@ -1,0 +1,48 @@
+EXCALIBUR
+
+Nome em inglês: Excalibur
+Tipo: Arma
+Categoria: Corpo a corpo
+Peso: 10
+Preço de venda: 1.080
+Id no jogo: YakushimaBlade004
+
+O QUE É
+[Colaboração com Terraria]
+Espada sagrada que brilha com a cor do ouro.
+Emite uma onda de choque ao seu redor quando agitada.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 360
+Durabilidade: 600
+Preço: 10.800
+Fabricação: 30 Barra Consagrada
+
+RARIDADE: INCOMUM
+Ataque: 396
+Durabilidade: 900
+Preço: 16.200
+Fabricação: 45 Barra Consagrada
+
+RARIDADE: RARO
+Ataque: 432
+Durabilidade: 1.200
+Preço: 32.400
+Fabricação: 90 Barra Consagrada
+
+RARIDADE: ÉPICO
+Ataque: 468
+Durabilidade: 1.800
+Preço: 64.800
+Fabricação: 180 Barra Consagrada
+
+RARIDADE: LENDÁRIO
+Ataque: 540
+Durabilidade: 2.400
+Preço: 129.600
+Fabricação: 360 Barra Consagrada
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Excalibur

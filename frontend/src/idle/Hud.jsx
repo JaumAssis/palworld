@@ -6,14 +6,17 @@ import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
+import Badge from './Badge'
 import Bar from './Bar'
 import Battles from './Battles'
 import ChatBox from './ChatBox'
+import Friends from './Friends'
 import GiftWindow from './GiftWindow'
 import Icon from './Icon'
 import Inventory, { Pals as Deposit } from './Inventory'
 import LangButton from './LangButton'
 import MapWindow from './MapWindow'
+import Missions from './Missions'
 import { MedalGuide } from './Medals'
 import Paldeck from './Paldeck'
 import PalSprite from './PalSprite'
@@ -40,14 +43,14 @@ function Title({ children, extra }) {
 }
 
 function TopBar({ game, onNews }) {
-  const { t } = useIdleText()
+  const { t, num } = useIdleText()
   return (
     <header className="pl-top ph-top" data-tour="top">
       <Link className="pl-brand" to="/idle" title={t('home')} aria-label={t('home')}><PixelTitle /></Link>
       <div className="ph-chips">
         <p className="ph-chip">{t('teamLevel')} <strong>{sum(game.team.map((pal) => pal.level))}</strong></p>
         {[['coins', 'coin'], ['doge', 'doge']].map(([key, icon]) => (
-          <p key={key} className="ph-chip" title={t(key)}><Icon name={icon} size={36} /><span className="ph-label">{t(key)}</span> <strong>{game[key]}</strong></p>
+          <p key={key} className="ph-chip" title={t(key)}><Icon name={icon} size={36} /><span className="ph-label">{t(key)}</span> <strong>{num(game[key])}</strong></p>
         ))}
       </div>
       <button className="ph-news-btn" onClick={onNews} title={t('patch')} aria-label={t('patch')}><Icon name="news" size={30} /></button>
@@ -82,7 +85,7 @@ function Buffs({ boosts }) {
 }
 
 // Quem joga: mostra o nickname; quem começou antes de ele existir vê o nome da conta ou do personagem.
-function Character({ game, onOpen }) {
+function Character({ game, requests, onOpen }) {
   const { t } = useIdleText()
   const { t: site } = useLanguage()
   const { user } = useAuth()
@@ -94,7 +97,10 @@ function Character({ game, onOpen }) {
         <div className="ph-char-side">
           <span className="ph-portrait"><TrainerSprite trainer={game.trainer} look={game.look} walking={!game.fainted} /></span>
           {SOCIAL.map(([id, icon]) => (
-            <button key={id} className="ph-square" title={t(id)} aria-label={t(id)} onClick={() => onOpen(id)}><Icon name={icon} size={36} /></button>
+            <button key={id} className="ph-square" title={id === 'friends' && requests > 0 ? `${t(id)}. ${t('invites')}: ${requests}` : t(id)} onClick={() => onOpen(id)}>
+              <Icon name={icon} size={36} /><span className="ph-sr">{t(id)}</span>
+              {id === 'friends' && <Badge count={requests} />}
+            </button>
           ))}
           <button className="ph-square" title={site('authLogout')} aria-label={site('authLogout')} onClick={leave}><Icon name="exit" size={36} /></button>
         </div>
@@ -106,6 +112,9 @@ function Character({ game, onOpen }) {
           <p>{t('caught')} <b>{sum(Object.values(game.caught))}</b></p>
           <h3>{t('buffs')}</h3>
           <Buffs boosts={game.boosts} />
+          <button className="ph-square ph-missions" title={t('tipMissions')} onClick={() => onOpen('missions')}>
+            <Icon name="missions" size={36} />{t('missions')}<Badge count={game.quests.ready} />
+          </button>
         </div>
       </div>
       {failed && <p className="ph-chat-error" role="alert">{t('offline')}</p>}
@@ -119,6 +128,7 @@ function Pals({ engine, game, onInfo }) {
   const { t } = useIdleText()
   const { drag, grab, wasDragged } = usePalDrag((dragged, from, over) => {
     if (over === 'field') engine.setActive(dragged.id)
+    else if (over === 'box') engine.store(dragged.id) // solto em cima do depósito aberto
     else if (from === 'team') engine.moveInTeam(dragged.id, Number(over))
     else {
       const target = game.team.find((p) => p.slot === Number(over))
@@ -271,7 +281,7 @@ function HelpWindow() {
   const { t } = useIdleText()
   return (
     <>
-      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <div key={n} className="ph-card"><strong>{t(`how${n}Title`)}</strong><p>{t(`how${n}`)}</p></div>)}
+      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <div key={n} className="ph-card"><strong>{t(`how${n}Title`)}</strong><p>{t(`how${n}`)}</p></div>)}
       <MedalGuide />
       <p className="ph-card">{t('tabNote')}</p>
     </>
@@ -288,9 +298,9 @@ function PatchWindow() {
   ))
 }
 
-const SOON_ICONS = Object.fromEntries(SOCIAL)
+const SOON_ICONS = { ...Object.fromEntries(SOCIAL), resources: 'cabinet' }
 
-// Guilda, amigos e equipamento ainda não existem: a janela só avisa.
+// Guilda, equipamento e recursos ainda não existem: a janela só avisa.
 function SoonWindow({ id }) {
   const { t } = useIdleText()
   return (
@@ -302,19 +312,27 @@ function SoonWindow({ id }) {
   )
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: HelpWindow, patch: PatchWindow, boss: Battles, tower: Battles, palInfo: PalInfo, deposit: Deposit, guild: SoonWindow, friends: SoonWindow, equipment: SoonWindow }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: HelpWindow, patch: PatchWindow, boss: Battles, tower: Battles, palInfo: PalInfo, deposit: Deposit, guild: SoonWindow, friends: Friends, equipment: SoonWindow, resources: SoonWindow, missions: Missions }
 
-function Window({ id, onClose, ...props }) {
+// covered: há outra janela aberta por cima desta.
+function Window({ id, covered, onClose, ...props }) {
   const { t } = useIdleText()
   const closeRef = useRef(null)
   const Content = WINDOWS[id]
 
+  // Ao fechar, o foco volta para onde estava: a rolagem da janela de baixo não se perde.
   useEffect(() => {
+    const before = document.activeElement
     closeRef.current.focus()
+    return () => { if (before?.isConnected) before.focus({ preventScroll: true }) }
+  }, [])
+
+  useEffect(() => {
+    if (covered) return undefined // o Esc fecha só a janela da frente
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [covered, onClose])
 
   return (
     <div className={`ph-panel ph-window ph-window-${id}`} role="dialog" aria-label={t(id)}>
@@ -327,10 +345,12 @@ function Window({ id, onClose, ...props }) {
   )
 }
 
-export default function Hud({ engine, game }) {
+export default function Hud({ engine, game, requests = 0, onRequests }) {
   const { t } = useIdleText()
-  const [open, setOpen] = useState(null)
-  const [palId, setPalId] = useState(null) // de quem é a ficha aberta
+  const [open, show] = useState(null)
+  const [palId, openPal] = useState(null) // de quem é a ficha, que abre por cima da janela em que a pessoa está
+  const [closePal] = useState(() => () => openPal(null))
+  const [setOpen] = useState(() => (id) => { openPal(null); show(id) })
   const [close] = useState(() => () => setOpen(null))
   // Mutado, nem o celular nem a aba Avisos mostram novidades da caçada.
   const [muted, toggleMuted] = useStoredFlag('palidle.muted.v1')
@@ -338,10 +358,7 @@ export default function Hud({ engine, game }) {
   const locked = !game.base && game.baseLock > 0
 
   const openDeposit = () => setOpen('deposit')
-  function openPal(id) {
-    setPalId(id)
-    setOpen('palInfo')
-  }
+  const openResources = () => setOpen('resources')
 
   // A Base não abre janela: leva o jogador até lá e, estando lá, de volta para a caçada.
   function handleMenu(id) {
@@ -359,7 +376,7 @@ export default function Hud({ engine, game }) {
     <main className={`ph-hud${game.clock.night ? ' ph-night' : ''}`} inert={touring}>
       <TopBar game={game} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
       <div className="ph-stage">
-        <Scene engine={engine} game={game} onDeposit={openDeposit}>
+        <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources}>
           <nav className="ph-dock" data-tour="menu">
             {MENU.map(([id, icon, size = 30]) => (
               <button
@@ -375,7 +392,7 @@ export default function Hud({ engine, game }) {
           </nav>
         </Scene>
         <div className="ph-col ph-left">
-          <Character game={game} onOpen={setOpen} />
+          <Character game={game} requests={requests} onOpen={setOpen} />
           <Pals engine={engine} game={game} onInfo={openPal} />
         </div>
         <div className="ph-col ph-right" data-tour="phone">
@@ -383,7 +400,8 @@ export default function Hud({ engine, game }) {
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} />
         </div>
         {game.inbox.length > 0 && !touring && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
-        {open && <Window key={open === 'palInfo' ? palId : open} id={open} palId={palId} engine={engine} game={game} onClose={close} />}
+        {open && <Window key={open} id={open} covered={palId !== null} engine={engine} game={game} onInfo={openPal} onRequests={onRequests} onClose={close} />}
+        {palId !== null && <Window key={`pal${palId}`} id="palInfo" palId={palId} teamLocked={open !== 'deposit'} engine={engine} game={game} onClose={closePal} />}
       </div>
     </main>
     {touring && <Tour name={game.nick || t(game.trainer)} onDone={engine.finishTour} />}

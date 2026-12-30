@@ -1,0 +1,22 @@
+SEMENTE DE TRIGO
+
+Tipo: Material
+Raridade: Comum
+Preço: 20
+Id no jogo: WheatSeeds
+
+O QUE É
+Sementes que permitem cultivar Trigo.
+São necessárias para criar uma plantação.
+Podem ser compradas de comerciantes.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Lifmunk: 1 a 1 (chance 100%)
+- Herbil: 1 a 1 (chance 100%)
+- Hangyu: 1 a 1 (chance 100%)
+- Souffline: 1 a 2 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

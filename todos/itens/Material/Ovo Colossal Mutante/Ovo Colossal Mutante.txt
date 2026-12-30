@@ -1,0 +1,19 @@
+OVO COLOSSAL MUTANTE
+
+Tipo: Material
+Raridade: Lendário
+Preço: 10
+Id no jogo: PalEgg_MutationPal_05
+
+O QUE É
+Ovo Colossal Mutante.
+Um ovo extremamente raro que passou por uma mutação especial.
+Coloque em uma Incubadora de Ovos para fazê-lo chocar.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

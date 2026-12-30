@@ -1,0 +1,24 @@
+GRANADA DE FRAGMENTAÇÃO
+
+Nome em inglês: Frag Grenade
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 25
+Peso: 0.1
+Pontos de tecnologia: 2
+Preço de venda: 66
+Id no jogo: FragGrenade
+
+O QUE É
+Granada de Fragmentação útil em combates à média distância.
+Depois de arremessada, ela explode em alguns segundos e causa dano ao inimigo.
+
+ONDE CONSEGUIR
+- Também aparece em acampamentos inimigos, na pesca e em baús de tesouro.
+
+RARIDADE: COMUM
+Ataque: 750
+Preço: 660
+Fabricação: 1 Pólvora, 10 Pedra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Frag_Grenade

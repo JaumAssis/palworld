@@ -1,0 +1,26 @@
+CHAPÉU DE FELTRO
+
+Nome em inglês: Soft Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 3
+Preço de venda: 586
+Id no jogo: Head005
+
+O QUE É
+Chapéu leve e macio, destinado ao uso no dia a dia.
+Como também tem bastante estilo,
+já foi muito popular na ilha antigamente.
+
+ONDE CONSEGUIR
+- O esquema é vendido por 500 de ouro pelo Mercador Errante em Duneshelter.
+
+RARIDADE: COMUM
+Defesa: 25
+Vida: 70
+Durabilidade: 270
+Preço: 5.860
+Efeitos: Redução de Dano de Terra Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Soft_Hat

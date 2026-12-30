@@ -1,0 +1,22 @@
+LÓTUS DE VELOCIDADE (G)
+
+Tipo: Material
+Raridade: Épico
+Preço: 30000
+Id no jogo: Lotus_workspeed_02
+
+O QUE É
+Grande flor laranja da sorte, raramente encontrada.
+Serve como matéria-prima para a Panaceia de Diligência.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Panaceia de Diligência (usa 6)
+- Fruto de Pujança (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

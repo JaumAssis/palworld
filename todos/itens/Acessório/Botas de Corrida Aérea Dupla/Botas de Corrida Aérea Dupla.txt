@@ -1,0 +1,22 @@
+BOTAS DE CORRIDA AÉREA DUPLA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 153120
+Nível de tecnologia: 61
+Id no jogo: Accessory_AirDash2
+
+O QUE É
+Acessório que lhe confere a capacidade
+de correr duas vezes em pleno ar quando equipado.
+
+COMO FABRICAR
+- 30 Plastiaço
+- 100 Fragmento de Palúdio
+- 30 Areia Estelar
+- 30 Fragmento de Escuridão
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

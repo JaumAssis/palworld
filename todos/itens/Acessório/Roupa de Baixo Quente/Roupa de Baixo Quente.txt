@@ -1,0 +1,20 @@
+ROUPA DE BAIXO QUENTE
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 21960
+Id no jogo: Accessory_CoolResist_1
+
+O QUE É
+Acessório que oferece resistência ao frio.
+
+COMO FABRICAR
+- 20 Lã
+- 15 Órgão de Congelamento
+- 25 Couro
+- 10 Pano
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

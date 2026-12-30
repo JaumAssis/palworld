@@ -1,0 +1,59 @@
+ADORNO DE PLUMAS
+
+Nome em inglês: Feathered Hair Band
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 10
+Peso: 5
+Pontos de tecnologia: 2
+Preço de venda: 34
+Id no jogo: FurHelmet
+
+O QUE É
+Belo adorno de pluma para o cabelo.
+Dá a leve sensação de se estar protegido contra ataques letais à cabeça.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 15
+Vida: 60
+Durabilidade: 200
+Preço: 340
+Efeitos: Aumento de Peso Máximo Nv. 1
+Fabricação: 10 Fibra, 1 Couro
+
+RARIDADE: INCOMUM
+Defesa: 19
+Vida: 78
+Durabilidade: 520
+Preço: 360
+Efeitos: Aumento de Peso Máximo Nv. 1
+Fabricação: 12 Fibra, 1 Couro
+
+RARIDADE: RARO
+Defesa: 21
+Vida: 84
+Durabilidade: 600
+Preço: 620
+Efeitos: Aumento de Peso Máximo Nv. 1
+Fabricação: 15 Fibra, 2 Couro
+
+RARIDADE: ÉPICO
+Defesa: 22
+Vida: 90
+Durabilidade: 680
+Preço: 880
+Efeitos: Aumento de Peso Máximo Nv. 1
+Fabricação: 17 Fibra, 3 Couro
+
+RARIDADE: LENDÁRIO
+Defesa: 24
+Vida: 96
+Durabilidade: 800
+Preço: 2.350
+Efeitos: Aumento de Peso Máximo Nv. 1
+Fabricação: 20 Fibra, 4 Couro, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Feathered_Hair_Band

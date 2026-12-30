@@ -1,0 +1,30 @@
+FRAGMENTO DE METEORITO
+
+Tipo: Material
+Raridade: Comum
+Preço: 1000
+Id no jogo: MeteorDrop
+
+O QUE É
+Fragmento rochoso caído do céu.
+Contém Fragmento de Palúdio em grande quantidade,
+podendo ser extraído se processado em [Triturador].
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Xenovader: 3 a 10 (chance 100%)
+- Xenogard: 5 a 12 (chance 100%)
+- Xenolord: 7 a 15 (chance 100%)
+
+USADO PARA FABRICAR
+- Meteorito (usa 3)
+- Anel de Selo de Terra (usa 10)
+- Apito do Apoio de Terra (usa 10)
+- Proteção de Anubis (usa 10)
+- Sela de Xenogard (usa 30)
+- Sela de Selyne (usa 10)
+- Sela de Xenolord (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,62 @@
+ÓLEO DE PAL REQUINTADO
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: PalOil
+
+O QUE É
+Óleo de boa qualidade extraído de Pals.
+Necessário para produzir Polímero.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Flambelle: 1 a 1 (chance 100%)
+- Woolipop: 1 a 1 (chance 100%)
+- Elphidran: 2 a 3 (chance 100%)
+- Elphidran Aqua: 2 a 3 (chance 100%)
+- Grintale: 1 a 3 (chance 100%)
+- Mammorest: 5 a 10 (chance 100%)
+- Mammorest Cryst: 5 a 10 (chance 100%)
+- Relaxaurus: 1 a 4 (chance 100%)
+- Relaxaurus Lux: 1 a 4 (chance 100%)
+- Digtoise: 2 a 3 (chance 100%)
+- Dumud: 1 a 1 (chance 100%)
+- Dumud Gild: 1 a 1 (chance 100%)
+- Sibelyx Primo: 2 a 3 (chance 100%)
+- Jormuntide Ignis: 2 a 3 (chance 100%)
+- Quivern: 3 a 3 (chance 100%)
+- Quivern Botan: 3 a 3 (chance 100%)
+- Xenogard: 3 a 5 (chance 100%)
+- Snock Terra: 1 a 2 (chance 100%)
+- Solmora: 2 a 3 (chance 100%)
+- Solmora Lux: 2 a 3 (chance 100%)
+- Eidrolon: 5 a 6 (chance 100%)
+- Eidrolon Ignis: 5 a 6 (chance 100%)
+- Ophydia: 4 a 5 (chance 100%)
+- Loomen: 2 a 3 (chance 100%)
+- Astralym: 1 a 1 (chance 100%)
+
+USADO PARA FABRICAR
+- Tinta de Decalque (usa 1)
+- Isca Extravagante (usa 4)
+- Isca Sedutora (usa 10)
+- Proteção de Jetragon (usa 30)
+- Anel de Elphidran (usa 20)
+- Chikipi frito (usa 1)
+- Kelpsea frito (usa 1)
+- Batata Frita (usa 1)
+- Poção Superior (usa 5)
+- Poção Sublime (usa 10)
+- Revivificante (usa 20)
+- Polímero (usa 2)
+- Sela de Mammorest (usa 10)
+- Sela de Mammorest Cryst (usa 12)
+- Lança-granadas de Mossanda (usa 20)
+- Lança-granadas de Mossanda Lux (usa 24)
+- Minigun de Grizzbolt (usa 10)
+- Sela de Starryon Primo (usa 20)
+
+Fonte: https://palworld.gg/pt-BR/items

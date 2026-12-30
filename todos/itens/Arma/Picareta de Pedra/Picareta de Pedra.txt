@@ -1,0 +1,22 @@
+PICARETA DE PEDRA
+
+Nome em inglês: Stone Pickaxe
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 1
+Peso: 10
+Pontos de tecnologia: 1
+Preço de venda: 14
+Id no jogo: Pickaxe_Tier_00
+
+O QUE É
+Picareta para o garimpo.
+Como é feita de pedra, não é lá muito eficaz.
+
+RARIDADE: COMUM
+Ataque: 20
+Durabilidade: 150
+Preço: 140
+Fabricação: 5 Pedra, 5 Madeira
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Stone_Pickaxe

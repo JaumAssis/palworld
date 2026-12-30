@@ -1,0 +1,25 @@
+CHAPÉU DE TOCOTOCO SORRIDENTE
+
+Nome em inglês: Grinning Tocotoco Cap
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 50
+Id no jogo: Head014
+
+O QUE É
+Chapéu inspirado em um Tocotoco.
+Use-o e você correrá o risco de não conter o sorriso.
+
+ONDE CONSEGUIR
+- O esquema é vendido por 500 de ouro pelo Mercador Errante em Duneshelter.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 500
+Efeitos: Redução de Dano Não Elemental Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Grinning_Tocotoco_Cap

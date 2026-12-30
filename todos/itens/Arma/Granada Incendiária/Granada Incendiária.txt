@@ -1,0 +1,24 @@
+GRANADA INCENDIÁRIA
+
+Nome em inglês: Incendiary Grenade
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 31
+Peso: 0.1
+Pontos de tecnologia: 2
+Preço de venda: 102
+Id no jogo: FragGrenade_Fire
+
+O QUE É
+Granada Incendiária útil em combates à média distância.
+Depois de arremessada, ela explode em alguns segundos e incendeia os arredores.
+
+ONDE CONSEGUIR
+- Também aparece em sucata e destroços.
+
+RARIDADE: COMUM
+Ataque: 750
+Preço: 1.020
+Fabricação: 1 Pólvora, 10 Pedra, 1 Órgão de Ignição
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Incendiary_Grenade

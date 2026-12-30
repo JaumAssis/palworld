@@ -1,0 +1,21 @@
+ANEL DE CRYOLINX
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 40680
+Id no jogo: Accessory_Otomo_Ice_1
+
+O QUE É
+Acessório que reduz bastante o dano dracônico.
+Também fortalece bastante o dano de gelo de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 20 Quartzo Puro
+- 15 Órgão de Congelamento
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

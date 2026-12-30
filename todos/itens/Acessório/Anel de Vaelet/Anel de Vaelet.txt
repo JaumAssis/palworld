@@ -1,0 +1,21 @@
+ANEL DE VAELET
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 24480
+Id no jogo: Accessory_Otomo_Leaf_1
+
+O QUE É
+Acessório que reduz bastante o dano por terra.
+Também fortalece bastante o dano de grama de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 10 Semente de Tomate
+- 10 Semente de Cebola
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

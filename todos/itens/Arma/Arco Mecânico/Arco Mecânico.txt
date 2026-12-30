@@ -1,0 +1,54 @@
+ARCO MECÂNICO
+
+Nome em inglês: Mechanical Bow
+Tipo: Arma
+Categoria: Arco
+Nível de tecnologia: 67
+Peso: 6
+Pontos de tecnologia: 4
+Preço de venda: 129.314
+Id no jogo: SkyBow
+
+O QUE É
+Arco criado usando lingotes de soralite.
+Com velocidade inicial e poder de penetração muito melhorados, torna possível realizar ataques à longa distância de alta precisão.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 20.000
+Durabilidade: 2.000
+Tiros por carga: 1
+Preço: 1.293.140
+Fabricação: 40 Lingote de Soralite, 20 Fibra de Carbono, 200 Fragmento de Palúdio, 3 Núcleo de IA
+
+RARIDADE: INCOMUM
+Ataque: 21.000
+Durabilidade: 3.000
+Tiros por carga: 1
+Preço: 1.395.980
+Fabricação: 50 Lingote de Soralite, 25 Fibra de Carbono, 250 Fragmento de Palúdio, 3 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 22.000
+Durabilidade: 4.000
+Tiros por carga: 1
+Preço: 1.796.350
+Fabricação: 60 Lingote de Soralite, 30 Fibra de Carbono, 300 Fragmento de Palúdio, 4 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 23.000
+Durabilidade: 6.000
+Tiros por carga: 1
+Preço: 2.196.720
+Fabricação: 70 Lingote de Soralite, 35 Fibra de Carbono, 350 Fragmento de Palúdio, 5 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 24.000
+Durabilidade: 8.000
+Tiros por carga: 1
+Preço: 2.597.090
+Fabricação: 80 Lingote de Soralite, 40 Fibra de Carbono, 400 Fragmento de Palúdio, 6 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Mechanical_Bow

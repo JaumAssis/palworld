@@ -1,0 +1,24 @@
+DIAMANTE
+
+Tipo: Material
+Raridade: Épico
+Preço: 50000
+Id no jogo: Diamond
+
+O QUE É
+Joia rara com um brilho exuberante.
+Comerciantes podem comprá-la por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Paladius: 1 a 1 (chance 100%)
+- Necromus: 1 a 1 (chance 100%)
+- Frostallion: 1 a 1 (chance 100%)
+- Frostallion Noct: 1 a 1 (chance 100%)
+- Neptilius: 1 a 1 (chance 30%)
+- Jetragon: 1 a 1 (chance 30%)
+- Panthalus: 1 a 1 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,59 @@
+ARMADURA DE METAL PAL ACALENTADORA
+
+Nome em inglês: Cold Resistant Pal Metal Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 50
+Peso: 40
+Pontos de tecnologia: 5
+Preço de venda: 6.602
+Id no jogo: StealArmorCold
+
+O QUE É
+Armadura de Metal Pal melhorada.
+Permite suportar até o frio congelante.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 250
+Vida: 750
+Durabilidade: 10.000
+Preço: 66.020
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1
+Fabricação: 30 Lingote de Metal Pal, 30 Couro, 3 Pano Requintado, 5 Material de Refrigeração Absoluta
+
+RARIDADE: INCOMUM
+Defesa: 325
+Vida: 975
+Durabilidade: 15.000
+Preço: 81.470
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Lingote de Metal Pal, 37 Couro, 3 Pano Requintado, 6 Material de Refrigeração Absoluta, 2 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 350
+Vida: 1.050
+Durabilidade: 20.000
+Preço: 100.620
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Lingote de Metal Pal, 45 Couro, 4 Pano Requintado, 7 Material de Refrigeração Absoluta, 3 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 375
+Vida: 1.125
+Durabilidade: 30.000
+Preço: 118.030
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Lingote de Metal Pal, 52 Couro, 5 Pano Requintado, 8 Material de Refrigeração Absoluta, 4 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 400
+Vida: 1.200
+Durabilidade: 40.000
+Preço: 138.050
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Lingote de Metal Pal, 60 Couro, 6 Pano Requintado, 10 Material de Refrigeração Absoluta, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Cold_Resistant_Pal_Metal_Armor

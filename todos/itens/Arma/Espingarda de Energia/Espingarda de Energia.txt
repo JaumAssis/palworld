@@ -1,0 +1,54 @@
+ESPINGARDA DE ENERGIA
+
+Nome em inglês: Energy Shotgun
+Tipo: Arma
+Categoria: Espingarda
+Nível de tecnologia: 63
+Peso: 20
+Pontos de tecnologia: 5
+Preço de venda: 206.166
+Id no jogo: EnergyShotgun
+
+O QUE É
+Espingarda que dispara projéteis de energia.
+Com excelente cadência de tiro, seu poder de fogo à curta distância é de outro mundo.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 402
+Durabilidade: 300
+Tiros por carga: 10
+Preço: 2.061.660
+Fabricação: 155 Lingote de Marganês, 130 Exolita, 5 Núcleo Hipertérmico, 15 Computador
+
+RARIDADE: INCOMUM
+Ataque: 422
+Durabilidade: 450
+Tiros por carga: 11
+Preço: 2.551.990
+Fabricação: 193 Lingote de Marganês, 162 Exolita, 6 Núcleo Hipertérmico, 18 Computador, 5 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 442
+Durabilidade: 600
+Tiros por carga: 12
+Preço: 3.075.250
+Fabricação: 232 Lingote de Marganês, 195 Exolita, 7 Núcleo Hipertérmico, 22 Computador, 6 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 462
+Durabilidade: 900
+Tiros por carga: 13
+Preço: 3.594.910
+Fabricação: 271 Lingote de Marganês, 227 Exolita, 8 Núcleo Hipertérmico, 26 Computador, 7 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 482
+Durabilidade: 1.200
+Tiros por carga: 14
+Preço: 4.132.920
+Fabricação: 310 Lingote de Marganês, 260 Exolita, 10 Núcleo Hipertérmico, 30 Computador, 8 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Energy_Shotgun

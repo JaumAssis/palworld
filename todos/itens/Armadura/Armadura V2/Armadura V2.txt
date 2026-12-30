@@ -1,0 +1,36 @@
+ARMADURA V2
+
+Nome em inglês: V2 Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 56
+Peso: 30
+Pontos de tecnologia: 5 (Tecnologia Antiga)
+Preço de venda: 24.432
+Id no jogo: Octavia002_Armor
+
+O QUE É
+[Colaboração com ULTRAKILL]
+Armadura criada usando como referência os mecanismos de um robô pacificador fabricado numa terra distante.
+Embora a função de se autorreparar ao causar dano tenha sido removida, conta com blindagem ainda mais resistente.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 600
+Vida: 215
+Durabilidade: 19.000
+Preço: 244.320
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2
+Fabricação: 40 Plastiaço, 40 Lingote de Metal Pal, 20 Pano Requintado
+
+RARIDADE: LENDÁRIO
+Defesa: 750
+Vida: 1.900
+Durabilidade: 72.000
+Preço: 1.384.920
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/V2_Armor

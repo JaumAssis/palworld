@@ -1,0 +1,23 @@
+MACHADO DE METAL PAL
+
+Nome em inglês: Pal Metal Axe
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 44
+Peso: 25
+Pontos de tecnologia: 2
+Preço de venda: 11.292
+Id no jogo: Axe_Steal
+
+O QUE É
+Machado para cortar lenha.
+Graças ao Metal Pal, adquiriu um gume aterrador.
+É capaz de cortar facilmente até a dura madeira requintada que cresce em condições extremas.
+
+RARIDADE: ÉPICO
+Ataque: 120
+Durabilidade: 400
+Preço: 112.920
+Fabricação: 10 Lingote de Metal Pal, 10 Tábua de Madeira Requintada, 100 Pedra, 5 Corrosivo
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Pal_Metal_Axe

@@ -1,0 +1,21 @@
+CHAPÉU DE KILLAMARI
+
+Nome em inglês: Killamari Cap
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 50
+Id no jogo: HeadEquip026
+
+O QUE É
+Chapéu inspirado em um Killamari.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 500
+Efeitos: Redução de Dano de Escuridão Nv. 1
+Fabricação: 5 Tentáculo de Killamari
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Killamari_Cap

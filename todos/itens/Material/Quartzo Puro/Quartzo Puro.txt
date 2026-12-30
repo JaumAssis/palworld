@@ -1,0 +1,28 @@
+QUARTZO PURO
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: Quartz
+
+O QUE É
+Quartzo Puro encontrado em montanhas nevadas e outros lugares.
+Necessário para produzir Circuito Elétrico.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Pierdon Cryst: 4 a 5 (chance 100%)
+
+USADO PARA FABRICAR
+- Anel de Selo de Dragão (usa 20)
+- Apito do Apoio Dracônico (usa 20)
+- Bastão de Comando do Monarca do Breu (usa 15)
+- Bastão de Comando do Dragão Divino (usa 20)
+- Anel de Cryolinx (usa 20)
+- Circuito Elétrico (usa 2)
+- Lingote de Metal Pal (usa 1)
+- Lingote de Soralite (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

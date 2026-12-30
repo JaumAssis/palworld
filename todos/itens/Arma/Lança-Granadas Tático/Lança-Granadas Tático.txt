@@ -1,0 +1,54 @@
+LANÇA-GRANADAS TÁTICO
+
+Nome em inglês: Tactical Grenade Launcher
+Tipo: Arma
+Categoria: Lançador
+Nível de tecnologia: 72
+Peso: 30
+Pontos de tecnologia: 5
+Preço de venda: 229.554
+Id no jogo: SkyGrenadeLauncher
+
+O QUE É
+Lança-granadas criado usando lingotes de soralite.
+Com maior estabilidade na trajetória dos projéteis, possibilita ataques explosivos precisos à longa distância.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 6.722
+Durabilidade: 800
+Tiros por carga: 8
+Preço: 2.295.540
+Fabricação: 80 Lingote de Soralite, 15 Corrosivo, 5 Núcleo Hipertérmico, 5 Núcleo de IA
+
+RARIDADE: INCOMUM
+Ataque: 7.058
+Durabilidade: 1.200
+Tiros por carga: 10
+Preço: 2.796.410
+Fabricação: 100 Lingote de Soralite, 18 Corrosivo, 6 Núcleo Hipertérmico, 6 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 7.394
+Durabilidade: 1.600
+Tiros por carga: 10
+Preço: 3.292.140
+Fabricação: 120 Lingote de Soralite, 22 Corrosivo, 7 Núcleo Hipertérmico, 7 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 7.730
+Durabilidade: 2.400
+Tiros por carga: 12
+Preço: 3.787.870
+Fabricação: 140 Lingote de Soralite, 26 Corrosivo, 8 Núcleo Hipertérmico, 8 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 8.066
+Durabilidade: 3.200
+Tiros por carga: 12
+Preço: 4.601.880
+Fabricação: 160 Lingote de Soralite, 30 Corrosivo, 10 Núcleo Hipertérmico, 10 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Tactical_Grenade_Launcher

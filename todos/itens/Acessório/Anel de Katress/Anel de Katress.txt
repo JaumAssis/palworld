@@ -1,0 +1,21 @@
+ANEL DE KATRESS
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 34080
+Id no jogo: Accessory_Otomo_Dark_1
+
+O QUE É
+Acessório que reduz bastante o dano não elemental.
+Também fortalece bastante o dano de escuridão de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 20 Couro
+- 10 Pelo de Katress
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

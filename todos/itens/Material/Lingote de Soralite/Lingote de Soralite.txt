@@ -1,0 +1,44 @@
+LINGOTE DE SORALITE
+
+Tipo: Material
+Raridade: Comum
+Preço: 7200
+Nível de tecnologia: 66
+Id no jogo: SkyislandIngot
+
+O QUE É
+Material metálico da civilização antiga refinado a partir de um minério adormecido na Terra do Esplendor Celeste.
+Este raríssimo material processado serve de base para construções e equipamentos de alto padrão.
+Você pode refiná-lo na Forno da Civilização Antiga.
+
+COMO FABRICAR
+- 2 Soralite
+- 2 Quartzo Puro
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Soralítica (usa 2)
+- Cartucho de Dispersora de Raios (usa 2)
+- Munição de Fuzil de Plasma (usa 2)
+- Carga de Lança-Raios (usa 2)
+- Flecha de Arco Mecânico (usa 2)
+- Munição de Submetralhadora de Combate (usa 2)
+- Cartucho de Espingarda-Protótipo (usa 4)
+- Munição de Fuzil de Assalto Pesado (usa 2)
+- Carga de Lança-Granadas Tático (usa 4)
+- Núcleo de IA (usa 10)
+- Sela de Beakon Cryst (usa 24)
+- Sela de Whalaska Ignis (usa 20)
+- Sela de Dualith Noct (usa 12)
+- Sela de Dynamoff (usa 10)
+- Sela de Eidrolon (usa 20)
+- Sela de Roujay (usa 10)
+- Sela de Ophydia (usa 24)
+- Martelo de Bastigor (usa 30)
+- Sela de Shaolong (usa 32)
+- Lança-mísseis de Jetragon (usa 48)
+- Módulo Rastreador (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

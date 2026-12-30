@@ -1,0 +1,25 @@
+MÁSCARA DO OLHO DE CTHULHU
+
+Nome em inglês: Eye of Cthulhu Mask
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 15
+Preço de venda: 36
+Id no jogo: YakushimaHeadEquip006
+
+O QUE É
+[Colaboração com Terraria]
+Permite sentir a força sinistra do Olho de Cthulhu.
+São pouquíssimos os que conseguem obter isto.
+
+ONDE CONSEGUIR
+- Cai do Olho de Cthulhu.
+
+RARIDADE: LENDÁRIO
+Defesa: 350
+Vida: 800
+Durabilidade: 20.000
+Preço: 360
+Fabricação: 1 Barra Consagrada
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Eye_of_Cthulhu_Mask

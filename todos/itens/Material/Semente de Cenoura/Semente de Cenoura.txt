@@ -1,0 +1,23 @@
+SEMENTE DE CENOURA
+
+Tipo: Material
+Raridade: Comum
+Preço: 60
+Id no jogo: CarrotSeeds
+
+O QUE É
+Sementes que permitem cultivar Cenoura.
+São necessárias para criar uma plantação.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Ribbuny Botan: 1 a 1 (chance 100%)
+- Dinossom Lux: 1 a 2 (chance 100%)
+- Mossanda: 1 a 2 (chance 100%)
+- Palumba: 1 a 2 (chance 100%)
+- Wumpo Botan: 1 a 1 (chance 50%)
+- Prunelia: 1 a 1 (chance 50%)
+
+Fonte: https://palworld.gg/pt-BR/items

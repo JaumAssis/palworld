@@ -1,0 +1,20 @@
+ROUPA DE BAIXO QUENTE E REFRESCANTE
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 167040
+Id no jogo: Accessory_HeatColdResist_1
+
+O QUE É
+Acessório que oferece resistência ao frio e ao calor.
+
+COMO FABRICAR
+- 40 Pano Requintado
+- 20 Órgão de Ignição
+- 20 Órgão de Congelamento
+- 20 Polímero
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

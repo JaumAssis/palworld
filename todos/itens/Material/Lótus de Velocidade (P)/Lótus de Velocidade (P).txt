@@ -1,0 +1,22 @@
+LÓTUS DE VELOCIDADE (P)
+
+Tipo: Material
+Raridade: Raro
+Preço: 20000
+Id no jogo: Lotus_workspeed_01
+
+O QUE É
+Pequena flor laranja da sorte, raramente encontrada. 
+Serve como matéria-prima para o Elixir de Diligência.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Elixir de Diligência (usa 4)
+- Fruto de Vida (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

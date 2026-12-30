@@ -1,0 +1,21 @@
+CARTUCHO DE ESPINGARDA-PROTÓTIPO
+
+Tipo: Munição
+Raridade: Comum
+Preço: 3870
+Nível de tecnologia: 69
+Id no jogo: SkyShotgunBullet
+
+O QUE É
+Projétil usado com Espingarda-Protótipo.
+Você pode fazê-lo na Bancada da Civilização Antiga.
+
+COMO FABRICAR
+- 4 Lingote de Soralite
+- 8 Pólvora
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,22 @@
+CHAPÉU DE CATTIVA
+
+Nome em inglês: Cattiva Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 50
+Trocado por: 25 Moeda Cachorro
+Id no jogo: HeadEquip033
+
+O QUE É
+Chapéu inspirado em um Cattiva.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 500
+Efeitos: Redução de Dano Não Elemental Nv. 1
+Fabricação: 1 Pano
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Cattiva_Hat

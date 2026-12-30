@@ -1,0 +1,18 @@
+BILHETE DE BATALHA
+
+Tipo: Material
+Raridade: Épico
+Preço: 10
+Id no jogo: BattleTicket
+
+O QUE É
+Item obtido ao vencer o Coliseu sozinho.
+Junte vários para poder trocar por prêmios esplêndidos.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

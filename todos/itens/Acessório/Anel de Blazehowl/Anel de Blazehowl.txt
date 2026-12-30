@@ -1,0 +1,21 @@
+ANEL DE BLAZEHOWL
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 31200
+Id no jogo: Accessory_Otomo_Fire_1
+
+O QUE É
+Acessório que reduz bastante o dano por grama.
+Também fortalece bastante o dano de fogo de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Fragmento de Palúdio
+- 15 Órgão de Ignição
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

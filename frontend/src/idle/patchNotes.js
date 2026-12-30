@@ -4,6 +4,10 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-29',
     pt: [
+      'Depósito mais rápido: o time fica no alto, é só arrastar os Pals ou usar os botões. Cada Pal mostra vida, ataque, defesa e talento, e a ficha abre por cima, sem fechar o que estava aberto.',
+      'Missões diárias e semanais no cartão do painel do personagem. Dão moedas, Dogecoins, ovos e mais. A semanal mais difícil dá 2 fichas, que agora são a entrada do Boss.',
+      'Jornada muito mais longa: as áreas vão até o nível 500, a Torre até o 600 e os chefes do 200 ao 1000. Chefes batem mais forte em Pals de nível menor que o deles.',
+      'Amigos: adicione pelo nickname, aceite convites e veja quem está online. Agora cada nickname é de uma pessoa só.',
       '126 áreas em 11 ambientes, cada uma com dois Pals de dia e dois à noite. São 247 Pals nos mapas.',
       'Dia e noite: uma hora de verdade são 12 no jogo. À noite tudo escurece, e só então aparecem os Pals de Sombra.',
       'Boss: lute contra 7 lendários e 5 chefes de raid. Torre: 18 andares dos Reinos Selados.',
@@ -33,6 +37,10 @@ export const PATCH_NOTES = [
       'Moedas redesenhadas e espaço para as Dogecoins.',
     ],
     en: [
+      'Faster storage: the team stays at the top, just drag Pals or use the buttons. Each Pal shows health, attack, defense and talent, and the sheet opens on top without closing what was open.',
+      'Daily and weekly missions in the card on the character panel. They give coins, Dogecoins, eggs and more. The hardest weekly one gives 2 tokens, now the entry to Boss fights.',
+      'A much longer journey: areas go up to level 500, the Tower to 600 and bosses from 200 to 1000. Bosses hit harder on Pals below their level.',
+      'Friends: add people by nickname, accept requests and see who is online. Each nickname now belongs to one person only.',
       '126 areas in 11 environments, each with two Pals by day and two at night. That is 247 Pals on the maps.',
       'Day and night: one real hour is 12 in the game. At night everything goes dark, and only then do Dark Pals show up.',
       'Boss: fight 7 legendaries and 5 raid bosses. Tower: 18 floors of the Sealed Realms.',

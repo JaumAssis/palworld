@@ -1,0 +1,24 @@
+CASCA DE ÁRVORE ANTIGA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 800
+Id no jogo: Wood_Ancient
+
+O QUE É
+Casca de uma árvore que já viveu por um longo tempo sob condições extremas.
+Até os pedaços mais finos emanam uma força vital imensurável.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Amuleto de Reptyro (usa 30)
+- Cinto de Ferramentas dos Habitantes da Ilha (usa 30)
+- Óculos de Domador (usa 15)
+- Air Walker v1.0 (usa 15)
+
+Fonte: https://palworld.gg/pt-BR/items

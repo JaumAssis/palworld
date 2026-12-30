@@ -1,0 +1,21 @@
+MUNIÇÃO INFERIOR
+
+Tipo: Munição
+Raridade: Comum
+Preço: 40
+Nível de tecnologia: 21
+Id no jogo: RoughBullet
+
+O QUE É
+Projétil usado com Mosquete, Pistola de Sucata e armas similares.
+Você pode fazê-lo na Fábrica de Armas.
+
+COMO FABRICAR
+- 1 Lingote de Metal
+- 1 Pólvora
+Rende 20 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,22 @@
+ADORNO DE GHANGLER
+
+Nome em inglês: Ghangler Accessory
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 100
+Trocado por: 80 Bilhete de Batalha
+Id no jogo: HeadEquip059
+
+O QUE É
+Adorno para cabelo inspirado em um Ghangler.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 1.000
+Efeitos: Redução de Dano de Água Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Ghangler_Accessory

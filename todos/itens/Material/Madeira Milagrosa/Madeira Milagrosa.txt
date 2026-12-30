@@ -1,0 +1,23 @@
+MADEIRA MILAGROSA
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: Wood_WorldTree
+
+O QUE É
+Madeira rara que contém o poder da Árvore Mundial.
+Apenas artesãos experientes são capazes de processá-la.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Antiga (usa 3)
+- Célula Alada (usa 10)
+- Roupa de Baixo Antiexplosão (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

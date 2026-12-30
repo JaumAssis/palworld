@@ -1,0 +1,54 @@
+ESPINGARDA DESGASTADA
+
+Nome em inglês: Makeshift Shotgun
+Tipo: Arma
+Categoria: Espingarda
+Nível de tecnologia: 30
+Peso: 24
+Pontos de tecnologia: 2
+Preço de venda: 2.316
+Id no jogo: MakeshiftShotgun
+
+O QUE É
+Espingarda feita artesanalmente usando sucata.
+Apesar do alcance reduzido, é poderosa em combates à curta distância.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 215
+Durabilidade: 200
+Tiros por carga: 1
+Preço: 23.160
+Fabricação: 60 Lingote de Metal, 15 Óleo de Pal Requintado, 50 Fibra
+
+RARIDADE: INCOMUM
+Ataque: 258
+Durabilidade: 300
+Tiros por carga: 1
+Preço: 28.680
+Fabricação: 75 Lingote de Metal, 18 Óleo de Pal Requintado, 62 Fibra
+
+RARIDADE: RARO
+Ataque: 290
+Durabilidade: 400
+Tiros por carga: 1
+Preço: 34.560
+Fabricação: 90 Lingote de Metal, 22 Óleo de Pal Requintado, 75 Fibra
+
+RARIDADE: ÉPICO
+Ataque: 322
+Durabilidade: 600
+Tiros por carga: 1
+Preço: 41.640
+Fabricação: 105 Lingote de Metal, 26 Óleo de Pal Requintado, 87 Fibra, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 376
+Durabilidade: 800
+Tiros por carga: 1
+Preço: 48.720
+Fabricação: 120 Lingote de Metal, 30 Óleo de Pal Requintado, 100 Fibra, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Makeshift_Shotgun

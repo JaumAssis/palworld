@@ -1,0 +1,37 @@
+FULGORITA DO FOGO
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Fire
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Fogo
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Petallia Ignis: 1 a 3 (chance 50%)
+- Pyrin: 10 a 20 (chance 100%)
+- Pyrin Noct: 10 a 20 (chance 100%)
+- Chillet Ignis: 10 a 20 (chance 100%)
+- Ragnahawk: 10 a 20 (chance 100%)
+- Moldron: 10 a 20 (chance 100%)
+- Blazehowl: 10 a 20 (chance 100%)
+- Blazehowl Noct: 10 a 20 (chance 100%)
+- Suzaku: 10 a 20 (chance 100%)
+- Blazamut: 10 a 20 (chance 100%)
+- Whalaska Ignis: 1 a 3 (chance 50%)
+- Knocklem Ignis: 1 a 3 (chance 50%)
+- Flaracle: 1 a 3 (chance 50%)
+- Dupin: 1 a 3 (chance 50%)
+- Renjishi: 1 a 3 (chance 50%)
+- Faleris: 10 a 20 (chance 100%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar do Fogo (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

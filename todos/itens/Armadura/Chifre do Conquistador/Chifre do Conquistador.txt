@@ -1,0 +1,22 @@
+CHIFRE DO CONQUISTADOR
+
+Nome em inglês: Horns of Supremacy
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 29
+Id no jogo: HeadEquip041
+
+O QUE É
+Permite sentir a força sinistra do Blazamut Ryu [Supremo].
+São pouquíssimos os que conseguem obter isto.
+
+RARIDADE: LENDÁRIO
+Defesa: 30
+Vida: 80
+Durabilidade: 5.000
+Preço: 290
+Efeitos: Redução de Dano de Água Nv. 1
+Fabricação: 1 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Horns_of_Supremacy

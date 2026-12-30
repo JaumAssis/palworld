@@ -1,0 +1,27 @@
+COMPUTADOR
+
+Tipo: Material
+Raridade: Comum
+Preço: 22440
+Nível de tecnologia: 50
+Id no jogo: Computer
+
+O QUE É
+Um componente fundamental em tecnologias modernas,
+sendo usado para controlar recursos automatizados e maquinário avançado.
+Você pode fazê-lo na Fábrica de Linha II.
+
+COMO FABRICAR
+- 2 Circuito Elétrico
+- 3 Plastiaço
+- 2 Biobateria
+- 2 Fibra de Carbono
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Míssil (usa 1)
+- Núcleo de IA (usa 5)
+
+Fonte: https://palworld.gg/pt-BR/items

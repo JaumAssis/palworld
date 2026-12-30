@@ -1,0 +1,23 @@
+LANÇA DE METAL REFINADO
+
+Nome em inglês: Refined Metal Spear
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 34
+Peso: 20
+Pontos de tecnologia: 3
+Preço de venda: 942
+Id no jogo: Spear_3
+
+O QUE É
+Lança útil em combates à curta distância.
+É feita de metal de qualidade, contando com poder de ataque melhorado.
+De longo alcance, permite lutar mantendo-se um pouco distante.
+
+RARIDADE: COMUM
+Ataque: 310
+Durabilidade: 300
+Preço: 9.420
+Fabricação: 36 Madeira, 18 Pedra, 10 Lingote de Metal Refinado
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Refined_Metal_Spear

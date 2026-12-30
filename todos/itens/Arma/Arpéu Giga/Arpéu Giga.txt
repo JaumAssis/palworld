@@ -1,0 +1,21 @@
+ARPÉU GIGA
+
+Nome em inglês: Giga Grappling Gun
+Tipo: Arma
+Categoria: Gancho
+Nível de tecnologia: 31
+Peso: 1
+Pontos de tecnologia: 3 (Tecnologia Antiga)
+Preço de venda: 1.793
+Id no jogo: GrapplingGun3
+
+O QUE É
+Arpéu que permite movimento em alta velocidade.
+Dispare o gancho na direção de destino para puxar seu corpo até lá.
+Feito com base nos dados de protótipos, este modelo atingiu uma funcionalidade ainda melhor.
+
+RARIDADE: RARO
+Preço: 17.930
+Fabricação: 30 Fragmento de Palúdio, 30 Lingote de Metal, 80 Fibra, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Giga_Grappling_Gun

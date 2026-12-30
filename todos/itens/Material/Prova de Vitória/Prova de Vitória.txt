@@ -1,0 +1,18 @@
+PROVA DE VITÓRIA
+
+Tipo: Material
+Raridade: Épico
+Preço: 1
+Id no jogo: PlayerDropItem
+
+O QUE É
+Prova honrosa que só pode ser obtida por aqueles que conquistaram a vitória.
+Possuir isto demonstra sua superioridade em combate.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,21 @@
+CARTUCHO DE ENERGIA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 280
+Nível de tecnologia: 51
+Id no jogo: LaserBullet
+
+O QUE É
+Projétil usado com Fuzil Laser e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 1 Biobateria
+- 2 Lingote de Metal Pal
+Rende 20 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

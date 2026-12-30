@@ -1,0 +1,24 @@
+GRANADA DE FRAGMENTAÇÃO MELHORADA
+
+Nome em inglês: Frag Grenade Mk2
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 53
+Peso: 0.1
+Pontos de tecnologia: 3
+Preço de venda: 790
+Id no jogo: FragGrenade_Super
+
+O QUE É
+Granada de fragmentação melhorada.
+Depois de arremessada, ela explode em alguns segundos e causa dano ao inimigo.
+
+ONDE CONSEGUIR
+- Também aparece em acampamentos e bases inimigas.
+
+RARIDADE: COMUM
+Ataque: 4.000
+Preço: 7.900
+Fabricação: 1 Pólvora, 3 Lingote de Metal Pal, 3 Óleo cru
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Frag_Grenade_Mk2

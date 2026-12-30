@@ -1,0 +1,33 @@
+POLÍMERO
+
+Tipo: Material
+Raridade: Comum
+Preço: 1080
+Nível de tecnologia: 33
+Id no jogo: Polymer
+
+O QUE É
+Polímero criado por meio do processamento de óleo.
+Necessário para produzir armas de fogo, por exemplo.
+Você pode fazê-lo na Fábrica de Linha.
+
+COMO FABRICAR
+- 2 Óleo de Pal Requintado
+- 1 Enxofre
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Roupa de Baixo Quente e Refrescante (usa 20)
+- Apito do Apoio de Defesa (usa 15)
+- Amuleto de Comerciante Itinerante (usa 30)
+- Amuleto da Equipe de Reconhecimento (usa 30)
+- Bastão de Comando do Dragão Divino (usa 20)
+- Circuito Elétrico (usa 1)
+- Minigun de Grizzbolt (usa 20)
+- Lança-mísseis de Relaxaurus (usa 35)
+- Lança-mísseis de Relaxaurus Lux (usa 42)
+- Espingarda de Nyafia (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

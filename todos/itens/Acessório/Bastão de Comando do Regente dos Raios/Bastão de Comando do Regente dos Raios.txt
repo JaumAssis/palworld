@@ -1,0 +1,21 @@
+BASTÃO DE COMANDO DO REGENTE DOS RAIOS
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 40080
+Id no jogo: Otomo_ATElectricity_ElementBoost_1
+
+O QUE É
+Acessório que aumenta bastante o poder de ataque de Pals lutando ao seu lado.
+Também fortalece bastante o dano elétrico dos Pals.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Chifre
+- 10 Órgão Elétrico
+- 5 Núcleo da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

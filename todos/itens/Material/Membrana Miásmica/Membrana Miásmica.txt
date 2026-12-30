@@ -1,0 +1,22 @@
+MEMBRANA MIÁSMICA
+
+Tipo: Material
+Raridade: Nível 5 (o site não dá nome a essa raridade)
+Preço: 5000
+Id no jogo: UniqueMaterial_FlowerPrince
+
+O QUE É
+Órgão que protege o Dandilord
+da névoa corrosiva que ele mesmo libera.
+É capaz de filtrar a névoa para eliminar seu veneno.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Máscara de Névoa Corrosiva (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

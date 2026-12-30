@@ -1,0 +1,24 @@
+SEMENTE DE CEBOLA
+
+Tipo: Material
+Raridade: Comum
+Preço: 70
+Id no jogo: OnionSeeds
+
+O QUE É
+Sementes que permitem cultivar Cebola.
+São necessárias para criar uma plantação.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Vaelet: 1 a 1 (chance 50%)
+- Palumba: 1 a 2 (chance 100%)
+- Broncherry: 1 a 2 (chance 100%)
+- Broncherry Aqua: 1 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Anel de Vaelet (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

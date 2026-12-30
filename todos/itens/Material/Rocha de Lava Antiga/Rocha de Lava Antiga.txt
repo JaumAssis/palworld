@@ -1,0 +1,24 @@
+ROCHA DE LAVA ANTIGA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 1000
+Id no jogo: Lava_Ancient
+
+O QUE É
+Rocha de lava formada ao longo de muito tempo sob condições extremas.
+A lava azul nela contida continua a emitir calor ainda hoje.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Amuleto de Wumpo (usa 30)
+- Cinto de Warsect Terra (usa 30)
+- Air Walker v2.0 (usa 30)
+- Anel da Confiança (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

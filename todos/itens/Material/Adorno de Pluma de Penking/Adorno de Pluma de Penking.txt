@@ -1,0 +1,19 @@
+ADORNO DE PLUMA DE PENKING
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_CaptainPenguin
+
+O QUE É
+Adorno de pluma que caiu de um Penking.
+Caracterizado por sua coloração vibrante, é usado como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Penking: 1 a 1 (chance 50%)
+- Penking Lux: 1 a 1 (chance 50%)
+
+Fonte: https://palworld.gg/pt-BR/items

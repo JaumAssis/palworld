@@ -1,0 +1,38 @@
+FIBRA DE CARBONO
+
+Tipo: Material
+Raridade: Comum
+Preço: 840
+Nível de tecnologia: 35
+Id no jogo: CarbonFiber
+
+O QUE É
+Material superior que é tanto leve quanto resistente.
+Pode ser usado para fazer armaduras.
+Você pode fazê-lo na Fábrica de Linha.
+
+COMO FABRICAR
+- 2 Carvão Mineral
+- 1 Órgão de Ignição
+
+QUAIS PALS DERRUBAM
+- Shadowbeak: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Flecha Reforçada (usa 2)
+- Flecha Avançada (usa 5)
+- Amuleto de Reptyro (usa 30)
+- Proteção de Neptilius (usa 15)
+- Planador Giga (usa 15)
+- Planador Tera (usa 25)
+- Biobateria (usa 1)
+- Computador (usa 2)
+- Saco de Ração Gigante (usa 10)
+- Saco de Ração Colossal (usa 20)
+- Suporte Adicional para Arma 2 (usa 20)
+- Bolsa de Expansão Grande (usa 10)
+- Bolsa de Expansão Gigantesca (usa 20)
+- Módulo Deslizante (usa 15)
+- Módulo de Mira II (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

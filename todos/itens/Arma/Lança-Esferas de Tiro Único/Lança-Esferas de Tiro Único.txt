@@ -1,0 +1,20 @@
+LANÇA-ESFERAS DE TIRO ÚNICO
+
+Nome em inglês: Single-Shot Sphere Launcher
+Tipo: Arma
+Categoria: Lançador
+Nível de tecnologia: 26
+Peso: 30
+Pontos de tecnologia: 4 (Tecnologia Antiga)
+Preço de venda: 2.364
+Id no jogo: SphereLauncher_Once
+
+O QUE É
+Lançador usado para disparar esferas.
+Permite capturar inclusive Pals mais distantes.
+
+RARIDADE: COMUM
+Preço: 23.640
+Fabricação: 50 Lingote de Metal, 100 Pedra, 50 Fragmento de Palúdio, 3 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Single-Shot_Sphere_Launcher

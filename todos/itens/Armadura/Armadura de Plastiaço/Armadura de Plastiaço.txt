@@ -1,0 +1,59 @@
+ARMADURA DE PLASTIAÇO
+
+Nome em inglês: Plasteel Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 51
+Peso: 35
+Pontos de tecnologia: 5
+Preço de venda: 15.156
+Id no jogo: PlasticArmor
+
+O QUE É
+Armadura feita de Plastiaço.
+Além da defesa melhorada, também conseguiram reduzir seu peso.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 385
+Vida: 1.300
+Durabilidade: 18.000
+Preço: 151.560
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1
+Fabricação: 30 Plastiaço, 30 Lingote de Metal Pal, 5 Pano Requintado
+
+RARIDADE: INCOMUM
+Defesa: 500
+Vida: 1.560
+Durabilidade: 27.000
+Preço: 190.000
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Plastiaço, 37 Lingote de Metal Pal, 6 Pano Requintado, 3 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 539
+Vida: 1.690
+Durabilidade: 36.000
+Preço: 230.560
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Plastiaço, 45 Lingote de Metal Pal, 7 Pano Requintado, 4 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 577
+Vida: 1.820
+Durabilidade: 54.000
+Preço: 266.590
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Plastiaço, 52 Lingote de Metal Pal, 8 Pano Requintado, 5 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 616
+Vida: 1.950
+Durabilidade: 72.000
+Preço: 310.320
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Plastiaço, 60 Lingote de Metal Pal, 10 Pano Requintado, 6 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Plasteel_Armor

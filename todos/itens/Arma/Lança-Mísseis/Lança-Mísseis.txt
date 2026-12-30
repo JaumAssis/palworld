@@ -1,0 +1,51 @@
+LANÇA-MÍSSEIS
+
+Nome em inglês: Guided Missile Launcher
+Tipo: Arma
+Categoria: Lançador
+Nível de tecnologia: 56
+Id no jogo: GuidedMissileLauncher
+
+O QUE É
+Capaz de disparar mísseis que perseguem o inimigo automaticamente.
+Os mísseis explodem ao contato, causando dano em grande área.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 5.900
+Durabilidade: 300
+Tiros por carga: 1
+Preço: 461.040
+Fabricação: 100 Lingote de Metal Pal, 50 Plastiaço, 25 Fibra de Carbono, 5 Computador
+
+RARIDADE: INCOMUM
+Ataque: 6.785
+Durabilidade: 450
+Tiros por carga: 1
+Preço: 572.600
+Fabricação: 125 Lingote de Metal Pal, 62 Plastiaço, 31 Fibra de Carbono, 6 Computador, 4 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 7.375
+Durabilidade: 600
+Tiros por carga: 1
+Preço: 683.590
+Fabricação: 150 Lingote de Metal Pal, 75 Plastiaço, 37 Fibra de Carbono, 7 Computador, 5 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 7.965
+Durabilidade: 900
+Tiros por carga: 1
+Preço: 791.560
+Fabricação: 175 Lingote de Metal Pal, 87 Plastiaço, 43 Fibra de Carbono, 8 Computador, 6 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 8.850
+Durabilidade: 1.200
+Tiros por carga: 1
+Preço: 930.480
+Fabricação: 200 Lingote de Metal Pal, 100 Plastiaço, 50 Fibra de Carbono, 10 Computador, 7 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons (sem página no Fandom)

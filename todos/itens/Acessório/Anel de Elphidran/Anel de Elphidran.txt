@@ -1,0 +1,21 @@
+ANEL DE ELPHIDRAN
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 35280
+Id no jogo: Accessory_Otomo_Dargon_1
+
+O QUE É
+Acessório que reduz bastante o dano por escuridão.
+Também fortalece bastante o dano dracônico de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 20 Osso
+- 20 Óleo de Pal Requintado
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

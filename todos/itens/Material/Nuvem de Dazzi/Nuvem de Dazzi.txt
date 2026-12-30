@@ -1,0 +1,22 @@
+NUVEM DE DAZZI
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_RaijinDaughter
+
+O QUE É
+Nuvem que caiu de um Dazzi.
+Bastante fofinha, é usada como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Dazzi: 1 a 1 (chance 100%)
+- Dazzi Noct: 1 a 1 (chance 100%)
+
+USADO PARA FABRICAR
+- Nuvens de Trovão do Regresso (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

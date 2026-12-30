@@ -1,0 +1,55 @@
+BESTA
+
+Nome em inglês: Crossbow
+Tipo: Arma
+Categoria: Besta
+Nível de tecnologia: 13
+Peso: 13
+Pontos de tecnologia: 2
+Preço de venda: 432
+Id no jogo: BowGun
+
+O QUE É
+Permite disparar [Flecha] sem esforço nenhum.
+Requer algum tempo para ser armado, mas garante um golpe potente.
+
+ONDE CONSEGUIR
+- O esquema lendário pode cair do Alfa Bushi.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 280
+Durabilidade: 300
+Tiros por carga: 1
+Preço: 4.320
+Fabricação: 50 Madeira, 40 Pedra, 10 Lingote de Metal, 2 Prego
+
+RARIDADE: INCOMUM
+Ataque: 364
+Durabilidade: 800
+Tiros por carga: 1
+Preço: 5.210
+Fabricação: 62 Madeira, 50 Pedra, 12 Lingote de Metal, 2 Prego
+
+RARIDADE: RARO
+Ataque: 406
+Durabilidade: 1.000
+Tiros por carga: 1
+Preço: 6.480
+Fabricação: 75 Madeira, 60 Pedra, 15 Lingote de Metal, 3 Prego
+
+RARIDADE: ÉPICO
+Ataque: 448
+Durabilidade: 1.200
+Tiros por carga: 1
+Preço: 7.440
+Fabricação: 87 Madeira, 70 Pedra, 17 Lingote de Metal, 4 Prego
+
+RARIDADE: LENDÁRIO
+Ataque: 490
+Durabilidade: 1.400
+Tiros por carga: 1
+Preço: 9.910
+Fabricação: 100 Madeira, 80 Pedra, 20 Lingote de Metal, 5 Prego, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Crossbow

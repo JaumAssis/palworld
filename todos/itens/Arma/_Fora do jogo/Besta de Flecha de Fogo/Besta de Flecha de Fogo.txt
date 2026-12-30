@@ -1,0 +1,21 @@
+BESTA DE FLECHA DE FOGO
+
+ATENÇÃO: foi removido do jogo na versão 1.0.
+O nome em português é uma tradução livre, não o oficial do jogo.
+
+Nome em inglês: Fire Arrow Crossbow
+Tipo: Arma
+Peso: 13
+Pontos de tecnologia: 2
+Preço de venda: 2.520
+
+O QUE É
+Besta que causa dano de fogo. Usa Flecha de Fogo.
+
+NÚMEROS
+Ataque: 280
+Durabilidade: 300
+Tiros por carga: 1
+Fabricação: 50 Madeira, 50 Pedra, 15 Lingote de Metal, 3 Prego, 5 Órgão de Ignição
+
+Fonte: https://palworld.fandom.com/wiki/Fire_Arrow_Crossbow

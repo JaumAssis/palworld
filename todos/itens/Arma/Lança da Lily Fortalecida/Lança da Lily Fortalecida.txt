@@ -1,0 +1,31 @@
+LANÇA DA LILY FORTALECIDA
+
+Nome em inglês: Enhanced Lily's Spear
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 68
+Peso: 10
+Pontos de tecnologia: 4
+Preço de venda: 50.856
+Id no jogo: Spear_ForestBoss2
+
+O QUE É
+Versão reforçada da lança adorada por Lily.
+É com esta arma que ela transforma em peneira aqueles que menosprezam Pals.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: RARO
+Ataque: 1.200
+Durabilidade: 600
+Preço: 508.560
+Fabricação: 20 Fragmento de Palúdio, 30 Lingote de Soralite, 20 Pano Requintado, 20 Tábua de Madeira Requintada
+
+RARIDADE: LENDÁRIO
+Ataque: 1.500
+Durabilidade: 2.400
+Preço: 985.440
+Fabricação: 40 Fragmento de Palúdio, 60 Lingote de Soralite, 30 Pano Requintado, 40 Tábua de Madeira Requintada
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Enhanced_Lily%27s_Spear

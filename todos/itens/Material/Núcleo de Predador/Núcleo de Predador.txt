@@ -1,0 +1,30 @@
+NÚCLEO DE PREDADOR
+
+Tipo: Material
+Raridade: Épico
+Preço: 20000
+Id no jogo: PredatorCrystal
+
+O QUE É
+Núcleo deixado por Pals predadores.
+Repleto de uma energia misteriosa.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Elixir de Viço (usa 1)
+- Elixir de Vigor (usa 1)
+- Elixir de Agressão (usa 1)
+- Elixir de Diligência (usa 1)
+- Elixir de Gigante (usa 1)
+- Panaceia de Viço (usa 2)
+- Panaceia de Vigor (usa 2)
+- Panaceia de Agressão (usa 2)
+- Panaceia de Diligência (usa 2)
+- Panaceia de Gigante (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

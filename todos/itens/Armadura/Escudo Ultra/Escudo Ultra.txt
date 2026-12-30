@@ -1,0 +1,23 @@
+ESCUDO ULTRA
+
+Nome em inglês: Ultra Shield
+Tipo: Armadura
+Categoria: Escudo
+Nível de tecnologia: 55
+Peso: 5
+Pontos de tecnologia: 4
+Preço de venda: 29.856
+Id no jogo: Shield_Ultra
+
+O QUE É
+Escudo fantástico criado com a tecnologia do palúdio.
+Ele se conserta automaticamente após algum tempo sem sofrer ataques.
+Como resultado de ainda mais experiências, atingiu-se uma qualidade antes inimaginável.
+
+RARIDADE: ÉPICO
+Escudo: 1.520
+Durabilidade: 20.000
+Preço: 298.560
+Fabricação: 30 Peça da Civilização Antiga, 150 Fragmento de Palúdio, 50 Plastiaço, 10 Biobateria, 30 Núcleo da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Ultra_Shield

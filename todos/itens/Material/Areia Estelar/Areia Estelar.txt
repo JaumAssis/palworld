@@ -1,0 +1,31 @@
+AREIA ESTELAR
+
+Tipo: Material
+Raridade: Comum
+Preço: 1000
+Id no jogo: NightStone
+
+O QUE É
+Areia que pode ser coletada nos desertos à noite.
+Pode servir de material para certos acessórios.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Starryon Primo: 1 a 2 (chance 100%)
+- Wistella: 1 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Cinto Antigravidade (usa 10)
+- Botas de Pulo Duplo (usa 20)
+- Botas de Pulo Triplo (usa 50)
+- Botas de Corrida Aérea (usa 20)
+- Botas de Corrida Aérea Dupla (usa 30)
+- Botas de Corrida Aérea Tripla (usa 40)
+- Air Walker v1.0 (usa 30)
+- Air Walker v2.0 (usa 40)
+- Air Walker v3.0 (usa 50)
+- Air Walker EX (usa 60)
+
+Fonte: https://palworld.gg/pt-BR/items

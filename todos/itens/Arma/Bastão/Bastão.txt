@@ -1,0 +1,22 @@
+BASTÃO
+
+Nome em inglês: Bat
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 7
+Peso: 3
+Pontos de tecnologia: 1
+Preço de venda: 58
+Id no jogo: Bat2
+
+O QUE É
+Bastão de beisebol que também pode ser usado para combate à curta distância.
+Os Pals são grandes demais para servirem de bola.
+
+RARIDADE: COMUM
+Ataque: 50
+Durabilidade: 150
+Preço: 580
+Fabricação: 30 Madeira, 10 Pedra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Bat

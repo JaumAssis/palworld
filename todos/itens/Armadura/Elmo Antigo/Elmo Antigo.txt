@@ -1,0 +1,60 @@
+ELMO ANTIGO
+
+Nome em inglês: Ancient Helm
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 68
+Peso: 15
+Pontos de tecnologia: 5
+Preço de venda: 77.986
+Id no jogo: AncientHelmet
+
+O QUE É
+Capacete antigo feito a partir de Lingote de Soralite.
+Protege seu usuário com a sabedoria herdada de tempos imemoriais.
+Sua capacidade defensiva é muito superior à de equipamentos modernos.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 500
+Vida: 1.200
+Durabilidade: 25.000
+Preço: 779.860
+Efeitos: Redução de Dano Não Elemental Nv. 1, Redução de Dano Dracônico Nv. 1
+Fabricação: 20 Lingote de Soralite, 2 Núcleo de IA
+
+RARIDADE: INCOMUM
+Defesa: 550
+Vida: 1.320
+Durabilidade: 37.500
+Preço: 830.260
+Efeitos: Redução de Dano Não Elemental Nv. 1, Redução de Dano Dracônico Nv. 1
+Fabricação: 25 Lingote de Soralite, 2 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 575
+Vida: 1.380
+Durabilidade: 50.000
+Preço: 1.178.180
+Efeitos: Redução de Dano Não Elemental Nv. 1, Redução de Dano Dracônico Nv. 1
+Fabricação: 30 Lingote de Soralite, 3 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 600
+Vida: 1.440
+Durabilidade: 75.000
+Preço: 1.526.110
+Efeitos: Redução de Dano Não Elemental Nv. 1, Redução de Dano Dracônico Nv. 1
+Fabricação: 35 Lingote de Soralite, 4 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 650
+Vida: 1.560
+Durabilidade: 100.000
+Preço: 1.874.040
+Efeitos: Redução de Dano Não Elemental Nv. 1, Redução de Dano Dracônico Nv. 1
+Fabricação: 40 Lingote de Soralite, 5 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Ancient_Helm

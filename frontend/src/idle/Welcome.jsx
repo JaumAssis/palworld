@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { STARTERS } from './balance'
 import { TRAINERS } from './engine'
-import { COLORS, NICK_MAX, ORIGINAL, PARTS, cleanNick, swatch } from './look'
+import { COLORS, ORIGINAL, PARTS, swatch } from './look'
+import { reserveNick } from './social'
 import { PAL_NAMES, useIdleText } from './strings'
 import LangButton from './LangButton'
 import MapBackdrop from './MapBackdrop'
+import NickField from './NickField'
 import PalSprite from './PalSprite'
 import PixelText from './PixelText'
 import PixelTitle from './PixelTitle'
@@ -14,16 +16,21 @@ import TrainerSprite from './TrainerSprite'
 function Creator({ profile, onChange, onNext }) {
   const { t } = useIdleText()
   const { trainer, look, nick } = profile
-  const [failed, setFailed] = useState(false)
+  const [error, setError] = useState(null)
+  const [busy, setBusy] = useState(false)
 
-  function handleSubmit(e) {
+  // O nickname é reservado no servidor antes de seguir: dois jogadores nunca ficam com o mesmo.
+  async function handleSubmit(e) {
     e.preventDefault()
-    const clean = cleanNick(nick)
-    if (!clean) {
-      setFailed(true)
+    if (busy) return
+    setBusy(true)
+    const result = await reserveNick(nick)
+    setBusy(false)
+    if (!result.nick) {
+      setError(result.error)
       return
     }
-    onChange({ ...profile, nick: clean })
+    onChange((now) => ({ ...now, nick: result.nick })) // a cor pode ter mudado durante a espera
     onNext()
   }
 
@@ -36,19 +43,7 @@ function Creator({ profile, onChange, onNext }) {
         </div>
       </div>
       <div className="pi-creator-form">
-        <label className="pi-nick">
-          {t('nick')}
-          <input
-            value={nick}
-            onChange={(e) => { onChange({ ...profile, nick: e.target.value }); setFailed(false) }}
-            maxLength={NICK_MAX}
-            autoComplete="off"
-            spellCheck="false"
-            aria-invalid={failed}
-            aria-describedby="nick-hint"
-          />
-        </label>
-        <p id="nick-hint" className={failed ? 'pi-hint pi-hint-error' : 'pi-hint'} role={failed ? 'alert' : undefined}>{t(failed ? 'nickError' : 'nickHint')}</p>
+        <NickField value={nick} error={error} onChange={(next) => { onChange({ ...profile, nick: next }); setError(null) }} />
         <div className="pi-choice" role="group" aria-label={t('character')}>
           {TRAINERS.map((id) => (
             <button key={id} type="button" title={`${t('tipTrainer')}: ${t(id)}`} aria-pressed={id === trainer} onClick={() => onChange({ ...profile, trainer: id })}>{t(id)}</button>
@@ -70,7 +65,7 @@ function Creator({ profile, onChange, onNext }) {
             ))}
           </div>
         ))}
-        <button className="pl-cta pl-cta-small" title={t('tipNext')}>{t('next')}</button>
+        <button className="pl-cta pl-cta-small" disabled={busy} title={t('tipNext')}>{t(busy ? 'checking' : 'next')}</button>
       </div>
     </form>
   )
@@ -78,10 +73,10 @@ function Creator({ profile, onChange, onNext }) {
 
 // Primeira vez no jogo: a pessoa cria o personagem e escolhe o primeiro Pal. A apresentação da
 // tela (Tour) vem em seguida, já com o jogo aberto.
-export default function Welcome({ engine }) {
+export default function Welcome({ engine, nick = '' }) {
   const { t } = useIdleText()
   const [step, setStep] = useState('look')
-  const [profile, setProfile] = useState({ trainer: TRAINERS[0], look: ORIGINAL, nick: '' })
+  const [profile, setProfile] = useState({ trainer: TRAINERS[0], look: ORIGINAL, nick })
   return (
     <main className="pl-page pi-start">
       <MapBackdrop hunt="meadow" x={1180} y={760} />

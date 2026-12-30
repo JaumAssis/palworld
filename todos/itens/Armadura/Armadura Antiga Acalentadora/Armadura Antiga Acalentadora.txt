@@ -1,0 +1,59 @@
+ARMADURA ANTIGA ACALENTADORA
+
+Nome em inglês: Cold-Resistant Ancient Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 77
+Peso: 35
+Pontos de tecnologia: 5
+Preço de venda: 214.404
+Id no jogo: AncientArmorCold
+
+O QUE É
+Armadura Antiga melhorada.
+Com uma resistência ao frio aprimorada ainda mais pela tecnologia antiga, mantém suas capacidades até em ambientes de frio intenso.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 840
+Vida: 2.400
+Durabilidade: 25.000
+Preço: 2.144.040
+Efeitos: Resistência ao Frio Nv. 3, Resistência ao Calor Nv. 2, Redução de Dano de Gelo Nv. 1
+Fabricação: 30 Lingote de Paloxita, 5 Núcleo de IA, 50 Material de Refrigeração Absoluta
+
+RARIDADE: INCOMUM
+Defesa: 924
+Vida: 2.640
+Durabilidade: 37.500
+Preço: 2.601.220
+Efeitos: Resistência ao Frio Nv. 3, Resistência ao Calor Nv. 2, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Lingote de Paloxita, 6 Núcleo de IA, 62 Material de Refrigeração Absoluta, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 966
+Vida: 2.760
+Durabilidade: 50.000
+Preço: 3.072.700
+Efeitos: Resistência ao Frio Nv. 3, Resistência ao Calor Nv. 2, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Lingote de Paloxita, 7 Núcleo de IA, 75 Material de Refrigeração Absoluta, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 1.008
+Vida: 2.880
+Durabilidade: 75.000
+Preço: 3.523.870
+Efeitos: Resistência ao Frio Nv. 3, Resistência ao Calor Nv. 2, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Lingote de Paloxita, 8 Núcleo de IA, 87 Material de Refrigeração Absoluta, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 1.092
+Vida: 3.120
+Durabilidade: 100.000
+Preço: 4.298.880
+Efeitos: Resistência ao Frio Nv. 3, Resistência ao Calor Nv. 2, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Lingote de Paloxita, 10 Núcleo de IA, 100 Material de Refrigeração Absoluta, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Cold-Resistant_Ancient_Armor

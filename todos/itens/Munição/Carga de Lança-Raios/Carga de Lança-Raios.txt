@@ -1,0 +1,22 @@
+CARGA DE LANÇA-RAIOS
+
+Tipo: Munição
+Raridade: Comum
+Preço: 13660
+Nível de tecnologia: 80
+Id no jogo: BeamLauncherBullet
+
+O QUE É
+Projétil usado com Lança-Raios.
+Você pode fazê-lo na Bancada da Civilização Antiga.
+
+COMO FABRICAR
+- 1 Biobateria
+- 6 Lingote de Paloxita
+- 2 Lingote de Soralite
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

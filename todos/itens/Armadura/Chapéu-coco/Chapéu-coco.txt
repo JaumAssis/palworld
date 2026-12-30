@@ -1,0 +1,26 @@
+CHAPÉU-COCO
+
+Nome em inglês: Bowler Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 864
+Id no jogo: Head012
+
+O QUE É
+Chapéu redondo e resistente.
+Costumava ser vendido como um chapéu
+que |não se estraga mesmo se pisado por um Mammorest|.
+
+ONDE CONSEGUIR
+- O esquema é vendido pelo Mercador Errante.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 8.640
+Efeitos: Redução de Dano Não Elemental Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Bowler_Hat

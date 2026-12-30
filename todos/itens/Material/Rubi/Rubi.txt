@@ -1,0 +1,22 @@
+RUBI
+
+Tipo: Material
+Raridade: Comum
+Preço: 20000
+Id no jogo: Ruby
+
+O QUE É
+Joia com um brilho vermelho.
+Comerciantes podem comprá-la por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Direhowl: 1 a 1 (chance 3%)
+- Vanwyrm: 1 a 2 (chance 1%)
+- Relaxaurus: 1 a 1 (chance 5%)
+- Tetroise: 1 a 2 (chance 100%)
+- Roujay: 1 a 2 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

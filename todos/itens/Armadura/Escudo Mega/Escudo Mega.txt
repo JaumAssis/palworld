@@ -1,0 +1,23 @@
+ESCUDO MEGA
+
+Nome em inglês: Mega Shield
+Tipo: Armadura
+Categoria: Escudo
+Nível de tecnologia: 16
+Peso: 5
+Pontos de tecnologia: 2
+Preço de venda: 1.140
+Id no jogo: Shield_02
+
+O QUE É
+Escudo fantástico criado com a tecnologia do palúdio.
+Ele se conserta automaticamente após algum tempo sem sofrer ataques.
+Uma versão melhorada do protótipo, com poder de defesa aumentado.
+
+RARIDADE: COMUM
+Escudo: 260
+Durabilidade: 1.500
+Preço: 11.400
+Fabricação: 5 Peça da Civilização Antiga, 30 Fragmento de Palúdio, 10 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Mega_Shield

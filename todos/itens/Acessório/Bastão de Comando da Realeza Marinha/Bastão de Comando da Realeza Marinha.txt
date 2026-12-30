@@ -1,0 +1,21 @@
+BASTÃO DE COMANDO DA REALEZA MARINHA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 47280
+Id no jogo: Otomo_ATWater_ElementBoost_1
+
+O QUE É
+Acessório que aumenta bastante o poder de ataque de Pals lutando ao seu lado.
+Também fortalece bastante o dano de água dos Pals.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Chifre
+- 30 Muco de Pal Aquático
+- 5 Núcleo da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

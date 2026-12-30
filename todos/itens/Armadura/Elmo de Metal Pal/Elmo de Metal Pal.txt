@@ -1,0 +1,54 @@
+ELMO DE METAL PAL
+
+Nome em inglês: Pal Metal Helm
+Tipo: Armadura
+Categoria: Cabeça
+Nível de tecnologia: 46
+Peso: 15
+Pontos de tecnologia: 4
+Preço de venda: 3.168
+Id no jogo: StealHelmet
+
+O QUE É
+Elmo feito de Lingote de Metal Pal.
+De qualidade suprema altamente invejável, é ele quem escolhe seu usuário e serve como prova de um verdadeiro guerreiro.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 150
+Vida: 350
+Durabilidade: 5.000
+Preço: 31.680
+Fabricação: 20 Lingote de Metal Pal, 20 Fragmento de Palúdio
+
+RARIDADE: INCOMUM
+Defesa: 195
+Vida: 455
+Durabilidade: 13.000
+Preço: 42.000
+Fabricação: 25 Lingote de Metal Pal, 25 Fragmento de Palúdio, 2 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 210
+Vida: 490
+Durabilidade: 15.000
+Preço: 51.120
+Fabricação: 30 Lingote de Metal Pal, 30 Fragmento de Palúdio, 3 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 225
+Vida: 525
+Durabilidade: 17.000
+Preço: 60.240
+Fabricação: 35 Lingote de Metal Pal, 35 Fragmento de Palúdio, 4 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 240
+Vida: 560
+Durabilidade: 20.000
+Preço: 69.360
+Fabricação: 40 Lingote de Metal Pal, 40 Fragmento de Palúdio, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Pal_Metal_Helm

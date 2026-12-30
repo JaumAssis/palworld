@@ -1,0 +1,25 @@
+TIARA DE ORELHAS LONGAS
+
+Nome em inglês: Long-Eared Headband
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 2
+Preço de venda: 749
+Id no jogo: Head003
+
+O QUE É
+Tiara meiga que lembra orelhas de Ribbuny.
+Quanto a proteger a cabeça, não inspira muita confiança.
+
+ONDE CONSEGUIR
+- O esquema é vendido por 500 de ouro pelo Mercador Errante em Small Settlement.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 225
+Preço: 7.490
+Efeitos: Redução de Dano de Grama Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Long-Eared_Headband

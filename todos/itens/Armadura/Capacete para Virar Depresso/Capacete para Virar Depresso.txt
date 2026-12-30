@@ -1,0 +1,22 @@
+CAPACETE PARA VIRAR DEPRESSO
+
+Nome em inglês: Depresso Helmet
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 10
+Preço de venda: 2.484
+Id no jogo: HeadEquip045
+
+O QUE É
+Cabeça de uma fantasia de Depresso.
+Parece reduzir ligeiramente o dano por escuridão.
+
+RARIDADE: ÉPICO
+Defesa: 70
+Vida: 250
+Durabilidade: 700
+Preço: 24.840
+Efeitos: Redução de Dano de Escuridão Nv. 1
+Fabricação: 5 Pano Requintado, 25 Glândula de Veneno
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Depresso_Helmet

@@ -1,0 +1,40 @@
+FULGORITA DO RAIO
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Electric
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Elétrico
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Univolt: 10 a 20 (chance 100%)
+- Fenglope Lux: 10 a 20 (chance 100%)
+- Beakon: 10 a 20 (chance 100%)
+- Mossanda Lux: 1 a 3 (chance 50%)
+- Knocklem: 1 a 3 (chance 50%)
+- Azurmane: 10 a 20 (chance 100%)
+- Snock Terra: 1 a 3 (chance 50%)
+- Solmora Lux: 1 a 3 (chance 50%)
+- Roujay: 1 a 3 (chance 50%)
+- Venusa: 1 a 3 (chance 50%)
+- Wistella: 1 a 3 (chance 50%)
+- Grizzbolt: 1 a 3 (chance 50%)
+- Lyleen: 1 a 3 (chance 50%)
+- Lyleen Noct: 1 a 3 (chance 50%)
+- Orserk: 1 a 3 (chance 50%)
+- Faleris: 1 a 3 (chance 50%)
+- Faleris Aqua: 1 a 3 (chance 50%)
+- Selyne: 1 a 3 (chance 50%)
+- Shaolong: 1 a 3 (chance 50%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar Elétrico (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

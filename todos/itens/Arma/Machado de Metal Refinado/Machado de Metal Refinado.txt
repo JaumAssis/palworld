@@ -1,0 +1,23 @@
+MACHADO DE METAL REFINADO
+
+Nome em inglês: Refined Metal Axe
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 34
+Peso: 20
+Pontos de tecnologia: 2
+Preço de venda: 1.032
+Id no jogo: Axe_Tier_02
+
+O QUE É
+Machado para cortar lenha.
+Agora tem mais durabilidade e um fio ainda melhor.
+Consegue cortar a madeira dura e de qualidade das árvores de regiões inóspitas.
+
+RARIDADE: RARO
+Ataque: 60
+Durabilidade: 300
+Preço: 10.320
+Fabricação: 30 Pedra, 4 Tábua de Madeira, 10 Lingote de Metal Refinado
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Refined_Metal_Axe

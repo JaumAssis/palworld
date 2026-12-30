@@ -1,0 +1,20 @@
+ANEL DA ILUSÃO
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 121860
+Id no jogo: Accessory_Avoid_1
+
+O QUE É
+Acessório que aumenta o tempo de invencibilidade ao rolar ou se esquivar.
+
+COMO FABRICAR
+- 30 Lingote de Metal Refinado
+- 10 Plastiaço
+- 15 Lingote de Metal Pal
+- 30 Osso de Criatura Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

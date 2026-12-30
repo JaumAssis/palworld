@@ -1,0 +1,53 @@
+FUZIL DE PLASMA
+
+Nome em inglês: Plasma Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 78
+Peso: 5
+Pontos de tecnologia: 5
+Preço de venda: 413.402
+Id no jogo: ElectricArcAssaultRifle
+
+O QUE É
+Fuzil cujo projétil emite um choque elétrico a partir do ponto de impacto, atingindo vários inimigos em cadeia.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 1.860
+Durabilidade: 25.000
+Tiros por carga: 38
+Preço: 4.134.020
+Fabricação: 80 Lingote de Paloxita, 50 Biobateria, 8 Núcleo de IA, 7 Núcleo da Civilização Antiga
+
+RARIDADE: INCOMUM
+Ataque: 1.953
+Durabilidade: 37.500
+Tiros por carga: 40
+Preço: 5.172.790
+Fabricação: 100 Lingote de Paloxita, 62 Biobateria, 10 Núcleo de IA, 8 Núcleo da Civilização Antiga, 7 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 2.046
+Durabilidade: 50.000
+Tiros por carga: 42
+Preço: 6.209.440
+Fabricação: 120 Lingote de Paloxita, 75 Biobateria, 12 Núcleo de IA, 10 Núcleo da Civilização Antiga, 8 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 2.139
+Durabilidade: 75.000
+Tiros por carga: 44
+Preço: 7.243.400
+Fabricação: 140 Lingote de Paloxita, 87 Biobateria, 14 Núcleo de IA, 12 Núcleo da Civilização Antiga, 9 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 2.232
+Durabilidade: 100.000
+Tiros por carga: 46
+Preço: 8.280.050
+Fabricação: 160 Lingote de Paloxita, 100 Biobateria, 16 Núcleo de IA, 14 Núcleo da Civilização Antiga, 10 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Plasma_Rifle

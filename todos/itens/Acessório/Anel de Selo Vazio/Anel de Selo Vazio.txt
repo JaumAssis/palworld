@@ -1,0 +1,20 @@
+ANEL DE SELO VAZIO
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 14700
+Id no jogo: Accessory_NormalResist_1
+
+O QUE É
+Acessório que reduz o dano não elemental.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Osso
+- 15 Cimento
+- 30 Fragmento de Palúdio
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

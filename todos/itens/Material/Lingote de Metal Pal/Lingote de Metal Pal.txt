@@ -1,0 +1,35 @@
+LINGOTE DE METAL PAL
+
+Tipo: Material
+Raridade: Comum
+Preço: 1250
+Id no jogo: StealIngot
+
+O QUE É
+Material para criar armas e armaduras de Metal Pal.
+Por conter palúdio, esta liga garante uma resistência aumentada.
+
+COMO FABRICAR
+- 4 Minério Metálico
+- 1 Quartzo Puro
+- 2 Fragmento de Palúdio
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Lendária (usa 3)
+- Esfera Suprema (usa 5)
+- Míssil (usa 3)
+- Granada (usa 2)
+- Bala de Gatling (usa 1)
+- Cartucho de Energia (usa 2)
+- Bastão de Comando da Ascensão (usa 10)
+- Anel da Ilusão (usa 15)
+- Planador Tera (usa 40)
+- Ferramenta de Destravar Profissional (usa 30)
+- Sela de Paladius (usa 36)
+- Sela de Necromus (usa 36)
+- Módulo de Mira II (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

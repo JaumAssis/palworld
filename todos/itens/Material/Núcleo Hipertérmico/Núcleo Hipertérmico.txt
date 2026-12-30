@@ -1,0 +1,32 @@
+NÚCLEO HIPERTÉRMICO
+
+Tipo: Material
+Raridade: Comum
+Preço: 12290
+Nível de tecnologia: 59
+Id no jogo: Thermal_Core
+
+O QUE É
+Núcleo reativo de alta temperatura que contém uma vasta energia térmica.
+É empregado na unidade motora de dispositivos de ponta.
+Você pode fazê-lo na Fábrica de Linha II.
+
+COMO FABRICAR
+- 4 Órgão de Ignição
+- 8 Carvão Mineral
+- 2 Corrosivo
+- 2 Exolita
+
+QUAIS PALS DERRUBAM
+- Aegidron: 1 a 2 (chance 100%)
+- Jetragon: 1 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Foguete (usa 1)
+- Cartucho de Plasma (usa 1)
+- Bala de Fuzil de Carga (usa 1)
+- Bala de Fuzil de Superaquecimento (usa 1)
+- Mochila Alada (usa 20)
+- Núcleo de IA (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

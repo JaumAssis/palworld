@@ -11,8 +11,10 @@ const KEEPALIVE_MAX = 60000 // o navegador recusa keepalive acima de 64 KB
 
 let last = Promise.resolve() // a abertura espera o último envio, para nunca ler progresso velho
 
-function createStore(save, session) {
+function createStore(save, session, nick) {
   let data = JSON.stringify(save)
+  let needsNick = !nick && (save?.active ?? null) !== null // já joga, mas está sem nickname: escolhe antes de abrir o jogo
+  let requests = 0 // convites de amizade esperando resposta
   let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta)
   let banReason = ''
   let onGifts = null
@@ -29,6 +31,12 @@ function createStore(save, session) {
     listeners.forEach((fn) => fn())
   }
 
+  function setRequests(next) {
+    if (next === requests) return
+    requests = next
+    listeners.forEach((fn) => fn())
+  }
+
   function schedule(ms) {
     timer ??= setTimeout(send, ms)
   }
@@ -37,8 +45,9 @@ function createStore(save, session) {
     try {
       // keepalive: o envio termina mesmo se a aba estiver fechando.
       const body = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`
-      const { gifts } = await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
+      const { gifts, requests: waiting = 0 } = await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
       if (!ended()) setStatus('ok')
+      setRequests(waiting)
       if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
     } catch (err) {
       if (err.code === 'banned') {
@@ -83,6 +92,15 @@ function createStore(save, session) {
     },
     getStatus: () => status,
     getBanReason: () => banReason,
+    getRequests: () => requests,
+    setRequests,
+    getNick: () => nick,
+    needsNick: () => needsNick,
+    setNick(next) {
+      needsNick = false
+      data = JSON.stringify({ ...JSON.parse(data), nick: next })
+      listeners.forEach((fn) => fn())
+    },
     // Presentes do admin chegam na resposta de cada gravação.
     listenGifts(fn) {
       onGifts = fn
@@ -98,7 +116,7 @@ function createStore(save, session) {
 export function openStore() {
   const opening = last.catch(() => {}).then(() => apiJson('/api/idle/open', { method: 'POST' }))
   last = opening
-  return opening.then(({ save, session, version }) => {
+  return opening.then(({ save, session, version, nick }) => {
     if (version !== SAVE_VERSION) throw Object.assign(new Error('outdated'), { code: 'outdated' })
     // Sobra de quando o progresso ficava no navegador, sem dono: qualquer conta o veria.
     try {
@@ -106,6 +124,6 @@ export function openStore() {
     } catch {
       // Armazenamento bloqueado: não há o que limpar.
     }
-    return createStore(save, session)
+    return createStore(save, session, nick)
   })
 }

@@ -1,0 +1,20 @@
+ANEL DE SELO DE ESCURIDÃO
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 16680
+Id no jogo: Accessory_DarkResist_1
+
+O QUE É
+Acessório que reduz o dano por escuridão.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Osso
+- 10 Glândula de Veneno
+- 30 Fragmento de Palúdio
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

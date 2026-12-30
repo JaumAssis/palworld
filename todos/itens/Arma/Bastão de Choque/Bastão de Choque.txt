@@ -1,0 +1,22 @@
+BASTÃO DE CHOQUE
+
+Nome em inglês: Stun Baton
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 22
+Peso: 10
+Pontos de tecnologia: 2
+Preço de venda: 1.296
+Id no jogo: ElecBaton
+
+O QUE É
+Arma de curto alcance que eletriza o alvo ao atingi-lo.
+Pals eletrizados são mais fáceis de capturar.
+
+RARIDADE: COMUM
+Ataque: 10
+Durabilidade: 300
+Preço: 12.960
+Fabricação: 20 Lingote de Metal, 20 Órgão Elétrico
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Stun_Baton

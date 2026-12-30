@@ -1,0 +1,22 @@
+MÁSCARA DO SENHOR DA LUA
+
+Nome em inglês: Moon Lord Mask
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 15
+Preço de venda: 36
+Id no jogo: YakushimaHeadEquip005
+
+O QUE É
+[Colaboração com Terraria]
+Permite sentir a força sinistra do Senhor da Lua.
+São pouquíssimos os que conseguem obter isto.
+
+RARIDADE: LENDÁRIO
+Defesa: 350
+Vida: 800
+Durabilidade: 20.000
+Preço: 360
+Fabricação: 1 Barra Consagrada
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Moon_Lord_Mask

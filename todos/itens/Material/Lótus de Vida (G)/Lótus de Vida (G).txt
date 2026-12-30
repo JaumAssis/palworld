@@ -1,0 +1,22 @@
+LÓTUS DE VIDA (G)
+
+Tipo: Material
+Raridade: Épico
+Preço: 30000
+Id no jogo: Lotus_hp_02
+
+O QUE É
+Grande flor verde da sorte, raramente encontrada.
+Serve como matéria-prima para a Panaceia de Viço.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Panaceia de Viço (usa 6)
+- Fruto de Vida (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

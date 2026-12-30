@@ -14,9 +14,10 @@ const ZOOMS = [1, 2, 3, 4]
 const over = ({ x, y }, height) => ({ left: `calc(${x}px * var(--scale))`, top: `calc(${y - height}px * var(--scale))` })
 const OVER_BENCH = over(BASE.bench, 74)
 const OVER_CHEST = over(BASE.chest, 59)
+const OVER_CABINET = over(BASE.cabinet, 92)
 
-// Ficam em cima da bancada de medicina e do baú.
-function Stations({ engine, team, onDeposit }) {
+// Ficam em cima da bancada de medicina, do baú e do armário.
+function Stations({ engine, team, onDeposit, onResources }) {
   const { t } = useIdleText()
   const full = team.every((p) => p.hp >= p.maxHp)
   return (
@@ -27,11 +28,14 @@ function Stations({ engine, team, onDeposit }) {
       <button className="ph-btn ph-station" style={OVER_BENCH} disabled={full} title={t(full ? 'teamHealed' : 'healTeamHint')} onClick={engine.healAtBench}>
         <Icon name="cross" />{t(full ? 'teamHealed' : 'healTeam')}
       </button>
+      <button className="ph-btn ph-station" style={OVER_CABINET} title={t('tipResources')} onClick={onResources}>
+        <Icon name="cabinet" />{t('resources')}
+      </button>
     </>
   )
 }
 
-export default function Scene({ engine, game, onDeposit, children }) {
+export default function Scene({ engine, game, onDeposit, onResources, children }) {
   const { t } = useIdleText()
   const [zoom, setZoom] = useState(1)
   const [lo, hi] = HUNTS[game.hunt].levels
@@ -40,7 +44,7 @@ export default function Scene({ engine, game, onDeposit, children }) {
   return (
     <section className="ph-scene">
       <SceneCanvas engine={engine} hunt={game.place} zoom={ZOOMS[zoom]}>
-        {base && <Stations engine={engine} team={game.team} onDeposit={onDeposit} />}
+        {base && <Stations engine={engine} team={game.team} onDeposit={onDeposit} onResources={onResources} />}
       </SceneCanvas>
       {base && <WalkPad engine={engine} />}
 

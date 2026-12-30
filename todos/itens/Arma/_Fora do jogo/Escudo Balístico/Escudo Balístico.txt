@@ -1,0 +1,20 @@
+ESCUDO BALÍSTICO
+
+ATENÇÃO: nunca foi lançado no jogo.
+O nome em português é uma tradução livre, não o oficial do jogo.
+
+Nome em inglês: Ballistic Shield
+Tipo: Arma
+Peso: 8
+Preço de venda: 3.300
+
+O QUE É
+Item ainda em desenvolvimento.
+
+NÚMEROS
+Ataque: 250
+Durabilidade: 400
+Tiros por carga: 20
+
+Fonte: https://palworld.fandom.com/wiki/Ballistic_Shield
+Imagem: o jogo usa provisoriamente o ícone de outra arma.

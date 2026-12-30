@@ -1,0 +1,49 @@
+KATANA
+
+Nome em inglês: Katana
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 44
+Peso: 10
+Pontos de tecnologia: 2
+Preço de venda: 5.102
+Id no jogo: Katana
+
+O QUE É
+Katana para combate à curta distância.
+Seu gume afiado permite fatiar o alvo com um só golpe.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 780
+Durabilidade: 500
+Preço: 51.020
+Fabricação: 20 Lingote de Metal Pal, 2 Tábua de Madeira Requintada, 3 Corrosivo
+
+RARIDADE: INCOMUM
+Ataque: 858
+Durabilidade: 750
+Preço: 60.920
+Fabricação: 25 Lingote de Metal Pal, 2 Tábua de Madeira Requintada, 3 Corrosivo, 2 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 936
+Durabilidade: 1.000
+Preço: 79.700
+Fabricação: 30 Lingote de Metal Pal, 3 Tábua de Madeira Requintada, 4 Corrosivo, 3 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 1.014
+Durabilidade: 1.500
+Preço: 98.480
+Fabricação: 35 Lingote de Metal Pal, 4 Tábua de Madeira Requintada, 5 Corrosivo, 4 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 1.170
+Durabilidade: 2.000
+Preço: 117.260
+Fabricação: 40 Lingote de Metal Pal, 5 Tábua de Madeira Requintada, 6 Corrosivo, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Katana

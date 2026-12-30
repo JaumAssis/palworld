@@ -1,0 +1,32 @@
+BARRA CONSAGRADA
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: YakushimaIngot001
+
+O QUE É
+[Colaboração com Terraria]
+Material que abriga um poder sagrado.
+Pode ser usado para criar diversos itens de Terraria.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Espada Encantada: 2 a 4 (chance 100%)
+- Geleia Azul: 1 a 1 (chance 100%)
+- Geleia Luminosa: 2 a 4 (chance 100%)
+- Geleia do Arco-íris: 5 a 10 (chance 100%)
+- Geleia roxa: 2 a 3 (chance 100%)
+- Geleia verde: 1 a 1 (chance 100%)
+- Geleia vermelha: 1 a 1 (chance 100%)
+- Morcego Luminoso: 2 a 4 (chance 100%)
+- Morcego de Caverna: 1 a 1 (chance 100%)
+- Olho Demoníaco: 1 a 1 (chance 100%)
+- Olho de Cthulhu: 2 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Símbolo Celestial (usa 100)
+
+Fonte: https://palworld.gg/pt-BR/items

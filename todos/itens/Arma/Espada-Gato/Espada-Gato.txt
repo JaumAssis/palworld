@@ -1,0 +1,24 @@
+ESPADA-GATO
+
+Nome em inglês: Meowmere
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 30
+Peso: 22
+Pontos de tecnologia: 2 (Tecnologia Antiga)
+Preço de venda: 1.346
+Id no jogo: YakushimaBlade
+
+O QUE É
+[Colaboração com Terraria]
+Segundo as lendas, esta espada foi trazida de uma nação distante por um Croajiro.
+Ninguém faz ideia do motivo…
+Cada vez que é agitada, ela ataca os inimigos disparando um projétil felino ricocheteante.
+
+RARIDADE: LENDÁRIO
+Ataque: 200
+Durabilidade: 2.222
+Preço: 13.460
+Fabricação: 22 Lingote de Metal, 22 Fragmento de Palúdio, 22 Carvão Mineral
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Meowmere

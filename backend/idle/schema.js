@@ -1,8 +1,9 @@
 // Tabelas do /idle. Só o número da conta (player_id) fica aqui; o nome mora em palworld.db.
 const crypto = require('crypto');
 const firstAdmin = require('./firstAdmin');
+const { cleanNick, nickKey } = require('./nicks');
 
-const KEEP_DAYS = 180; // depois disso o histórico do admin e os presentes já entregues são apagados (LGPD: guardar só o necessário)
+const KEEP_DAYS = 180; // depois disso o histórico do admin, os presentes já entregues e os convites sem resposta são apagados (LGPD: guardar só o necessário)
 
 function prepareSchema(db) {
   db.exec(`
@@ -41,6 +42,20 @@ function prepareSchema(db) {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE INDEX IF NOT EXISTS idx_idle_admin_log_player ON idle_admin_log(player_id);
+    CREATE TABLE IF NOT EXISTS idle_nicks (
+      player_id INTEGER PRIMARY KEY,
+      nick TEXT NOT NULL,
+      nick_key TEXT NOT NULL UNIQUE  -- sem acento e em minúsculas (nicks.js): é o que impede dois iguais
+    );
+    -- Uma linha por par de pessoas: quem convidou e quem foi convidado.
+    CREATE TABLE IF NOT EXISTS idle_friends (
+      from_id INTEGER NOT NULL,
+      to_id INTEGER NOT NULL,
+      accepted INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (from_id, to_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_friends_to ON idle_friends(to_id, accepted);
   `);
   // Só uma vez por banco (user_version marca): um admin apagado de propósito não volta sozinho.
   if (db.pragma('user_version', { simple: true }) < 1) {
@@ -50,7 +65,19 @@ function prepareSchema(db) {
     `).run(firstAdmin.username, firstAdmin.passwordHash, crypto.randomBytes(32).toString('hex'));
     db.pragma('user_version = 1');
   }
+  // Quem já jogava fica com o nickname que tinha. Se dois tinham o mesmo, vale a conta mais antiga; a outra escolhe um novo ao abrir o jogo.
+  if (db.pragma('user_version', { simple: true }) < 2) {
+    const keep = db.prepare('INSERT OR IGNORE INTO idle_nicks (player_id, nick, nick_key) VALUES (?, ?, ?)');
+    db.transaction(() => {
+      for (const { id, raw } of db.prepare("SELECT player_id AS id, json_extract(data, '$.nick') AS raw FROM idle_saves WHERE data IS NOT NULL ORDER BY player_id").all()) {
+        const nick = cleanNick(raw);
+        if (nick) keep.run(id, nick, nickKey(nick));
+      }
+      db.pragma('user_version = 2');
+    })();
+  }
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
+  db.prepare(`DELETE FROM idle_friends WHERE accepted = 0 AND created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_gifts WHERE delivered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
 }
 

@@ -1,0 +1,23 @@
+PERGAMINHO DETERIORADO
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: AncientParts3
+
+O QUE É
+Texto antigo escrito em pele de Pal.
+Às vezes textos assim podem ser encontrados por Pals em expedição.
+São necessários para fazer progresso nas pesquisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Livro de Prática (G) (usa 100)
+- Livro de Prática (GG) (usa 500)
+
+Fonte: https://palworld.gg/pt-BR/items

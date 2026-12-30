@@ -1,0 +1,22 @@
+ESCUDO NORMAL
+
+Nome em inglês: Common Shield
+Tipo: Armadura
+Categoria: Escudo
+Nível de tecnologia: 4
+Peso: 5
+Pontos de tecnologia: 2
+Preço de venda: 151
+Id no jogo: Shield_01
+
+O QUE É
+Escudo fantástico criado com a tecnologia do palúdio.
+Ele se conserta automaticamente após algum tempo sem sofrer ataques.
+
+RARIDADE: COMUM
+Escudo: 100
+Durabilidade: 1.000
+Preço: 1.510
+Fabricação: 10 Fragmento de Palúdio, 20 Madeira, 20 Pedra, 10 Fibra
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Common_Shield

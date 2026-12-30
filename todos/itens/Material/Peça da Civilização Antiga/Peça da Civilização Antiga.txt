@@ -1,0 +1,66 @@
+PEÇA DA CIVILIZAÇÃO ANTIGA
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalCrystal_Ex
+
+O QUE É
+Item defeituoso escavado de ruínas antigas.
+Contém muitas informações sobre tecnologias perdidas.
+De valor extremamente elevado, é procurado por todas as pessoas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Pingente da Vida (usa 2)
+- Pingente de Ataque (usa 2)
+- Pingente de Defesa (usa 2)
+- Pingente da Diligência (usa 2)
+- Anel de Clemência (usa 5)
+- Óculos de Talento (usa 10)
+- Anel de Transportador (usa 3)
+- Apito do Apoio Não Elemental (usa 2)
+- Apito do Apoio de Fogo (usa 2)
+- Apito do Apoio de Água (usa 2)
+- Apito do Apoio Elétrico (usa 2)
+- Apito do Apoio de Grama (usa 2)
+- Apito do Apoio de Gelo (usa 2)
+- Apito do Apoio de Terra (usa 2)
+- Apito do Apoio de Escuridão (usa 2)
+- Apito do Apoio Dracônico (usa 2)
+- Apito do Apoio de Ataque (usa 2)
+- Apito do Apoio de Defesa (usa 2)
+- Sino de Promoção de Crescimento (usa 3)
+- Óculos de Domador (usa 10)
+- Proteção de Hartalis (usa 10)
+- Proteção de Blazamut (usa 10)
+- Proteção de Neptilius (usa 10)
+- Proteção de Orserk (usa 10)
+- Proteção de Lyleen (usa 10)
+- Proteção de Frostallion (usa 10)
+- Proteção de Anubis (usa 10)
+- Proteção de Lyleen Noct (usa 10)
+- Proteção de Jetragon (usa 10)
+- Anel de Blazehowl (usa 5)
+- Anel de Faleris Aqua (usa 5)
+- Anel de Fenglope Lux (usa 5)
+- Anel de Menasting Terra (usa 5)
+- Anel de Vaelet (usa 5)
+- Anel de Katress (usa 5)
+- Anel de Elphidran (usa 5)
+- Anel de Cryolinx (usa 5)
+- Anel de Faleris (usa 5)
+- Lampião de Cintura (usa 5)
+- Lampião de Cintura Melhorado (usa 10)
+- Módulo de Curva (usa 2)
+- Módulo de Mira (usa 8)
+- Módulo Deslizante (usa 10)
+- Módulo de Mira II (usa 20)
+- Módulo Rastreador (usa 40)
+
+Fonte: https://palworld.gg/pt-BR/items

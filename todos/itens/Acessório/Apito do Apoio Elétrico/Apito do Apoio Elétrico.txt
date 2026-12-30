@@ -1,0 +1,20 @@
+APITO DO APOIO ELÉTRICO
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 16560
+Id no jogo: Otomo_ElementBoost_Electricity_1
+
+O QUE É
+Acessório que fortalece o dano elétrico de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Chifre
+- 10 Órgão Elétrico
+- 2 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

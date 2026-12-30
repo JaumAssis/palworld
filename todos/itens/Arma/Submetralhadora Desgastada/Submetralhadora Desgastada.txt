@@ -1,0 +1,54 @@
+SUBMETRALHADORA DESGASTADA
+
+Nome em inglês: Makeshift SMG
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 26
+Peso: 15
+Pontos de tecnologia: 3
+Preço de venda: 1.541
+Id no jogo: MakeshiftSubmachineGun
+
+O QUE É
+Submetralhadora feita artesanalmente usando sucata.
+Apesar de possuir cadência de tiro superior, a potência de cada disparo é reduzida.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 100
+Durabilidade: 1.000
+Tiros por carga: 24
+Preço: 15.410
+Fabricação: 40 Lingote de Metal, 10 Óleo de Pal Requintado, 30 Fibra
+
+RARIDADE: INCOMUM
+Ataque: 120
+Durabilidade: 1.500
+Tiros por carga: 26
+Preço: 19.080
+Fabricação: 50 Lingote de Metal, 12 Óleo de Pal Requintado, 37 Fibra
+
+RARIDADE: RARO
+Ataque: 135
+Durabilidade: 2.000
+Tiros por carga: 28
+Preço: 23.110
+Fabricação: 60 Lingote de Metal, 15 Óleo de Pal Requintado, 45 Fibra
+
+RARIDADE: ÉPICO
+Ataque: 150
+Durabilidade: 3.000
+Tiros por carga: 30
+Preço: 27.980
+Fabricação: 70 Lingote de Metal, 17 Óleo de Pal Requintado, 52 Fibra, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 175
+Durabilidade: 4.000
+Tiros por carga: 32
+Preço: 33.220
+Fabricação: 80 Lingote de Metal, 20 Óleo de Pal Requintado, 60 Fibra, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Makeshift_SMG

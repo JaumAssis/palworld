@@ -1,0 +1,59 @@
+ARMADURA DE METAL REFINADO ACALENTADORA
+
+Nome em inglês: Cold Resistant Refined Metal Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 41
+Peso: 35
+Pontos de tecnologia: 4
+Preço de venda: 4.915
+Id no jogo: IronArmorCold
+
+O QUE É
+Armadura de Metal Refinado melhorada.
+Permite suportar até o frio congelante.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 180
+Vida: 500
+Durabilidade: 3.000
+Preço: 49.150
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1
+Fabricação: 40 Lingote de Metal Refinado, 20 Couro, 2 Pano Requintado, 4 Material de Refrigeração Absoluta
+
+RARIDADE: INCOMUM
+Defesa: 234
+Vida: 650
+Durabilidade: 4.500
+Preço: 61.060
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 50 Lingote de Metal Refinado, 25 Couro, 2 Pano Requintado, 5 Material de Refrigeração Absoluta, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 252
+Vida: 700
+Durabilidade: 6.000
+Preço: 76.130
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 60 Lingote de Metal Refinado, 30 Couro, 3 Pano Requintado, 6 Material de Refrigeração Absoluta, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 270
+Vida: 750
+Durabilidade: 9.000
+Preço: 91.200
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 70 Lingote de Metal Refinado, 35 Couro, 4 Pano Requintado, 7 Material de Refrigeração Absoluta, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 288
+Vida: 800
+Durabilidade: 12.000
+Preço: 106.270
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 1, Redução de Dano de Gelo Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 80 Lingote de Metal Refinado, 40 Couro, 5 Pano Requintado, 8 Material de Refrigeração Absoluta, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Cold_Resistant_Refined_Metal_Armor

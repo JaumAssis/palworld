@@ -1,0 +1,20 @@
+APITO DO APOIO DE GRAMA
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 15960
+Id no jogo: Otomo_ElementBoost_Leaf_1
+
+O QUE É
+Acessório que fortalece o dano de grama de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Chifre
+- 5 Folha de Gumoss
+- 2 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,30 @@
+FULGORITA NÃO ELEMENTAL
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Neutral
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Não elemental
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Kingpaca: 10 a 20 (chance 100%)
+- Eikthyrdeer: 10 a 20 (chance 100%)
+- Gorirat: 10 a 20 (chance 100%)
+- Fenglope: 10 a 20 (chance 100%)
+- Sibelyx Primo: 1 a 3 (chance 50%)
+- Starryon Primo: 1 a 3 (chance 50%)
+- Tetroise Primo: 1 a 3 (chance 50%)
+- Celesdir: 10 a 20 (chance 100%)
+- Solenne: 1 a 3 (chance 50%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar Não Elemental (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

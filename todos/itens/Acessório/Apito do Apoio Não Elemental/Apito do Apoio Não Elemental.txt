@@ -1,0 +1,20 @@
+APITO DO APOIO NÃO ELEMENTAL
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 14580
+Id no jogo: Otomo_ElementBoost_Normal_1
+
+O QUE É
+Acessório que fortalece o dano não elemental de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Chifre
+- 15 Cimento
+- 2 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

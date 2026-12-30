@@ -1,0 +1,24 @@
+ARMA ESTIMULANTE
+
+Nome em inglês: Boost Gun
+Tipo: Arma
+Categoria: Pistola
+Nível de tecnologia: 25
+Peso: 8
+Pontos de tecnologia: 2
+Preço de venda: 1.685
+Id no jogo: PalDopingShot
+
+O QUE É
+Dispare contra algum Pal amigo
+para fortalecer seu ataque e defesa por tempo limitado.
+Porém, causa dano se for disparada contra inimigos.
+
+RARIDADE: COMUM
+Ataque: 250
+Durabilidade: 400
+Tiros por carga: 8
+Preço: 16.850
+Fabricação: 45 Lingote de Metal, 10 Óleo de Pal Requintado, 30 Fibra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Boost_Gun

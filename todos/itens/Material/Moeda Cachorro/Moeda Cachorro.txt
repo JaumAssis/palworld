@@ -1,0 +1,19 @@
+MOEDA CACHORRO
+
+Tipo: Material
+Raridade: Épico
+Preço: 10
+Id no jogo: DogCoin
+
+O QUE É
+Moeda misteriosa. Aparentemente há quem as colecione.
+O Mimog possui moedas como esta,
+mas por algum motivo não se pode obtê-las ao talhá-lo.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Mimog: 14 a 21 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

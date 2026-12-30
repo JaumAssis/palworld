@@ -1,0 +1,18 @@
+ORBE DE DRAGÃO VALIOSO
+
+Tipo: Material
+Raridade: Raro
+Preço: 15000
+Id no jogo: PalItem_ToSell_01
+
+O QUE É
+Orbe coletado de um Pal, semelhante a uma joia.
+Comerciantes podem comprá-lo por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

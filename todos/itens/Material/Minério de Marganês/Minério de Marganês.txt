@@ -1,0 +1,23 @@
+MINÉRIO DE MARGANÊS
+
+Tipo: Material
+Raridade: Comum
+Preço: 2000
+Id no jogo: ManganeseOre
+
+O QUE É
+Minério raro que se forma após um longo tempo no fundo do mar.
+Pode ser içado das profundezas utilizando uma vara de pesca com um ímã.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Whalaska: 2 a 3 (chance 100%)
+- Whalaska Ignis: 2 a 3 (chance 100%)
+- Neptilius: 10 a 10 (chance 100%)
+
+USADO PARA FABRICAR
+- Lingote de Marganês (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

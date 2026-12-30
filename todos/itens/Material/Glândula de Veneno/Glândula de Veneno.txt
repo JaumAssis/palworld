@@ -1,0 +1,44 @@
+GLÂNDULA DE VENENO
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: Venom
+
+O QUE É
+Material obtido de um Pal venenoso.
+Pode ser usado para fazer Flecha de Veneno.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Croajiro Noct: 2 a 4 (chance 100%)
+- Depresso: 2 a 3 (chance 100%)
+- Daedream: 1 a 1 (chance 100%)
+- Killamari: 2 a 4 (chance 100%)
+- Caprity Noct: 1 a 1 (chance 100%)
+- Cawgnito: 2 a 2 (chance 100%)
+- Tarantriss: 2 a 5 (chance 100%)
+- Helzephyr: 1 a 3 (chance 100%)
+- Ghangler: 2 a 4 (chance 100%)
+- Menasting: 5 a 10 (chance 100%)
+- Needoll Noct: 1 a 1 (chance 100%)
+- Shroomer Noct: 4 a 8 (chance 100%)
+- Carnibora: 2 a 3 (chance 100%)
+- Prixter: 4 a 5 (chance 100%)
+- Venusa: 2 a 3 (chance 100%)
+- Loomen: 2 a 2 (chance 100%)
+- Dandilord: 4 a 5 (chance 100%)
+
+USADO PARA FABRICAR
+- Flecha de Veneno (usa 1)
+- Anel de Selo de Escuridão (usa 10)
+- Apito do Apoio de Escuridão (usa 10)
+- Proteção de Lyleen Noct (usa 10)
+- Corrosivo (usa 1)
+- Luvas de Killamari (usa 5)
+- Sela de Tarantriss (usa 30)
+- Sela de Frostallion Noct (usa 72)
+
+Fonte: https://palworld.gg/pt-BR/items

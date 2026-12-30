@@ -1,0 +1,21 @@
+BASTÃO DE COMANDO DO REGENTE DA TERRA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 43680
+Id no jogo: Otomo_ATEarth_ElementBoost_1
+
+O QUE É
+Acessório que aumenta bastante o poder de ataque de Pals lutando ao seu lado.
+Também fortalece bastante o dano de terra dos Pals.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Chifre
+- 30 Osso
+- 5 Núcleo da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

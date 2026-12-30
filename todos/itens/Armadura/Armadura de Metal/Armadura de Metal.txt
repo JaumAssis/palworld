@@ -1,0 +1,59 @@
+ARMADURA DE METAL
+
+Nome em inglês: Metal Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 23
+Peso: 30
+Pontos de tecnologia: 2
+Preço de venda: 1.392
+Id no jogo: CopperArmor
+
+O QUE É
+Armadura feita de metal.
+Possui poder de defesa e peso razoáveis.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 70
+Vida: 250
+Durabilidade: 700
+Preço: 13.920
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1
+Fabricação: 30 Lingote de Metal, 10 Couro, 5 Pano
+
+RARIDADE: INCOMUM
+Defesa: 91
+Vida: 325
+Durabilidade: 1.800
+Preço: 16.990
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Lingote de Metal, 12 Couro, 6 Pano
+
+RARIDADE: RARO
+Defesa: 98
+Vida: 350
+Durabilidade: 2.200
+Preço: 20.590
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Lingote de Metal, 15 Couro, 7 Pano
+
+RARIDADE: ÉPICO
+Defesa: 105
+Vida: 375
+Durabilidade: 2.600
+Preço: 24.860
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Lingote de Metal, 17 Couro, 8 Pano, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 112
+Vida: 400
+Durabilidade: 3.000
+Preço: 30.240
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Lingote de Metal, 20 Couro, 10 Pano, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Metal_Armor

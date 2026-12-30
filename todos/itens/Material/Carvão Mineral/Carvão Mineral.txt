@@ -1,0 +1,27 @@
+CARVÃO MINERAL
+
+Tipo: Material
+Raridade: Comum
+Preço: 200
+Id no jogo: Coal
+
+O QUE É
+Carvão Mineral encontrado em cavernas e outros lugares.
+Necessário para produzir metais de qualidade.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Pierdon: 4 a 5 (chance 100%)
+- Blazamut: 10 a 10 (chance 100%)
+- Blazamut Ryu: 10 a 10 (chance 100%)
+
+USADO PARA FABRICAR
+- Proteção de Blazamut (usa 15)
+- Fibra de Carbono (usa 2)
+- Núcleo Hipertérmico (usa 8)
+- Lingote de Metal Refinado (usa 2)
+- Lingote de Marganês (usa 5)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,23 @@
+VARA AVANÇADA (PENGULLET)
+
+Nome em inglês: Advanced Fishing Rod (Pengullet)
+Tipo: Arma
+Categoria: Vara de pesca
+Nível de tecnologia: 45
+Peso: 5
+Pontos de tecnologia: 3
+Preço de venda: 4.386
+Id no jogo: FishingRod_03_1
+
+O QUE É
+Vara de pesca para pegar Pals.
+Se tiver iscas, você pode pescar usando a vara em corpos d’água com silhuetas submersas.
+Com funcionalidade ainda melhor, torna a pesca bem mais fácil.
+
+RARIDADE: ÉPICO
+Ataque: 25
+Durabilidade: 480
+Preço: 43.860
+Fabricação: 70 Fragmento de Palúdio, 15 Óleo de Pal Requintado, 15 Lingote de Metal Pal, 10 Fibra de Carbono
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Advanced_Fishing_Rod_%28Pengullet%29

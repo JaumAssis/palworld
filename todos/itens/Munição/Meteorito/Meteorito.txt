@@ -1,0 +1,20 @@
+METEORITO
+
+Tipo: Munição
+Raridade: Comum
+Preço: 360
+Nível de tecnologia: 38
+Id no jogo: MeteorBullet
+
+O QUE É
+Projétil usado com Lança-Meteoros e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas.
+
+COMO FABRICAR
+- 3 Fragmento de Meteorito
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

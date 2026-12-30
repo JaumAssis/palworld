@@ -1,0 +1,21 @@
+SEMENTE DE FRUTINHA
+
+Tipo: Material
+Raridade: Comum
+Preço: 10
+Id no jogo: BerrySeeds
+
+O QUE É
+Sementes que permitem cultivar Frutinha Vermelha.
+São necessárias para criar uma plantação.
+Obtidas ao coletar Frutinha Vermelha.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Gumoss: 1 a 1 (chance 100%)
+- Clovee: 1 a 2 (chance 100%)
+- Ribbuny: 1 a 1 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

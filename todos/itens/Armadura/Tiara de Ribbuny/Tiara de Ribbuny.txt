@@ -1,0 +1,19 @@
+TIARA DE RIBBUNY
+
+Nome em inglês: Ribbuny Headband
+Tipo: Armadura
+Categoria: Cabeça
+Id no jogo: HeadEquip028
+
+O QUE É
+Tiara inspirada em um Ribbuny.
+
+RARIDADE: COMUM
+Defesa: 20
+Vida: 60
+Durabilidade: 300
+Preço: 3.000
+Efeitos: Redução de Dano Não Elemental Nv. 1
+Fabricação: 5 Laço de Ribbuny
+
+Fontes: https://palworld.gg/pt-BR/armor (sem página no Fandom)

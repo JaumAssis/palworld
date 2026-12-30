@@ -1,0 +1,54 @@
+GATLING GUN
+
+Nome em inglês: Gatling Gun
+Tipo: Arma
+Categoria: Metralhadora giratória
+Nível de tecnologia: 54
+Peso: 50
+Pontos de tecnologia: 5
+Preço de venda: 50.724
+Id no jogo: GatlingGun
+
+O QUE É
+Gatling Gun cuja elevada cadência de tiro permite realizar ataques neutralizadores.
+É capaz de transformar os inimigos em peneira.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 375
+Durabilidade: 6.000
+Tiros por carga: 100
+Preço: 507.240
+Fabricação: 150 Lingote de Metal Pal, 70 Plastiaço, 70 Fibra de Carbono
+
+RARIDADE: INCOMUM
+Ataque: 431
+Durabilidade: 9.000
+Tiros por carga: 100
+Preço: 634.880
+Fabricação: 187 Lingote de Metal Pal, 87 Plastiaço, 87 Fibra de Carbono, 3 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 468
+Durabilidade: 12.000
+Tiros por carga: 100
+Preço: 765.660
+Fabricação: 225 Lingote de Metal Pal, 105 Plastiaço, 105 Fibra de Carbono, 4 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 506
+Durabilidade: 18.000
+Tiros por carga: 100
+Preço: 890.900
+Fabricação: 262 Lingote de Metal Pal, 122 Plastiaço, 122 Fibra de Carbono, 5 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 562
+Durabilidade: 24.000
+Tiros por carga: 100
+Preço: 1.021.680
+Fabricação: 300 Lingote de Metal Pal, 140 Plastiaço, 140 Fibra de Carbono, 6 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Gatling_Gun

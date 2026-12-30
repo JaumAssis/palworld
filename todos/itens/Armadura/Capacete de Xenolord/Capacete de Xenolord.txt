@@ -1,0 +1,21 @@
+CAPACETE DE XENOLORD
+
+Nome em inglês: Xenolord's head
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 29
+Id no jogo: HeadEquip044
+
+O QUE É
+Artigo para a cabeça inspirado em um Xenolord.
+
+RARIDADE: LENDÁRIO
+Defesa: 30
+Vida: 80
+Durabilidade: 5.000
+Preço: 290
+Efeitos: Redução de Dano de Gelo Nv. 1
+Fabricação: 1 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Xenolord%27s_head

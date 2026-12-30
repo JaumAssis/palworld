@@ -1,0 +1,21 @@
+ANEL DE FALERIS
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 34080
+Id no jogo: Accessory_Otomo_Fire_2
+
+O QUE É
+Acessório que reduz bastante o dano por gelo.
+Também fortalece bastante o dano de fogo de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 15 Órgão de Congelamento
+- 15 Órgão de Ignição
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

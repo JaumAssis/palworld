@@ -107,6 +107,8 @@
 .pl-page .pi-hint { margin-top: -6px; color: #b8cdf0; font-size: 14px; line-height: 1.4; }
 .pl-page .pi-starter > .pi-hint { margin-top: 0; }
 .pl-page .pi-hint-error { color: #ffa08c; }
+.pi-nick-gate { display: grid; gap: 14px; max-width: 440px; margin: 12px auto 0; text-align: left; }
+.pi-nick-gate > .pl-cta { justify-self: end; padding: 6px 22px; }
 .pi-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pi-choice button { padding: 8px; color: var(--cream); background: var(--blue); border: 3px solid var(--ink); font: 700 16px var(--sans); cursor: pointer; }
 .pi-choice button:hover { background: #2859b4; }

@@ -1,0 +1,20 @@
+VARA AVANÇADA (DEPRESSO)
+
+Nome em inglês: Advanced Fishing Rod (Depresso)
+Tipo: Arma
+Categoria: Vara de pesca
+Peso: 5
+Preço de venda: 12.012
+Id no jogo: FishingRod_03_2
+
+O QUE É
+Vara de pesca para pegar Pals.
+É mais resistente e apresenta funcionalidade um pouco melhor que a Vara Avançada (Pengullet).
+
+RARIDADE: LENDÁRIO
+Ataque: 25
+Durabilidade: 720
+Preço: 120.120
+Fabricação: 140 Fragmento de Palúdio, 20 Óleo de Pal Requintado, 30 Lingote de Metal Pal, 20 Fibra de Carbono, 5 Lingote de Marganês
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Advanced_Fishing_Rod_%28Depresso%29

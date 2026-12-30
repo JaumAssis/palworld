@@ -1,0 +1,22 @@
+LÓTUS DE PODER (G)
+
+Tipo: Material
+Raridade: Épico
+Preço: 30000
+Id no jogo: Lotus_attack_02
+
+O QUE É
+Grande flor vermelha da sorte, raramente encontrada.
+Serve como matéria-prima para a Panaceia de Agressão.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Panaceia de Agressão (usa 6)
+- Fruto de Pujança (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

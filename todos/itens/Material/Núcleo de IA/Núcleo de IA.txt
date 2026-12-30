@@ -1,0 +1,28 @@
+NÚCLEO DE IA
+
+Tipo: Material
+Raridade: Comum
+Preço: 252940
+Nível de tecnologia: 67
+Id no jogo: AIcore
+
+O QUE É
+Como possibilita tomar decisões complexas e automatizar funções de controle,
+é um componente central e indispensável para dispositivos de ponta.
+Você pode fazê-lo na Fábrica de Civilização Avançada.
+
+COMO FABRICAR
+- 5 Computador
+- 10 Lingote de Soralite
+- 2 Núcleo Hipertérmico
+- 1 Núcleo da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Mochila Alada (usa 20)
+- Lança-mísseis de Jetragon (usa 12)
+- Módulo Rastreador (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

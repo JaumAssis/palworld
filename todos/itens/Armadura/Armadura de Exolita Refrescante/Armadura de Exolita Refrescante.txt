@@ -1,0 +1,59 @@
+ARMADURA DE EXOLITA REFRESCANTE
+
+Nome em inglês: Heat Resistant Hexolite Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 63
+Peso: 35
+Pontos de tecnologia: 5
+Preço de venda: 30.166
+Id no jogo: SFArmorHeat
+
+O QUE É
+Armadura de Exolita melhorada.
+Proporciona elevada resistência ao calor.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 600
+Vida: 1.750
+Durabilidade: 18.000
+Preço: 301.660
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 3, Redução de Dano de Fogo Nv. 1
+Fabricação: 50 Exolita, 20 Plastiaço, 10 Pano Requintado, 2 Núcleo Hipertérmico
+
+RARIDADE: INCOMUM
+Defesa: 660
+Vida: 1.925
+Durabilidade: 27.000
+Preço: 371.110
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 3, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 62 Exolita, 25 Plastiaço, 12 Pano Requintado, 2 Núcleo Hipertérmico, 4 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 690
+Vida: 2.012
+Durabilidade: 36.000
+Preço: 458.480
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 3, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 75 Exolita, 30 Plastiaço, 15 Pano Requintado, 3 Núcleo Hipertérmico, 5 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 720
+Vida: 2.100
+Durabilidade: 54.000
+Preço: 539.090
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 3, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 87 Exolita, 35 Plastiaço, 17 Pano Requintado, 4 Núcleo Hipertérmico, 6 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 780
+Vida: 2.275
+Durabilidade: 72.000
+Preço: 626.460
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 3, Redução de Dano de Fogo Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 100 Exolita, 40 Plastiaço, 20 Pano Requintado, 5 Núcleo Hipertérmico, 7 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Heat_Resistant_Hexolite_Armor

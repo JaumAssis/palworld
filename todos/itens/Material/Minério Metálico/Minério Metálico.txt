@@ -1,0 +1,31 @@
+MINÉRIO METÁLICO
+
+Tipo: Material
+Raridade: Comum
+Preço: 100
+Id no jogo: CopperOre
+
+O QUE É
+Converte-se em um lingote ao ser refinado no forno.
+Encontrado em cavernas e outros lugares.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Gorirat Terra: 2 a 3 (chance 100%)
+- Surfent Terra: 2 a 3 (chance 100%)
+- Digtoise: 2 a 3 (chance 100%)
+- Pierdon: 4 a 5 (chance 100%)
+- Cryolinx Terra: 2 a 3 (chance 100%)
+- Knocklem: 2 a 3 (chance 100%)
+- Knocklem Ignis: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Pingente de Defesa (usa 20)
+- Lingote de Metal (usa 2)
+- Lingote de Metal Refinado (usa 2)
+- Lingote de Metal Pal (usa 4)
+- Plastiaço (usa 5)
+
+Fonte: https://palworld.gg/pt-BR/items

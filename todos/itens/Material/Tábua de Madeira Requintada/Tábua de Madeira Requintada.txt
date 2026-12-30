@@ -1,0 +1,28 @@
+TÁBUA DE MADEIRA REQUINTADA
+
+Tipo: Material
+Raridade: Raro
+Preço: 7680
+Nível de tecnologia: 43
+Id no jogo: HighGrade_Processed_Wood
+
+O QUE É
+Tábua criada ao polir com esmero Madeira Dura.
+Com uma linda textura, é usada em trabalhos de luxo.
+Você pode fazê-la na Fábrica de Linha II.
+
+COMO FABRICAR
+- 10 Madeira Dura
+- 10 Madeira
+- 2 Pano Requintado
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Planador Tera (usa 20)
+- Suporte Adicional para Arma 2 (usa 40)
+- Bolsa de Expansão Grande (usa 20)
+- Bolsa de Expansão Gigantesca (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

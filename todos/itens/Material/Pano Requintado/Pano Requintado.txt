@@ -1,0 +1,54 @@
+PANO REQUINTADO
+
+Tipo: Material
+Raridade: Incomum
+Preço: 2640
+Nível de tecnologia: 36
+Id no jogo: Cloth2
+
+O QUE É
+Pano Requintado feito ao tecer grande quantidade de Lã.
+Necessário para produzir armaduras de qualidade.
+Você pode fazê-lo na Bancada de Alta Qualidade.
+
+COMO FABRICAR
+- 10 Lã
+- 1 Couro
+
+QUAIS PALS DERRUBAM
+- Sibelyx: 1 a 1 (chance 100%)
+- Sibelyx Primo: 1 a 1 (chance 100%)
+- Selyne: 1 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Roupa de Baixo Quente e Refrescante (usa 40)
+- Amuleto de Wumpo (usa 30)
+- Planador Giga (usa 10)
+- Planador Tera (usa 20)
+- Livro de Prática (GG) (usa 4)
+- Tábua de Madeira Requintada (usa 2)
+- Sela de Fenglope Lux (usa 10)
+- Sela de Ghangler Ignis (usa 12)
+- Sela de Moldron Cryst (usa 24)
+- Sela de Dualith (usa 20)
+- Sela de Dualith Noct (usa 24)
+- Sela de Tetroise (usa 20)
+- Sela de Tetroise Primo (usa 24)
+- Sela de Gildane (usa 20)
+- Sela de Starryon (usa 15)
+- Sela de Starryon Primo (usa 18)
+- Sela de Kitsun Noct (usa 10)
+- Sela de Azurmane (usa 15)
+- Sela de Faleris (usa 10)
+- Sela de Faleris Aqua (usa 20)
+- Sela de Eidrolon (usa 30)
+- Sela de Eidrolon Ignis (usa 36)
+- Sela de Roujay (usa 20)
+- Sela de Ophydia (usa 20)
+- Sela de Shaolong (usa 32)
+- Sela de Aegidron (usa 24)
+- Sela de Celesdir (usa 24)
+- Sela de Celesdir Noct (usa 28)
+- Sela de Hartalis (usa 48)
+
+Fonte: https://palworld.gg/pt-BR/items

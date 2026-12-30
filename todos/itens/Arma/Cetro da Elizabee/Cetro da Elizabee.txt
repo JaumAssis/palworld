@@ -1,0 +1,23 @@
+CETRO DA ELIZABEE
+
+Nome em inglês: Elizabee's Staff
+Tipo: Arma
+Categoria: Corpo a corpo
+Peso: 20
+Preço de venda: 37
+Id no jogo: Spear_QueenBee
+
+O QUE É
+Cetro de uma Elizabee remodelado para uso por pessoas.
+Emana a aura ambiciosa de uma rainha.
+
+ONDE CONSEGUIR
+- Não pode ser fabricado: cai da Elizabee (chance 3%).
+
+RARIDADE: INCOMUM
+Ataque: 150
+Durabilidade: 300
+Preço: 370
+Fabricação: 1 Madeira, 1 Mel
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Elizabee%27s_Staff

@@ -1,0 +1,53 @@
+LANÇA-FOGUETES
+
+Nome em inglês: Rocket Launcher
+Tipo: Arma
+Categoria: Lançador
+Nível de tecnologia: 65
+Peso: 30
+Pontos de tecnologia: 5
+Preço de venda: 87.336
+Id no jogo: Launcher_Default
+
+O QUE É
+Lança-Foguetes que permite ataques explosivos poderosos à longa distância.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 10.000
+Durabilidade: 300
+Tiros por carga: 1
+Preço: 873.360
+Fabricação: 75 Lingote de Marganês, 30 Polímero, 25 Fibra de Carbono, 10 Computador
+
+RARIDADE: INCOMUM
+Ataque: 11.000
+Durabilidade: 800
+Tiros por carga: 1
+Preço: 1.077.940
+Fabricação: 93 Lingote de Marganês, 37 Polímero, 31 Fibra de Carbono, 12 Computador, 5 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 12.000
+Durabilidade: 1.000
+Tiros por carga: 1
+Preço: 1.313.140
+Fabricação: 112 Lingote de Marganês, 45 Polímero, 37 Fibra de Carbono, 15 Computador, 6 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 13.000
+Durabilidade: 1.200
+Tiros por carga: 1
+Preço: 1.520.110
+Fabricação: 131 Lingote de Marganês, 52 Polímero, 43 Fibra de Carbono, 17 Computador, 7 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 14.000
+Durabilidade: 1.400
+Tiros por carga: 1
+Preço: 1.756.320
+Fabricação: 150 Lingote de Marganês, 60 Polímero, 50 Fibra de Carbono, 20 Computador, 8 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Rocket_Launcher

@@ -1,0 +1,22 @@
+PELO DE KATRESS
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_CatMage
+
+O QUE É
+Pelo que caiu de um Katress.
+Bastante macio, é usado como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Katress: 1 a 1 (chance 50%)
+- Katress Ignis: 1 a 1 (chance 50%)
+
+USADO PARA FABRICAR
+- Anel de Katress (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

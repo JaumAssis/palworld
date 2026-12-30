@@ -1,0 +1,20 @@
+CHAPÉU DE DISFARCE DE VICTOR
+
+Nome em inglês: Victor Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 1.000
+Id no jogo: GYM_Head_Snow
+
+O QUE É
+Equipamento de cabeça para disfarçar-se de Victor.
+
+RARIDADE: LENDÁRIO
+Defesa: 20
+Vida: 60
+Durabilidade: 5.000
+Preço: 10.000
+Fabricação: 1 Pano
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Victor_Hat

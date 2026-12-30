@@ -1,0 +1,20 @@
+PINGENTE DA DILIGÊNCIA
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 16500
+Id no jogo: Accessory_WorkSpeed_1
+
+O QUE É
+Acessório que aumenta a velocidade de trabalho.
+
+COMO FABRICAR
+- 25 Lingote de Metal
+- 20 Couro
+- 25 Fragmento de Palúdio
+- 2 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

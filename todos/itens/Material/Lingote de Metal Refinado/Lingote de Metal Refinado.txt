@@ -1,0 +1,97 @@
+LINGOTE DE METAL REFINADO
+
+Tipo: Material
+Raridade: Comum
+Preço: 720
+Id no jogo: IronIngot
+
+O QUE É
+Material para criar armas e armaduras de metal de qualidade.
+Produzido ao colocar Minério Metálico e Carvão Mineral em um forno.
+
+COMO FABRICAR
+- 2 Minério Metálico
+- 2 Carvão Mineral
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Ultra (usa 3)
+- Flecha Reforçada (usa 2)
+- Bala de Fuzil (usa 2)
+- Cartucho de Espingarda (usa 2)
+- Bala de Fuzil de Assalto (usa 1)
+- Combustível de Lança-Chamas (usa 1)
+- Óculos de Talento (usa 30)
+- Botas de Pulo Duplo (usa 30)
+- Botas de Corrida Aérea (usa 30)
+- Emblema de Dogen (usa 20)
+- Emblema de Silvegis (usa 20)
+- Amuleto de Reptyro (usa 20)
+- Amuleto de Wumpo (usa 20)
+- Cinto de Warsect Terra (usa 40)
+- Cinto de Ferramentas dos Habitantes da Ilha (usa 20)
+- Bastão de Comando da Ascensão (usa 20)
+- Bastão de Comando do Regente do Fogo (usa 20)
+- Bastão de Comando da Realeza Marinha (usa 20)
+- Bastão de Comando do Regente dos Raios (usa 20)
+- Bastão de Comando do Monarca dos Espíritos (usa 20)
+- Bastão de Comando do Regente do Gelo (usa 20)
+- Bastão de Comando do Regente da Terra (usa 20)
+- Bastão de Comando do Monarca do Breu (usa 20)
+- Bastão de Comando do Dragão Divino (usa 20)
+- Óculos de Domador (usa 20)
+- Proteção de Hartalis (usa 20)
+- Proteção de Blazamut (usa 20)
+- Proteção de Neptilius (usa 20)
+- Proteção de Orserk (usa 20)
+- Proteção de Lyleen (usa 20)
+- Proteção de Frostallion (usa 20)
+- Proteção de Anubis (usa 20)
+- Proteção de Lyleen Noct (usa 20)
+- Proteção de Jetragon (usa 20)
+- Anel de Blazehowl (usa 20)
+- Anel de Faleris Aqua (usa 20)
+- Anel de Fenglope Lux (usa 20)
+- Anel de Menasting Terra (usa 20)
+- Anel de Vaelet (usa 20)
+- Anel de Katress (usa 20)
+- Anel de Elphidran (usa 20)
+- Anel de Cryolinx (usa 20)
+- Anel de Faleris (usa 20)
+- Anel da Confiança (usa 25)
+- Anel da Ilusão (usa 30)
+- Planador Giga (usa 20)
+- Biobateria (usa 1)
+- Sela de Helzephyr Lux (usa 10)
+- Sela de Ghangler Ignis (usa 20)
+- Sela de Broncherry Aqua (usa 20)
+- Sela de Braloha (usa 10)
+- Sela de Moldron (usa 15)
+- Sela de Maraith (usa 10)
+- Sela de Quivern (usa 20)
+- Sela de Quivern Botan (usa 30)
+- Sela de Astegon (usa 50)
+- Sela de Shroomer (usa 10)
+- Sela de Shroomer Noct (usa 10)
+- Minigun de Grizzbolt (usa 50)
+- Sela de Yakumo (usa 20)
+- Sela de Whalaska (usa 20)
+- Sela de Reptyro (usa 20)
+- Sela de Reptyro Cryst (usa 24)
+- Sela de Suzaku (usa 25)
+- Sela de Suzaku Aqua (usa 30)
+- Lança-mísseis de Relaxaurus (usa 100)
+- Lança-mísseis de Relaxaurus Lux (usa 120)
+- Sela de Wumpo (usa 10)
+- Sela de Wumpo Botan (usa 12)
+- Sela de Shadowbeak (usa 40)
+- Sela de Dualith (usa 10)
+- Sela de Tetroise (usa 30)
+- Espingarda de Nyafia (usa 50)
+- Sela de Jormuntide (usa 24)
+- Sela de Blazamut (usa 36)
+- Módulo Deslizante (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

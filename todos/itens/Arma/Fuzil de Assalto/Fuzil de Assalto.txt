@@ -1,0 +1,55 @@
+FUZIL DE ASSALTO
+
+Nome em inglês: Assault Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 45
+Peso: 15
+Pontos de tecnologia: 4
+Preço de venda: 5.760
+Id no jogo: AssaultRifle_Default1
+
+O QUE É
+Fuzil de Assalto que domina os inimigos com uma cadência de tiro esmagadora.
+Ideal para batalhas contra adversários poderosos.
+
+ONDE CONSEGUIR
+- Também aparece em baús de tesouro e como item solto no mundo.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 320
+Durabilidade: 3.000
+Tiros por carga: 20
+Preço: 57.600
+Fabricação: 40 Lingote de Metal Refinado, 10 Polímero, 10 Fibra de Carbono
+
+RARIDADE: INCOMUM
+Ataque: 400
+Durabilidade: 3.000
+Tiros por carga: 24
+Preço: 72.050
+Fabricação: 50 Lingote de Metal Refinado, 12 Polímero, 12 Fibra de Carbono, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 448
+Durabilidade: 4.000
+Tiros por carga: 26
+Preço: 88.800
+Fabricação: 60 Lingote de Metal Refinado, 15 Polímero, 15 Fibra de Carbono, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 512
+Durabilidade: 5.000
+Tiros por carga: 28
+Preço: 103.250
+Fabricação: 70 Lingote de Metal Refinado, 17 Polímero, 17 Fibra de Carbono, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 560
+Durabilidade: 6.000
+Tiros por carga: 30
+Preço: 120.000
+Fabricação: 80 Lingote de Metal Refinado, 20 Polímero, 20 Fibra de Carbono, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Assault_Rifle

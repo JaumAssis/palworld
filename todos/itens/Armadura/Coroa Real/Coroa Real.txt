@@ -1,0 +1,22 @@
+COROA REAL
+
+Nome em inglês: Monarch's Crown
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 749
+Id no jogo: Head001
+
+O QUE É
+Coroa que dizem ser conferida àqueles de status elevado.
+É bastante pesada, não sendo prática para o uso no dia a dia.
+
+RARIDADE: COMUM
+Defesa: 30
+Vida: 80
+Durabilidade: 525
+Preço: 7.490
+Efeitos: Redução de Dano Dracônico Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Monarch%27s_Crown

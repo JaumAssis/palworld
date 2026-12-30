@@ -1,0 +1,54 @@
+ARCO AVANÇADO
+
+Nome em inglês: Advanced Bow
+Tipo: Arma
+Categoria: Arco
+Nível de tecnologia: 57
+Peso: 25
+Pontos de tecnologia: 3
+Preço de venda: 17.016
+Id no jogo: SFBow
+
+O QUE É
+Arco reconstruído com alta tecnologia.
+É capaz de disparar flechas extremamente poderosas.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 5.800
+Durabilidade: 500
+Tiros por carga: 1
+Preço: 170.160
+Fabricação: 40 Plastiaço, 25 Fibra de Carbono, 20 Areia Estelar
+
+RARIDADE: INCOMUM
+Ataque: 6.670
+Durabilidade: 750
+Tiros por carga: 1
+Preço: 216.050
+Fabricação: 50 Plastiaço, 31 Fibra de Carbono, 25 Areia Estelar, 3 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 7.250
+Durabilidade: 1.000
+Tiros por carga: 1
+Preço: 259.540
+Fabricação: 60 Plastiaço, 37 Fibra de Carbono, 30 Areia Estelar, 4 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 7.830
+Durabilidade: 1.500
+Tiros por carga: 1
+Preço: 303.020
+Fabricação: 70 Plastiaço, 43 Fibra de Carbono, 35 Areia Estelar, 5 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 8.700
+Durabilidade: 2.000
+Tiros por carga: 1
+Preço: 347.520
+Fabricação: 80 Plastiaço, 50 Fibra de Carbono, 40 Areia Estelar, 6 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Advanced_Bow

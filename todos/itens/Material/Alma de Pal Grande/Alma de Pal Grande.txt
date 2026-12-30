@@ -1,0 +1,35 @@
+ALMA DE PAL GRANDE
+
+Tipo: Material
+Raridade: Épico
+Preço: 10
+Id no jogo: PalUpgradeStone3
+
+O QUE É
+Alma deixada por um Pal grande.
+Ofereça-a a uma Estátua da Força para extrair as habilidades nela contidas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Dualith: 1 a 1 (chance 100%)
+- Dualith Noct: 1 a 1 (chance 100%)
+- Anubis: 1 a 1 (chance 100%)
+- Sekhmet: 1 a 2 (chance 100%)
+- Tetroise: 1 a 1 (chance 100%)
+- Tetroise Primo: 1 a 1 (chance 100%)
+- Whalaska: 1 a 1 (chance 1%)
+- Whalaska Ignis: 1 a 1 (chance 1%)
+- Astegon: 1 a 1 (chance 100%)
+- Ophydia: 1 a 2 (chance 100%)
+- Shadowbeak: 1 a 1 (chance 100%)
+- Shaolong: 1 a 1 (chance 100%)
+- Hartalis: 1 a 1 (chance 30%)
+- Paladius: 1 a 1 (chance 100%)
+- Necromus: 1 a 1 (chance 100%)
+- Frostallion Noct: 1 a 2 (chance 100%)
+- Neptilius: 1 a 1 (chance 1%)
+- Jetragon: 1 a 1 (chance 1%)
+
+Fonte: https://palworld.gg/pt-BR/items

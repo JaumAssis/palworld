@@ -1,0 +1,30 @@
+TÁBUA DE MADEIRA
+
+Tipo: Material
+Raridade: Comum
+Preço: 260
+Nível de tecnologia: 15
+Id no jogo: Processed_Wood
+
+O QUE É
+Madeira processada para facilitar o uso.
+É muito mais versátil que lenha virgem, podendo ser usada em diversas aplicações.
+Você pode fazê-la na Bancada Primitiva.
+
+COMO FABRICAR
+- 10 Madeira
+- 5 Fibra
+- 1 Prego
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Planador Mega (usa 5)
+- Kit de Construção na Água (usa 15)
+- Lança-foguetes de Pengullet (usa 3)
+- Lança-foguetes de Pengullet Lux (usa 3)
+- Suporte Adicional para Arma (usa 20)
+- Bolsa de Expansão Pequena (usa 10)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,27 @@
+OSSO DE CRIATURA ANTIGA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 1200
+Id no jogo: BeastBone_Ancient
+
+O QUE É
+Osso de uma criatura que acabou se deteriorando após um longo tempo sob condições extremas.
+Ele continua a exalar sua imponência, mesmo desprovido de carne.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Emblema de Dogen (usa 30)
+- Emblema de Silvegis (usa 30)
+- Amuleto de Comerciante Itinerante (usa 30)
+- Amuleto da Equipe de Reconhecimento (usa 30)
+- Air Walker v3.0 (usa 30)
+- Air Walker EX (usa 60)
+- Anel da Ilusão (usa 30)
+
+Fonte: https://palworld.gg/pt-BR/items

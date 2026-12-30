@@ -1,0 +1,60 @@
+ARMADURA ANTIGA
+
+Nome em inglês: Ancient Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 68
+Peso: 40
+Pontos de tecnologia: 5
+Preço de venda: 116.978
+Id no jogo: AncientArmor
+
+O QUE É
+Armadura antiga feita a partir de Lingote de Soralite.
+Apresenta uma defesa esmagadora graças ao esmero sem limites da civilização perdida.
+É a armadura suprema, capaz de enfrentar até mesmo ameaças apocalípticas.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 800
+Vida: 2.400
+Durabilidade: 25.000
+Preço: 1.169.780
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2
+Fabricação: 30 Lingote de Soralite, 3 Núcleo de IA
+
+RARIDADE: INCOMUM
+Defesa: 880
+Vida: 2.640
+Durabilidade: 37.500
+Preço: 1.237.460
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Lingote de Soralite, 3 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 920
+Vida: 2.760
+Durabilidade: 50.000
+Preço: 1.611.310
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Lingote de Soralite, 4 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 960
+Vida: 2.880
+Durabilidade: 75.000
+Preço: 1.976.520
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Lingote de Soralite, 5 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 1.040
+Vida: 3.120
+Durabilidade: 100.000
+Preço: 2.350.370
+Efeitos: Resistência ao Frio Nv. 2, Resistência ao Calor Nv. 2, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Lingote de Soralite, 6 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Ancient_Armor

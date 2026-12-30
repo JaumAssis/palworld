@@ -1,0 +1,22 @@
+CHAPÉU DE DANDILORD
+
+Nome em inglês: Dandilord Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 4
+Preço de venda: 100
+Trocado por: 100 Bilhete de Batalha
+Id no jogo: HeadEquip057
+
+O QUE É
+Chapéu inspirado em um Dandilord.
+
+RARIDADE: COMUM
+Defesa: 30
+Vida: 80
+Durabilidade: 300
+Preço: 1.000
+Efeitos: Redução de Dano de Escuridão Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Dandilord_Hat

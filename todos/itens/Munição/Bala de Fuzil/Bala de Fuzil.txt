@@ -1,0 +1,21 @@
+BALA DE FUZIL
+
+Tipo: Munição
+Raridade: Comum
+Preço: 280
+Nível de tecnologia: 36
+Id no jogo: RifleBullet
+
+O QUE É
+Projétil usado com fuzil e armas similares.
+Você pode fazê-lo na Fábrica de Armas.
+
+COMO FABRICAR
+- 2 Lingote de Metal Refinado
+- 2 Pólvora
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

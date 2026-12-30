@@ -1,0 +1,23 @@
+LANÇA DE METAL
+
+Nome em inglês: Metal Spear
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 13
+Peso: 15
+Pontos de tecnologia: 2
+Preço de venda: 344
+Id no jogo: Spear_2
+
+O QUE É
+Lança útil em combates à curta distância.
+É feita de metal, contando com poder de ataque melhorado.
+De longo alcance, permite lutar mantendo-se um pouco distante.
+
+RARIDADE: COMUM
+Ataque: 80
+Durabilidade: 250
+Preço: 3.440
+Fabricação: 27 Madeira, 12 Pedra, 10 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Metal_Spear

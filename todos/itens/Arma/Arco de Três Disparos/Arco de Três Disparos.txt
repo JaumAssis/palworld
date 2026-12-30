@@ -1,0 +1,23 @@
+ARCO DE TRÊS DISPAROS
+
+Nome em inglês: Three Shot Bow
+Tipo: Arma
+Categoria: Arco
+Nível de tecnologia: 10
+Peso: 8
+Pontos de tecnologia: 2
+Preço de venda: 118
+Id no jogo: Bow_Triple
+
+O QUE É
+Arco modificado para disparar 3 flechas ao mesmo tempo.
+Graças a um poder misterioso, consome apenas 1 Flecha em cada disparo.
+
+RARIDADE: COMUM
+Ataque: 40
+Durabilidade: 250
+Tiros por carga: 1
+Preço: 1.180
+Fabricação: 50 Madeira, 12 Pedra, 30 Fibra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Three_Shot_Bow

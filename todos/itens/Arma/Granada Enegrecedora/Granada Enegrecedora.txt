@@ -1,0 +1,21 @@
+GRANADA ENEGRECEDORA
+
+Nome em inglês: Dark Grenade
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 40
+Peso: 0.1
+Pontos de tecnologia: 2
+Preço de venda: 138
+Id no jogo: FragGrenade_Dark
+
+O QUE É
+Granada Enegrecedora útil em combates à média distância.
+Depois de arremessada, ela explode em alguns segundos e causa dano de Escuridão.
+
+RARIDADE: COMUM
+Ataque: 750
+Preço: 1.380
+Fabricação: 1 Pólvora, 1 Corrosivo
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Dark_Grenade

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { SPECIES, TALENT_MAX, attackBonus, maxHpOf, palStats, talentsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
-import { TEAM_MAX } from './engine'
+import { BOX_MAX, TEAM_MAX } from './engine'
 import { PAL_NAMES, palName, useIdleText } from './strings'
 import Bar from './Bar'
 import PalSprite from './PalSprite'
@@ -118,6 +118,7 @@ export default function PalInfo({ engine, game, palId, teamLocked }) {
   const sheet = info.pals[pal.species]
   const Content = TABS[tab]
   const active = pal.id === game.active
+  const noRoom = game.box.length >= BOX_MAX
   const full = game.team.length >= TEAM_MAX
   const fieldHint = t(active ? 'inField' : pal.hp > 0 ? 'swapHint' : 'swapFainted')
   return (
@@ -132,7 +133,12 @@ export default function PalInfo({ engine, game, palId, teamLocked }) {
           <Bar label={t('xp')} value={pal.xp} max={xpToNext(pal.level)} kind="xp" />
         </div>
         {inTeam
-          ? <button className="ph-btn" disabled={active || pal.hp <= 0} title={fieldHint} onClick={() => engine.setActive(pal.id)}>{t(active ? 'inField' : 'swapHint')}</button>
+          ? (
+            <span className="ph-pal-actions">
+              <button className="ph-btn" disabled={active || pal.hp <= 0} title={fieldHint} onClick={() => engine.setActive(pal.id)}>{t(active ? 'inField' : 'swapHint')}</button>
+              {!teamLocked && <button className="ph-btn" disabled={active || noRoom} title={t(active ? 'activeStays' : noRoom ? 'storageFull' : 'tipStore')} onClick={() => engine.store(pal.id)}>{t('toDeposit')}</button>}
+            </span>
+          )
           : (
             <span className="ph-pal-actions">
               <button className="ph-btn" title={t(pal.kept ? 'tipToBox' : 'tipToCollection')} onClick={() => engine.collect(pal.id, !pal.kept)}>{t(pal.kept ? 'toBox' : 'toCollection')}</button>

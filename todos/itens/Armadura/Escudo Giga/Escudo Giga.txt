@@ -1,0 +1,23 @@
+ESCUDO GIGA
+
+Nome em inglês: Giga Shield
+Tipo: Armadura
+Categoria: Escudo
+Nível de tecnologia: 29
+Peso: 5
+Pontos de tecnologia: 2
+Preço de venda: 2.196
+Id no jogo: Shield_03
+
+O QUE É
+Escudo fantástico criado com a tecnologia do palúdio.
+Ele se conserta automaticamente após algum tempo sem sofrer ataques.
+Foi melhorado para aumentar ainda mais sua funcionalidade.
+
+RARIDADE: INCOMUM
+Escudo: 540
+Durabilidade: 2.250
+Preço: 21.960
+Fabricação: 10 Peça da Civilização Antiga, 50 Fragmento de Palúdio, 20 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Giga_Shield

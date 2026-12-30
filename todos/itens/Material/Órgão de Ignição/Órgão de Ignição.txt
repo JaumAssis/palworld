@@ -1,0 +1,96 @@
+ÓRGÃO DE IGNIÇÃO
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: FireOrgan
+
+O QUE É
+Material obtido de um Pal de Fogo.
+Pode ser usado para fazer Flecha de Fogo.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Fuack Ignis: 1 a 2 (chance 50%)
+- Tanzee Ignis: 1 a 2 (chance 100%)
+- Flambelle: 2 a 3 (chance 100%)
+- Rooby: 2 a 3 (chance 100%)
+- Foxparks: 1 a 2 (chance 100%)
+- Kelpsea Ignis: 1 a 1 (chance 100%)
+- Gobfin Ignis: 1 a 1 (chance 100%)
+- Arsox: 2 a 3 (chance 100%)
+- Leezpunk Ignis: 1 a 2 (chance 100%)
+- Wixen: 1 a 2 (chance 100%)
+- Katress Ignis: 1 a 2 (chance 100%)
+- Bushi Noct: 4 a 8 (chance 100%)
+- Finsider Ignis: 1 a 3 (chance 100%)
+- Petallia Ignis: 1 a 2 (chance 100%)
+- Pyrin: 4 a 5 (chance 100%)
+- Pyrin Noct: 4 a 5 (chance 100%)
+- Ghangler Ignis: 1 a 2 (chance 50%)
+- Chillet Ignis: 1 a 2 (chance 100%)
+- Ragnahawk: 5 a 7 (chance 100%)
+- Moldron: 4 a 5 (chance 100%)
+- Kitsun: 2 a 3 (chance 100%)
+- Kitsun Noct: 2 a 3 (chance 100%)
+- Blazehowl: 3 a 5 (chance 100%)
+- Blazehowl Noct: 2 a 4 (chance 100%)
+- Majex: 2 a 2 (chance 100%)
+- Jormuntide Ignis: 2 a 3 (chance 100%)
+- Suzaku: 5 a 10 (chance 100%)
+- Skutlass Ignis: 1 a 2 (chance 100%)
+- Reptyro: 5 a 7 (chance 100%)
+- Blazamut: 10 a 10 (chance 100%)
+- Whalaska Ignis: 1 a 3 (chance 100%)
+- Knocklem Ignis: 2 a 3 (chance 100%)
+- Eidrolon Ignis: 4 a 5 (chance 100%)
+- Flaracle: 3 a 4 (chance 100%)
+- Dupin: 2 a 2 (chance 100%)
+- Renjishi: 2 a 3 (chance 100%)
+- Faleris: 1 a 4 (chance 100%)
+
+USADO PARA FABRICAR
+- Flecha de Fogo (usa 1)
+- Roupa de Baixo Refrescante (usa 15)
+- Roupa de Baixo Quente e Refrescante (usa 20)
+- Anel de Selo de Fogo (usa 15)
+- Apito do Apoio de Fogo (usa 15)
+- Amuleto de Reptyro (usa 20)
+- Amuleto de Comerciante Itinerante (usa 20)
+- Amuleto da Equipe de Reconhecimento (usa 20)
+- Bastão de Comando do Regente do Fogo (usa 15)
+- Proteção de Blazamut (usa 15)
+- Anel de Blazehowl (usa 15)
+- Anel de Menasting Terra (usa 10)
+- Anel de Faleris (usa 15)
+- Fibra de Carbono (usa 1)
+- Núcleo Hipertérmico (usa 4)
+- Lampião de Cintura (usa 10)
+- Lampião de Cintura Melhorado (usa 30)
+- Arreios de Foxparks (usa 5)
+- Sela de Chillet Ignis (usa 10)
+- Fuzil de Assalto de Tanzee Ignis (usa 10)
+- Sela de Arsox (usa 10)
+- Luvas de Tocotoco (usa 10)
+- Sela de Vanwyrm (usa 10)
+- Sela de Pyrin (usa 20)
+- Sela de Pyrin Noct (usa 24)
+- Sela de Ghangler Ignis (usa 12)
+- Sela de Blazehowl (usa 20)
+- Sela de Blazehowl Noct (usa 24)
+- Sela de Ragnahawk (usa 20)
+- Sela de Moldron (usa 5)
+- Sela de Whalaska Ignis (usa 20)
+- Sela de Reptyro (usa 20)
+- Sela de Suzaku (usa 20)
+- Sela de Kitsun (usa 15)
+- Sela de Kitsun Noct (usa 30)
+- Sela de Faleris (usa 25)
+- Sela de Eidrolon Ignis (usa 20)
+- Sela de Aegidron (usa 10)
+- Sela de Jormuntide Ignis (usa 28)
+- Sela de Blazamut Ryu (usa 60)
+
+Fonte: https://palworld.gg/pt-BR/items

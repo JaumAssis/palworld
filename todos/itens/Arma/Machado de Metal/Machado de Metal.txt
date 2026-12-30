@@ -1,0 +1,23 @@
+MACHADO DE METAL
+
+Nome em inglês: Metal Axe
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 11
+Peso: 15
+Pontos de tecnologia: 2
+Preço de venda: 482
+Id no jogo: Axe_Tier_01
+
+O QUE É
+Machado para cortar lenha.
+Por ser de metal, torna mais fácil cortar madeiras duras.
+Também serve para cortar as árvores resistentes que crescem nos confins da terra.
+
+RARIDADE: INCOMUM
+Ataque: 30
+Durabilidade: 250
+Preço: 4.820
+Fabricação: 15 Pedra, 20 Madeira, 15 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Metal_Axe

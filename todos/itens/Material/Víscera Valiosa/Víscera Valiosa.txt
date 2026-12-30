@@ -1,0 +1,18 @@
+VÍSCERA VALIOSA
+
+Tipo: Material
+Raridade: Raro
+Preço: 12500
+Id no jogo: PalItem_ToSell_03
+
+O QUE É
+Coração de palpitação incessante, coletado de um Pal.
+Comerciantes podem comprá-lo por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

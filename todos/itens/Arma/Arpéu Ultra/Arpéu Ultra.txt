@@ -1,0 +1,21 @@
+ARPÉU ULTRA
+
+Nome em inglês: Ultra Grappling Gun
+Tipo: Arma
+Categoria: Gancho
+Nível de tecnologia: 63
+Peso: 1
+Pontos de tecnologia: 5 (Tecnologia Antiga)
+Preço de venda: 35.160
+Id no jogo: GrapplingGun5
+
+O QUE É
+Arpéu que permite movimento em alta velocidade.
+Dispare o gancho na direção de destino para puxar seu corpo até lá.
+Utilizando novos materiais, foi possível reduzir o tempo para dissipação do calor.
+
+RARIDADE: LENDÁRIO
+Preço: 351.600
+Fabricação: 100 Fragmento de Palúdio, 30 Lingote de Marganês, 50 Fibra de Carbono, 50 Polímero, 10 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Ultra_Grappling_Gun

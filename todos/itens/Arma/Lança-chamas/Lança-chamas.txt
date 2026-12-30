@@ -1,0 +1,54 @@
+LANÇA-CHAMAS
+
+Nome em inglês: Flamethrower
+Tipo: Arma
+Categoria: Lança-chamas
+Nível de tecnologia: 52
+Peso: 45
+Pontos de tecnologia: 5
+Preço de venda: 17.275
+Id no jogo: FlameThrower
+
+O QUE É
+Lança-chamas que dispara fogo a longa distância.
+Pode provocar queimaduras em seus alvos.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 636
+Durabilidade: 6.000
+Tiros por carga: 100
+Preço: 172.750
+Fabricação: 40 Lingote de Metal Pal, 30 Plastiaço, 13 Material de Refrigeração Absoluta, 30 Órgão de Ignição
+
+RARIDADE: INCOMUM
+Ataque: 731
+Durabilidade: 9.000
+Tiros por carga: 100
+Preço: 216.430
+Fabricação: 50 Lingote de Metal Pal, 37 Plastiaço, 16 Material de Refrigeração Absoluta, 37 Órgão de Ignição, 2 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 795
+Durabilidade: 12.000
+Tiros por carga: 100
+Preço: 262.300
+Fabricação: 60 Lingote de Metal Pal, 45 Plastiaço, 19 Material de Refrigeração Absoluta, 45 Órgão de Ignição, 3 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 858
+Durabilidade: 18.000
+Tiros por carga: 100
+Preço: 304.780
+Fabricação: 70 Lingote de Metal Pal, 52 Plastiaço, 22 Material de Refrigeração Absoluta, 52 Órgão de Ignição, 4 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 954
+Durabilidade: 24.000
+Tiros por carga: 100
+Preço: 351.500
+Fabricação: 80 Lingote de Metal Pal, 60 Plastiaço, 26 Material de Refrigeração Absoluta, 60 Órgão de Ignição, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Flamethrower

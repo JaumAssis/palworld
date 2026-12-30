@@ -1,0 +1,22 @@
+AMULETO DE WUMPO
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 158040
+Id no jogo: Accessory_ColdIce_1
+
+O QUE É
+Acessório que oferece bastante resistência ao frio.
+Também reduz bastante o dano por gelo.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 20 Órgão de Congelamento
+- 30 Fragmento de Palúdio
+- 30 Pano Requintado
+- 30 Rocha de Lava Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

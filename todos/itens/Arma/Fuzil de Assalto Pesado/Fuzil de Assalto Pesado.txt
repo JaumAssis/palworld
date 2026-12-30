@@ -1,0 +1,54 @@
+FUZIL DE ASSALTO PESADO
+
+Nome em inglês: Heavy Assault Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 70
+Peso: 5
+Pontos de tecnologia: 5
+Preço de venda: 251.232
+Id no jogo: SkyAssaultRifle
+
+O QUE É
+Fuzil de assalto criado usando lingotes de soralite.
+Fortalecido para possibilitar o uso de munição mais potente enquanto mantém sua versatilidade.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 1.615
+Durabilidade: 5.500
+Tiros por carga: 30
+Preço: 2.512.320
+Fabricação: 100 Lingote de Soralite, 50 Fibra de Carbono, 30 Biobateria, 5 Núcleo de IA
+
+RARIDADE: INCOMUM
+Ataque: 1.695
+Durabilidade: 8.250
+Tiros por carga: 34
+Preço: 3.069.880
+Fabricação: 125 Lingote de Soralite, 62 Fibra de Carbono, 37 Biobateria, 6 Núcleo de IA, 6 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 1.776
+Durabilidade: 11.000
+Tiros por carga: 38
+Preço: 3.625.120
+Fabricação: 150 Lingote de Soralite, 75 Fibra de Carbono, 45 Biobateria, 7 Núcleo de IA, 7 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 1.857
+Durabilidade: 16.500
+Tiros por carga: 42
+Preço: 4.176.670
+Fabricação: 175 Lingote de Soralite, 87 Fibra de Carbono, 52 Biobateria, 8 Núcleo de IA, 8 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 1.938
+Durabilidade: 22.000
+Tiros por carga: 46
+Preço: 5.035.440
+Fabricação: 200 Lingote de Soralite, 100 Fibra de Carbono, 60 Biobateria, 10 Núcleo de IA, 9 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Heavy_Assault_Rifle

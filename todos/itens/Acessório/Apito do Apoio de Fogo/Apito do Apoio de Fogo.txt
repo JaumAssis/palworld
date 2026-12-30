@@ -1,0 +1,20 @@
+APITO DO APOIO DE FOGO
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 18360
+Id no jogo: Otomo_ElementBoost_Fire_1
+
+O QUE É
+Acessório que fortalece o dano de fogo de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Chifre
+- 15 Órgão de Ignição
+- 2 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

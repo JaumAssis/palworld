@@ -1,0 +1,49 @@
+BASTÃO DE METAL
+
+Nome em inglês: Metal Bat
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 40
+Peso: 3
+Pontos de tecnologia: 3
+Preço de venda: 2.088
+Id no jogo: Bat3
+
+O QUE É
+Bastão de Metal útil também em combate à curta distância.
+Se encontrar alguém de quem não goste, é só dar uma surra com isto.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 500
+Durabilidade: 500
+Preço: 20.880
+Fabricação: 30 Madeira Dura, 20 Lingote de Metal Refinado
+
+RARIDADE: INCOMUM
+Ataque: 550
+Durabilidade: 750
+Preço: 26.040
+Fabricação: 37 Madeira Dura, 25 Lingote de Metal Refinado
+
+RARIDADE: RARO
+Ataque: 600
+Durabilidade: 1.000
+Preço: 31.320
+Fabricação: 45 Madeira Dura, 30 Lingote de Metal Refinado
+
+RARIDADE: ÉPICO
+Ataque: 650
+Durabilidade: 1.500
+Preço: 36.480
+Fabricação: 52 Madeira Dura, 35 Lingote de Metal Refinado
+
+RARIDADE: LENDÁRIO
+Ataque: 750
+Durabilidade: 2.000
+Preço: 41.760
+Fabricação: 60 Madeira Dura, 40 Lingote de Metal Refinado
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Metal_Bat

@@ -1,0 +1,33 @@
+FULGORITA DA ESCURIDÃO
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Dark
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Escuridão
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Helzephyr: 10 a 20 (chance 100%)
+- Helzephyr Lux: 10 a 20 (chance 100%)
+- Majex: 1 a 3 (chance 50%)
+- Starryon: 10 a 20 (chance 100%)
+- Dualith Noct: 1 a 3 (chance 50%)
+- Smokie Cryst: 1 a 3 (chance 50%)
+- Splatterina: 10 a 20 (chance 100%)
+- Celesdir Noct: 1 a 3 (chance 50%)
+- Loomen: 1 a 3 (chance 50%)
+- Lyleen Noct: 10 a 20 (chance 100%)
+- Shadowbeak: 10 a 20 (chance 100%)
+- Selyne: 10 a 20 (chance 100%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar da Escuridão (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

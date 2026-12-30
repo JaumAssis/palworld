@@ -1,0 +1,21 @@
+LENDÁRIO ESPADA-GATO
+
+Nome em inglês: Legendary Meowmere
+Tipo: Arma
+Categoria: Corpo a corpo
+Peso: 22
+Preço de venda: 1.505
+Id no jogo: YakushimaBlade005
+
+O QUE É
+[Colaboração com Terraria]
+A lendária Espada-Gato, criada a partir de Barra de Luminita.
+Cada vez que ela é agitada, ataca os inimigos disparando um projétil felino ricocheteante.
+
+RARIDADE: LENDÁRIO
+Ataque: 222
+Durabilidade: 22.222
+Preço: 15.050
+Fabricação: 22 Barra Consagrada, 22 Fragmento de Palúdio, 22 Carvão Mineral
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Legendary_Meowmere

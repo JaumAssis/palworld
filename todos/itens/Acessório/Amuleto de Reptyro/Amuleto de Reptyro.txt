@@ -1,0 +1,22 @@
+AMULETO DE REPTYRO
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 86040
+Id no jogo: Accessory_HeatFire_1
+
+O QUE É
+Acessório que oferece bastante resistência ao calor.
+Também reduz bastante o dano por fogo.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 20 Órgão de Ignição
+- 30 Fragmento de Palúdio
+- 30 Fibra de Carbono
+- 30 Casca de Árvore Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

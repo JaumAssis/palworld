@@ -1,0 +1,54 @@
+FUZIL DE CARGA
+
+Nome em inglês: Charge Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 65
+Peso: 20
+Pontos de tecnologia: 5
+Preço de venda: 198.456
+Id no jogo: ChargeLaserRifle
+
+O QUE É
+Fuzil de raios elétricos carregados feito com tecnologia avançada.
+Carrega energia para disparar um tiro de alta potência.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 12.500
+Durabilidade: 200
+Tiros por carga: 6
+Preço: 1.984.560
+Fabricação: 200 Lingote de Marganês, 25 Biobateria, 5 Núcleo Hipertérmico, 15 Computador
+
+RARIDADE: INCOMUM
+Ataque: 13.125
+Durabilidade: 300
+Tiros por carga: 7
+Preço: 2.462.150
+Fabricação: 250 Lingote de Marganês, 31 Biobateria, 6 Núcleo Hipertérmico, 18 Computador, 5 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 13.750
+Durabilidade: 400
+Tiros por carga: 8
+Preço: 2.961.860
+Fabricação: 300 Lingote de Marganês, 37 Biobateria, 7 Núcleo Hipertérmico, 22 Computador, 6 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 14.375
+Durabilidade: 600
+Tiros por carga: 9
+Preço: 3.461.580
+Fabricação: 350 Lingote de Marganês, 43 Biobateria, 8 Núcleo Hipertérmico, 26 Computador, 7 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 15.000
+Durabilidade: 800
+Tiros por carga: 10
+Preço: 3.978.720
+Fabricação: 400 Lingote de Marganês, 50 Biobateria, 10 Núcleo Hipertérmico, 30 Computador, 8 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Charge_Rifle

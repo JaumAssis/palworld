@@ -1,0 +1,33 @@
+BIOBATERIA
+
+Tipo: Material
+Raridade: Comum
+Preço: 2230
+Nível de tecnologia: 44
+Id no jogo: Bio_Battery
+
+O QUE É
+Dispositivo que armazena energia biológica na forma de energia elétrica.
+É usado em máquinas que exigem uma densidade de energia elevada.
+Você pode fazê-lo na Fábrica de Linha II.
+
+COMO FABRICAR
+- 1 Órgão Elétrico
+- 1 Lingote de Metal Refinado
+- 1 Fibra de Carbono
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Cartucho de Energia (usa 1)
+- Cartucho de Laser para Gatling Gun (usa 1)
+- Bala de Fuzil de Carga (usa 1)
+- Cartucho de Espingarda de Energia (usa 1)
+- Cartucho de Dispersora de Raios (usa 1)
+- Munição de Fuzil de Plasma (usa 1)
+- Carga de Lança-Raios (usa 1)
+- Computador (usa 2)
+- Ímã de Pesca Poderoso (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

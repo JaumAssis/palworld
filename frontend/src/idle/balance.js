@@ -6,12 +6,16 @@ export { SPECIES }
 export const SPECIES_IDS = Object.keys(SPECIES)
 export const STARTERS = ['lamball', 'cattiva', 'chikipi']
 
+// Maior nível possível, do jogador e dos Pals. Igual em backend/idle/routes.js e admin.js.
+export const LEVEL_MAX = 99999
+
 // As áreas, da mais fraca à mais forte. minLevel é o nível do jogador, não o do Pal em campo: abre uma por
-// nível no começo e as últimas perto do 155. A dificuldade (tier) cresce junto: os selvagens têm mais vida,
+// nível no começo, uma a cada 7 no fim, e a última no 500. Os selvagens vão até um pouco além de onde abre a próxima. A dificuldade (tier) cresce junto: os selvagens têm mais vida,
 // batem mais forte e pagam mais moedas e XP.
+const opensAt = (n) => Math.round(1 + 0.9 * n + 0.02474 * n * n)
 export const HUNTS = Object.fromEntries(AREAS.map((area, n) => {
-  const minLevel = Math.round(1 + 0.9 * n + 0.003 * n * n)
-  return [area.id, { ...area, minLevel, levels: [minLevel, minLevel + 5], tier: 1 + (0.4 * n) / AREAS.length }]
+  const minLevel = opensAt(n)
+  return [area.id, { ...area, minLevel, levels: [minLevel, opensAt(n + 1) + 4], tier: 1 + (0.4 * n) / AREAS.length }]
 }))
 export const HUNT_IDS = Object.keys(HUNTS)
 export const BIOMES = [...new Set(AREAS.map((a) => a.biome))]
@@ -99,24 +103,28 @@ const strength = (species, hp, atk) => {
   return { hpTimes: (hp * 1e4) / (base.hp * base.def), atkTimes: (atk * 100) / base.atk }
 }
 
-// Boss: lendários e chefes de raid, com o nível que têm no Palworld. O de raid não se captura: ao
+// Quanto o chefe bate mais forte em um Pal de nível menor que o dele: com metade do nível, o dobro.
+export const underLevel = (foe, pal) => Math.min(4, Math.max(1, foe.level / pal.level))
+
+// Boss: lendários e chefes de raid, os objetivos de longo prazo, do nível 200 ao 1000. Só aceitam jogador do nível
+// deles. O de raid não se captura: ao
 // vencer, há uma chance (egg) de ganhar um filhote de nível 1.
-const legendary = (species, level) => ({ key: `boss_${species}`, group: 'legendary', species, level, ...strength(species, 24, 1.5), seconds: 240, wait: 8 * HOUR, reward: 80, catch: 0.03 })
-const raid = (species, level, atk) => ({ key: `boss_${species}`, group: 'raid', species, level, ...strength(species, 36, atk), seconds: 360, wait: 12 * HOUR, reward: 150, egg: 0.1 })
+const legendary = (species, level) => ({ key: `boss_${species}`, group: 'legendary', species, level, ...strength(species, 34, 1.65), seconds: 240, wait: 8 * HOUR, reward: 80, catch: 0.03 })
+const raid = (species, level, atk) => ({ key: `boss_${species}`, group: 'raid', species, level, ...strength(species, 46, atk), seconds: 360, wait: 12 * HOUR, reward: 150, egg: 0.1 })
 export const BOSSES = [
-  legendary('paladius', 60), legendary('necromus', 60), legendary('frostallion', 60), legendary('neptilius', 60),
-  legendary('frostallion_dark', 65), legendary('jetragon', 70), legendary('panthalus', 70),
-  raid('bellanoir', 35, 1.5), raid('bellanoir_libero', 45, 1.55), raid('blazamut_ryu', 55, 1.6), raid('xenolord', 65, 1.65), raid('hartalis', 70, 1.7),
+  legendary('paladius', 200), legendary('necromus', 240), legendary('frostallion', 300), legendary('neptilius', 420),
+  legendary('frostallion_dark', 550), legendary('jetragon', 700), legendary('panthalus', 900),
+  raid('bellanoir', 365, 1.65), raid('bellanoir_libero', 480, 1.7), raid('blazamut_ryu', 625, 1.45), raid('xenolord', 800, 1.8), raid('hartalis', 1000, 1.85),
 ]
-// Torre: os Reinos Selados, um chefe por andar. Níveis de todos/bosses.txt, com os empates subindo de um em um
-// para cada andar ser mais forte que o anterior; a vida e o dano também crescem.
+// Torre: os Reinos Selados, um chefe por andar, na ordem de todos/bosses.txt. Os níveis se intercalam com as áreas e
+// os chefes, para sempre haver um próximo desafio; a vida e o dano também crescem.
 export const FLOORS = [
-  ['penking', 15, 'Frozen Wings'], ['arsox', 16, 'Ardent'], ['foxcicle', 17, 'Frigid Fox'], ['foxparks_cryst', 18, 'Frost Flower'],
-  ['caprity_noct', 23, 'Luxurious Thicket'], ['bushi', 25, 'Swordmaster'], ['vaelet', 27, 'Guardian'], ['wixen', 28, 'Sorcerer'],
-  ['blazehowl', 30, 'Myriad Flames'], ['lunaris', 35, 'Mystic'], ['verdash', 36, 'Swift'], ['sibelyx', 40, 'Pristine'],
-  ['smokie', 60, 'Little Hero'], ['nitemary', 61, 'Soul'], ['tetroise_primo', 62, 'Wardenstone'], ['neptilius', 63, 'Glacial Core'],
-  ['prunelia', 64, 'Indigo'], ['wistella', 66, 'Astral Vow'],
-].map(([species, level, realm], n) => ({ key: `realm_${species}`, group: 'tower', floor: n + 1, realm, species, level, ...strength(species, 9 + n * 0.6, 1 + n * 0.025), seconds: 180, wait: 4 * HOUR, reward: 30 + n * 2, catch: 0.08 }))
+  ['penking', 20, 'Frozen Wings'], ['arsox', 32, 'Ardent'], ['foxcicle', 45, 'Frigid Fox'], ['foxparks_cryst', 60, 'Frost Flower'],
+  ['caprity_noct', 75, 'Luxurious Thicket'], ['bushi', 90, 'Swordmaster'], ['vaelet', 110, 'Guardian'], ['wixen', 130, 'Sorcerer'],
+  ['blazehowl', 150, 'Myriad Flames'], ['lunaris', 175, 'Mystic'], ['verdash', 215, 'Swift'], ['sibelyx', 260, 'Pristine'],
+  ['smokie', 310, 'Little Hero'], ['nitemary', 340, 'Soul'], ['tetroise_primo', 390, 'Wardenstone'], ['neptilius', 440, 'Glacial Core'],
+  ['prunelia', 500, 'Indigo'], ['wistella', 600, 'Astral Vow'],
+].map(([species, level, realm], n) => ({ key: `realm_${species}`, group: 'tower', floor: n + 1, realm, species, level, ...strength(species, 12.5 + n * 0.7, 1 + n * 0.025), seconds: 180, wait: 4 * HOUR, reward: 30 + n * 2, catch: 0.08 }))
 export const FIRST_CLEAR = 3 // a primeira vitória em cada andar paga 3 vezes
 
 // O cenário da luta é o ambiente do elemento do chefe.

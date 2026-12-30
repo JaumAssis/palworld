@@ -21,9 +21,10 @@ function cleanItem(raw) {
   if (!isObject(raw)) return null;
   const { kind, id, amount, species, level } = raw;
   if (kind === 'coins' || kind === 'doge') return whole(amount, 1e9) ? { kind, amount } : null;
+  if (kind === 'token') return whole(amount, 999) ? { kind, amount } : null; // ficha de entrada do Boss
   if (kind === 'sphere' || kind === 'potion') return isId(id) && whole(amount, 1e4) ? { kind, id, amount } : null;
   if (kind === 'boost') return ['playerXp', 'palXp', 'capture'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
-  if (kind === 'pal') return isId(species) && whole(level, 999) ? { kind, species, level, lucky: raw.lucky === true } : null;
+  if (kind === 'pal') return isId(species) && whole(level, 99999) ? { kind, species, level, lucky: raw.lucky === true } : null;
   return null;
 }
 
@@ -35,7 +36,7 @@ function createIdleAdminRouter(db, accounts) {
   const adminByKey = db.prepare('SELECT username FROM idle_admins WHERE session_key = ?');
   const playerIds = db.prepare('SELECT player_id FROM idle_saves').pluck();
   const summary = db.prepare(`
-    SELECT s.updated_at AS lastSaved, json_extract(s.data, '$.nick') AS nick, json_extract(s.data, '$.level') AS level,
+    SELECT s.updated_at AS lastSaved, (SELECT n.nick FROM idle_nicks n WHERE n.player_id = s.player_id) AS nick, json_extract(s.data, '$.level') AS level,
       EXISTS (SELECT 1 FROM idle_bans b WHERE b.player_id = s.player_id) AS banned
     FROM idle_saves s WHERE s.player_id = ?
   `);

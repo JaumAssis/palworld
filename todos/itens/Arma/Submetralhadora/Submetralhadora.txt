@@ -1,0 +1,54 @@
+SUBMETRALHADORA
+
+Nome em inglês: SMG
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 37
+Peso: 15
+Pontos de tecnologia: 3
+Preço de venda: 2.938
+Id no jogo: SubmachineGun
+
+O QUE É
+Submetralhadora com cadência de tiro extremamente alta.
+De fácil operação, é ótima para combates à curta distância.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 130
+Durabilidade: 2.000
+Tiros por carga: 24
+Preço: 29.380
+Fabricação: 25 Lingote de Metal Refinado, 6 Polímero
+
+RARIDADE: INCOMUM
+Ataque: 156
+Durabilidade: 3.000
+Tiros por carga: 26
+Preço: 37.060
+Fabricação: 31 Lingote de Metal Refinado, 7 Polímero, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 175
+Durabilidade: 4.000
+Tiros por carga: 28
+Preço: 46.030
+Fabricação: 37 Lingote de Metal Refinado, 9 Polímero, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 195
+Durabilidade: 6.000
+Tiros por carga: 30
+Preço: 53.710
+Fabricação: 43 Lingote de Metal Refinado, 10 Polímero, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 227
+Durabilidade: 8.000
+Tiros por carga: 32
+Preço: 63.550
+Fabricação: 50 Lingote de Metal Refinado, 12 Polímero, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/SMG

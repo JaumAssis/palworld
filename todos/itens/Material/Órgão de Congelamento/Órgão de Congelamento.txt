@@ -1,0 +1,77 @@
+ÓRGÃO DE CONGELAMENTO
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: IceOrgan
+
+O QUE É
+Material obtido de um Pal de Gelo.
+Pode ser usado para fazer Mina Congelante.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Jolthog Cryst: 1 a 1 (chance 100%)
+- Pengullet: 1 a 2 (chance 100%)
+- Penking: 1 a 3 (chance 100%)
+- Kingpaca Cryst: 3 a 6 (chance 100%)
+- Mau Cryst: 1 a 2 (chance 100%)
+- Foxparks Cryst: 1 a 3 (chance 100%)
+- Hangyu Cryst: 1 a 1 (chance 100%)
+- Azurobe Cryst: 1 a 3 (chance 100%)
+- Univolt Cryst: 1 a 1 (chance 100%)
+- Muffly: 1 a 1 (chance 100%)
+- Vanwyrm Cryst: 2 a 3 (chance 100%)
+- Polapup: 1 a 3 (chance 100%)
+- Elgrove Cryst: 2 a 3 (chance 100%)
+- Munchill: 1 a 2 (chance 100%)
+- Foxcicle: 2 a 3 (chance 100%)
+- Beakon Cryst: 1 a 2 (chance 100%)
+- Rayhound Cryst: 1 a 2 (chance 100%)
+- Reindrix: 2 a 3 (chance 100%)
+- Chillet: 2 a 3 (chance 100%)
+- Moldron Cryst: 4 a 5 (chance 100%)
+- Frostplume: 1 a 2 (chance 100%)
+- Sibelyx: 2 a 3 (chance 100%)
+- Icelyn: 1 a 2 (chance 100%)
+- Reptyro Cryst: 3 a 4 (chance 100%)
+- Pierdon Cryst: 4 a 5 (chance 100%)
+- Cryolinx: 1 a 3 (chance 100%)
+- Wumpo: 2 a 3 (chance 100%)
+- Smokie Cryst: 1 a 2 (chance 100%)
+- Whalaska: 1 a 3 (chance 100%)
+- Bastigor: 2 a 5 (chance 100%)
+- Frostallion: 10 a 10 (chance 100%)
+
+USADO PARA FABRICAR
+- Roupa de Baixo Quente (usa 15)
+- Roupa de Baixo Quente e Refrescante (usa 20)
+- Anel de Selo de Gelo (usa 15)
+- Apito do Apoio de Gelo (usa 15)
+- Amuleto de Wumpo (usa 20)
+- Amuleto de Comerciante Itinerante (usa 20)
+- Amuleto da Equipe de Reconhecimento (usa 20)
+- Bastão de Comando do Regente do Gelo (usa 15)
+- Proteção de Frostallion (usa 15)
+- Anel de Cryolinx (usa 15)
+- Anel de Faleris (usa 15)
+- Material de Refrigeração Absoluta (usa 1)
+- Arreios de Foxparks Cryst (usa 10)
+- Luvas de Jolthog Cryst (usa 6)
+- Sela de Univolt Cryst (usa 10)
+- Sela de Vanwyrm Cryst (usa 12)
+- Sela de Azurobe Cryst (usa 12)
+- Sela de Polapup (usa 6)
+- Sela de Beakon Cryst (usa 20)
+- Sela de Rayhound Cryst (usa 20)
+- Sela de Reindrix (usa 10)
+- Sela de Moldron Cryst (usa 20)
+- Sela de Reptyro Cryst (usa 24)
+- Sela de Wumpo (usa 20)
+- Sela de Polapup Terra (usa 7)
+- Martelo de Bastigor (usa 50)
+- Sela de Frostallion (usa 60)
+
+Fonte: https://palworld.gg/pt-BR/items

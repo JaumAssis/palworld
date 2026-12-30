@@ -1,0 +1,20 @@
+ANEL DE SELO DE RAIO
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 16680
+Id no jogo: Accessory_ThunderResist_1
+
+O QUE É
+Acessório que reduz o dano por eletricidade.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Osso
+- 10 Órgão Elétrico
+- 30 Fragmento de Palúdio
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

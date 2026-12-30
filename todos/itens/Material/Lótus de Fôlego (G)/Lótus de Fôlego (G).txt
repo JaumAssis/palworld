@@ -1,0 +1,22 @@
+LÓTUS DE FÔLEGO (G)
+
+Tipo: Material
+Raridade: Épico
+Preço: 30000
+Id no jogo: Lotus_stamina_02
+
+O QUE É
+Grande flor amarela da sorte, raramente encontrada.
+Serve como matéria-prima para a Panaceia de Vigor.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Panaceia de Vigor (usa 6)
+- Fruto de Rigidez (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

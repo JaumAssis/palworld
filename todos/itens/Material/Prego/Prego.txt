@@ -1,0 +1,26 @@
+PREGO
+
+Tipo: Material
+Raridade: Comum
+Preço: 60
+Nível de tecnologia: 10
+Id no jogo: MachineParts
+
+O QUE É
+Partes necessárias para criar diversas instalações.
+Podem ser produzidas na Bancada Primitiva.
+
+COMO FABRICAR
+- 1 Lingote de Metal
+Rende 5 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Tábua de Madeira (usa 1)
+- Ferramenta de Destravar Simples (usa 5)
+- Ferramenta de Destravar Requintada (usa 10)
+- Ferramenta de Destravar Profissional (usa 20)
+
+Fonte: https://palworld.gg/pt-BR/items

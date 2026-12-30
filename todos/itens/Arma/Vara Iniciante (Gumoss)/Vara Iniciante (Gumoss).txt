@@ -1,0 +1,21 @@
+VARA INICIANTE (GUMOSS)
+
+Nome em inglês: Beginner Fishing Rod (Gumoss)
+Tipo: Arma
+Categoria: Vara de pesca
+Peso: 5
+Preço de venda: 1.580
+Id no jogo: FishingRod_01_2
+
+O QUE É
+Vara de pesca para pegar Pals.
+É mais resistente e apresenta funcionalidade um pouco melhor que a Vara Iniciante (Chillet).
+Feita para iniciantes, é adequada para a pesca de Pals de nível baixo.
+
+RARIDADE: COMUM
+Ataque: 25
+Durabilidade: 180
+Preço: 15.800
+Fabricação: 20 Fragmento de Palúdio, 6 Muco de Pal Aquático, 16 Lingote de Metal, 16 Fibra, 3 Minério de Marganês
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Beginner_Fishing_Rod_%28Gumoss%29

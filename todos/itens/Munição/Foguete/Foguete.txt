@@ -1,0 +1,21 @@
+FOGUETE
+
+Tipo: Munição
+Raridade: Comum
+Preço: 2550
+Nível de tecnologia: 65
+Id no jogo: ExplosiveBullet
+
+O QUE É
+Projétil usado com Lança-Foguetes e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 3 Exolita
+- 1 Núcleo Hipertérmico
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

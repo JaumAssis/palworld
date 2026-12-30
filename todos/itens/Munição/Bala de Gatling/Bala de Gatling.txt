@@ -1,0 +1,21 @@
+BALA DE GATLING
+
+Tipo: Munição
+Raridade: Comum
+Preço: 60
+Nível de tecnologia: 54
+Id no jogo: GatlingBullet
+
+O QUE É
+Projétil usado com Gatling Gun e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 1 Lingote de Metal Pal
+- 3 Pólvora
+Rende 50 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

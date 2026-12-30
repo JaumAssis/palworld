@@ -1,0 +1,54 @@
+REVÓLVER DETERIORADO
+
+Nome em inglês: Old Revolver
+Tipo: Arma
+Categoria: Pistola
+Nível de tecnologia: 33
+Peso: 8
+Pontos de tecnologia: 3
+Preço de venda: 2.448
+Id no jogo: OldRevolver
+
+O QUE É
+Pequena arma de fogo com tambor e um pouco deteriorada.
+Supera a Pistola em potência com cada tiro.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 600
+Durabilidade: 400
+Tiros por carga: 6
+Preço: 24.480
+Fabricação: 60 Lingote de Metal, 20 Óleo de Pal Requintado
+
+RARIDADE: INCOMUM
+Ataque: 1.050
+Durabilidade: 600
+Tiros por carga: 6
+Preço: 30.600
+Fabricação: 75 Lingote de Metal, 25 Óleo de Pal Requintado
+
+RARIDADE: RARO
+Ataque: 1.200
+Durabilidade: 800
+Tiros por carga: 6
+Preço: 36.720
+Fabricação: 90 Lingote de Metal, 30 Óleo de Pal Requintado
+
+RARIDADE: ÉPICO
+Ataque: 1.350
+Durabilidade: 1.200
+Tiros por carga: 6
+Preço: 44.040
+Fabricação: 105 Lingote de Metal, 35 Óleo de Pal Requintado, 1 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 1.500
+Durabilidade: 1.600
+Tiros por carga: 6
+Preço: 51.360
+Fabricação: 120 Lingote de Metal, 40 Óleo de Pal Requintado, 2 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Old_Revolver

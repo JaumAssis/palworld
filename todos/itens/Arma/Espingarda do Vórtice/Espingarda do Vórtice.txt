@@ -1,0 +1,48 @@
+ESPINGARDA DO VÓRTICE
+
+Nome em inglês: Vortex Beater
+Tipo: Arma
+Categoria: Fuzil
+Peso: 15
+Preço de venda: 4.620
+Id no jogo: YakushimaGun001
+
+O QUE É
+[Colaboração com Terraria]
+Arma de grande porte que utiliza uma energia desconhecida.
+Possui 66% de chance de anular o consumo de munição, além de disparar mísseis que explodem depois de perseguirem o inimigo até certa distância.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 300
+Durabilidade: 3.000
+Preço: 46.200
+Fabricação: 40 Barra Consagrada, 20 Lingote de Metal Pal, 5 Órgão Elétrico
+
+RARIDADE: INCOMUM
+Ataque: 330
+Durabilidade: 3.000
+Preço: 70.200
+Fabricação: 60 Barra Consagrada, 30 Lingote de Metal Pal, 10 Órgão Elétrico
+
+RARIDADE: RARO
+Ataque: 360
+Durabilidade: 4.000
+Preço: 138.600
+Fabricação: 120 Barra Consagrada, 60 Lingote de Metal Pal, 15 Órgão Elétrico
+
+RARIDADE: ÉPICO
+Ataque: 390
+Durabilidade: 5.000
+Preço: 273.600
+Fabricação: 240 Barra Consagrada, 120 Lingote de Metal Pal, 20 Órgão Elétrico
+
+RARIDADE: LENDÁRIO
+Ataque: 450
+Durabilidade: 6.000
+Preço: 541.800
+Fabricação: 480 Barra Consagrada, 240 Lingote de Metal Pal, 25 Órgão Elétrico
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Vortex_Beater

@@ -1,0 +1,22 @@
+SAFIRA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 30000
+Id no jogo: Sapphire
+
+O QUE É
+Joia com um brilho azul.
+Comerciantes podem comprá-la por um preço elevado.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Mau Cryst: 1 a 1 (chance 1%)
+- Vanwyrm Cryst: 1 a 1 (chance 2%)
+- Relaxaurus Lux: 1 a 1 (chance 5%)
+- Menasting Terra: 1 a 1 (chance 100%)
+- Selyne: 2 a 3 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

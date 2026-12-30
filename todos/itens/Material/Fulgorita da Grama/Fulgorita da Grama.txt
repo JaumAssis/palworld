@@ -1,0 +1,35 @@
+FULGORITA DA GRAMA
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Grass
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Grama
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Elgrove: 1 a 3 (chance 50%)
+- Mammorest: 10 a 20 (chance 100%)
+- Mossanda: 10 a 20 (chance 100%)
+- Broncherry: 10 a 20 (chance 100%)
+- Broncherry Aqua: 10 a 20 (chance 100%)
+- Braloha: 10 a 20 (chance 100%)
+- Shroomer: 1 a 3 (chance 50%)
+- Wumpo Botan: 10 a 20 (chance 100%)
+- Carnibora: 1 a 3 (chance 50%)
+- Nitemary Botan: 1 a 3 (chance 50%)
+- Ophydia: 10 a 20 (chance 100%)
+- Lyleen: 10 a 20 (chance 100%)
+- Silvance: 1 a 3 (chance 50%)
+- Dandilord: 1 a 3 (chance 50%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar da Grama (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

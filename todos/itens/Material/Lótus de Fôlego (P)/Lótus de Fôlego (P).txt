@@ -1,0 +1,22 @@
+LÓTUS DE FÔLEGO (P)
+
+Tipo: Material
+Raridade: Raro
+Preço: 20000
+Id no jogo: Lotus_stamina_01
+
+O QUE É
+Pequena flor amarela da sorte, raramente encontrada. 
+Serve como matéria-prima para o Elixir de Vigor.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Elixir de Vigor (usa 4)
+- Fruto de Rigidez (usa 3)
+
+Fonte: https://palworld.gg/pt-BR/items

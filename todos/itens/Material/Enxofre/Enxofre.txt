@@ -1,0 +1,27 @@
+ENXOFRE
+
+Tipo: Material
+Raridade: Comum
+Preço: 300
+Id no jogo: Sulfur
+
+O QUE É
+Enxofre encontrado em vulcões e outros lugares.
+Necessário para produzir Pólvora.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Pierdon: 4 a 5 (chance 100%)
+
+USADO PARA FABRICAR
+- Apito do Apoio de Ataque (usa 25)
+- Poção Superior (usa 5)
+- Poção Sublime (usa 10)
+- Revivificante (usa 20)
+- Pólvora (usa 1)
+- Polímero (usa 1)
+- Corrosivo (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

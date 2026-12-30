@@ -1,0 +1,48 @@
+LÂMINA DA TERRA
+
+Nome em inglês: Terra Blade
+Tipo: Arma
+Categoria: Corpo a corpo
+Peso: 10
+Preço de venda: 4.440
+Id no jogo: YakushimaBlade002
+
+O QUE É
+[Colaboração com Terraria]
+Espada fantástica que emite uma onda de choque verdejante quando sua lâmina é agitada.
+Embora seja uma arma de curto alcance, também consegue atacar inimigos distantes.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 425
+Durabilidade: 757
+Preço: 44.400
+Fabricação: 40 Barra Consagrada, 20 Lingote de Metal Pal
+
+RARIDADE: INCOMUM
+Ataque: 467
+Durabilidade: 1.135
+Preço: 66.600
+Fabricação: 60 Barra Consagrada, 30 Lingote de Metal Pal
+
+RARIDADE: RARO
+Ataque: 510
+Durabilidade: 1.514
+Preço: 133.200
+Fabricação: 120 Barra Consagrada, 60 Lingote de Metal Pal
+
+RARIDADE: ÉPICO
+Ataque: 552
+Durabilidade: 2.271
+Preço: 266.400
+Fabricação: 240 Barra Consagrada, 120 Lingote de Metal Pal
+
+RARIDADE: LENDÁRIO
+Ataque: 637
+Durabilidade: 3.028
+Preço: 532.800
+Fabricação: 480 Barra Consagrada, 240 Lingote de Metal Pal
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Terra_Blade

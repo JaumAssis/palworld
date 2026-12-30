@@ -1,0 +1,23 @@
+ESCUDO ANTIGO
+
+Nome em inglês: Ancient Shield
+Tipo: Armadura
+Categoria: Escudo
+Nível de tecnologia: 71
+Peso: 5
+Pontos de tecnologia: 5
+Preço de venda: 192.984
+Id no jogo: Shield_07
+
+O QUE É
+Escudo criado com uma antiga tecnologia perdida.
+Ele se conserta automaticamente após algum tempo sem sofrer ataques.
+Dizem que essa função não pode ser reproduzida nos tempos modernos.
+
+RARIDADE: LENDÁRIO
+Escudo: 2.200
+Durabilidade: 22.000
+Preço: 1.929.840
+Fabricação: 50 Peça da Civilização Antiga, 250 Fragmento de Palúdio, 30 Lingote de Soralite, 5 Núcleo de IA, 30 Núcleo da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Ancient_Shield

@@ -1,0 +1,68 @@
+OSSO
+
+Tipo: Material
+Raridade: Comum
+Preço: 200
+Id no jogo: Bone
+
+O QUE É
+Osso obtido de um Pal.
+Pode servir como fonte de cálcio de qualidade.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Vixy: 1 a 1 (chance 100%)
+- Pupperai: 1 a 1 (chance 100%)
+- Rushoar: 1 a 1 (chance 100%)
+- Turtacle: 2 a 3 (chance 100%)
+- Turtacle Terra: 1 a 1 (chance 100%)
+- Loupmoon: 1 a 1 (chance 100%)
+- Loupmoon Cryst: 1 a 1 (chance 100%)
+- Cawgnito: 2 a 4 (chance 100%)
+- Vanwyrm: 1 a 2 (chance 100%)
+- Vanwyrm Cryst: 1 a 2 (chance 100%)
+- Gorirat: 1 a 1 (chance 100%)
+- Gorirat Terra: 1 a 1 (chance 100%)
+- Bushi: 1 a 2 (chance 100%)
+- Ghangler: 2 a 3 (chance 100%)
+- Ghangler Ignis: 2 a 3 (chance 100%)
+- Maraith: 1 a 2 (chance 100%)
+- Dazemu: 1 a 1 (chance 100%)
+- Kikit: 1 a 2 (chance 60%)
+- Sootseer: 1 a 2 (chance 100%)
+- Anubis: 3 a 5 (chance 100%)
+- Verdash: 1 a 1 (chance 100%)
+- Dogen: 1 a 1 (chance 100%)
+- Bulldosu: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Pingente da Vida (usa 20)
+- Anel de Selo Vazio (usa 20)
+- Anel de Selo de Fogo (usa 20)
+- Anel de Selo de Água (usa 20)
+- Anel de Selo de Raio (usa 20)
+- Anel de Selo de Grama (usa 20)
+- Anel de Selo de Gelo (usa 20)
+- Anel de Selo de Terra (usa 20)
+- Anel de Selo de Escuridão (usa 20)
+- Anel de Selo de Dragão (usa 20)
+- Emblema de Dogen (usa 30)
+- Amuleto da Equipe de Reconhecimento (usa 30)
+- Bastão de Comando do Regente da Terra (usa 30)
+- Proteção de Orserk (usa 30)
+- Proteção de Lyleen (usa 30)
+- Proteção de Frostallion (usa 30)
+- Proteção de Anubis (usa 30)
+- Anel de Elphidran (usa 20)
+- Planador Mega (usa 10)
+- Remédio (usa 1)
+- Remédio Superior (usa 2)
+- Suco Suspeito (usa 1)
+- Suco Esquisito (usa 2)
+- Suco de Cogumelo Misterioso (usa 5)
+- Limpador de Memória (usa 50)
+- Cimento (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,27 @@
+FULGORITA DA ÁGUA
+
+Tipo: Material
+Raridade: Raro
+Preço: 1000
+Id no jogo: PalAwakening_Material_Water
+
+O QUE É
+Pedra formada quando a energia da Árvore Mundial se concentra no corpo de um Pal.
+Pode ser processada em um item que desperta Pals do elemento Água
+para liberar sua força oculta.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Azurobe: 10 a 20 (chance 100%)
+- Beakon Cryst: 1 a 3 (chance 50%)
+- Rayhound Cryst: 1 a 3 (chance 50%)
+- Suzaku Aqua: 10 a 20 (chance 100%)
+- Skutlass Ignis: 1 a 3 (chance 50%)
+- Faleris Aqua: 10 a 20 (chance 100%)
+
+USADO PARA FABRICAR
+- Cristal do Despertar da Água (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

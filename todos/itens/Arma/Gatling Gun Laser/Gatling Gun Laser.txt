@@ -1,0 +1,54 @@
+GATLING GUN LASER
+
+Nome em inglês: Laser Gatling Gun
+Tipo: Arma
+Categoria: Metralhadora giratória
+Nível de tecnologia: 59
+Peso: 50
+Pontos de tecnologia: 5
+Preço de venda: 100.616
+Id no jogo: LaserGatlingGun
+
+O QUE É
+Arma a laser de alta cadência de disparo.
+Seu poder de fogo elevado é capaz de subjugar vários inimigos ao mesmo tempo.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 530
+Durabilidade: 8.000
+Tiros por carga: 100
+Preço: 1.006.160
+Fabricação: 110 Plastiaço, 100 Exolita, 10 Computador, 3 Núcleo Hipertérmico
+
+RARIDADE: INCOMUM
+Ataque: 583
+Durabilidade: 12.000
+Tiros por carga: 100
+Preço: 1.236.470
+Fabricação: 137 Plastiaço, 125 Exolita, 12 Computador, 3 Núcleo Hipertérmico, 4 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 609
+Durabilidade: 16.000
+Tiros por carga: 100
+Preço: 1.507.870
+Fabricação: 165 Plastiaço, 150 Exolita, 15 Computador, 4 Núcleo Hipertérmico, 5 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 636
+Durabilidade: 24.000
+Tiros por carga: 100
+Preço: 1.749.320
+Fabricação: 192 Plastiaço, 175 Exolita, 17 Computador, 5 Núcleo Hipertérmico, 6 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 689
+Durabilidade: 32.000
+Tiros por carga: 100
+Preço: 2.020.730
+Fabricação: 220 Plastiaço, 200 Exolita, 20 Computador, 6 Núcleo Hipertérmico, 7 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Laser_Gatling_Gun

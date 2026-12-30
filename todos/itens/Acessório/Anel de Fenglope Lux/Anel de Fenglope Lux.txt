@@ -1,0 +1,21 @@
+ANEL DE FENGLOPE LUX
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 38280
+Id no jogo: Accessory_Otomo_Electricity_1
+
+O QUE É
+Acessório que reduz bastante o dano por água.
+Também fortalece bastante o dano elétrico de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 40 Couro
+- 15 Órgão Elétrico
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

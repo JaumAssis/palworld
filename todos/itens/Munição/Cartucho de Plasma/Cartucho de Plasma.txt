@@ -1,0 +1,21 @@
+CARTUCHO DE PLASMA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 2190
+Nível de tecnologia: 61
+Id no jogo: EnergyLauncherBullet
+
+O QUE É
+Projétil usado com Canhão de Plasma e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 1 Núcleo Hipertérmico
+- 2 Exolita
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

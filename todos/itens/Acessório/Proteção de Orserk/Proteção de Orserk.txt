@@ -1,0 +1,21 @@
+PROTEÇÃO DE ORSERK
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 40080
+Id no jogo: Otomo_DFElectricity_ElementBoost_1
+
+O QUE É
+Acessório que aumenta bastante a defesa de Pals lutando ao seu lado.
+Também fortalece bastante o dano elétrico dos Pals.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Osso
+- 10 Órgão Elétrico
+- 10 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

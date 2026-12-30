@@ -1,0 +1,25 @@
+COROA DE BRUXA
+
+Nome em inglês: Witch's Crown
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 18
+Id no jogo: HeadEquip001_purple
+
+O QUE É
+Permite sentir a força sinistra da Bellanoir Libero [Suprema].
+São pouquíssimos os que conseguem obter isto.
+
+ONDE CONSEGUIR
+- Vem de vencer a raid de Bellanoir Libero (Ultra).
+
+RARIDADE: LENDÁRIO
+Defesa: 30
+Vida: 80
+Durabilidade: 5.000
+Preço: 290
+Efeitos: Redução de Dano Dracônico Nv. 1
+Fabricação: 1 Lingote de Metal
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Witch%27s_Crown_%28Ultra%29

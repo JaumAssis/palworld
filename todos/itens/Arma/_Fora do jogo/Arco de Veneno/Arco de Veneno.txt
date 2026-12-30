@@ -1,0 +1,21 @@
+ARCO DE VENENO
+
+ATENÇÃO: foi removido do jogo na versão 1.0.
+O nome em português é uma tradução livre, não o oficial do jogo.
+
+Nome em inglês: Poison Bow
+Tipo: Arma
+Peso: 6
+Pontos de tecnologia: 2
+Preço de venda: 48
+
+O QUE É
+Arco que envenena o alvo. Usa Flecha de Veneno.
+
+NÚMEROS
+Ataque: 65
+Durabilidade: 150
+Tiros por carga: 1
+Fabricação: 40 Madeira, 8 Pedra, 20 Fibra, 2 Glândula de Veneno
+
+Fonte: https://palworld.fandom.com/wiki/Poison_Bow

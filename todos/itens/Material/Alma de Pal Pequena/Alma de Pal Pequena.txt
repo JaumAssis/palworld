@@ -1,0 +1,30 @@
+ALMA DE PAL PEQUENA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 10
+Id no jogo: PalUpgradeStone
+
+O QUE É
+Alma deixada por um Pal pequeno.
+Ofereça-a a uma Estátua da Força para extrair as habilidades nela contidas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Daedream: 1 a 1 (chance 1%)
+- Nox: 1 a 1 (chance 40%)
+- Wispaw: 2 a 2 (chance 100%)
+- Tombat: 1 a 1 (chance 1%)
+- Cawgnito: 1 a 1 (chance 1%)
+- Felbat: 1 a 1 (chance 3%)
+- Finsider: 1 a 1 (chance 1%)
+- Finsider Ignis: 1 a 1 (chance 1%)
+- Maraith: 1 a 1 (chance 15%)
+- Nitemary: 1 a 1 (chance 100%)
+- Hoodle: 1 a 2 (chance 100%)
+- Bakemi: 1 a 1 (chance 100%)
+- Wistella: 3 a 5 (chance 100%)
+
+Fonte: https://palworld.gg/pt-BR/items

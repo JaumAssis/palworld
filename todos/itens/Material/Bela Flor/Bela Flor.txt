@@ -1,0 +1,44 @@
+BELA FLOR
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Recupera sanidade: 5
+Recupera saciedade: 1
+Id no jogo: Poppy
+
+O QUE É
+Planta que dá flores de cores vibrantes.
+Permite criar
+Suco Suspeito e Suco Esquisito, por exemplo.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Ribbuny: 1 a 1 (chance 5%)
+- Bristla: 1 a 1 (chance 50%)
+- Petallia: 2 a 3 (chance 100%)
+- Quivern Botan: 2 a 3 (chance 100%)
+- Lullu: 2 a 3 (chance 100%)
+- Wumpo: 1 a 1 (chance 20%)
+- Wumpo Botan: 1 a 1 (chance 20%)
+- Dualith: 3 a 5 (chance 100%)
+- Prunelia: 2 a 3 (chance 100%)
+- Tropicaw: 1 a 2 (chance 100%)
+- Lyleen: 1 a 2 (chance 100%)
+- Lyleen Noct: 2 a 3 (chance 100%)
+- Petallia Ignis: quantidade e chance não informadas
+
+USADO PARA FABRICAR
+- Bastão de Comando do Monarca dos Espíritos (usa 5)
+- Proteção de Lyleen (usa 5)
+- Proteção de Lyleen Noct (usa 5)
+- Anel da Confiança (usa 10)
+- Suco Suspeito (usa 3)
+- Suco Esquisito (usa 5)
+- Suco de Cogumelo Misterioso (usa 10)
+- Limpador de Memória (usa 99)
+- Sela de Wumpo Botan (usa 24)
+
+Fonte: https://palworld.gg/pt-BR/items

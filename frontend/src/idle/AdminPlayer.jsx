@@ -5,8 +5,8 @@ import { useAdminText } from './adminText'
 import { giftText } from './giftText'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
-const KINDS = ['coins', 'doge', 'sphere', 'potion', 'boost', 'pal']
-const MAX = { coins: 1e9, doge: 1e9, sphere: 1e4, potion: 1e4, boost: 600, pal: 999 } // iguais aos de backend/idle/admin.js
+const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'pal']
+const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, pal: 99999 } // iguais aos de backend/idle/admin.js
 const ITEMS_MAX = 10
 const BY_NAME = [...SPECIES_IDS].sort((a, b) => PAL_NAMES[a].localeCompare(PAL_NAMES[b]))
 
@@ -68,7 +68,7 @@ function Gift({ busy, onAct }) {
   function pickKind(next) {
     setKind(next)
     setId({ sphere: SPHERE_IDS[0], potion: POTION_IDS[0], boost: BOOST_EFFECTS[0], pal: BY_NAME[0] }[next] ?? '')
-    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1' }[next] ?? '10')
+    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1' }[next] ?? '10')
   }
 
   function add() {

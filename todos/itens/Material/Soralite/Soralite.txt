@@ -1,0 +1,23 @@
+SORALITE
+
+Tipo: Material
+Raridade: Comum
+Preço: 2500
+Id no jogo: SkyIslandOre
+
+O QUE É
+Minério raro encontrado apenas na Terra do Esplendor Celeste.
+Sua rocha matriz, de densidade assombrosa, contém um brilho e padrões misteriosos.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Pierdon Cryst: 4 a 5 (chance 100%)
+- Jetragon: 10 a 10 (chance 100%)
+
+USADO PARA FABRICAR
+- Lingote de Soralite (usa 2)
+- Lingote de Paloxita (usa 1)
+
+Fonte: https://palworld.gg/pt-BR/items

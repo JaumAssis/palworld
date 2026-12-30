@@ -6,16 +6,20 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { prepareSchema, RESET_SESSION } = require('./schema');
+const { createFriendsRouter } = require('./friends');
+const { cleanNick, nickKey } = require('./nicks');
 const crypto = require('crypto');
 
 const ID_RE = /^[a-zA-Z][a-zA-Z0-9_]{0,31}$/;
-const NICK_RE = /^[\p{L}\p{N}_]{3,16}$/u;
 const MAX_ENTRIES = 400; // espécies na Palpédia
 const TEAM_MAX = 5;
 const BOX_MAX = 480;
+const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
+const XP_MAX = Number.MAX_SAFE_INTEGER; // do nível 770 em diante, um nível pede mais de 1 bilhão
 // Formato do progresso. Suba junto com o de frontend/src/idle/saveStore.js quando um campo mudar de forma:
 // páginas antigas ainda abertas param de gravar, em vez de apagar o que não conhecem.
 const SAVE_VERSION = 3;
+const ONLINE_MS = 90 * 1000; // o jogo aberto grava a cada poucos segundos; em segundo plano, o navegador deixa só uma vez por minuto
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo);
@@ -25,27 +29,26 @@ const map = (v, clean) => Object.fromEntries(
 );
 
 const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, max).map((p) => ({
-  id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, 999), xp: int(p.xp, 0, 1e9),
+  id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, LEVEL_MAX), xp: int(p.xp, 0, XP_MAX),
   ...(Array.isArray(p.iv) && { iv: [0, 1, 2].map((n) => int(p.iv[n], 0, 100)) }), // talentos: vida, ataque e defesa
   ...(p.kind === 'lucky' && { kind: 'lucky' }),
   ...(p.kept === true && { kept: true }), // no depósito: está na coleção, e não na caixa
-  ...(Number.isFinite(p.hp) && { hp: int(p.hp, 0, 1e6) }), // sem ele, o jogo entende vida cheia
+  ...(Number.isFinite(p.hp) && { hp: int(p.hp, 0, 1e9) }), // sem ele, o jogo entende vida cheia
   ...(Number.isFinite(p.slot) && { slot: int(p.slot, 0, TEAM_MAX - 1) }) // vaga na equipe; quem está no depósito não tem
 }));
 
 // Monta o progresso campo a campo: o que não está aqui não é gravado. Campo novo no jogo
-// (frontend/src/idle/engine.js, newSave) precisa entrar aqui também.
+// (frontend/src/idle/engine.js, newSave) precisa entrar aqui também. O nickname vem de idle_nicks, e não do cliente.
 function cleanSave(raw) {
   return {
     active: Number.isFinite(raw.active) ? int(raw.active, 0, 1e9) : null,
     hunt: id(raw.hunt),
     trainer: id(raw.trainer),
     sphere: id(raw.sphere),
-    nick: typeof raw.nick === 'string' && NICK_RE.test(raw.nick) ? raw.nick : '',
     look: map(raw.look, id),
     tour: raw.tour === true,
-    level: int(raw.level, 1, 999),
-    xp: int(raw.xp, 0, 1e9),
+    level: int(raw.level, 1, LEVEL_MAX),
+    xp: int(raw.xp, 0, XP_MAX),
     coins: int(raw.coins, 0, 1e12),
     doge: int(raw.doge, 0, 1e12),
     boosts: map(raw.boosts, (n) => int(n, 0, 36000)), // segundos que restam, até 10 horas
@@ -66,6 +69,10 @@ function cleanSave(raw) {
     tower: int(raw.tower, 0, 100), // andares vencidos
     bossAt: map(raw.bossAt, (n) => int(n, 0, 1e14)), // quando cada chefe volta
     seen: map(raw.seen, (n) => int(n, 0, 1e6)),
+    tokens: int(raw.tokens, 0, 999), // fichas de entrada do Boss
+    ...(isObject(raw.missions) && {
+      missions: { day: int(raw.missions.day, 0, 1e6), week: int(raw.missions.week, 0, 1e6), count: map(raw.missions.count, (n) => int(n, 0, 1e6)), done: map(raw.missions.done, (n) => int(n, 0, 1)) }
+    }),
     giftId: int(raw.giftId, 0, 1e12), // último presente que o jogo já entregou
     team: pals(raw.team, TEAM_MAX),
     box: pals(raw.box, BOX_MAX)
@@ -98,6 +105,18 @@ function createIdleRouter(db) {
     return true;
   });
 
+  const nickOf = db.prepare('SELECT nick FROM idle_nicks WHERE player_id = ?').pluck();
+  const setNick = db.prepare(`
+    INSERT INTO idle_nicks (player_id, nick, nick_key) VALUES (?, ?, ?)
+    ON CONFLICT(player_id) DO UPDATE SET nick = excluded.nick, nick_key = excluded.nick_key
+  `);
+  const isPlaying = db.prepare("SELECT 1 FROM idle_saves WHERE player_id = ? AND json_extract(data, '$.active') IS NOT NULL");
+
+  // Quem está com o jogo aberto agora. Só na memória: não fica histórico de quando cada um jogou.
+  const lastSeen = new Map();
+  const isOnline = (playerId) => Date.now() - (lastSeen.get(playerId) ?? 0) < ONLINE_MS && !banOf(playerId);
+  const friends = createFriendsRouter(db, isOnline);
+
   const router = express.Router();
   router.use((req, res, next) => {
     if (!req.playerId) return res.status(401).json({ error: 'not_authenticated' });
@@ -118,17 +137,46 @@ function createIdleRouter(db) {
   router.post('/open', (req, res) => {
     const session = crypto.randomUUID();
     const { data } = openStmt.get(req.playerId, session);
-    res.json({ version: SAVE_VERSION, session, save: data ? JSON.parse(data) : null });
+    const nick = nickOf.get(req.playerId) ?? '';
+    lastSeen.set(req.playerId, Date.now());
+    res.json({ version: SAVE_VERSION, session, nick, save: data ? { ...JSON.parse(data), nick } : null });
   });
+
+  // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
+  const nickLimiter = rateLimit({
+    windowMs: 60 * 1000, max: 20, standardHeaders: true, legacyHeaders: false,
+    keyGenerator: (req) => `nick:${req.playerId}`,
+    message: { error: 'too_many_requests' }
+  });
+  router.post('/nick', nickLimiter, (req, res) => {
+    const nick = cleanNick(req.body?.nick);
+    if (!nick) return res.status(400).json({ error: 'invalid_nick' });
+    const current = nickOf.get(req.playerId);
+    if (current && current !== nick && isPlaying.get(req.playerId)) return res.status(409).json({ error: 'nick_set' });
+    try {
+      setNick.run(req.playerId, nick, nickKey(nick));
+    } catch (err) {
+      if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') return res.status(409).json({ error: 'nick_taken' });
+      throw err;
+    }
+    res.json({ nick });
+  });
+
+  router.use('/friends', friends.router);
 
   router.put('/save', (req, res) => {
     const { version, session, save } = req.body || {};
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
-    if (!saveAndConfirm(req.playerId, session, cleanSave(save))) {
+    if (!saveAndConfirm(req.playerId, session, { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' })) {
       return res.status(409).json({ error: sessionOf.get(req.playerId) === RESET_SESSION ? 'reset' : 'opened_elsewhere' });
     }
-    res.json({ saved: true, gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })) });
+    lastSeen.set(req.playerId, Date.now());
+    res.json({
+      saved: true,
+      gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
+      requests: friends.waiting(req.playerId) // convites de amizade esperando resposta
+    });
   });
 
   return router;

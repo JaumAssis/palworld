@@ -1,0 +1,34 @@
+PLASTIAÇO
+
+Tipo: Material
+Raridade: Comum
+Preço: 2520
+Nível de tecnologia: 50
+Id no jogo: Plastic
+
+O QUE É
+Material especial criado pelo processamento de Óleo cru e metal.
+Pode ser feito em umForno Elétrico.
+
+COMO FABRICAR
+- 2 Óleo cru
+- 5 Minério Metálico
+
+QUAIS PALS DERRUBAM
+- Astegon: 2 a 3 (chance 100%)
+- Shadowbeak: 2 a 3 (chance 100%)
+
+USADO PARA FABRICAR
+- Esfera Suprema (usa 1)
+- Esfera da Infinidade (usa 1)
+- Flecha Avançada (usa 2)
+- Cartucho de Laser para Gatling Gun (usa 1)
+- Botas de Corrida Aérea Dupla (usa 30)
+- Anel da Ilusão (usa 10)
+- Computador (usa 3)
+- Sela de Selyne (usa 30)
+- Sela de Bulldosu (usa 30)
+- Sela de Polapup Terra (usa 30)
+- Sela de Blazamut Ryu (usa 43)
+
+Fonte: https://palworld.gg/pt-BR/items

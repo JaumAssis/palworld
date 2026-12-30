@@ -1,0 +1,19 @@
+CAPACETE LIGHTZ
+
+ATENÇÃO: nunca foi lançado no jogo.
+O nome em português é uma tradução livre, não o oficial do jogo.
+
+Nome em inglês: Lightz Helmet
+Tipo: Armadura
+Peso: 7
+
+O QUE É
+O site não descreve este item.
+
+NÚMEROS
+Defesa: 125
+Vida: 300
+Durabilidade: 500
+
+Fonte: https://palworld.fandom.com/wiki/Lightz_Helmet
+Imagem: não encontrada.

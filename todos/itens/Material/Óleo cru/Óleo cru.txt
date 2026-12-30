@@ -1,0 +1,28 @@
+ÓLEO CRU
+
+Tipo: Material
+Raridade: Comum
+Preço: 800
+Id no jogo: CrudeOil
+
+O QUE É
+Material que pode ser processado em diversos produtos.
+Pode ser obtido colocando-se um Extrator de Petróleo
+em um campo de petróleo.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Maraith: 1 a 1 (chance 50%)
+- Kikit: 1 a 1 (chance 50%)
+- Sootseer: 1 a 1 (chance 50%)
+
+USADO PARA FABRICAR
+- Combustível de Lança-Chamas (usa 2)
+- Míssil (usa 1)
+- Célula Alada (usa 20)
+- Anel de Menasting Terra (usa 15)
+- Plastiaço (usa 2)
+
+Fonte: https://palworld.gg/pt-BR/items

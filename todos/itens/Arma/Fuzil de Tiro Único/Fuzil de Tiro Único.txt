@@ -1,0 +1,55 @@
+FUZIL DE TIRO ÚNICO
+
+Nome em inglês: Single-Shot Rifle
+Tipo: Arma
+Categoria: Fuzil
+Nível de tecnologia: 36
+Peso: 20
+Pontos de tecnologia: 3
+Preço de venda: 2.616
+Id no jogo: SingleShotRifle
+
+O QUE É
+Fuzil de tiro único que exige algum tempo para ser recarregado.
+Tem baixa capacidade de munição, mas seu único disparo é devastador.
+
+ONDE CONSEGUIR
+- O esquema lendário pode cair do Alfa Verdash.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 1.100
+Durabilidade: 1.000
+Tiros por carga: 1
+Preço: 26.160
+Fabricação: 20 Lingote de Metal Refinado, 5 Polímero, 20 Madeira Dura
+
+RARIDADE: INCOMUM
+Ataque: 1.650
+Durabilidade: 2.000
+Tiros por carga: 1
+Preço: 33.580
+Fabricação: 25 Lingote de Metal Refinado, 6 Polímero, 25 Madeira Dura, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 1.870
+Durabilidade: 2.500
+Tiros por carga: 1
+Preço: 40.990
+Fabricação: 30 Lingote de Metal Refinado, 7 Polímero, 30 Madeira Dura, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 2.090
+Durabilidade: 3.000
+Tiros por carga: 1
+Preço: 48.410
+Fabricação: 35 Lingote de Metal Refinado, 8 Polímero, 35 Madeira Dura, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 2.310
+Durabilidade: 4.000
+Tiros por carga: 1
+Preço: 57.120
+Fabricação: 40 Lingote de Metal Refinado, 10 Polímero, 40 Madeira Dura, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Single-Shot_Rifle

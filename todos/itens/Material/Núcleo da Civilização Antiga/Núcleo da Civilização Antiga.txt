@@ -1,0 +1,36 @@
+NÚCLEO DA CIVILIZAÇÃO ANTIGA
+
+Tipo: Material
+Raridade: Lendário
+Preço: 2000
+Id no jogo: AncientParts2
+
+O QUE É
+Núcleo da tecnologia perdida que existia na Antiguidade.
+Já quase não podem ser encontrados em Palpagos,
+mas contêm sabedoria esquecida.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Silvance: 1 a 1 (chance 100%)
+- Dandilord: 1 a 1 (chance 100%)
+
+USADO PARA FABRICAR
+- Óculos de Talento (usa 5)
+- Bastão de Comando da Ascensão (usa 5)
+- Bastão de Comando do Regente do Fogo (usa 5)
+- Bastão de Comando da Realeza Marinha (usa 5)
+- Bastão de Comando do Regente dos Raios (usa 5)
+- Bastão de Comando do Monarca dos Espíritos (usa 5)
+- Bastão de Comando do Regente do Gelo (usa 5)
+- Bastão de Comando do Regente da Terra (usa 5)
+- Bastão de Comando do Monarca do Breu (usa 5)
+- Bastão de Comando do Dragão Divino (usa 5)
+- Mochila Alada (usa 10)
+- Núcleo de IA (usa 1)
+- Módulo de Mira II (usa 2)
+- Módulo Rastreador (usa 5)
+
+Fonte: https://palworld.gg/pt-BR/items

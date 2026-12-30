@@ -1,0 +1,21 @@
+ANEL DE CLEMÊNCIA
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 16320
+Nível de tecnologia: 18
+Id no jogo: Accessory_Nonkilling
+
+O QUE É
+Anel de pacifista.
+Quem o equipa não pode deixar os alvos de seus ataques com vida inferior a 1.
+
+COMO FABRICAR
+- 30 Lingote de Metal
+- 20 Fragmento de Palúdio
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

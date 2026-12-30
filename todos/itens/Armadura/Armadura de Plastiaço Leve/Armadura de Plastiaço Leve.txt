@@ -1,0 +1,59 @@
+ARMADURA DE PLASTIAÇO LEVE
+
+Nome em inglês: Lightweight Plasteel Armor
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 55
+Peso: 35
+Pontos de tecnologia: 5
+Preço de venda: 15.847
+Id no jogo: PlasticArmorWeight
+
+O QUE É
+Armadura de Plastiaço melhorada.
+Aumenta sua capacidade de carga.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 400
+Vida: 1.300
+Durabilidade: 18.000
+Preço: 158.470
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Peso Máximo Nv. 3
+Fabricação: 30 Plastiaço, 30 Lingote de Metal Pal, 5 Pano Requintado, 8 Corrosivo
+
+RARIDADE: INCOMUM
+Defesa: 520
+Vida: 1.560
+Durabilidade: 27.000
+Preço: 198.640
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Peso Máximo Nv. 3, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 37 Plastiaço, 37 Lingote de Metal Pal, 6 Pano Requintado, 10 Corrosivo, 3 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Defesa: 560
+Vida: 1.690
+Durabilidade: 36.000
+Preço: 240.920
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Peso Máximo Nv. 3, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 45 Plastiaço, 45 Lingote de Metal Pal, 7 Pano Requintado, 12 Corrosivo, 4 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Defesa: 600
+Vida: 1.820
+Durabilidade: 54.000
+Preço: 278.690
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Peso Máximo Nv. 3, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 52 Plastiaço, 52 Lingote de Metal Pal, 8 Pano Requintado, 14 Corrosivo, 5 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Defesa: 640
+Vida: 1.950
+Durabilidade: 72.000
+Preço: 324.140
+Efeitos: Resistência ao Frio Nv. 1, Resistência ao Calor Nv. 1, Aumento de Peso Máximo Nv. 3, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 60 Plastiaço, 60 Lingote de Metal Pal, 10 Pano Requintado, 16 Corrosivo, 6 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Lightweight_Plasteel_Armor

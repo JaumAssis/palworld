@@ -1,0 +1,31 @@
+LANÇA DA LILY
+
+Nome em inglês: Lily's Spear
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 55
+Peso: 10
+Pontos de tecnologia: 3
+Preço de venda: 11.861
+Id no jogo: Spear_ForestBoss
+
+O QUE É
+Lança adorada por Lily.
+É com esta arma que ela julga aqueles que menosprezam os Pals.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: RARO
+Ataque: 860
+Durabilidade: 500
+Preço: 118.610
+Fabricação: 20 Fragmento de Palúdio, 30 Lingote de Metal Refinado, 20 Pano Requintado, 3 Tábua de Madeira Requintada
+
+RARIDADE: LENDÁRIO
+Ataque: 1.075
+Durabilidade: 2.000
+Preço: 205.540
+Fabricação: 40 Fragmento de Palúdio, 60 Lingote de Metal Refinado, 30 Pano Requintado, 6 Tábua de Madeira Requintada
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Lily%27s_Spear

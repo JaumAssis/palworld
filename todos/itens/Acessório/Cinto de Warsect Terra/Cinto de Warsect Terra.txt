@@ -1,0 +1,20 @@
+CINTO DE WARSECT TERRA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 80700
+Id no jogo: Accessory_DFHP_1
+
+O QUE É
+Acessório que aumenta bastante a defesa e o PV.
+
+COMO FABRICAR
+- 40 Lingote de Metal Refinado
+- 20 Mel
+- 35 Fragmento de Palúdio
+- 30 Rocha de Lava Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

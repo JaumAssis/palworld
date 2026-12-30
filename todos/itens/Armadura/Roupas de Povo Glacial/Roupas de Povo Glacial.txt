@@ -1,0 +1,59 @@
+ROUPAS DE POVO GLACIAL
+
+Nome em inglês: Tundra Outfit
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 9
+Peso: 4
+Pontos de tecnologia: 3
+Preço de venda: 245
+Id no jogo: ClothArmorCold
+
+O QUE É
+Roupas de Pano produzida em regiões frias.
+Permite suportar até o frio congelante.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 25
+Vida: 70
+Durabilidade: 300
+Preço: 2.450
+Efeitos: Resistência ao Frio Nv. 2
+Fabricação: 3 Pano, 2 Órgão de Congelamento
+
+RARIDADE: INCOMUM
+Defesa: 32
+Vida: 91
+Durabilidade: 450
+Preço: 3.380
+Efeitos: Resistência ao Frio Nv. 2, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 4 Pano, 3 Órgão de Congelamento
+
+RARIDADE: RARO
+Defesa: 35
+Vida: 98
+Durabilidade: 600
+Preço: 4.320
+Efeitos: Resistência ao Frio Nv. 2, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 5 Pano, 4 Órgão de Congelamento
+
+RARIDADE: ÉPICO
+Defesa: 37
+Vida: 105
+Durabilidade: 900
+Preço: 5.260
+Efeitos: Resistência ao Frio Nv. 2, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 6 Pano, 5 Órgão de Congelamento
+
+RARIDADE: LENDÁRIO
+Defesa: 40
+Vida: 112
+Durabilidade: 1.200
+Preço: 7.390
+Efeitos: Resistência ao Frio Nv. 2, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 7 Pano, 6 Órgão de Congelamento, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Tundra_Outfit

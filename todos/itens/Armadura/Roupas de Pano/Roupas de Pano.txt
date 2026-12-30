@@ -1,0 +1,60 @@
+ROUPAS DE PANO
+
+Nome em inglês: Cloth Outfit
+Tipo: Armadura
+Categoria: Corpo
+Nível de tecnologia: 4
+Peso: 4
+Pontos de tecnologia: 2
+Preço de venda: 122
+Id no jogo: ClothArmor
+
+O QUE É
+Roupa feita de Pano.
+Permite resistir ao frio noturno.
+
+ONDE CONSEGUIR
+- O esquema lendário pode cair do Alfa Chillet.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Defesa: 15
+Vida: 70
+Durabilidade: 150
+Preço: 1.220
+Efeitos: Resistência ao Frio Nv. 1
+Fabricação: 2 Pano, 7 Fibra
+
+RARIDADE: INCOMUM
+Defesa: 19
+Vida: 91
+Durabilidade: 400
+Preço: 1.800
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 1
+Fabricação: 3 Pano, 8 Fibra
+
+RARIDADE: RARO
+Defesa: 21
+Vida: 98
+Durabilidade: 500
+Preço: 2.400
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 2
+Fabricação: 4 Pano, 10 Fibra
+
+RARIDADE: ÉPICO
+Defesa: 22
+Vida: 105
+Durabilidade: 600
+Preço: 3.000
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 3
+Fabricação: 5 Pano, 12 Fibra
+
+RARIDADE: LENDÁRIO
+Defesa: 24
+Vida: 112
+Durabilidade: 700
+Preço: 4.790
+Efeitos: Resistência ao Frio Nv. 1, Aumento de Ataque (Peq.) Nv. 4
+Fabricação: 6 Pano, 14 Fibra, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Cloth_Outfit

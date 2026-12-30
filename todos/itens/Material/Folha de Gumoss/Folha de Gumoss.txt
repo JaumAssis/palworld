@@ -1,0 +1,22 @@
+FOLHA DE GUMOSS
+
+Tipo: Material
+Raridade: Comum
+Preço: 500
+Id no jogo: PalItem_PlantSlime
+
+O QUE É
+Folha que caiu de um Gumoss.
+Bastante viçosa, é usada como material para vestimentas e outras coisas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Gumoss: 1 a 1 (chance 50%)
+
+USADO PARA FABRICAR
+- Anel de Selo de Grama (usa 5)
+- Apito do Apoio de Grama (usa 5)
+
+Fonte: https://palworld.gg/pt-BR/items

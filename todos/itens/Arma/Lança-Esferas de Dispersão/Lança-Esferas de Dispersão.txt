@@ -1,0 +1,20 @@
+LANÇA-ESFERAS DE DISPERSÃO
+
+Nome em inglês: Scatter Sphere Launcher
+Tipo: Arma
+Categoria: Lançador
+Nível de tecnologia: 38
+Peso: 30
+Pontos de tecnologia: 5 (Tecnologia Antiga)
+Preço de venda: 10.308
+Id no jogo: SphereLauncher
+
+O QUE É
+Novo modelo de lançador que dispara várias esferas ao mesmo tempo.
+Permite capturar bandos de Pal.
+
+RARIDADE: COMUM
+Preço: 103.080
+Fabricação: 50 Lingote de Metal Refinado, 15 Polímero, 50 Fragmento de Palúdio, 30 Fibra de Carbono, 5 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Scatter_Sphere_Launcher

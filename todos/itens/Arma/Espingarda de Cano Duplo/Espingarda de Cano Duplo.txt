@@ -1,0 +1,54 @@
+ESPINGARDA DE CANO DUPLO
+
+Nome em inglês: Double-Barreled Shotgun
+Tipo: Arma
+Categoria: Espingarda
+Nível de tecnologia: 39
+Peso: 24
+Pontos de tecnologia: 3
+Preço de venda: 3.799
+Id no jogo: DoubleBarrelShotgun
+
+O QUE É
+Espingarda de poder devastador à curta distância e que permite dois disparos consecutivos.
+Tem baixa capacidade de munição, mas alto poder de fogo.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 190
+Durabilidade: 200
+Tiros por carga: 2
+Preço: 37.990
+Fabricação: 30 Lingote de Metal Refinado, 7 Polímero, 25 Madeira Dura
+
+RARIDADE: INCOMUM
+Ataque: 285
+Durabilidade: 400
+Tiros por carga: 2
+Preço: 47.260
+Fabricação: 37 Lingote de Metal Refinado, 8 Polímero, 31 Madeira Dura, 1 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 323
+Durabilidade: 500
+Tiros por carga: 2
+Preço: 58.680
+Fabricação: 45 Lingote de Metal Refinado, 10 Polímero, 37 Madeira Dura, 2 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 361
+Durabilidade: 600
+Tiros por carga: 2
+Preço: 69.240
+Fabricação: 52 Lingote de Metal Refinado, 12 Polímero, 43 Madeira Dura, 3 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 399
+Durabilidade: 800
+Tiros por carga: 2
+Preço: 80.780
+Fabricação: 60 Lingote de Metal Refinado, 14 Polímero, 50 Madeira Dura, 4 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Double-Barreled_Shotgun

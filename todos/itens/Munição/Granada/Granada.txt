@@ -1,0 +1,22 @@
+GRANADA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 470
+Nível de tecnologia: 53
+Id no jogo: GrenadeBullet
+
+O QUE É
+Projétil usado com Lança-Granadas e armas similares.
+Você pode fazê-lo na Fábrica de Linha de Armas II.
+
+COMO FABRICAR
+- 2 Lingote de Metal Pal
+- 20 Fibra
+- 3 Pólvora
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

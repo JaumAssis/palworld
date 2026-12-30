@@ -1,0 +1,21 @@
+ANEL DE FALERIS AQUA
+
+Tipo: Acessório
+Raridade: Épico
+Preço: 36600
+Id no jogo: Accessory_Otomo_Water_1
+
+O QUE É
+Acessório que reduz bastante o dano por fogo.
+Também fortalece bastante o dano de água de Pals lutando ao seu lado.
+
+COMO FABRICAR
+- 20 Lingote de Metal Refinado
+- 30 Fragmento de Palúdio
+- 30 Muco de Pal Aquático
+- 5 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

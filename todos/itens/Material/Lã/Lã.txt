@@ -1,0 +1,35 @@
+LÃ
+
+Tipo: Material
+Raridade: Comum
+Preço: 200
+Id no jogo: Wool
+
+O QUE É
+Material obtido de Pals ovelhas.
+É necessário para criar camas ou Pano.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Lamball: 1 a 3 (chance 100%)
+- Cremis: 1 a 2 (chance 100%)
+- Melpaca: 2 a 5 (chance 100%)
+- Kingpaca: 5 a 5 (chance 100%)
+- Kingpaca Cryst: 5 a 5 (chance 100%)
+- Swee: 1 a 1 (chance 100%)
+- Sweepa: 3 a 5 (chance 100%)
+- Woolipop Terra: 1 a 1 (chance 100%)
+- Snugloo: 2 a 2 (chance 100%)
+
+USADO PARA FABRICAR
+- Roupa de Baixo Refrescante (usa 20)
+- Roupa de Baixo Quente (usa 20)
+- Pano (usa 2)
+- Pano Requintado (usa 10)
+- Sela de Melpaca (usa 5)
+- Sela de Kingpaca (usa 30)
+- Sela de Kingpaca Cryst (usa 36)
+
+Fonte: https://palworld.gg/pt-BR/items

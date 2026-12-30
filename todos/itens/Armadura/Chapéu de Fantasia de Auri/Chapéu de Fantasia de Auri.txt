@@ -1,0 +1,20 @@
+CHAPÉU DE FANTASIA DE AURI
+
+Nome em inglês: Auri Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 7
+Preço de venda: 1.000
+Id no jogo: HeadEquip048
+
+O QUE É
+Equipamento de cabeça para se vestir como a Auri.
+
+RARIDADE: LENDÁRIO
+Defesa: 20
+Vida: 60
+Durabilidade: 5.000
+Preço: 10.000
+Fabricação: 1 Pano
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Auri_Hat

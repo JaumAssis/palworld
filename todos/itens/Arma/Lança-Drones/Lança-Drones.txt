@@ -1,0 +1,49 @@
+LANÇA-DRONES
+
+Nome em inglês: Drone Launcher
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 77
+Peso: 5
+Pontos de tecnologia: 4
+Preço de venda: 404.102
+Id no jogo: DroneLauncher
+
+O QUE É
+Lançador que dispara drones de ataque automatizado.
+É possível manter até nove drones ativos, garantindo dominação contínua do território.
+
+ONDE CONSEGUIR
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 200
+Durabilidade: 6.500
+Preço: 4.041.020
+Fabricação: 70 Lingote de Paloxita, 40 Água Benta da Árvore Mundial, 8 Núcleo de IA, 5 Núcleo da Civilização Antiga
+
+RARIDADE: INCOMUM
+Ataque: 210
+Durabilidade: 9.750
+Preço: 5.049.360
+Fabricação: 87 Lingote de Paloxita, 50 Água Benta da Árvore Mundial, 10 Núcleo de IA, 6 Núcleo da Civilização Antiga, 7 Peça da Civilização Antiga
+
+RARIDADE: RARO
+Ataque: 220
+Durabilidade: 13.000
+Preço: 6.069.940
+Fabricação: 105 Lingote de Paloxita, 60 Água Benta da Árvore Mundial, 12 Núcleo de IA, 7 Núcleo da Civilização Antiga, 8 Peça da Civilização Antiga
+
+RARIDADE: ÉPICO
+Ataque: 230
+Durabilidade: 19.500
+Preço: 7.071.070
+Fabricação: 122 Lingote de Paloxita, 70 Água Benta da Árvore Mundial, 14 Núcleo de IA, 8 Núcleo da Civilização Antiga, 9 Peça da Civilização Antiga
+
+RARIDADE: LENDÁRIO
+Ataque: 240
+Durabilidade: 26.000
+Preço: 8.094.050
+Fabricação: 140 Lingote de Paloxita, 80 Água Benta da Árvore Mundial, 16 Núcleo de IA, 10 Núcleo da Civilização Antiga, 10 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Drone_Launcher

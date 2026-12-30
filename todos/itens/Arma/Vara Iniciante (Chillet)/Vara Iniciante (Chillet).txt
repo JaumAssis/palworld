@@ -1,0 +1,23 @@
+VARA INICIANTE (CHILLET)
+
+Nome em inglês: Beginner Fishing Rod (Chillet)
+Tipo: Arma
+Categoria: Vara de pesca
+Nível de tecnologia: 15
+Peso: 5
+Pontos de tecnologia: 2
+Preço de venda: 430
+Id no jogo: FishingRod_01_1
+
+O QUE É
+Vara de pesca para pegar Pals.
+Se tiver iscas, você pode pescar usando a vara em corpos d’água com silhuetas submersas.
+Feita para iniciantes, é adequada para a pesca de Pals de nível baixo.
+
+RARIDADE: COMUM
+Ataque: 25
+Durabilidade: 120
+Preço: 4.300
+Fabricação: 10 Fragmento de Palúdio, 3 Muco de Pal Aquático, 8 Lingote de Metal, 8 Fibra
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Beginner_Fishing_Rod_%28Chillet%29

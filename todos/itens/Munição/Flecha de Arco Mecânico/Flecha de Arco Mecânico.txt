@@ -1,0 +1,20 @@
+FLECHA DE ARCO MECÂNICO
+
+Tipo: Munição
+Raridade: Comum
+Preço: 1730
+Nível de tecnologia: 67
+Id no jogo: SkyBowArrow
+
+O QUE É
+Flecha fortalecida que pode ser disparada com Arco Mecânico.
+Você pode fazê-la na Bancada da Civilização Antiga.
+
+COMO FABRICAR
+- 2 Lingote de Soralite
+Rende 10 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

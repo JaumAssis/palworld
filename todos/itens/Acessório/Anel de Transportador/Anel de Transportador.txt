@@ -1,0 +1,20 @@
+ANEL DE TRANSPORTADOR
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 20400
+Id no jogo: Accessory_MaxWeightUp_01
+
+O QUE É
+Aumenta sua capacidade de carga.
+
+COMO FABRICAR
+- 25 Lingote de Metal
+- 20 Couro
+- 20 Chifre
+- 3 Peça da Civilização Antiga
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

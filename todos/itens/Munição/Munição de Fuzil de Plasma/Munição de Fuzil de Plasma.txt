@@ -1,0 +1,22 @@
+MUNIÇÃO DE FUZIL DE PLASMA
+
+Tipo: Munição
+Raridade: Comum
+Preço: 3910
+Nível de tecnologia: 78
+Id no jogo: ElectricArcAssaultRifleBullet
+
+O QUE É
+Projétil usado com Fuzil de Plasma.
+Você pode fazê-lo na Bancada da Civilização Antiga.
+
+COMO FABRICAR
+- 1 Biobateria
+- 3 Lingote de Paloxita
+- 2 Lingote de Soralite
+Rende 20 por fabricação.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

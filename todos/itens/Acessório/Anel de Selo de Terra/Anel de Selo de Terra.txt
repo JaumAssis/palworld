@@ -1,0 +1,20 @@
+ANEL DE SELO DE TERRA
+
+Tipo: Acessório
+Raridade: Raro
+Preço: 25080
+Id no jogo: Accessory_EarthResist_1
+
+O QUE É
+Acessório que reduz o dano por terra.
+
+COMO FABRICAR
+- 20 Lingote de Metal
+- 20 Osso
+- 10 Fragmento de Meteorito
+- 30 Fragmento de Palúdio
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+Fonte: https://palworld.gg/pt-BR/items

@@ -1,0 +1,38 @@
+PEDRA
+
+Tipo: Material
+Raridade: Comum
+Preço: 12
+Id no jogo: Stone
+
+O QUE É
+Pode servir de material para construções ou itens.
+Obtida ao garimpar pedras.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Mega (usa 3)
+- Esfera Giga (usa 5)
+- Esfera Tera (usa 8)
+- Esfera Ultra (usa 10)
+- Esfera Lendária (usa 20)
+- Flecha (usa 2)
+- Flecha de Veneno (usa 2)
+- Flecha de Fogo (usa 2)
+- Fragmento de Palúdio (usa 5)
+- Cimento (usa 20)
+- Sela de Rushoar (usa 10)
+- Submetralhadora de Lifmunk (usa 10)
+- Fuzil de assalto de Tanzee (usa 15)
+- Fuzil de Assalto de Tanzee Ignis (usa 18)
+- Lança-foguetes de Pengullet (usa 20)
+- Lança-foguetes de Pengullet Lux (usa 24)
+- Módulo de Peso Pesado (usa 20)
+- Módulo de Curva (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

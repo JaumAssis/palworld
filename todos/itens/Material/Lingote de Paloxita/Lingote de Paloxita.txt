@@ -1,0 +1,32 @@
+LINGOTE DE PALOXITA
+
+Tipo: Material
+Raridade: Comum
+Preço: 16200
+Nível de tecnologia: 74
+Id no jogo: WorldTreeIngot
+
+O QUE É
+Liga metálica insuperável que funde Soralite e Paloxita.
+Um material raríssimo formado pela perfeita combinação da tecnologia da civilização antiga e do poder da Árvore Mundial.
+Imprescindível para atingir o ápice dos equipamentos e construções.
+
+COMO FABRICAR
+- 1 Soralite
+- 2 Paloxita
+- 1 Água Benta da Árvore Mundial
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Esfera Antiga (usa 6)
+- Cartucho de Dispersora de Raios (usa 3)
+- Munição de Fuzil de Plasma (usa 3)
+- Carga de Lança-Raios (usa 6)
+- Mochila Alada (usa 6)
+- Sela de Tetroise Primo (usa 16)
+- Sela de Eidrolon Ignis (usa 24)
+- Sela de Aegidron (usa 18)
+
+Fonte: https://palworld.gg/pt-BR/items

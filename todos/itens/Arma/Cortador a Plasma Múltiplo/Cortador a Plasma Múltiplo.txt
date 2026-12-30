@@ -1,0 +1,23 @@
+CORTADOR A PLASMA MÚLTIPLO
+
+Nome em inglês: Plasma Multicutter
+Tipo: Arma
+Categoria: Corpo a corpo
+Nível de tecnologia: 54
+Peso: 50
+Pontos de tecnologia: 4
+Preço de venda: 58.440
+Id no jogo: LaserMiningTool
+
+O QUE É
+Cortador a plasma portátil capaz de focar a energia do plasma e dispará-la.
+É empregado em diversas áreas, desde a lapidação de minérios até o corte de árvores.
+Sua potência elevada também possibilita garimpar minérios especiais.
+
+RARIDADE: LENDÁRIO
+Ataque: 250
+Durabilidade: 850
+Preço: 584.400
+Fabricação: 50 Lingote de Metal Pal, 50 Plastiaço, 30 Biobateria, 10 Computador, 10 Material de Refrigeração Absoluta
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Plasma_Multicutter

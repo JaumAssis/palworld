@@ -1,0 +1,29 @@
+MATERIAL DE REFRIGERAÇÃO ABSOLUTA
+
+Tipo: Material
+Raridade: Comum
+Preço: 720
+Nível de tecnologia: 31
+Id no jogo: Bio_Coolant
+
+O QUE É
+Material de refrigeração altamente eficiente que emprega substâncias especiais provenientes dos Pals.
+É usado para controlar a temperatura de dispositivos de alta potência.
+Você pode fazê-lo na Fábrica de Linha.
+
+COMO FABRICAR
+- 1 Muco de Pal Aquático
+- 1 Órgão de Congelamento
+
+QUAIS PALS DERRUBAM
+Nenhum Pal, segundo o site.
+
+USADO PARA FABRICAR
+- Ímã de Pesca Poderoso (usa 1)
+- Sela de Ghangler (usa 10)
+- Sela de Quivern (usa 10)
+- Sela de Quivern Botan (usa 10)
+- Sela de Whalaska (usa 10)
+- Sela de Jormuntide (usa 24)
+
+Fonte: https://palworld.gg/pt-BR/items

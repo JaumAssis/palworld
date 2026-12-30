@@ -1,0 +1,22 @@
+CHAPÉU DE FAZENDEIRO
+
+Nome em inglês: Farming Hat
+Tipo: Armadura
+Categoria: Cabeça
+Peso: 3
+Preço de venda: 50
+Id no jogo: Head011
+
+O QUE É
+Chapéu destinado ao trabalho na lavoura.
+Tem o efeito de proteger contra o calor intenso do sol.
+
+RARIDADE: COMUM
+Defesa: 10
+Vida: 30
+Durabilidade: 270
+Preço: 500
+Efeitos: Resistência ao Calor Nv. 1
+Fabricação: sem receita no site
+
+Fontes: https://palworld.gg/pt-BR/armor e https://palworld.fandom.com/wiki/Farming_Hat

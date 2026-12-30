@@ -1,0 +1,33 @@
+MADEIRA DURA
+
+Tipo: Material
+Raridade: Incomum
+Preço: 100
+Id no jogo: Wood_Fine
+
+O QUE É
+Madeira de ótima qualidade escolhida a dedo.
+Pode ser extraída das árvores resistentes
+que crescem nas condições inóspitas de regiões como desertos, vulcões e montanhas nevadas.
+
+COMO FABRICAR
+Sem receita no site.
+
+QUAIS PALS DERRUBAM
+- Mossanda: 1 a 3 (chance 100%)
+- Mossanda Lux: 1 a 3 (chance 100%)
+- Palumba: 2 a 4 (chance 100%)
+- Wumpo Botan: 2 a 5 (chance 100%)
+
+USADO PARA FABRICAR
+- Esfera Lendária (usa 3)
+- Esfera Suprema (usa 10)
+- Esfera da Infinidade (usa 10)
+- Esfera Soralítica (usa 10)
+- Planador Giga (usa 100)
+- Tábua de Madeira Requintada (usa 10)
+- Saco de Ração Gigante (usa 30)
+- Saco de Ração Colossal (usa 50)
+- Bolsa de Expansão Mediana (usa 50)
+
+Fonte: https://palworld.gg/pt-BR/items

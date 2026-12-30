@@ -1,0 +1,21 @@
+GRANADA CURADORA DE PALS
+
+Nome em inglês: Pal Recovery Grenade
+Tipo: Arma
+Categoria: Arremesso
+Nível de tecnologia: 32
+Peso: 0.1
+Pontos de tecnologia: 3
+Preço de venda: 366
+Id no jogo: PalHealingGrenade
+
+O QUE É
+Granada de Fragmentação com efeito de cura.
+Detona no momento do impacto,
+recuperando o PV de Pals amigos.
+
+RARIDADE: COMUM
+Preço: 3.660
+Fabricação: 1 Pólvora, 10 Pedra, 5 Cogumelo de Caverna
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Pal_Recovery_Grenade

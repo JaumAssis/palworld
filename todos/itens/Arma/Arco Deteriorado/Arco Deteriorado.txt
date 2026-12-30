@@ -1,0 +1,55 @@
+ARCO DETERIORADO
+
+Nome em inglês: Old Bow
+Tipo: Arma
+Categoria: Arco
+Nível de tecnologia: 3
+Peso: 6
+Pontos de tecnologia: 1
+Preço de venda: 65
+Id no jogo: WeakerBow
+
+O QUE É
+Arma primitiva de longo alcance.
+Como está toda remendada, tem baixa potência.
+
+ONDE CONSEGUIR
+- O esquema lendário pode cair do Alfa Kingpaca.
+- As raridades acima da primeira só podem ser fabricadas com o esquema de cada uma.
+
+RARIDADE: COMUM
+Ataque: 65
+Durabilidade: 150
+Tiros por carga: 1
+Preço: 650
+Fabricação: 30 Madeira, 5 Pedra, 15 Fibra
+
+RARIDADE: INCOMUM
+Ataque: 130
+Durabilidade: 400
+Tiros por carga: 1
+Preço: 790
+Fabricação: 37 Madeira, 6 Pedra, 18 Fibra
+
+RARIDADE: RARO
+Ataque: 169
+Durabilidade: 500
+Tiros por carga: 1
+Preço: 960
+Fabricação: 45 Madeira, 7 Pedra, 22 Fibra
+
+RARIDADE: ÉPICO
+Ataque: 208
+Durabilidade: 600
+Tiros por carga: 1
+Preço: 1.110
+Fabricação: 52 Madeira, 8 Pedra, 26 Fibra
+
+RARIDADE: LENDÁRIO
+Ataque: 247
+Durabilidade: 700
+Tiros por carga: 1
+Preço: 2.500
+Fabricação: 60 Madeira, 10 Pedra, 30 Fibra, 1 Peça da Civilização Antiga
+
+Fontes: https://palworld.gg/pt-BR/weapons e https://palworld.fandom.com/wiki/Old_Bow
