@@ -165,7 +165,8 @@ function prepareSchema(db) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,  -- nunca reaproveitado: um título apagado não vira outro
       pt TEXT NOT NULL,
       en TEXT NOT NULL,
-      color TEXT NOT NULL
+      color TEXT NOT NULL,
+      icon TEXT NOT NULL DEFAULT ''  -- vazio, um título; "forma-símbolo", um ícone do chat
     );
     CREATE TABLE IF NOT EXISTS idle_title_people (
       title_id INTEGER NOT NULL,
@@ -209,6 +210,7 @@ function prepareSchema(db) {
       ALTER TABLE idle_arena ADD COLUMN losses INTEGER NOT NULL DEFAULT 0;
       ALTER TABLE idle_arena DROP COLUMN arena; ALTER TABLE idle_arena DROP COLUMN fights; ALTER TABLE idle_arena DROP COLUMN week;`);
   }
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_titles') WHERE name = 'icon'").get()) db.exec("ALTER TABLE idle_titles ADD COLUMN icon TEXT NOT NULL DEFAULT ''");
   // De onde veio cada item da fila: '' é presente do admin; os outros, da Invasão (arena.js), do Mercado (market.js) e da guilda (guilds.js).
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_gifts') WHERE name = 'source'").get()) db.exec("ALTER TABLE idle_gifts ADD COLUMN source TEXT NOT NULL DEFAULT ''");
   db.prepare("DELETE FROM idle_gifts WHERE source <> '' AND delivered_at < datetime('now', ?)").run(`-${RAID_DAYS} days`);

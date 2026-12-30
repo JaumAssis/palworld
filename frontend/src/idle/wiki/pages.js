@@ -108,7 +108,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Wiki:** esta aqui.
 ## À direita: o celular
 - **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]] e [[raid|Invasão]].
-- Logo embaixo, o chat. Ao lado do nome aparecem a sigla da guilda e o [[titles|título]] de quem escreveu; dá para desligar em [[settings|Configurações]], Painéis. A aba Avisos mostra capturas, níveis e desmaios.
+- Logo embaixo, o chat. Ao lado do nome aparecem os ícones, a sigla da guilda e o [[titles|título]] de quem escreveu; dá para desligar em [[settings|Configurações]], Painéis. A aba Avisos mostra capturas, níveis e desmaios.
 ## Recolher e atalhos
 - O **−** no título de cada painel recolhe só ele, e o **+** abre de novo. O jogo lembra da sua escolha.
 - No teclado: **B** Base, **P** Palpédia, **M** Mapa, **I** Inventário, **L** Loja, **E** Equipamento, **Q** Missões, **H** esconde os painéis, **+** e **−** mudam o zoom, e de 1 a 5 troca quem luta. A mesma tecla fecha a janela.`],
@@ -137,7 +137,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Wiki:** this one.
 ## On the right: the phone
 - **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]] and [[raid|Raid]] are inside Battles.
-- Right below it, the chat. Next to the name you see the guild tag and the [[titles|title]] of whoever wrote; you can turn it off in [[settings|Settings]], Panels. The Alerts tab shows captures, levels and faints.
+- Right below it, the chat. Next to the name you see the icons, the guild tag and the [[titles|title]] of whoever wrote; you can turn it off in [[settings|Settings]], Panels. The Alerts tab shows captures, levels and faints.
 ## Collapsing and shortcuts
 - The **−** in each panel title collapses just that one, and the **+** opens it again. The game remembers your choice.
 - On the keyboard: **B** Base, **P** Palpedia, **M** Map, **I** Inventory, **L** Shop, **E** Equipment, **Q** Missions, **H** hides the panels, **+** and **−** change the zoom, and 1 to 5 switch who fights. The same key closes the window.`],
@@ -1139,12 +1139,14 @@ Boss and chest pieces ask for materials that only bosses leave.
 O título aparece em cima do seu personagem. Você ganha pelo andar mais fundo que já venceu nas [[dungeon|Masmorras]] e pelas vitórias contra os [[leaders|Líderes]]. O título é seu para sempre.
 @titles
 Existem também os títulos **especiais**, que só a administração do jogo dá. Se você ganhar um, chega como presente.
-Para usar, abra o [[equipment|Equipamento]] e clique em "Escolher título". O título em uso aparece também ao lado do seu nome no chat, com a sigla da sua [[guild|guilda]]. Para esconder o seu, escolha "Nenhum".`],
+Para usar, abra o [[equipment|Equipamento]] e clique em "Escolher título". O título em uso aparece também ao lado do seu nome no chat, com a sigla da sua [[guild|guilda]]. Para esconder o seu, escolha "Nenhum".
+A administração também dá **ícones**, que ficam antes do nome no chat. Eles aparecem sozinhos; passe o mouse para ler o nome.`],
     en: ['Titles', `
 The title shows above your character. You earn it by the deepest floor you ever cleared in the [[dungeon|Dungeons]] and by winning against the [[leaders|Leaders]]. The title is yours forever.
 @titles
 There are also **special** titles, which only the game's administration gives. If you get one, it arrives as a gift.
-To use one, open [[equipment|Equipment]] and click "Choose a title". The title in use also shows next to your name in the chat, with your [[guild|guild]] tag. To hide yours, choose "None".`],
+To use one, open [[equipment|Equipment]] and click "Choose a title". The title in use also shows next to your name in the chat, with your [[guild|guild]] tag. To hide yours, choose "None".
+The administration also gives **icons**, which sit before the name in the chat. They show on their own; hover to read the name.`],
   },
   base: {
     pt: ['Base', `

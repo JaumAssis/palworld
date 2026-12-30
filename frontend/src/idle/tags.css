@@ -1,0 +1,7 @@
+/* Etiquetas e ícones ao lado de um nome, no chat e no painel do admin. */
+.ph-name-tag {
+  display: inline-block; padding: 1px 7px; color: var(--tag, #dce8ff); background: color-mix(in srgb, var(--tag, #9ecbff) 20%, #0b1b42);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tag, #9ecbff) 65%, #0b1b42); font-size: 11px; font-weight: 700; line-height: 16px; overflow-wrap: anywhere;
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 1px, calc(100% - 1px) 1px, calc(100% - 1px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 1px) calc(100% - 2px), calc(100% - 1px) calc(100% - 1px), calc(100% - 2px) calc(100% - 1px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 1px 2px, 1px 1px, 2px 1px);
+}
+.ph-name-badge { flex: none; vertical-align: middle; }

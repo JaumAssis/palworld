@@ -234,7 +234,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
     const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.of(req.playerId), save: save && { ...save, nick } });
+    res.json({ version: SAVE_VERSION, session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -286,7 +286,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
       parts: true, // aceita só as mudanças do depósito (mergeBox); um servidor antigo não diz isto, e o jogo manda tudo
       online: onlineCount(),
       gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
-      titles: titles.of(req.playerId), // os especiais, dados pelo admin
+      titles: titles.wearable(req.playerId), // os especiais, dados pelo admin
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta
       answers: support.answers(req.playerId) // respostas do suporte ainda não lidas

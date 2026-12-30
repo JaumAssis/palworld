@@ -549,9 +549,10 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-log .ph-log-fainted { color: #ffa08c; }
 .ph-messages { position: relative; display: flex; flex-direction: column; gap: 6px; }
 .ph-messages li { align-self: flex-start; max-width: 88%; padding: 5px 8px; background: rgba(255, 255, 255, 0.14); font-weight: 500; }
-.ph-chat-name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; }
-.ph-chat-guild { color: #9ecbff; font-weight: 700; }
-.ph-tag { display: inline-block; padding: 0 5px; color: #14213f; background: var(--tag, #ffe08a); font-size: 11px; font-weight: 700; line-height: 16px; overflow-wrap: anywhere; }
+.ph-hud .ph-chat-name { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; margin-bottom: 2px; }
+.ph-chat-name strong { color: #fff; font-weight: 700; }
+.ph-chat-name time { font-size: 11px; opacity: 0.8; }
+.ph-chat-guild { margin-right: -2px; color: var(--sun); font-weight: 800; }
 .ph-messages .ph-mine { align-self: flex-end; background: var(--blue); }
 /* Preso embaixo: minimiza para baixo e abre para cima. */
 .ph-chat { display: flex; flex: 1 1 250px; flex-direction: column; min-height: 250px; max-height: 420px; margin-top: auto; }
@@ -1272,7 +1273,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-window.ph-window-guild { left: 50%; z-index: 2; width: min(860px, 100% - 40px); max-height: calc(100% - 60px); box-shadow: 0 0 0 3px var(--ink), 0 12px 40px 10px rgba(6, 12, 30, 0.75); }
 .ph-window-guild .ph-scroll { container-type: inline-size; }
 .ph-emblem-flag { flex: none; }
-.ph-tag { padding: 1px 7px; color: var(--ink); background: var(--sun); font-size: 13px; }
+.ph-guild-tag { padding: 1px 7px; color: var(--ink); background: var(--sun); font-size: 13px; }
 .ph-guild-line { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .ph-guild-head { display: flex; align-items: center; gap: 18px; padding: 14px; background: linear-gradient(100deg, #24508c, var(--well)); border: 2px solid var(--ink); }
 .ph-guild-head > div { display: grid; flex: 1; gap: 6px; min-width: 0; }

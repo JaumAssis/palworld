@@ -63,7 +63,7 @@ function Levels({ player, busy, onAct }) {
   )
 }
 
-// Dar e tirar títulos especiais. titles são todos os que existem; held, os da pessoa, com id "s" e o número.
+// Dar e tirar títulos especiais e ícones. titles são todos os que existem; held, os da pessoa, com id "s" e o número.
 function Titles({ held, titles, busy, onAct }) {
   const { t } = useAdminText()
   const free = titles.filter(({ id }) => !held.some((one) => one.id === `s${id}`))
@@ -78,7 +78,7 @@ function Titles({ held, titles, busy, onAct }) {
       </ul>
       {chosen ? (
         <div className="pa-row">
-          <label>{t('which')}<select value={String(chosen.id)} onChange={(e) => setPicked(e.target.value)}>{free.map(({ id, pt }) => <option key={id} value={id}>{pt}</option>)}</select></label>
+          <label>{t('which')}<select value={String(chosen.id)} onChange={(e) => setPicked(e.target.value)}>{free.map(({ id, pt, icon }) => <option key={id} value={id}>{icon ? `${t('kindIcon')}: ${pt}` : pt}</option>)}</select></label>
           <button className="pi-btn" title={t('tipGiveTitle')} disabled={busy}>{t('giveTitle')}</button>
         </div>
       ) : <p>{t('noneToGive')}</p>}

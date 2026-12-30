@@ -4,6 +4,7 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-30',
     pt: [
+      'Chat: tags com visual novo, agora na cor certa e separadas do nome. E há ícones ao lado do nome, dados pela administração.',
       'Chat: a sigla da guilda e o título de quem escreve agora aparecem ao lado do nome. E há títulos especiais, com cor própria, dados pela administração.',
       'Automações: agora têm uma janela própria. E há duas novas: a Auto Coleção guarda sozinha os Pals que passam nas suas regras, e a Auto Venda vende os outros na hora da captura.',
       'Começo: todo jogador novo agora começa com 2.000 moedas e 20 Pal Spheres.',
@@ -57,6 +58,7 @@ export const PATCH_NOTES = [
       'Títulos: escolha um dos que ganhou nas Masmorras, na janela de equipamento, e ele aparece em cima do seu personagem.',
     ],
     en: [
+      'Chat: tags have a new look, now in the right color and apart from the name. And there are icons next to the name, given by the administration.',
       'Chat: the guild tag and the title of whoever writes now show next to the name. And there are special titles, with their own color, given by the administration.',
       'Automations: they now have their own window. And there are two new ones: Auto Collection keeps the Pals that pass your rules, and Auto Sale sells the others right at the capture.',
       'Start: every new player now begins with 2,000 coins and 20 Pal Spheres.',

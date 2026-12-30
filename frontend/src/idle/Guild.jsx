@@ -69,7 +69,7 @@ function Outside({ guild, children }) {
     <li className="ph-card ph-guild-row">
       <GuildEmblem emblem={guild.emblem} size={56} />
       <div>
-        <strong>{guild.place && <span className="ph-guild-place">{t('guildNth').replace('{n}', guild.place)}</span>} {guild.name} <span className="ph-tag">{guild.tag}</span></strong>
+        <strong>{guild.place && <span className="ph-guild-place">{t('guildNth').replace('{n}', guild.place)}</span>} {guild.name} <span className="ph-guild-tag">{guild.tag}</span></strong>
         <small>{t('level')} {guild.level} · {t('guildPeople')}: {guild.people}/{guild.seats} · {t(guild.open ? 'guildOpen' : 'guildClosed')}</small>
         {guild.about && <p>{guild.about}</p>}
       </div>
@@ -322,7 +322,7 @@ function Header({ guild }) {
     <section className="ph-guild-head">
       <GuildEmblem emblem={guild.emblem} size={112} alt />
       <div>
-        <strong>{guild.name} <span className="ph-tag">{guild.tag}</span></strong>
+        <strong>{guild.name} <span className="ph-guild-tag">{guild.tag}</span></strong>
         <small>{t('level')} {guild.level}/{GUILD_TOP} · {t('guildPeople')}: {guild.people}/{guild.seats} · {t('guildNth').replace('{n}', guild.place)} {t('guildPlace')}</small>
         {need > 0 ? <Bar label={t('guildPoints')} value={have} max={need} kind="xp" /> : <small>{t('guildMax')}: {num(guild.points)} {t('guildPoints')}</small>}
         <small className="ph-friend-ok">{t('guildBonus').replace('{n}', coinBonus(guild.level))}</small>

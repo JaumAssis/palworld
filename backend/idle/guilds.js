@@ -399,7 +399,8 @@ function createGuilds(db, banOf, isOnline, tagOf = () => null) {
       const mine = used.get(me)?.until > now ? used.get(me) : used.set(me, { count: 0, until: now + CHAT_LIMIT[1] }).get(me);
       mine.count += 1;
       if (mine.count > CHAT_LIMIT[0]) fail(429, 'too_many_requests');
-      const message = { id: nextId++, nick: nickOf.get(me), text, at: now, role: roleOf.get(me), title: tagOf(me)?.title ?? null };
+      const tag = tagOf(me);
+      const message = { id: nextId++, nick: nickOf.get(me), text, at: now, role: roleOf.get(me), title: tag?.title ?? null, badges: tag?.badges ?? [] };
       talks.set(guildId, [...talkOf(guildId), message]);
       for (const id of peopleOf.all(guildId)) here.get(id)?.emit('guild:message', message);
       return {};

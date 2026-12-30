@@ -1,5 +1,6 @@
 import { MATERIALS } from './gear/gear'
 import { pieceOf } from './gearRules'
+import ChatIcon from './ChatIcon'
 import EggIcon from './EggIcon'
 import Icon from './Icon'
 import ItemIcon from './ItemIcon'
@@ -11,7 +12,8 @@ import SphereIcon from './SphereIcon'
 const ICONS = { coins: 'coin', doge: 'doge', token: 'token', egg: 'egg', thief: 'thief', title: 'leaders' }
 
 // A figura de um item de presente ou de prêmio.
-export default function GiftArt({ item: { kind, id, species, lucky } }) {
+export default function GiftArt({ item: { kind, id, species, lucky, icon, color } }) {
+  if (kind === 'title' && icon) return <ChatIcon icon={icon} color={color} size={45} />
   if (kind === 'pal') return <PalSprite id={species} kind={lucky ? 'lucky' : undefined} size={48} />
   if (kind === 'sphere' || id === 'capture') return <SphereIcon id={kind === 'sphere' ? id : 'pal'} size={36} />
   if (kind === 'gear') return <ItemIcon id={pieceOf(id).id} icon={pieceOf(id).icon} />
