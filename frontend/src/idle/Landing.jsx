@@ -289,7 +289,7 @@ export default function Landing() {
         </section>
       </main>
       <footer className="pl-foot"><p>{t('ld_footer')}</p><p>{t('ld_privacy')}</p></footer>
-      {asking && <LoginDialog onClose={close} />}
+      {asking && <LoginDialog onClose={close} onDone={() => setAsking(false)} />}
     </div>
   )
 }
