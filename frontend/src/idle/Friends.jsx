@@ -7,7 +7,7 @@ import TrainerSprite from './TrainerSprite'
 
 const REFRESH = 15000
 
-function Friend({ friend, busy, onRemove }) {
+function Friend({ friend, busy, onRemove, onProfile }) {
   const { t } = useIdleText()
   const [asking, setAsking] = useState(false)
   const { nick, level, trainer, look, online } = friend
@@ -25,14 +25,17 @@ function Friend({ friend, busy, onRemove }) {
           <button className="ph-btn" title={t('keepFriend')} onClick={() => setAsking(false)}>{t('no')}</button>
         </div>
       ) : (
-        <button className="ph-btn ph-icon-btn" title={`${t('removeFriend')}: ${nick}`} aria-label={`${t('removeFriend')}: ${nick}`} onClick={() => setAsking(true)}><Icon name="close" /></button>
+        <>
+          <button className="ph-btn" title={`${t('tipProfile')}: ${nick}`} onClick={() => onProfile(friend)}>{t('seeProfile')}</button>
+          <button className="ph-btn ph-icon-btn" title={`${t('removeFriend')}: ${nick}`} aria-label={`${t('removeFriend')}: ${nick}`} onClick={() => setAsking(true)}><Icon name="close" /></button>
+        </>
       )}
     </li>
   )
 }
 
-// Amigos: adicionar pelo nickname, responder convites e ver quem está online.
-export default function Friends({ onRequests }) {
+// Amigos: adicionar pelo nickname, responder convites, abrir o perfil e ver quem está online.
+export default function Friends({ onRequests, onProfile }) {
   const { t } = useIdleText()
   const [list, setList] = useState(null)
   const [nick, setNick] = useState('')
@@ -126,7 +129,7 @@ export default function Friends({ onRequests }) {
           <h3>{t('friends')}: {online} {t('onlineOf')} {list.friends.length}</h3>
           {list.friends.length === 0 && <p>{t('noFriends')}</p>}
           <ul className="ph-friends">
-            {list.friends.map((friend) => <Friend key={friend.nick} friend={friend} busy={busy} onRemove={(who) => change('remove', who)} />)}
+            {list.friends.map((friend) => <Friend key={friend.nick} friend={friend} busy={busy} onRemove={(who) => change('remove', who)} onProfile={onProfile} />)}
           </ul>
         </section>
       )}

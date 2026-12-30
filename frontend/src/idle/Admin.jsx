@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { apiJson } from '../api'
 import { useAdminText } from './adminText'
 import AdminPlayer from './AdminPlayer'
+import AdminTickets from './AdminTickets'
 import LangButton from './LangButton'
 import './admin.css'
 
@@ -98,6 +99,7 @@ function Panel({ onOut }) {
   const pages = list ? Math.ceil(list.total / list.pageSize) : 0
   return (
     <div className="pa-panel">
+      <AdminTickets api={api} onOpen={open} onOut={onOut} />
       <section className="pa-list">
         <h2>{t('players')} {list && `(${list.total})`}</h2>
         <form className="pa-row" onSubmit={(e) => { e.preventDefault(); go({ search: draft, page: 0 }) }}>

@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { BASE, WORLD, BODY_SECONDS, SWAP_SECONDS } from './engine'
 import { loadMap } from './maps'
 import { darkness } from './balance'
+import { getSettings } from './preferences'
+import { DUNGEON_IDS } from './dungeonRules'
 import { SPHERE_FRAME, TRAINER_SHEET, frameFor, koFrame, loadSprites, palSheet, trainerSheet } from './sprites'
+import { ICONS } from './gear/gear'
 import { useIdleText } from './strings'
 
 const NIGHT = [84, 94, 160] // a cor que cobre tudo à noite
@@ -90,6 +93,24 @@ function drawSphere(ctx, sheet, x, y) {
   ctx.drawImage(sheet, 0, 0, SPHERE_FRAME, SPHERE_FRAME, x - size / 2, y - size / 2, size, size)
 }
 
+// Golpe: uma bola na cor do elemento vai até o alvo e estoura.
+const EL_COLORS = { normal: '#e8e0d0', grass: '#7ad45a', ground: '#c88a4a', water: '#4aa8f0', electric: '#ffe04a', fire: '#ff7a3a', ice: '#b8ecff', dark: '#a868d8', dragon: '#e058c0' }
+const FLIGHT = 0.5 // parte do tempo em que a bola voa
+function drawBlast(ctx, { from, target, el, t }) {
+  const square = (x, y, size) => ctx.fillRect(Math.round(x - size / 2), Math.round(y - size / 2), size, size)
+  const [x, y] = [target.x, target.y - 16]
+  ctx.fillStyle = EL_COLORS[el]
+  if (t < FLIGHT) {
+    for (const [behind, size] of [[0.24, 4], [0.12, 6], [0, 10]]) {
+      const k = Math.max(0, t / FLIGHT - behind)
+      square(from.x + (x - from.x) * k, from.y - 16 + (y - from.y + 16) * k, size)
+    }
+    return
+  }
+  const k = (t - FLIGHT) / (1 - FLIGHT)
+  for (let n = 0; n < 8; n++) square(x + Math.cos((n * Math.PI) / 4) * (6 + 18 * k), y + Math.sin((n * Math.PI) / 4) * (6 + 18 * k), k < 0.5 ? 6 : 4)
+}
+
 const worldOf = (place) => (place === 'base' ? BASE : WORLD)
 // Quem a câmera segue: o Pal em campo, ou o jogador na base.
 const leaderOf = (scene) => (scene.hunt === 'base' ? scene.trainer : scene.hero)
@@ -112,8 +133,20 @@ function drawNight(ctx, dark) {
   ctx.globalCompositeOperation = 'source-over'
 }
 
-function draw(ctx, images, map, scene, now, focus) {
-  const { hero, trainer, avatar, look, wilds, throws, floats, active, kind, maxHp } = scene
+// Texto com contorno, legível em cima de qualquer mapa.
+function drawText(ctx, text, x, y, color) {
+  ctx.fillStyle = '#1d2340'
+  for (const [dx, dy] of [[1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.fillText(text, x + dx, y + dy)
+  ctx.fillStyle = color
+  ctx.fillText(text, x, y)
+}
+
+const HAT_ROOM = 12 // espaço para o chapéu entre a cabeça e o título
+
+// titleOf: o texto de um título, na língua do jogo.
+function draw(ctx, images, map, scene, now, focus, titleOf) {
+  const { hero, trainer, avatar, look, title, wilds, throws, floats, blasts, active, kind, maxHp } = scene
+  const { seeThrough, daylight, light } = getSettings()
   ctx.imageSmoothingEnabled = false
   const camera = cameraFor(scene, ctx.canvas, focus)
   const leader = leaderOf(scene)
@@ -134,7 +167,7 @@ function draw(ctx, images, map, scene, now, focus) {
   const bars = [] // desenhadas depois da noite, para continuarem legíveis
   for (const { who, species, kind: variant, isHero, isProp, isTrainer } of actors) {
     if (isTrainer) {
-      drawActor(ctx, trainerSheet(images[avatar], avatar, look), TRAINER_SHEET, who, now)
+      drawActor(ctx, trainerSheet(images[avatar], avatar, look, images.wear), TRAINER_SHEET, who, now)
       continue
     }
     if (isHero && who.swap > 0) {
@@ -143,7 +176,7 @@ function draw(ctx, images, map, scene, now, focus) {
     }
     if (isProp) {
       // Árvores ficam translúcidas quando cobrem quem a câmera segue.
-      const covers = who.y > leader.y && who.top < leader.y - 24 && Math.abs(who.x - leader.x) < who.frame.w / 2
+      const covers = seeThrough && who.y > leader.y && who.top < leader.y - 24 && Math.abs(who.x - leader.x) < who.frame.w / 2
       ctx.globalAlpha = covers ? 0.45 : 1
       const { x, y, w, h } = who.frame
       ctx.drawImage(map.sheet, x, y, w, h, who.left, who.top, w, h)
@@ -171,13 +204,19 @@ function draw(ctx, images, map, scene, now, focus) {
     drawSphere(ctx, images.spheres[sphere], Math.round(x), Math.round(y))
   }
   ctx.restore()
-  drawNight(ctx, darkness(Date.now()))
+  if (daylight && !DUNGEON_IDS.includes(scene.hunt)) drawNight(ctx, darkness(Date.now())) // lá embaixo não há dia nem noite
   ctx.save()
   ctx.translate(-camera.x, -camera.y)
   bars.forEach((bar) => bar())
+  if (!light) blasts.forEach((blast) => drawBlast(ctx, blast))
   ctx.font = 'bold 10px monospace'
   ctx.textAlign = 'center'
-  for (const f of floats) {
+  if (title) drawText(ctx, titleOf(title), Math.round(trainer.x), Math.round(trainer.y) - 74 - (look.head ? HAT_ROOM : 0), '#ffe08a')
+  for (const f of light ? [] : floats) {
+    if (f.icon !== undefined) {
+      const { size, columns } = ICONS
+      ctx.drawImage(images.icons, (f.icon % columns) * size, Math.floor(f.icon / columns) * size, size, size, Math.round(f.x) - 24, Math.round(f.y) - 12, 16, 16)
+    }
     ctx.fillStyle = '#1d2340'
     ctx.fillText(f.text, Math.round(f.x) + 1, Math.round(f.y) + 1)
     ctx.fillStyle = f.color
@@ -239,7 +278,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
     const ctx = canvasRef.current.getContext('2d')
     let frame = requestAnimationFrame(function loop(now) {
       const scene = engine.getScene()
-      if (maps[scene.hunt]) draw(ctx, images, maps[scene.hunt], scene, now, { x: focusX, y: focusY })
+      if (maps[scene.hunt]) draw(ctx, images, maps[scene.hunt], scene, now, { x: focusX, y: focusY }, (id) => t(`title_${id}`))
       if (anchorRef.current) {
         const { canvas } = ctx
         const camera = cameraFor(scene, canvas, { x: focusX, y: focusY })
@@ -250,7 +289,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
       frame = requestAnimationFrame(loop)
     })
     return () => cancelAnimationFrame(frame)
-  }, [engine, images, maps, focusX, focusY])
+  }, [engine, images, maps, focusX, focusY, t])
 
   function handleClick(e) {
     const canvas = e.currentTarget

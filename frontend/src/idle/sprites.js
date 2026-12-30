@@ -1,5 +1,8 @@
 import { loadImage } from './loadImage'
 import { recolor } from './look'
+import { dress } from './dress'
+import iconsUrl from './gear/icons.png'
+import wearUrl from './gear/wear.png'
 import { SPECIES } from './balance'
 import { SPHERE_IDS, TRAINERS } from './engine'
 
@@ -28,32 +31,52 @@ export function koFrame({ frame }, down) {
 
 const load = async (id, url) => [id, await loadImage(url)]
 
-function paint(img, trainer, look) {
+const pixelsOf = (img) => {
+  const canvas = document.createElement('canvas')
+  canvas.width = img.width
+  canvas.height = img.height
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  ctx.drawImage(img, 0, 0)
+  return ctx.getImageData(0, 0, img.width, img.height)
+}
+const atlases = new WeakMap() // os pixels de gear/wear.png, lidos uma vez só
+
+// look traz as cores e, com equipamento, o id da peça de cada vaga. wear é a imagem das roupas.
+function paint(img, trainer, look, wear) {
   const canvas = document.createElement('canvas')
   canvas.width = img.width
   canvas.height = img.height
   const ctx = canvas.getContext('2d')
   ctx.drawImage(img, 0, 0)
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const source = pixels.data.slice()
   recolor(pixels.data, canvas.width, TRAINER_SHEET.frame, trainer, look)
+  if (!atlases.has(wear)) atlases.set(wear, pixelsOf(wear))
+  dress(pixels.data, source, canvas.width, TRAINER_SHEET.frame, trainer, look, atlases.get(wear))
   ctx.putImageData(pixels, 0, 0)
   return canvas
 }
 
-// Folha do jogador com as cores escolhidas, para o mapa. Guarda só a última, que é a em uso.
+// Folha do jogador com as cores e as roupas escolhidas, para o mapa. Guarda só a última, que é a em uso.
 let painted = {}
-export function trainerSheet(img, trainer, look) {
-  if (painted.img !== img || painted.look !== look) painted = { img, look, canvas: paint(img, trainer, look) }
+export function trainerSheet(img, trainer, look, wear) {
+  if (painted.img !== img || painted.look !== look) painted = { img, look, canvas: paint(img, trainer, look, wear) }
   return painted.canvas
 }
 
 // A mesma folha como endereço de imagem, para usar em CSS. Só existe na memória do navegador.
 const urls = new Map()
+let wearing = null
+function loadWear() {
+  wearing ??= loadImage(wearUrl)
+  wearing.catch(() => { wearing = null })
+  return wearing
+}
 export function trainerUrl(trainer, look) {
-  const key = [trainer, ...Object.values(look)].join()
+  const key = JSON.stringify([trainer, look])
   if (!urls.has(key)) {
     if (urls.size > 40) urls.clear()
-    urls.set(key, load(trainer, spriteUrl(trainer)).then(([, img]) => paint(img, trainer, look).toDataURL()))
+    urls.set(key, Promise.all([loadImage(spriteUrl(trainer)), loadWear()]).then(([img, wear]) => paint(img, trainer, look, wear).toDataURL()))
     urls.get(key).catch(() => urls.delete(key))
   }
   return urls.get(key)
@@ -105,11 +128,13 @@ export function palSheet(species, kind = 'normal') {
   return null
 }
 
-// { jogador, jogadora, spheres: { pal, mega, ... } }
+// { jogador, jogadora, wear, icons, spheres: { pal, mega, ... } }
 export async function loadSprites() {
-  const [trainers, spheres] = await Promise.all([
+  const [trainers, spheres, wear, icons] = await Promise.all([
     Promise.all(TRAINERS.map((id) => load(id, spriteUrl(id)))),
     Promise.all(SPHERE_IDS.map((id) => load(id, sphereUrl(id)))),
+    loadWear(),
+    loadImage(iconsUrl),
   ])
-  return { ...Object.fromEntries(trainers), spheres: Object.fromEntries(spheres) }
+  return { ...Object.fromEntries(trainers), wear, icons, spheres: Object.fromEntries(spheres) }
 }

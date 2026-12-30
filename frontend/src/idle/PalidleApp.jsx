@@ -5,10 +5,13 @@ import { createEngine } from './engine'
 import { openStore } from './saveStore'
 import { BeforeLeave, useLeave } from './session'
 import { useIdleText } from './strings'
+import { UltraEconomy } from './Economy'
 import Hud from './Hud'
 import Landing from './Landing'
 import NickGate from './NickGate'
 import Welcome from './Welcome'
+import { useSettings } from './preferences'
+import { listenGame, listenRequests } from './sounds'
 import { useEngineClock } from './useEngineClock'
 import './palidle.css'
 
@@ -53,7 +56,14 @@ function Play({ store }) {
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
   const requests = useSyncExternalStore(store.subscribe, store.getRequests)
 
-  useEngineClock(engine)
+  const answers = useSyncExternalStore(store.subscribe, store.getAnswers)
+  const { eco, ultra } = useSettings()
+  const resting = ultra && game.active && game.tour
+
+  // Sem o mapa, a tela não precisa mudar 20 vezes por segundo.
+  useEngineClock(engine, resting ? 10000 : eco ? 250 : 50)
+  useEffect(() => listenGame(engine), [engine])
+  useEffect(() => listenRequests(store), [store])
   useEffect(() => store.listenGifts(engine.receive), [engine, store])
 
   useEffect(() => {
@@ -70,7 +80,7 @@ function Play({ store }) {
 
   return (
     <BeforeLeave value={beforeLeave}>
-      {game.active ? <Hud engine={engine} game={game} requests={requests} onRequests={store.setRequests} /> : <Welcome engine={engine} nick={store.getNick()} />}
+      {resting ? <UltraEconomy game={game} /> : game.active ? <Hud engine={engine} game={game} requests={requests} onRequests={store.setRequests} answers={answers} onAnswers={store.readAnswers} /> : <Welcome engine={engine} nick={store.getNick()} />}
       {status === 'offline' && <p className="pi-unsaved" role="alert">{t('unsaved')}</p>}
     </BeforeLeave>
   )

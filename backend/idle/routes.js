@@ -7,13 +7,18 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { prepareSchema, RESET_SESSION } = require('./schema');
 const { createFriendsRouter } = require('./friends');
+const { createRanking } = require('./ranking');
+const { createSupportRouter } = require('./support');
 const { cleanNick, nickKey } = require('./nicks');
 const crypto = require('crypto');
 
 const ID_RE = /^[a-zA-Z][a-zA-Z0-9_]{0,31}$/;
 const MAX_ENTRIES = 400; // espécies na Palpédia
+const MAX_GEAR = 1200; // peças de equipamento diferentes, contando a raridade
 const TEAM_MAX = 5;
 const BOX_MAX = 480;
+const DEPTH = 100; // andares das Masmorras; igual ao de frontend/src/idle/dungeonRules.js
+const MOVE_SLOTS = 3;
 const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
 const XP_MAX = Number.MAX_SAFE_INTEGER; // do nível 770 em diante, um nível pede mais de 1 bilhão
 // Formato do progresso. Suba junto com o de frontend/src/idle/saveStore.js quando um campo mudar de forma:
@@ -24,8 +29,8 @@ const ONLINE_MS = 90 * 1000; // o jogo aberto grava a cada poucos segundos; em s
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo);
 const id = (v) => (typeof v === 'string' && ID_RE.test(v) ? v : null);
-const map = (v, clean) => Object.fromEntries(
-  Object.entries(isObject(v) ? v : {}).filter(([key]) => ID_RE.test(key)).slice(0, MAX_ENTRIES).map(([key, value]) => [key, clean(value)])
+const map = (v, clean, max = MAX_ENTRIES) => Object.fromEntries(
+  Object.entries(isObject(v) ? v : {}).filter(([key]) => ID_RE.test(key)).slice(0, max).map(([key, value]) => [key, clean(value)])
 );
 
 const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, max).map((p) => ({
@@ -33,6 +38,7 @@ const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, m
   ...(Array.isArray(p.iv) && { iv: [0, 1, 2].map((n) => int(p.iv[n], 0, 100)) }), // talentos: vida, ataque e defesa
   ...(p.kind === 'lucky' && { kind: 'lucky' }),
   ...(p.kept === true && { kept: true }), // no depósito: está na coleção, e não na caixa
+  ...(Array.isArray(p.moves) && { moves: p.moves.map(id).filter(Boolean).slice(0, MOVE_SLOTS) }), // golpes escolhidos; sem isso, os mais fortes
   ...(Number.isFinite(p.hp) && { hp: int(p.hp, 0, 1e9) }), // sem ele, o jogo entende vida cheia
   ...(Number.isFinite(p.slot) && { slot: int(p.slot, 0, TEAM_MAX - 1) }) // vaga na equipe; quem está no depósito não tem
 }));
@@ -69,10 +75,23 @@ function cleanSave(raw) {
     tower: int(raw.tower, 0, 100), // andares vencidos
     bossAt: map(raw.bossAt, (n) => int(n, 0, 1e14)), // quando cada chefe volta
     seen: map(raw.seen, (n) => int(n, 0, 1e6)),
+    lucky: map(raw.lucky, (n) => int(n, 0, 1e6)), // Lucky capturados, por espécie
+    predators: map(raw.predators, (n) => int(n, 0, 1e6)), // Predadores vencidos, por espécie
     tokens: int(raw.tokens, 0, 999), // fichas de entrada do Boss
     ...(isObject(raw.missions) && {
       missions: { day: int(raw.missions.day, 0, 1e6), week: int(raw.missions.week, 0, 1e6), count: map(raw.missions.count, (n) => int(n, 0, 1e6)), done: map(raw.missions.done, (n) => int(n, 0, 1)) }
     }),
+    // Masmorras: a última entrada, o melhor andar da semana (é o que vai para o ranking), o recorde e a descida em andamento.
+    ...(isObject(raw.dungeon) && {
+      dungeon: {
+        day: int(raw.dungeon.day, 0, 1e6), week: int(raw.dungeon.week, 0, 1e6), best: int(raw.dungeon.best, 0, DEPTH), time: int(raw.dungeon.time, 0, 1e7), record: int(raw.dungeon.record, 0, DEPTH),
+        run: isObject(raw.dungeon.run) ? Object.fromEntries(['day', 'goal', 'floor', 'kills', 'time'].map((key) => [key, int(raw.dungeon.run[key], 0, 1e7)])) : null
+      }
+    }),
+    gear: map(raw.gear, (n) => int(n, 0, 999), MAX_GEAR), // equipamento guardado: peça e raridade -> quantas
+    worn: map(raw.worn, id, 9), // o que está vestido em cada vaga
+    mats: map(raw.mats, (n) => int(n, 0, 1e6)),
+    title: id(raw.title) ?? '',
     giftId: int(raw.giftId, 0, 1e12), // último presente que o jogo já entregou
     team: pals(raw.team, TEAM_MAX),
     box: pals(raw.box, BOX_MAX)
@@ -164,6 +183,12 @@ function createIdleRouter(db) {
 
   router.use('/friends', friends.router);
 
+  const support = createSupportRouter(db);
+  router.use('/support', support.router);
+
+  const ranking = createRanking(db);
+  router.get('/ranking', (req, res) => res.json(ranking(req.playerId)));
+
   router.put('/save', (req, res) => {
     const { version, session, save } = req.body || {};
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
@@ -175,7 +200,8 @@ function createIdleRouter(db) {
     res.json({
       saved: true,
       gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
-      requests: friends.waiting(req.playerId) // convites de amizade esperando resposta
+      requests: friends.waiting(req.playerId), // convites de amizade esperando resposta
+      answers: support.answers(req.playerId) // respostas do suporte ainda não lidas
     });
   });
 

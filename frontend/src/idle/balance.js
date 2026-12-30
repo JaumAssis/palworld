@@ -1,5 +1,6 @@
 // Regras de balanceamento do Palidle: áreas, raridade, experiência, atributos, elementos e batalhas.
 // Só números e contas, sem estado; quem joga com eles é engine.js.
+import { LEARNS, MOVES } from './moves.js'
 import { AREAS, SPECIES } from './species.js'
 
 export { SPECIES }
@@ -53,6 +54,8 @@ export const NEWCOMER = { until: 5, times: 4 }
 
 // Versões especiais. chance é por Pal que aparece.
 export const LUCKY = { chance: 1 / 1000, hp: 1.2, atk: 1.15, def: 1.15, talent: 50, reward: 20 }
+// Só as espécies que têm o desenho da versão (floor, em species.js).
+export const variantsOf = (id) => ['lucky', 'predator'].filter((_, n) => SPECIES[id].floor[2 + n] > 0)
 export const PREDATOR = { chance: 1 / 400, hp: 6, atk: 1.5, reward: 15 }
 
 // Quem vence quem. O golpe usa o melhor elemento do atacante.
@@ -91,14 +94,40 @@ export function palStats(pal, caught) {
   return { maxHp: maxHpOf(pal), power: attackOf(pal) * (1 + attackBonus(caught) / 100), defense: Math.round(defenseOf(pal) * 100), speed: SPECIES[pal.species].speed }
 }
 
+// Golpes: além do ataque comum, o Pal usa sozinho até 3 dos que já aprendeu, cada um com a sua recarga. O poder é
+// dividido por MOVE_DIVISOR: 200 vale um ataque comum. O elemento que conta é o do golpe, e não o do Pal.
+export const MOVE_SLOTS = 3
+export const MOVE_DIVISOR = 200
+const strongest = (ids) => [...ids].sort((a, b) => MOVES[b].power - MOVES[a].power)
+export const learnedMoves = (pal) => LEARNS[pal.species].filter(([, level]) => level <= pal.level).map(([id]) => id)
+// Os escolhidos pelo jogador ou, sem escolha, os mais fortes. Sempre do mais forte ao mais fraco.
+export function movesOf(pal) {
+  const known = learnedMoves(pal)
+  const chosen = pal.moves?.filter((id) => known.includes(id)) ?? []
+  return strongest(chosen.length > 0 ? chosen : known).slice(0, MOVE_SLOTS)
+}
+// Marca ou desmarca um golpe. Com as vagas cheias, o novo entra no lugar do mais fraco.
+export function toggleMove(pal, id) {
+  const now = movesOf(pal)
+  return now.includes(id) ? now.filter((other) => other !== id) : [...now.slice(0, MOVE_SLOTS - 1), id]
+}
+
+// Velocidade na luta: divide o tempo entre os ataques comuns e a recarga dos golpes. SPEED_BASE é a média das espécies,
+// que vão de 36 a 62: a mais lenta espera 22% a mais, e a mais rápida, 29% a menos.
+const SPEED_BASE = 44
+const HIT_EVERY = 0.8
+const hasteOf = (pal) => SPECIES[pal.species].speed / SPEED_BASE
+export const hitEvery = (pal) => HIT_EVERY / hasteOf(pal)
+export const moveWait = (pal, id) => MOVES[id].cooldown / hasteOf(pal)
+
 // O selvagem tem mais vida e bate mais fraco que um Pal igual do jogador: a luta dura, mas dá para seguir.
 export const wildHp = (w) => Math.round((36 + 16 * w.level) * (SPECIES[w.species].hp / 100) * talent(w, 0) * special(w, 'hp') * w.hpTimes)
 export const wildAttack = (w) => (0.4 + 0.2 * w.level) * (SPECIES[w.species].atk / 100) * talent(w, 1) * special(w, 'atk') * w.atkTimes
 
 const HOUR = 60 * 60 * 1000
-// Força de um chefe sem contar os atributos da espécie, para um andar não sair mais fácil que o anterior
+// Força de um chefe, ou de um Pal das Masmorras, sem contar os atributos da espécie, para um andar não sair mais fácil que o anterior
 // só porque o Pal dele é fraco. hp já desconta a defesa.
-const strength = (species, hp, atk) => {
+export const strength = (species, hp, atk) => {
   const base = SPECIES[species]
   return { hpTimes: (hp * 1e4) / (base.hp * base.def), atkTimes: (atk * 100) / base.atk }
 }

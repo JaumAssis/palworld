@@ -1,13 +1,9 @@
 import { giftText } from './giftText'
 import { useIdleText } from './strings'
+import { span } from './clock'
 import Bar from './Bar'
 import GiftArt from './GiftArt'
 import Icon from './Icon'
-
-const span = (minutes) => {
-  const hours = Math.floor(minutes / 60)
-  return hours >= 24 ? `${Math.floor(hours / 24)} d ${hours % 24} h` : `${hours} h ${minutes % 60} min`
-}
 
 // Missões do dia e da semana. O prêmio é resgatado aqui; se a pessoa esquecer, chega sozinho na virada.
 export default function Missions({ engine, game }) {

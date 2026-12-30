@@ -3,10 +3,12 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { verifyPassword, unusableHash } = require('../auth/passwords');
 const { prepareSchema, RESET_SESSION } = require('./schema');
+const { cleanText, TEXT_MAX } = require('./support');
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const PAGE = 20;
 const HISTORY = 20;
+const TICKETS = 30; // pedidos de suporte por vez
 const NOTE_MAX = 200;
 const ITEMS_MAX = 10;
 const ID_RE = /^[a-z][a-z_]{0,31}$/;
@@ -117,6 +119,28 @@ function createIdleAdminRouter(db, accounts) {
     const ids = playerIds.all();
     const players = accounts.find(ids, search, PAGE, page * PAGE).map((account) => ({ ...account, ...summary.get(account.id) }));
     res.json({ players, total: accounts.count(ids, search), pageSize: PAGE });
+  });
+
+  // Pedidos de suporte sem resposta, do mais antigo para o mais novo.
+  const openTickets = db.prepare('SELECT id, player_id AS playerId, subject, message, created_at AS at FROM idle_tickets WHERE answered_at IS NULL ORDER BY id LIMIT ?');
+  const countTickets = db.prepare('SELECT COUNT(*) FROM idle_tickets WHERE answered_at IS NULL').pluck();
+  const answer = db.prepare('UPDATE idle_tickets SET reply = ?, answered_at = CURRENT_TIMESTAMP WHERE id = ? AND answered_at IS NULL RETURNING player_id').pluck();
+  const waiting = () => ({
+    tickets: openTickets.all(TICKETS).map((ticket) => ({ ...ticket, username: accounts.get(ticket.playerId)?.username ?? null })),
+    total: countTickets.get()
+  });
+  router.get('/tickets', (req, res) => res.json(waiting()));
+  router.post('/tickets/:ticket/answer', (req, res) => {
+    const id = /^\d{1,15}$/.test(req.params.ticket) ? Number(req.params.ticket) : 0;
+    const reply = cleanText(req.body?.reply);
+    if (!reply || reply.length > TEXT_MAX) return res.status(400).json({ error: 'invalid_reply' });
+    const found = db.transaction(() => {
+      const playerId = answer.get(reply, id);
+      if (playerId) addLog.run(req.admin, playerId, 'ticket');
+      return playerId;
+    })();
+    if (!found) return res.status(404).json({ error: 'ticket_not_found' });
+    res.json(waiting());
   });
 
   // Toda ação é sobre uma conta que existe e já abriu o /idle.

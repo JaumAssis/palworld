@@ -2,8 +2,35 @@
 // topo, com a data em AAAA-MM-DD e o texto nos dois idiomas.
 export const PATCH_NOTES = [
   {
+    date: '2026-12-30',
+    pt: [
+      'Equipamento: 256 peças para achar, entre armas, armaduras, chapéus, escudos, roupas de baixo, colares e anéis. Algumas protegem do frio e do calor. O que você veste aparece no personagem e dá bônus em % aos seus Pals. Abra pela armadura no painel do personagem.',
+      'As peças têm raridade e caem dos selvagens de cada área, de alguns Pals, dos chefes e dos baús das Masmorras. O Catálogo mostra onde cada uma cai.',
+      'Os Pals derrotados deixam materiais, guardados no armário de Recursos da base.',
+      'Criação: a bancada nova da Base faz 225 das peças com moedas e os materiais que os Pals deixam. Para chegar a uma raridade maior, ela melhora a peça da raridade anterior.',
+      'Temperatura: no frio ou no calor os seus Pals causam 5% menos dano, e no congelante ou escaldante, 15% menos. O termômetro fica vermelho no calor e azul no frio, e um ícone aparece nos buffs. Com a roupa certa, eles não perdem nada.',
+      'Títulos: escolha um dos que ganhou nas Masmorras, na janela de equipamento, e ele aparece em cima do seu personagem.',
+    ],
+    en: [
+      'Equipment: 256 pieces to find, from weapons, armor, hats, shields and underwear to necklaces and rings. Some protect from cold and heat. What you wear shows on the character and gives your Pals a % bonus. Open it from the armor in the character panel.',
+      'Pieces have rarities and drop from the wild Pals of each area, from certain Pals, from bosses and from Dungeon chests. The Catalog shows where each one drops.',
+      'Defeated Pals leave materials, kept in the Resources cabinet at the base.',
+      'Crafting: the new bench at the Base makes 225 of the pieces with coins and the materials Pals leave. To reach a higher rarity, it upgrades the piece of the previous one.',
+      'Temperature: in the cold or the heat your Pals deal 5% less damage, and 15% less when it is freezing or scorching. The thermometer turns red in the heat and blue in the cold, and an icon shows among the buffs. With the right clothes they lose nothing.',
+      'Titles: pick one you earned in the Dungeons, in the equipment window, and it shows above your character.',
+    ],
+  },
+  {
     date: '2026-12-29',
     pt: [
+      'Temperatura: o termômetro ao lado da engrenagem mostra o calor ou o frio de cada lugar, que muda com a hora do jogo. O botão de sair foi para o topo.',
+      'Configurações, na engrenagem do painel do personagem: sons, atalhos, tamanho dos painéis, modos para computador fraco e suporte.',
+      'Masmorras, em Batalhas: 100 andares cheios de Pals, um chefe com baú a cada 10, títulos e ranking da semana. Uma entrada por dia, paga com fichas de chefe, e um cenário diferente a cada dia.',
+      'Mais fichas de chefe: todo dia uma das missões diárias, quase sempre a mais difícil, também dá 2.',
+      'Na ficha do Pal, clique no desenho para ver as animações de perto. A aba Variantes mostra o Lucky e o Predador da espécie e se você já conseguiu.',
+      'Habilidades na luta: o seu Pal agora usa sozinho até 3 golpes, cada um com recarga e elemento próprios. O ataque dele aumenta o dano, e a velocidade dá mais ataques e menos recarga. Escolha quais na aba Golpes da ficha dele.',
+      'Perfil dos amigos: veja o nível, o time atual e as estatísticas de quem você adicionou.',
+      'Não dá mais para ir à Base nem trocar de área no meio de uma luta. Clique durante ela e você vai assim que acabar.',
       'Depósito mais rápido: o time fica no alto, é só arrastar os Pals ou usar os botões. Cada Pal mostra vida, ataque, defesa e talento, e a ficha abre por cima, sem fechar o que estava aberto.',
       'Missões diárias e semanais no cartão do painel do personagem. Dão moedas, Dogecoins, ovos e mais. A semanal mais difícil dá 2 fichas, que agora são a entrada do Boss.',
       'Jornada muito mais longa: as áreas vão até o nível 500, a Torre até o 600 e os chefes do 200 ao 1000. Chefes batem mais forte em Pals de nível menor que o deles.',
@@ -37,6 +64,14 @@ export const PATCH_NOTES = [
       'Moedas redesenhadas e espaço para as Dogecoins.',
     ],
     en: [
+      'Temperature: the thermometer next to the gear shows how hot or cold each place is, changing with the time in the game. The log out button moved to the top.',
+      'Settings, in the gear on the character panel: sounds, shortcuts, panel size, modes for weak computers and support.',
+      'Dungeons, in Battles: 100 floors full of Pals, a boss with a chest every 10, titles and a weekly ranking. One entry per day, paid with boss tokens, and a different place each day.',
+      'More boss tokens: every day one of the daily missions, almost always the hardest, also gives 2.',
+      'In the Pal sheet, click the art to see the animations up close. The Variants tab shows the Lucky and Predator of the species and whether you got them.',
+      'Moves in fights: your Pal now uses up to 3 moves by itself, each with its own cooldown and element. Its attack raises the damage, and its speed gives more attacks and less cooldown. Choose them in the Moves tab of its sheet.',
+      'Friend profiles: see the level, current team and statistics of the people you added.',
+      'You can no longer go to the Base or change areas in the middle of a fight. Click during it and you go as soon as it ends.',
       'Faster storage: the team stays at the top, just drag Pals or use the buttons. Each Pal shows health, attack, defense and talent, and the sheet opens on top without closing what was open.',
       'Daily and weekly missions in the card on the character panel. They give coins, Dogecoins, eggs and more. The hardest weekly one gives 2 tokens, now the entry to Boss fights.',
       'A much longer journey: areas go up to level 500, the Tower to 600 and bosses from 200 to 1000. Bosses hit harder on Pals below their level.',

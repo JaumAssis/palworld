@@ -1,9 +1,12 @@
 import { useState } from 'react'
-import { SPECIES, TALENT_MAX, attackBonus, maxHpOf, palStats, talentsOf, xpToNext } from './balance'
+import { MOVE_SLOTS, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentsOf, variantsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
 import { BOX_MAX, TEAM_MAX } from './engine'
+import { lifeOf } from './gearRules'
 import { PAL_NAMES, palName, useIdleText } from './strings'
+import { LEARNS, MOVES } from './moves'
 import Bar from './Bar'
+import Icon from './Icon'
 import PalSprite from './PalSprite'
 import StatRadar from './StatRadar'
 import { STAT_IDS, STAT_MAX } from './statScale'
@@ -23,9 +26,10 @@ function NoEnglish({ texts }) {
 const share = (value) => `${Math.min(100, (value / STAT_MAX) * 100)}%`
 
 function Stats({ pal, sheet, game }) {
-  const { t } = useIdleText()
-  const { maxHp, power, defense, speed } = palStats(pal, game.caught[pal.species])
-  const now = [['hp', maxHp], ['attack', Math.round(power)], ['defense', defense], ['speed', speed], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
+  const { t, num } = useIdleText()
+  const { power, defense, speed } = palStats(pal, game.caught[pal.species])
+  const { bonus } = game
+  const now = [['hp', lifeOf(pal, bonus)], ['attack', Math.round(power * (1 + bonus.atk / 100))], ['defense', Math.round(defense * (1 + bonus.def / 100))], ['speed', speed], ['rate', `${num(Math.round(100 / hitEvery(pal)) / 100)}/s`], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
   return (
     <>
       <section className="ph-card">
@@ -33,6 +37,7 @@ function Stats({ pal, sheet, game }) {
         <dl className="ph-tiles">
           {now.map(([id, value]) => <div key={id} title={t(`now_${id}Hint`)}><dt>{t(`now_${id}`)}</dt><dd>{value}</dd></div>)}
         </dl>
+        {bonus.hp + bonus.atk + bonus.def > 0 && <p className="ph-note">{t('statsGear')}</p>}
       </section>
       <section className="ph-card">
         <h3>{t('talents')}</h3>
@@ -60,18 +65,23 @@ function Stats({ pal, sheet, game }) {
   )
 }
 
-function Moves({ pal, sheet }) {
-  const { t } = useIdleText()
+// Alguns golpes da ficha não existem na luta e ficam de fora.
+function Moves({ pal, sheet, engine }) {
+  const { t, num } = useIdleText()
   const say = useSay()
+  const inUse = movesOf(pal)
+  const moves = sheet.moves.map((move) => ({ ...move, id: LEARNS[pal.species].find(([id]) => MOVES[id].name.pt === move.name.pt)?.[0] })).filter((move) => move.id)
   return (
     <>
-      <NoEnglish texts={sheet.moves.flatMap((m) => [m.name, m.text])} />
-      <p className="ph-card">{t('movesNote')}</p>
-      {sheet.moves.map((move) => (
-        <div key={move.name.pt} className={`ph-card ph-move${pal.level < move.level ? ' ph-move-locked' : ''}`}>
+      <NoEnglish texts={moves.flatMap((m) => [m.name, m.text])} />
+      <p className="ph-card">{t('movesNote')} {t('inUse')}: {inUse.length}/{MOVE_SLOTS}.</p>
+      {moves.map((move) => (
+        <div key={move.id} className={`ph-card ph-move${pal.level < move.level ? ' ph-move-locked' : ''}`}>
           <strong>{say(move.name)}</strong>
-          <span>{t('level')} {move.level}</span>
-          <small>{say(move.element)} · {t('movePower')} {move.power} · {t('moveCooldown')} {move.cooldown} s</small>
+          {pal.level < move.level
+            ? <span>{t('level')} {move.level}</span>
+            : <button className="ph-btn" aria-pressed={inUse.includes(move.id)} title={`${t(inUse.includes(move.id) ? 'dropMove' : 'pickMove')}: ${say(move.name)}`} onClick={() => engine.toggleMove(pal.id, move.id)}>{t(inUse.includes(move.id) ? 'inUse' : 'use')}</button>}
+          <small>{say(move.element)} · {t('movePower')} {move.power} · {t('moveCooldown')} {num(Math.round(moveWait(pal, move.id) * 10) / 10)} s</small>
           <p>{say(move.text)}</p>
         </div>
       ))}
@@ -79,17 +89,23 @@ function Moves({ pal, sheet }) {
   )
 }
 
+// Habilidade de parceiro que o jogador teria de ativar: não faz sentido aqui, então a ficha não mostra.
+const ACTIVATED = /quando ativad/i
+
 function About({ sheet }) {
   const { t } = useIdleText()
   const say = useSay()
   return (
     <>
+      <p className="ph-note ph-about-note">{t('aboutNote')}</p>
       <NoEnglish texts={[sheet.about, sheet.partner.text]} />
       <p className="ph-card">{say(sheet.about)}</p>
-      <section className="ph-card">
-        <h3>{t('partner')}: {say(sheet.partner.name)}</h3>
-        <p>{say(sheet.partner.text)}</p>
-      </section>
+      {!ACTIVATED.test(sheet.partner.text.pt) && (
+        <section className="ph-card">
+          <h3>{t('partner')}: {say(sheet.partner.name)}</h3>
+          <p>{say(sheet.partner.text)}</p>
+        </section>
+      )}
       {sheet.passives.length > 0 && <section className="ph-card"><h3>{t('passives')}</h3><p>{sheet.passives.map((p) => say(p)).join(', ')}</p></section>}
       <section className="ph-card">
         <h3>{t('jobs')}</h3>
@@ -99,19 +115,49 @@ function About({ sheet }) {
         <h3>{t('drops')}</h3>
         <ul className="ph-tags">{sheet.drops.map((drop) => <li key={drop.name.pt}>{say(drop.name)} ({drop.amount.replace(/^(\d+) - \1$/, '$1').replace(' - ', '–')}) · {drop.chance}</li>)}</ul>
       </section>
-      <p className="ph-note">{t('aboutNote')}</p>
     </>
   )
 }
 
-const TABS = { palStats: Stats, palMoves: Moves, palAbout: About }
+// As versões especiais que a espécie tem. O Lucky se captura; o Predador só se vence.
+function Variants({ pal, game, onZoom }) {
+  const { t, num } = useIdleText()
+  return variantsOf(pal.species).map((kind) => {
+    const count = (kind === 'lucky' ? game.lucky : game.predators)[pal.species] ?? 0
+    const done = t(kind === 'lucky' ? 'variantCaught' : 'variantBeaten')
+    const pending = t(kind === 'lucky' ? 'variantNotCaught' : 'variantNotBeaten')
+    return (
+      <section key={kind} className="ph-card ph-pal-head">
+        <ZoomSprite pal={{ species: pal.species, kind }} onZoom={onZoom} />
+        <div>
+          <strong>{PAL_NAMES[pal.species]} {t(`variant_${kind}`)}</strong>
+          <p className={count > 0 ? 'ph-friend-ok' : undefined}>{count > 0 ? `${done}: ${num(count)}` : pending}</p>
+          <small>{t(`variant_${kind}Text`)}</small>
+        </div>
+      </section>
+    )
+  })
+}
+
+function ZoomSprite({ pal, still, onZoom }) {
+  const { t } = useIdleText()
+  const label = `${t('tipZoom')}: ${PAL_NAMES[pal.species]}`
+  return (
+    <button className="ph-zoom-btn" title={label} aria-label={label} onClick={() => onZoom({ species: pal.species, kind: pal.kind })}>
+      <PalSprite id={pal.species} kind={pal.kind} size={96} walking={!still} />
+      <Icon name="plus" size={16} />
+    </button>
+  )
+}
+
+const TABS = { palStats: Stats, palMoves: Moves, palAbout: About, palVariants: Variants }
 
 // teamLocked: aberta fora do baú da base, de onde não dá para mexer no time.
 // Ficha de um Pal da equipe ou do depósito: os números dele agora e os dados da espécie.
-export default function PalInfo({ engine, game, palId, teamLocked }) {
+export default function PalInfo({ engine, game, palId, teamLocked, onZoom, startTab = 'palStats' }) {
   const { t } = useIdleText()
   const say = useSay()
-  const [tab, setTab] = useState('palStats')
+  const [tab, setTab] = useState(startTab)
   const inTeam = game.team.find((p) => p.id === palId)
   const pal = inTeam ?? game.box.find((p) => p.id === palId)
   if (!pal) return <p className="ph-card">{t('palGone')}</p>
@@ -124,12 +170,12 @@ export default function PalInfo({ engine, game, palId, teamLocked }) {
   return (
     <>
       <section className="ph-card ph-pal-head">
-        <PalSprite id={pal.species} kind={pal.kind} size={96} walking={pal.hp > 0} />
+        <ZoomSprite pal={pal} still={pal.hp <= 0} onZoom={onZoom} />
         <div>
           <strong>{palName(pal)} {t('level')} {pal.level}</strong>
           <small>Nº {sheet.number} · {say(sheet.title)} · {t(`size_${SPECIES[pal.species].size}`)}</small>
           <ul className="ph-tags">{[...sheet.elements, sheet.rarity].map((tag) => <li key={tag.pt}>{say(tag)}</li>)}</ul>
-          <Bar label={t('hp')} value={pal.hp} max={maxHpOf(pal)} kind="hp" />
+          <Bar label={t('hp')} value={pal.hp} max={lifeOf(pal, game.bonus)} kind="hp" />
           <Bar label={t('xp')} value={pal.xp} max={xpToNext(pal.level)} kind="xp" />
         </div>
         {inTeam
@@ -147,9 +193,9 @@ export default function PalInfo({ engine, game, palId, teamLocked }) {
           )}
       </section>
       <div className="ph-tabs ph-shop-tabs">
-        {Object.keys(TABS).map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === tab} onClick={() => setTab(id)}>{t(id)}</button>)}
+        {Object.keys(TABS).filter((id) => id !== 'palVariants' || variantsOf(pal.species).length > 0).map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === tab} onClick={() => setTab(id)}>{t(id)}</button>)}
       </div>
-      <Content pal={pal} sheet={sheet} game={game} />
+      <Content pal={pal} sheet={sheet} game={game} engine={engine} onZoom={onZoom} />
     </>
   )
 }

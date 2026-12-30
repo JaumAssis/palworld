@@ -35,7 +35,7 @@ const Foe = memo(function Foe({ foe, wait, locked, cleared, chance, pain, low, b
 export default function Battles({ id, engine, game, onClose }) {
   const { t } = useIdleText()
   const list = id === 'tower' ? FLOORS : BOSSES
-  const blocked = game.battle ? 'inBattle' : game.hp <= 0 ? 'swapFainted' : undefined
+  const blocked = game.dungeon.run ? 'inDungeon' : game.battle ? 'inBattle' : game.hp <= 0 ? 'swapFainted' : undefined
   const chance = (foe) => (foe.catch ? `${t('chanceNow')}: ${Math.round(engine.chanceOf(foe.species, game.sphere, foe.catch) * 100)}%` : `${t('eggChance')}: ${foe.egg * 100}%`)
   function fight(foe) {
     if (engine.fight(id, list.indexOf(foe))) onClose()

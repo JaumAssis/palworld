@@ -18,15 +18,15 @@ function Pair({ ids, time, seen }) {
   )
 }
 
-const Area = memo(function Area({ id, here, open, seen, onGo }) {
+const Area = memo(function Area({ id, here, going, open, seen, onGo }) {
   const { t } = useIdleText()
   const { minLevel, levels: [lo, hi], day, night } = HUNTS[id]
   const counters = (ids) => countersOf([...new Set(ids.flatMap((s) => SPECIES[s].el))])
   const known = seen.split(',')
   return (
-    <button className="ph-card ph-place" title={here ? t('hunting') : `${t('tipHunt')}: ${t(id)}`} aria-pressed={here} disabled={!open} onClick={() => onGo(id)}>
+    <button className="ph-card ph-place" title={here ? t('hunting') : going ? t('cancelLeaving') : `${t('tipHunt')}: ${t(id)}`} aria-pressed={here || going} disabled={!open} onClick={() => onGo(id)}>
       <strong>{t(id)}</strong>
-      <span>{here ? t('hunting') : open ? `${t('levelWord')} ${lo}${id === LAST_HUNT ? '+' : `–${hi}`}` : `${t('unlock')} ${minLevel}`}</span>
+      <span>{here ? t('hunting') : going ? t('leaving') : open ? `${t('levelWord')} ${lo}${id === LAST_HUNT ? '+' : `–${hi}`}` : `${t('unlock')} ${minLevel}`}</span>
       <Pair ids={day} time="day" seen={known} />
       <Pair ids={night} time="night" seen={known} />
       <span className="ph-counters">{t('bringDay')} <Elements ids={counters(day)} /> {t('bringNight')} <Elements ids={counters(night)} /></span>
@@ -45,14 +45,16 @@ export default function MapWindow({ engine, game, onClose }) {
       key={id}
       id={id}
       here={id === game.hunt && !game.base && !game.battle}
+      going={game.leaving === id}
       open={game.level >= HUNTS[id].minLevel}
       seen={[...HUNTS[id].day, ...HUNTS[id].night].filter((s) => game.seen[s]).join()}
       onGo={go}
     />
   )
+  if (game.dungeon.run) return <p className="ph-card">{t('inDungeon')}</p>
   return (
     <>
-      <p className="ph-note">{t('mapHint')}</p>
+      <p className="ph-note">{t(!game.base && (game.fighting || game.baseLock > 0) ? 'mapHeld' : 'mapHint')}</p>
       <h3 className="ph-group">{t('bestArea')}</h3>
       {row(best)}
       {next && <p className="ph-card">{t('nextArea')}: <strong>{t(next)}</strong>, {t('levelWord')} {HUNTS[next].minLevel}</p>}

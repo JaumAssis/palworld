@@ -30,6 +30,8 @@
 .pa-page label { display: grid; gap: 4px; font-weight: 600; }
 .pa-page label.pa-check { display: flex; flex: none; align-items: center; min-height: 40px; }
 .pa-panel :is(input:not([type='checkbox']), select) { width: 100%; min-width: 0; height: 40px; padding: 0 10px; color: var(--cream); background: var(--ink); border: 2px solid var(--blue); border-radius: 0; font: 16px var(--sans); }
+.pa-panel textarea { width: 100%; min-width: 0; padding: 8px 10px; color: var(--cream); background: var(--ink); border: 2px solid var(--blue); border-radius: 0; font: 16px var(--sans); resize: vertical; }
+.pa-message { white-space: pre-wrap; }
 .pa-danger:not(:disabled) { color: #fff; background: #a3262c; }
 .pa-danger:hover:not(:disabled) { background: #c23138; }
 .pa-items li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 8px; background: var(--deep); }

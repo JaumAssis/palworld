@@ -1,14 +1,14 @@
 import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { defenseOf, maxHpOf, talentsOf } from './balance'
 import { BOX_MAX, POTIONS, POTION_IDS, SPHERE_IDS, TEAM_MAX } from './engine'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
+import CardStats from './CardStats'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 import { usePalDrag } from './usePalDrag'
-import { SORTS, attackOf, isDown, sortPals, typeOf, usePalSort } from './usePalSort'
+import { SORTS, isDown, sortPals, typeOf, usePalSort } from './usePalSort'
 // Arte gerada por scripts/palidle_bag.py; para mudar, edite o script e rode de novo.
 import blessArt from './bag/bless.png'
 import chestArt from './bag/chest.png'
@@ -19,7 +19,7 @@ import sacrificeArt from './bag/sacrifice.png'
 function Items({ engine, game, spheres, potions }) {
   const { t } = useIdleText()
   if (spheres.length + potions.length === 0) return <p>{t('emptyBag')}</p>
-  const blocked = game.fainted ? 'potionFainted' : game.hp >= game.maxHp && 'potionFull'
+  const blocked = game.dungeon.run ? 'noPotionHere' : game.fainted ? 'potionFainted' : game.hp >= game.maxHp && 'potionFull'
   return (
     <>
       {spheres.length > 0 && <p>{t('inUse')}: {SPHERE_NAMES[game.sphere]}. {t('bagHint')}</p>}
@@ -42,19 +42,6 @@ function Items({ engine, game, spheres, potions }) {
       </div>
     </>
   )
-}
-
-// Resumo dos números de um Pal, para comparar sem abrir a ficha.
-function CardStats({ pal, caught }) {
-  const { t, num } = useIdleText()
-  const talents = talentsOf(pal)
-  const stats = {
-    hp: num(maxHpOf(pal)),
-    atk: num(attackOf(pal, caught)),
-    def: Math.round(defenseOf(pal) * 100),
-    tal: `${Math.round(talents.reduce((a, b) => a + b, 0) / talents.length)}%`,
-  }
-  return <span className="ph-card-stats">{Object.entries(stats).map(([id, value]) => <span key={id} title={t(`card_${id}Hint`)}>{t(`card_${id}`)} <b>{value}</b></span>)}</span>
 }
 
 // Com onMove, tem a seta que passa o Pal da caixa para a coleção, ou de volta. Com onTeam, o botão que coloca no time.

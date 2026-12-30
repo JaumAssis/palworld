@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react'
 import { PAL_NAMES, useIdleText } from './strings'
 import UnreadLine from './unread'
 import { clock } from './clock'
+import { eventValue } from './gearText'
 
 // Lista de eventos, do mais novo para o mais antigo: as novidades ficam acima da linha.
 export default function EventList({ log, nick, filter, readId }) {
@@ -17,7 +18,7 @@ export default function EventList({ log, nick, filter, readId }) {
         <Fragment key={m.id}>
           {m === firstRead && <UnreadLine>{t('newAbove')}</UnreadLine>}
           <li className={`ph-log-${m.key}`}>
-            <time>{clock(m.at)}</time> <strong>{PAL_NAMES[m.species] ?? (nick || t(m.species))}</strong> {t(`msg_${m.key}`)} {m.value}
+            <time>{clock(m.at)}</time> <strong>{PAL_NAMES[m.species] ?? (nick || t(m.species))}</strong> {t(`msg_${m.key}`)} {eventValue(m, t)}
           </li>
         </Fragment>
       ))}

@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const firstAdmin = require('./firstAdmin');
 const { cleanNick, nickKey } = require('./nicks');
 
-const KEEP_DAYS = 180; // depois disso o histórico do admin, os presentes já entregues e os convites sem resposta são apagados (LGPD: guardar só o necessário)
+const KEEP_DAYS = 180; // depois disso o histórico do admin, os presentes já entregues, os pedidos de suporte respondidos e os convites sem resposta são apagados (LGPD: guardar só o necessário)
 
 function prepareSchema(db) {
   db.exec(`
@@ -38,10 +38,22 @@ function prepareSchema(db) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       admin TEXT NOT NULL,
       player_id INTEGER NOT NULL,
-      action TEXT NOT NULL,       -- ban | unban | reset | gift
+      action TEXT NOT NULL,       -- ban | unban | reset | gift | ticket
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE INDEX IF NOT EXISTS idx_idle_admin_log_player ON idle_admin_log(player_id);
+    -- Pedidos de suporte: o texto é da pessoa, então some depois de respondido (KEEP_DAYS) ou quando ela apagar.
+    CREATE TABLE IF NOT EXISTS idle_tickets (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      player_id INTEGER NOT NULL,
+      subject TEXT NOT NULL,      -- lost | bug | account | other
+      message TEXT NOT NULL,
+      reply TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      answered_at TEXT,           -- NULL enquanto espera resposta
+      read INTEGER NOT NULL DEFAULT 0  -- a pessoa já viu a resposta
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_tickets_player ON idle_tickets(player_id, answered_at);
     CREATE TABLE IF NOT EXISTS idle_nicks (
       player_id INTEGER PRIMARY KEY,
       nick TEXT NOT NULL,
@@ -78,6 +90,7 @@ function prepareSchema(db) {
   }
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_friends WHERE accepted = 0 AND created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
+  db.prepare(`DELETE FROM idle_tickets WHERE answered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_gifts WHERE delivered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
 }
 

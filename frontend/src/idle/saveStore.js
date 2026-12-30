@@ -15,6 +15,7 @@ function createStore(save, session, nick) {
   let data = JSON.stringify(save)
   let needsNick = !nick && (save?.active ?? null) !== null // já joga, mas está sem nickname: escolhe antes de abrir o jogo
   let requests = 0 // convites de amizade esperando resposta
+  let answers = 0 // respostas do suporte ainda não lidas
   let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta)
   let banReason = ''
   let onGifts = null
@@ -37,6 +38,12 @@ function createStore(save, session, nick) {
     listeners.forEach((fn) => fn())
   }
 
+  function setAnswers(next) {
+    if (next === answers) return
+    answers = next
+    listeners.forEach((fn) => fn())
+  }
+
   function schedule(ms) {
     timer ??= setTimeout(send, ms)
   }
@@ -45,9 +52,10 @@ function createStore(save, session, nick) {
     try {
       // keepalive: o envio termina mesmo se a aba estiver fechando.
       const body = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)},"save":${data}}`
-      const { gifts, requests: waiting = 0 } = await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
+      const { gifts, requests: waiting = 0, answers: replies = 0 } = await apiJson('/api/idle/save', { method: 'PUT', body, keepalive: body.length < KEEPALIVE_MAX })
       if (!ended()) setStatus('ok')
       setRequests(waiting)
+      setAnswers(replies)
       if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
     } catch (err) {
       if (err.code === 'banned') {
@@ -94,6 +102,8 @@ function createStore(save, session, nick) {
     getBanReason: () => banReason,
     getRequests: () => requests,
     setRequests,
+    getAnswers: () => answers,
+    readAnswers: () => setAnswers(0),
     getNick: () => nick,
     needsNick: () => needsNick,
     setNick(next) {

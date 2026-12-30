@@ -8,9 +8,10 @@ import PixelText from './PixelText'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 import { clock } from './clock'
+import { eventValue } from './gearText'
 
 const STEP = 5 // quanto o − e o + mudam
-const COMBAT = ['luckySeen', 'predatorSeen', 'predatorWon', 'bossWon', 'bossLost', 'bossTime']
+const COMBAT = ['luckySeen', 'predatorSeen', 'predatorWon', 'bossWon', 'bossLost', 'bossTime', 'floorCleared', 'gearFound']
 const LOG_TABS = {
   all: () => true,
   captures: (m) => CAPTURE_EVENTS.includes(m.key),
@@ -161,6 +162,7 @@ const APPS = {
   battles: { icon: 'swords', size: 54, Content: Battles },
   boss: { icon: 'boss', size: 54, parent: 'battles' },
   tower: { icon: 'tower', size: 54, parent: 'battles' },
+  dungeon: { icon: 'cave', size: 54, parent: 'battles' },
   pvp: { icon: 'pvp', size: 54, parent: 'battles', Content: BattleSoon },
 }
 const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)
@@ -238,7 +240,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow }) {
           {event && (
             <button className="ph-news" title={t('tipNews')} onClick={() => openApp('journal', eventTab)}>
               <small>{t(eventTab)} · {clock(event.at)}</small>
-              <span>{PAL_NAMES[event.species] ?? (game.nick || t(event.species))} {t(`msg_${event.key}`)} {event.value}</span>
+              <span>{PAL_NAMES[event.species] ?? (game.nick || t(event.species))} {t(`msg_${event.key}`)} {eventValue(event, t)}</span>
             </button>
           )}
         </div>

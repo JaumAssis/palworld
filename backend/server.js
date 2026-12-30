@@ -61,6 +61,7 @@ app.set('trust proxy', 1);
 // de propósito nesse projeto, então relaxamos só essa política.
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
+app.use('/api/idle/save', express.json({ limit: '200kb' })); // o progresso do Palidle, com o depósito e a mochila cheios
 app.use(express.json());
 
 const db = new Database(path.join(__dirname, 'palworld.db'));

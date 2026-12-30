@@ -3,6 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 // Textos do painel do admin, fora de strings.js para o jogador não baixar.
 const TEXT = {
   pt: {
+    support: 'Suporte', noTickets: 'Nenhum pedido esperando resposta.', reply: 'Resposta (o jogador vai ver)', answer: 'Responder', tipAnswer: 'Enviar a resposta e fechar o pedido', seePlayer: 'Ver jogador', goneAccount: 'conta apagada', subject_lost: 'Itens ou Pals perdidos', subject_bug: 'Erro no jogo', subject_account: 'Problema com a conta', subject_other: 'Outro assunto', act_ticket: 'respondeu um pedido de suporte', error_invalid_reply: 'Escreva a resposta.', error_ticket_not_found: 'Este pedido já foi respondido ou apagado.',
     title: 'Admin', name: 'Nome do admin', password: 'Senha', enter: 'Entrar', tipEnter: 'Entrar no painel', leave: 'Sair', tipLeave: 'Sair do painel',
     onlyAdmin: 'Área do administrador. Contas de jogador não entram aqui.',
     players: 'Jogadores', search: 'Buscar pelo nome da conta', find: 'Buscar', tipFind: 'Procurar jogadores', none: 'Nenhum jogador encontrado.',
@@ -23,6 +24,7 @@ const TEXT = {
     error_not_admin: 'A sua entrada expirou. Entre de novo.', error_player_not_found: 'Jogador não encontrado.', error_confirm_mismatch: 'O nome não confere.', error_invalid_gift: 'Presente inválido: confira os itens.', error_other: 'Não deu certo. Tente de novo.',
   },
   en: {
+    support: 'Support', noTickets: 'No requests waiting for an answer.', reply: 'Answer (the player will see it)', answer: 'Answer', tipAnswer: 'Send the answer and close the request', seePlayer: 'See player', goneAccount: 'deleted account', subject_lost: 'Lost items or Pals', subject_bug: 'Game error', subject_account: 'Account problem', subject_other: 'Something else', act_ticket: 'answered a support request', error_invalid_reply: 'Write the answer.', error_ticket_not_found: 'This request was already answered or deleted.',
     title: 'Admin', name: 'Admin name', password: 'Password', enter: 'Log in', tipEnter: 'Enter the panel', leave: 'Log out', tipLeave: 'Leave the panel',
     onlyAdmin: 'Administrator area. Player accounts cannot enter here.',
     players: 'Players', search: 'Search by account name', find: 'Search', tipFind: 'Look for players', none: 'No players found.',

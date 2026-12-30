@@ -1,4 +1,5 @@
-"""Gera o mapa da base do Palidle, com a bancada de medicina, o baú do depósito e o armário de recursos (arte própria, sobre uma referência).
+"""Gera o mapa da base do Palidle, com a bancada de medicina, o baú do depósito, o armário de recursos (arte própria, sobre uma
+referência) e a bancada de criação (reduzida de todos/base/bancada_criacao.png).
 
 Uso: python scripts/palidle_base.py src/idle/map      (precisa de pillow e numpy)
 
@@ -13,6 +14,7 @@ from PIL import Image, ImageDraw
 
 import palidle_bag as bag
 import palidle_map as pm
+from palidle_items import ROOT, shrink
 from palidle_bag import H as AH, W as AW, Art, chest, ellipse, line, poly, ramp
 
 # Iguais ao BASE de engine.js.
@@ -21,8 +23,10 @@ YARD = (250, 190, 640, 440)
 BENCH = (640, 330)
 CHEST = (490, 315)
 CABINET = (790, 315)
+CRAFTER = (578, 505)
 CHEST_FOOT = [(31, -1), (-7, 17), (-31, 1), (7, -17)]  # cantos do pé, a partir do centro dele
 CABINET_FOOT = [(-27, -7), (6, 8), (27, -6), (-6, -21)]
+CRAFTER_FOOT = [(-48, -11), (25, 26), (48, 11), (-25, -26)]
 
 WOOD = ramp('#2c1c1e', '#4a2f2a', '#6b4636', '#8a5f44', '#a87a56')
 GREEN = ramp('#0c5a34', '#17a24a', '#4ce070', '#c4ffc0')
@@ -170,6 +174,12 @@ def draw_cabinet():
     return a.px
 
 
+def crafter(rng, theme):
+    """A bancada de criação, com a âncora no centro do pé."""
+    px = np.asarray(shrink(ROOT / 'todos/base/bancada_criacao.png', 116, 26))
+    return px, (63, 70)
+
+
 def foot_shadow(ground, center, foot, dx, dy):
     """Baú e armário estão em diagonal: a sombra segue o pé deles, deslocada em (dx, dy), e não uma oval."""
     im = Image.new('L', SIZE)
@@ -194,7 +204,7 @@ def yard_place(rng, t, kinds, mask):
     w, h = SIZE
     x0, y0, yw, yh = YARD
     x1, y1 = x0 + yw, y0 + yh
-    items = [('bench', *BENCH), ('chest', *CHEST), ('cabinet', *CABINET)]
+    items = [('bench', *BENCH), ('chest', *CHEST), ('cabinet', *CABINET), ('crafter', *CRAFTER)]
     trees = ['round'] * 6 + ['pine']
     for row, y in enumerate(range(20, h + 70, 38)):
         for x in range(-10 + (row % 2) * 24, w + 40, 48):
@@ -222,9 +232,10 @@ if __name__ == '__main__':
     pm.MAKERS['bench'], pm.SHADOW['bench'] = (bench, 1), (44, 9)
     pm.MAKERS['chest'], pm.SHADOW['chest'] = (chest_prop, 1), (CHEST, CHEST_FOOT, 6, 1)
     pm.MAKERS['cabinet'], pm.SHADOW['cabinet'] = (cabinet, 1), (CABINET, CABINET_FOOT, -1, 5)  # para a frente, encostada no rodapé
+    pm.MAKERS['crafter'], pm.SHADOW['crafter'] = (crafter, 1), (CRAFTER, CRAFTER_FOOT, 2, 3)
     oval = pm.shade
-    pm.shade = lambda ground, x, y, *size: foot_shadow(ground, *size) if size[0] in (CHEST, CABINET) else oval(ground, x, y, *size)
-    pm.THEMES['base'] = {**pm.THEMES['meadow'], 'seed': 29, 'mix': dict(round=1, pine=1, bush=1, rock=1, stump=1, bench=1, chest=1, cabinet=1)}
+    pm.shade = lambda ground, x, y, *size: foot_shadow(ground, *size) if size[0] in (CHEST, CABINET, CRAFTER) else oval(ground, x, y, *size)
+    pm.THEMES['base'] = {**pm.THEMES['meadow'], 'seed': 29, 'mix': dict(round=1, pine=1, bush=1, rock=1, stump=1, bench=1, chest=1, cabinet=1, crafter=1)}
     index = target / 'maps.json'
     data = json.loads(index.read_text())
     data['base'] = pm.build('base', target)

@@ -1,5 +1,5 @@
 // Amigos do Palidle. As pessoas só são citadas pelo nickname: o número da conta e o nome de usuário nunca saem daqui.
-// Nível, personagem e quem está online só aparecem para quem foi aceito.
+// Nível, personagem, equipe, estatísticas e quem está online só aparecem para quem foi aceito.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { cleanNick, nickKey } = require('./nicks');
@@ -18,7 +18,7 @@ function createFriendsRouter(db, isOnline) {
   const countMine = db.prepare('SELECT COUNT(*) FROM idle_friends WHERE from_id = @id OR (to_id = @id AND accepted = 1)').pluck();
   const countReceived = db.prepare('SELECT COUNT(*) FROM idle_friends WHERE to_id = ? AND accepted = 0').pluck();
   const friendsOf = db.prepare(`
-    SELECT n.player_id AS id, n.nick, json_extract(s.data, '$.level') AS level, json_extract(s.data, '$.trainer') AS trainer, json_extract(s.data, '$.look') AS look
+    SELECT n.player_id AS id, n.nick, json_extract(s.data, '$.level') AS level, json_extract(s.data, '$.trainer') AS trainer, json_extract(s.data, '$.look') AS look, json_extract(s.data, '$.worn') AS worn
     FROM idle_friends f
     JOIN idle_nicks n ON n.player_id = CASE f.from_id WHEN @id THEN f.to_id ELSE f.from_id END
     LEFT JOIN idle_saves s ON s.player_id = n.player_id
@@ -29,10 +29,36 @@ function createFriendsRouter(db, isOnline) {
   const sent = db.prepare('SELECT n.nick FROM idle_friends f JOIN idle_nicks n ON n.player_id = f.to_id WHERE f.from_id = ? AND f.accepted = 0 ORDER BY f.created_at').pluck();
 
   const listOf = (me) => ({
-    friends: friendsOf.all({ id: me }).map(({ id, nick, level, trainer, look }) => ({ nick, level: level ?? 1, trainer, look: look ? JSON.parse(look) : null, online: isOnline(id) })),
+    friends: friendsOf.all({ id: me }).map(({ id, nick, level, trainer, look, worn }) => ({ nick, level: level ?? 1, trainer, look: look ? JSON.parse(look) : null, worn: worn ? JSON.parse(worn) : null, online: isOnline(id) })),
     received: received.all(me),
     sent: sent.all(me)
   });
+
+  const saveOf = db.prepare('SELECT data FROM idle_saves WHERE player_id = ?').pluck();
+
+  // O que um amigo vê. Só isto sai do progresso: moedas, mochila, depósito e posição no mapa são de cada um.
+  function profileOf(id) {
+    const save = JSON.parse(saveOf.get(id) ?? '{}');
+    const { team = [], box = [], caught = {} } = save;
+    const all = [...team, ...box];
+    const counts = Object.values(caught);
+    return {
+      level: save.level ?? 1,
+      trainer: save.trainer ?? null,
+      look: save.look ?? null,
+      worn: save.worn ?? null, // o equipamento vestido, que aparece no personagem
+      title: save.title ?? '',
+      online: isOnline(id),
+      team: team.map((p) => ({ species: p.species, level: p.level, iv: p.iv, kind: p.kind, active: p.id === save.active, caught: caught[p.species] ?? 0 })),
+      defeated: save.defeated ?? 0,
+      captures: counts.reduce((a, b) => a + b, 0),
+      species: counts.filter((n) => n > 0).length,
+      tower: save.tower ?? 0,
+      dungeon: save.dungeon?.record ?? 0,
+      best: all.reduce((top, p) => Math.max(top, p.level), 0),
+      lucky: all.filter((p) => p.kind === 'lucky').length
+    };
+  }
 
   function acceptFrom(me, other) {
     if (countMine.get({ id: me }) >= MAX_FRIENDS) fail(409, 'friends_full');
@@ -61,6 +87,14 @@ function createFriendsRouter(db, isOnline) {
 
   const router = express.Router();
   router.get('/', (req, res) => res.json(listOf(req.playerId)));
+
+  // Mesma resposta para quem não existe e para quem não é amigo: não serve para descobrir nicknames.
+  router.get('/profile/:nick', (req, res) => {
+    const nick = cleanNick(req.params.nick);
+    const other = nick && idOf.get(nickKey(nick));
+    if (!other || !link.get({ me: req.playerId, other })?.accepted) return res.status(404).json({ error: 'not_friend' });
+    res.json(profileOf(other));
+  });
 
   // Procurar nicknames em série não é o uso normal.
   const addLimiter = rateLimit({
