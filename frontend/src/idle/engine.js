@@ -2,7 +2,7 @@
 // O progresso vai para o `storage` recebido: no jogo, a conta da pessoa (saveStore.js).
 
 import {
-  BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LEVEL_MAX, LUCKY, NEWCOMER, PREDATOR, SPECIES, SPECIES_IDS, STARTERS, arenaOf, catchRate, coinsOf,
+  BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LEVEL_MAX, LUCKY, NEWCOMER, PREDATOR, SPECIES, SPECIES_IDS, STARTERS, STARTER_LEVEL, arenaOf, catchRate, coinsOf,
   MOVE_DIVISOR, SHARED_XP, MOVE_SLOTS, defenseOf, gameClock, hasOldTalents, hitEvery, learnedMoves, maxHpOf, moveWait, movesOf, palStats, rareShare, rarityBonus, rollTalents, talentsOf, typeMult, toggleMove, underLevel, wildAttack, wildHp, xpOf, xpToNext,
 } from './balance.js'
 import { climateOf } from './climate.js'
@@ -1552,7 +1552,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       save.look = cleanLook(look)
       dressed = dress()
       save.active = nextId++
-      const first = { id: save.active, species: id, level: 1, xp: 0, iv: rollTalents(random), slot: 0 }
+      const first = { id: save.active, species: id, level: STARTER_LEVEL, xp: 0, iv: rollTalents(random), slot: 0, born: 1 } // born: não vale mais na venda por isso
       save.team = [{ ...first, hp: maxHpOf(first) }]
       save.caught = { [id]: 1 }
       save.seen = { [id]: 1 }

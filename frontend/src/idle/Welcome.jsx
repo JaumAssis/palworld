@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { STARTERS } from './balance'
+import { STARTERS, STARTER_LEVEL } from './balance'
 import { TRAINERS } from './engine'
 import { COLORS, ORIGINAL, PARTS, swatch } from './look'
 import { reserveNick } from './social'
@@ -99,6 +99,7 @@ export default function Welcome({ engine, nick = '' }) {
                 <button key={id} className="pi-starter-option" title={`${t('tipStarter')} ${PAL_NAMES[id]}`} onClick={() => engine.chooseStarter(id, profile)}>
                   <PalSprite id={id} size={128} walking />
                   {PAL_NAMES[id]}
+                  <small>{t('level')} {STARTER_LEVEL}</small>
                 </button>
               ))}
             </div>

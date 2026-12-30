@@ -681,7 +681,7 @@ function createGuard(db) {
       if (begun && r.STARTERS.includes(pal.species)) { // o primeiro Pal da pessoa
         begun = false;
         pal.born = 1;
-        gained += between(1, 0, pal);
+        gained += between(r.STARTER_LEVEL, 0, pal);
         if (count(caught, pal.species) > 0) grant.caught += 1;
         continue;
       }

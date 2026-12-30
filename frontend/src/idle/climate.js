@@ -14,7 +14,8 @@ export function temperatureOf(place, minutes) {
   return Math.round((high + low) / 2 + ((high - low) / 2) * Math.cos(((minutes - HOTTEST) / DAY) * 2 * Math.PI))
 }
 
-export const FEELS = [['freezing', -5], ['cold', 10], ['mild', 27], ['hot', 45], ['burning', Infinity]]
+// O maior grau de cada sensação: o frio leve começa nos 4 °C.
+export const FEELS = [['freezing', -5], ['cold', 4], ['mild', 27], ['hot', 45], ['burning', Infinity]]
 export const feelOf = (degrees) => FEELS.find(([, top]) => degrees <= top)[0]
 
 // Cada nível de proteção (cold ou heat, nas peças) aproxima em até 8 °C do confortável, sem passar dele.

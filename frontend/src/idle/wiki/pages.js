@@ -14,7 +14,7 @@ export const GROUPS = [
 export const PAGES = {
   first: {
     pt: ['Primeiros passos', `
-No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você escolhe onde caçar, quem luta e o que fazer com o que ganhou.
+No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você escolhe onde caçar, quem luta e o que fazer com o que ganhou. O seu primeiro Pal já começa no nível {starterLevel}.
 ## Faça nesta ordem
 1. **Capture até ter {team} Pals.** Clique em um Pal derrotado para jogar uma esfera. Até a sua captura de número {newUntil}, a chance é {newTimes} vezes maior. Veja [[catch|Captura]].
 2. **Ligue as Automações** no celular. Com "Esfera" e "Repor esferas" ligadas, o jogo captura sozinho. Veja [[automations|Automações]].
@@ -26,7 +26,7 @@ No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você e
 ## Depois disso
 A página [[plan|O que fazer em cada nível]] mostra o próximo objetivo. Se um nome parecer estranho, veja [[questions|Dúvidas e palavras do jogo]].`],
     en: ['First steps', `
-In Palidle your Pals hunt **on their own** while the tab is open. You choose where to hunt, who fights and what to do with what you earn.
+In Palidle your Pals hunt **on their own** while the tab is open. You choose where to hunt, who fights and what to do with what you earn. Your first Pal already starts at level {starterLevel}.
 ## Do it in this order
 1. **Capture until you have {team} Pals.** Click a defeated Pal to throw a sphere. Up to your capture number {newUntil}, the chance is {newTimes} times higher. See [[catch|Capturing]].
 2. **Turn on Automations** on the phone. With "Sphere" and "Restock spheres" on, the game captures by itself. See [[automations|Automations]].

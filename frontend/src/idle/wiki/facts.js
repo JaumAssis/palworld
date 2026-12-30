@@ -1,5 +1,5 @@
 import { ALL_GEAR, AREA_CHANCE, BOSS_CHANCE, SLOTS, SPECIES_CHANCE } from '../gearRules'
-import { BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, MOVE_SLOTS, NEWCOMER, PREDATOR, SHARED_XP, SPECIES_IDS, TALENT_STEPS, typeMult } from '../balance'
+import { BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, MOVE_SLOTS, NEWCOMER, PREDATOR, SHARED_XP, SPECIES_IDS, STARTER_LEVEL, TALENT_STEPS, typeMult } from '../balance'
 import { BASE_LOCK, BODY_SECONDS, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, POTION_AT, POTION_COSTS, SIN_POTION, SPHERE_PACK, TEAM_MAX, XP_BOOST } from '../engine'
 import { CHEST_KILLS, DEPTH, GOALS, PAIR_FROM, TITLES, costOf, levelAt, needOn } from '../dungeonRules'
 import { KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
@@ -31,7 +31,7 @@ export const FACTS = {
   pals: SPECIES_IDS.length, areas: HUNT_IDS.length, lastLevel: HUNTS[LAST_HUNT].minLevel, moves: Object.keys(MOVES).length, moveSlots: MOVE_SLOTS,
   team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, cabinet: SPACE.mats[0], spaceBox: SPACE.box.length, spaceMats: SPACE.mats.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
   strong: percent(typeMult(['fire'], ['grass']) - 1), weak: percent(1 - typeMult(['grass'], ['fire'])),
-  catchMax: percent(CATCH_MAX), newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
+  catchMax: percent(CATCH_MAX), starterLevel: STARTER_LEVEL, newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
   luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
   predatorOdds: Math.round(1 / PREDATOR.chance), predatorHp: PREDATOR.hp, predatorAtk: percent(PREDATOR.atk - 1), predatorReward: PREDATOR.reward,
   boostTime: BOOST_SECONDS / 60, xpBoost: percent(XP_BOOST), sharedXp: percent(SHARED_XP), sharedPoint: percent(SHARED_XP ** 0.25), sinCost: POTION_COSTS[SIN_POTION], catchBoost: CAPTURE_BOOST,
