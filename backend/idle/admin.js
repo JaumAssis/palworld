@@ -28,8 +28,9 @@ function cleanItem(raw) {
   if (kind === 'coins' || kind === 'doge') return whole(amount, 1e9) ? { kind, amount } : null;
   if (kind === 'token') return whole(amount, 999) ? { kind, amount } : null; // ficha de entrada do Boss
   if (kind === 'sphere' || kind === 'potion') return isId(id) && whole(amount, 1e4) ? { kind, id, amount } : null;
+  if (kind === 'skin') return isId(id) ? { kind, id } : null;
   if (kind === 'egg') return isId(id) && whole(amount, 100) ? { kind, id, amount } : null;
-  if (kind === 'boost') return ['playerXp', 'palXp', 'capture'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
+  if (kind === 'boost') return ['playerXp', 'palXp', 'capture', 'champion'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
   if (kind === 'pal') return isId(species) && whole(level, LEVEL_MAX) ? { kind, species, level, lucky: raw.lucky === true } : null;
   return null;
 }
@@ -74,6 +75,7 @@ function createIdleAdminRouter(db, accounts) {
   const guildOf = db.prepare('SELECT g.id, g.name, g.tag, g.about, p.role FROM idle_guild_people p JOIN idle_guilds g ON g.id = p.guild_id WHERE p.player_id = ?');
   const clearAsks = db.prepare('DELETE FROM idle_guild_asks WHERE player_id = ?');
   const clearMarket = db.prepare('DELETE FROM idle_market WHERE seller_id = ?');
+  const clearColosseum = ['DELETE FROM idle_colosseum WHERE player_id = @id', 'DELETE FROM idle_colosseum_fights WHERE a_id = @id OR b_id = @id', 'DELETE FROM idle_colosseum_winners WHERE player_id = @id'].map((sql) => db.prepare(sql));
   const clearDuels = db.prepare('DELETE FROM idle_duels WHERE player_id = @id OR foe_id = @id');
 
   const guardOf = db.prepare("SELECT refused, reason, datetime(refused_at / 1000, 'unixepoch') AS at FROM idle_guard WHERE player_id = ? AND refused > 0");
@@ -276,6 +278,7 @@ function createIdleAdminRouter(db, accounts) {
       clearGuard.run(req.target.id);
       clearRaids.run({ id: req.target.id });
       clearDuels.run({ id: req.target.id });
+      clearColosseum.forEach((clear) => clear.run({ id: req.target.id }));
       clearMarket.run(req.target.id);
       clearAsks.run(req.target.id);
       leaveGuild(req.target.id); // antes de apagar a linha, para a guilda ganhar outro líder

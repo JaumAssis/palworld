@@ -7,6 +7,7 @@ import ItemIcon from './ItemIcon'
 import { LeaderKey } from './LeaderArt'
 import PalSprite from './PalSprite'
 import PotionIcon from './PotionIcon'
+import SkinArt from './SkinArt'
 import SphereIcon from './SphereIcon'
 
 const ICONS = { coins: 'coin', doge: 'doge', token: 'token', egg: 'egg', thief: 'thief', title: 'leaders' }
@@ -18,6 +19,7 @@ export default function GiftArt({ item: { kind, id, species, lucky, icon, color 
   if (kind === 'sphere' || id === 'capture') return <SphereIcon id={kind === 'sphere' ? id : 'pal'} size={36} />
   if (kind === 'gear') return <ItemIcon id={pieceOf(id).id} icon={pieceOf(id).icon} />
   if (kind === 'material' || kind === 'stolen') return <ItemIcon id={id} icon={MATERIALS[id].icon} />
+  if (kind === 'skin') return <SkinArt id={id} />
   if (kind === 'egg' && id) return <EggIcon id={id} />
   if (kind === 'key') return <LeaderKey id={id} />
   if (kind === 'potion') return <PotionIcon id={id} />

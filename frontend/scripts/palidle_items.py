@@ -9,18 +9,22 @@ import json
 import re
 import struct
 import subprocess
+import sys
 import unicodedata
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageEnhance
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import palidle_guns  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 ITEMS = ROOT / 'todos' / 'itens'
 OUT = ROOT / 'frontend' / 'src' / 'idle' / 'gear'
 
 ICON, COLUMNS = 32, 24
-WEAR = 44  # lado do quadro das armas e dos escudos vestidos; as peças de cabeça são de palidle_hats.py
+WEAR = 44  # lado do quadro das armas guardadas no personagem; as peças de cabeça são de palidle_hats.py
 WEAR_COLUMNS = 12
 BACK, HIP = 34, 15  # tamanho da arma nas costas e o do que fica preso no quadril
 INK = (24, 18, 34)
@@ -280,12 +284,16 @@ def build():
         key = slug(en)
         assert key not in gear and len(key) < 30, key
         entry = {'slot': slot, 'name': item['name'], 'en': en, 'level': level, 'rars': rarities, 'bonus': bonus, 'from': source, 'icon': icon(item)}
-        if slot in ('weapon', 'shield'):
-            hip = slot == 'shield' or item['kind'] in ('Pistola', 'Arremesso', 'Gancho') or item['name'] in ('Cutelo', 'Brilho Noturno')
+        if slot == 'weapon':  # o escudo é uma barreira, desenhada em dress.js
             entry['wear'] = len(worn)
-            if hip and slot == 'weapon':
+            guns = palidle_guns.cells(key, WEAR)
+            hip = item['kind'] in ('Pistola', 'Arremesso', 'Gancho') or item['name'] in ('Cutelo', 'Brilho Noturno')
+            if hip:
                 entry['hip'] = True
-            worn.append(centered(shrink(item['art'], HIP if hip else BACK, 9 if hip else 14), WEAR))
+            if guns:
+                entry['gun'] = True
+            assert not guns or len(guns) == (1 if hip else 2), key
+            worn.extend(guns or [centered(shrink(item['art'], 11 if item['kind'] == 'Arremesso' else HIP if hip else BACK, 9 if hip else 14), WEAR)])
         gear[key] = entry
         steps = {rarity: needs for rarity, pairs in zip(rarities, item['steps'] or [item['needs']]) if pairs and (needs := recipe(item, pairs, rarity, source))}
         if steps:

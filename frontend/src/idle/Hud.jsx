@@ -22,6 +22,7 @@ import blessArt from './bag/bless.png'
 import Bar from './Bar'
 import Battles from './Battles'
 import ChatBox from './ChatBox'
+import Colosseum from './Colosseum'
 import Dungeon from './Dungeon'
 import Leaders from './Leaders'
 import Equipment from './Equipment'
@@ -49,7 +50,9 @@ import PotionIcon from './PotionIcon'
 import Raid from './Raid'
 import Room, { RoomFoe } from './Room'
 import { createParty } from './party'
+import { createDrafts } from './drafts'
 import { createDuels } from './duels'
+import DraftResult from './DraftResult'
 import DuelResult, { DuelNews } from './DuelResult'
 import Market from './Market'
 import { createMarket } from './marketDeals'
@@ -384,7 +387,7 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, automations: Automations, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, automations: Automations, room: Room }
 
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
 const PASSAGE = { shop: 'market', market: 'shop' }
@@ -478,8 +481,22 @@ function QueueBar({ duel: { phase, seconds, count }, auto, onOpen, onLeave }) {
   )
 }
 
+// A Arena com a janela fechada: a fila anda, e a partida também.
+function DraftBar({ draft: { phase, seconds, count }, onOpen, onLeave }) {
+  const { t } = useIdleText()
+  const searching = phase === 'queue'
+  return (
+    <div className="ph-panel ph-queue" role="status">
+      <Icon name="colosseum" size={36} />
+      <span>{t('colosseum')}: {t(searching ? 'searching' : 'draftOn')} {searching && <><b>{stopwatch(seconds)}</b><small>{t('inQueue')}: {count}</small></>}</span>
+      <button className="ph-btn" title={t('tip_colosseum')} onClick={onOpen}>{t('openQueue')}</button>
+      {searching && <button className="ph-btn" title={t('tipLeaveQueue')} onClick={onLeave}>{t('leaveQueue')}</button>}
+    </div>
+  )
+}
+
 // party: a sala de luta (party.js). Sem ela, uma sala que não chama ninguém. onSync grava o progresso no servidor na hora.
-export default function Hud({ engine, game, onSync, party: online, duels: arena, market: bazaar, guilds: society, guild = NO_GUILD, people = 1, requests = 0, onRequests, answers = 0, onAnswers }) {
+export default function Hud({ engine, game, onSync, party: online, duels: arena, drafts: coliseum, market: bazaar, guilds: society, guild = NO_GUILD, people = 1, requests = 0, onRequests, answers = 0, onAnswers }) {
   const { t } = useIdleText()
   // Quem volta do Google ou do Discord para vincular a conta chega com ?contas=, e as Configurações já abrem.
   const [params, setParams] = useSearchParams()
@@ -491,6 +508,9 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   const lobby = useSyncExternalStore(party.subscribe, party.getSnapshot)
   const [noArena] = useState(() => createDuels(null))
   const duels = arena ?? noArena
+  const [noDrafts] = useState(() => createDrafts(null))
+  const drafts = coliseum ?? noDrafts
+  const draft = useSyncExternalStore(drafts.subscribe, drafts.getSnapshot)
   const [noMarket] = useState(() => createMarket(engine, null))
   const market = bazaar ?? noMarket
   const [noSociety] = useState(() => createGuild(engine, null, null))
@@ -532,6 +552,21 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
       if (open === 'pvp') setOpen(null)
     }
   }
+  // Na Arena, cada etapa tem hora para acabar: a janela abre em qualquer tela. No fim, ela fecha se tinha aberto sozinha.
+  const [draftPhase, setDraftPhase] = useState('idle')
+  const [draftPopped, setDraftPopped] = useState(false)
+  const drafting = ['pick', 'place', 'fight'].includes(draft.phase)
+  if (draftPhase !== draft.phase) {
+    setDraftPhase(draft.phase)
+    if (drafting && open !== 'colosseum') {
+      setDraftPopped(true)
+      setOpen('colosseum')
+    } else if (draft.phase === 'idle' && draftPopped) {
+      setDraftPopped(false)
+      if (open === 'colosseum') setOpen(null)
+    }
+  }
+  const showing = drafting || draft.result // nada mais aparece por cima
   // Mutado, nem o celular nem a aba Avisos mostram novidades da caçada.
   const [muted, toggleMuted] = useStoredFlag('palidle.muted.v1')
   const touring = !game.tour
@@ -571,7 +606,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
       if (pal) engine.setActive(pal.id)
       return
     }
-    if (inRoom || watching || turn || duel.phase === 'fight' || duel.result) return
+    if (inRoom || watching || turn || duel.phase === 'fight' || duel.result || showing) return
     if (key === HIDE_KEY) setSetting('immersive', !immersive)
     else if (Object.hasOwn(WINDOW_KEYS, key) && !(key === keyFor('base').toLowerCase() && game.dungeon.run)) handleMenu(WINDOW_KEYS[key])
   })
@@ -609,14 +644,16 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} />
         </div>
         {alone && <button className="ph-btn ph-leave-immersive" title={t('leaveImmersive')} onClick={() => setSetting('immersive', false)}>{t('leaveImmersive')}</button>}
-        {game.victory && !touring && !watching && !duel.result && <VictoryWindow key={game.victory.id} victory={game.victory} onClose={engine.closeVictory} />}
-        {game.inbox.length > 0 && !game.victory && !duel.result && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
+        {game.victory && !touring && !watching && !duel.result && !showing && <VictoryWindow key={game.victory.id} victory={game.victory} onClose={engine.closeVictory} />}
+        {game.inbox.length > 0 && !game.victory && !duel.result && !showing && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
         {!touring && <PartyNews party={party} state={lobby} />}
         {alone && duel.news && <DuelNews news={duel.news} onOpen={() => setOpen('pvp')} />}
         {duel.result && !touring && <DuelResult fight={duel.result} onClose={duels.closeResult} />}
-        {(duel.phase === 'queue' || (duelAuto && duel.phase === 'idle' && arena)) && open !== 'pvp' && !touring && <QueueBar duel={duel} auto={duelAuto} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
-        {game.unguarded && (duel.phase !== 'queue' || duelAuto) && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
-        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} />}
+        {draft.result && !touring && !duel.result && <DraftResult fight={draft.result} onClose={drafts.closeResult} />}
+        {draft.phase !== 'idle' && open !== 'colosseum' && !touring && <DraftBar draft={draft} onOpen={() => setOpen('colosseum')} onLeave={drafts.leave} />}
+        {draft.phase === 'idle' && (duel.phase === 'queue' || (duelAuto && duel.phase === 'idle' && arena)) && open !== 'pvp' && !touring && <QueueBar duel={duel} auto={duelAuto} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
+        {game.unguarded && draft.phase === 'idle' && (duel.phase !== 'queue' || duelAuto) && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
+        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} drafts={drafts} draft={draft} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} />}
         {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}
       </div>

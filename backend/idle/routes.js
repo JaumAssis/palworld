@@ -10,6 +10,7 @@ const { createFriendsRouter } = require('./friends');
 const { createRanking } = require('./ranking');
 const { createSupportRouter } = require('./support');
 const { createArena } = require('./arena');
+const { createColosseum } = require('./colosseum');
 const { createGuilds } = require('./guilds');
 const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
@@ -26,6 +27,7 @@ const DEPTH = 100; // andares das Masmorras; igual ao de frontend/src/idle/dunge
 const EGG_KINDS = 40; // ovos diferentes
 const NEST_MAX = 4; // vagas da incubadora; igual ao de frontend/src/idle/eggRules.js
 const EFFIGY_KINDS = 20;
+const SKINS_MAX = 50;
 const CELLS = 15; // casas do tabuleiro do PvP
 const MOVE_SLOTS = 3;
 const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
@@ -75,6 +77,9 @@ function cleanSave(raw) {
     restock: raw.restock === true,
     autoKeep: raw.autoKeep === true,
     autoSell: raw.autoSell === true,
+    autoTravel: raw.autoTravel === true,
+    autoReturn: raw.autoReturn === true,
+    areas: map(raw.areas, (one) => ({ defeated: int(one?.defeated, 0, 1e9), captured: int(one?.captured, 0, 1e9), seen: int(one?.seen, 0, 1e9) })), // contas de cada área, só para mostrar
     keep: map(raw.keep, (n) => int(n, 0, 100), 12), // regras da Auto Coleção
     sold: { n: int(raw.sold?.n, 0, 1e9), coins: int(raw.sold?.coins, 0, 1e15) }, // o que a Auto Venda já vendeu; guard.js confere
     base: raw.base === true,
@@ -107,6 +112,7 @@ function cleanSave(raw) {
     gear: map(raw.gear, (n) => int(n, 0, 999), MAX_GEAR), // equipamento guardado: peça e raridade -> quantas
     worn: map(raw.worn, id, 9), // o que está vestido em cada vaga
     mats: map(raw.mats, (n) => int(n, 0, 1e6)),
+    skins: (Array.isArray(raw.skins) ? raw.skins : []).slice(0, SKINS_MAX).map(id).filter(Boolean), // a em uso é look.costume; guard.js confere
     eggs: map(raw.eggs, (n) => int(n, 0, 999), EGG_KINDS),
     // Vagas abertas da incubadora: vazia ou com um ovo e quando ele fica pronto.
     nests: (Array.isArray(raw.nests) ? raw.nests : []).slice(0, NEST_MAX).map((nest) => (isObject(nest) && id(nest.egg) ? { egg: id(nest.egg), until: int(nest.until, 0, 1e14) } : null)),
@@ -270,6 +276,9 @@ function createIdleRouter(db, guard = createGuard(db)) {
 
   const arena = createArena(db, banOf);
   router.use(arena.router);
+  const colosseum = createColosseum(db, banOf);
+  router.use(colosseum.router);
+  router.attachColosseum = colosseum.attach; // a fila e as partidas da Arena, por socket (server.js)
   router.use('/market', createMarket(db));
 
   router.put('/save', (req, res) => {

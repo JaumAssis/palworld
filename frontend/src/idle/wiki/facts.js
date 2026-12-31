@@ -1,10 +1,12 @@
 import { ALL_GEAR, AREA_CHANCE, BOSS_CHANCE, SLOTS, SPECIES_CHANCE } from '../gearRules'
 import { BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LAST_HUNT, LUCKY, MOVE_SLOTS, NEWCOMER, PREDATOR, SHARED_XP, SPECIES_IDS, STARTER_COINS, STARTER_LEVEL, STARTER_SPHERES, TALENT_STEPS, typeMult } from '../balance'
-import { BASE_LOCK, BODY_SECONDS, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, POTION_AT, POTION_COSTS, SIN_POTION, SPHERE_PACK, TEAM_MAX, XP_BOOST } from '../engine'
+import { ENDURE, ENDURE_POTION, HUNT_CHECK, POTION_SHARE, RETURN_SECONDS, SPAWN_EVERY } from '../huntRules'
+import { BASE_LOCK, BODY_SECONDS, BOOST_SECONDS, BOX_MAX, CAPTURE_BOOST, CHAMPION, POTION_AT, POTION_COSTS, SIN_POTION, SPHERE_PACK, TEAM_MAX, XP_BOOST } from '../engine'
 import { CHEST_KILLS, DEPTH, GOALS, PAIR_FROM, TITLES, costOf, levelAt, needOn } from '../dungeonRules'
 import { GUEST_CATCH, KEYS, LEADERS, LEADER_FOES, ORDER } from '../leaderRules'
 import { PARTY_MAX } from '../partyRules'
 import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, ROW_BONUS } from '../arenaRules'
+import { CHAMPION_WEEKS, DRAFT_LEVEL, DRAFT_REPEATS, OFFER, PICK_TIME, PLACE_TIME, PRIZE, draftLoss } from '../colosseumRules'
 import { FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, RANGE, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
 import { FEELS, LOSS, PROTECTION } from '../climate'
 import { DAILY, DAILY_COUNT, DAILY_TOKENS, WEEKLY } from '../missionRules'
@@ -29,10 +31,10 @@ const weeklyTokens = WEEKLY.flatMap(({ items }) => items).filter(({ kind }) => k
 // Os números que os textos citam como {nome}. Saem das regras do jogo, então a wiki muda junto com elas.
 export const FACTS = {
   pals: SPECIES_IDS.length, areas: HUNT_IDS.length, lastLevel: HUNTS[LAST_HUNT].minLevel, moves: Object.keys(MOVES).length, moveSlots: MOVE_SLOTS,
-  team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, cabinet: SPACE.mats[0], spaceBox: SPACE.box.length, spaceMats: SPACE.mats.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
+  team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, cabinet: SPACE.mats[0], spaceBox: SPACE.box.length, spaceMats: SPACE.mats.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, spawnEvery: SPAWN_EVERY, endure: ENDURE, endurePotion: ENDURE_POTION, potionShare: percent(POTION_SHARE), huntCheck: HUNT_CHECK, returnTime: RETURN_SECONDS, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
   strong: percent(typeMult(['fire'], ['grass']) - 1), weak: percent(1 - typeMult(['grass'], ['fire'])),
   catchMax: percent(CATCH_MAX), starterLevel: STARTER_LEVEL, starterCoins: STARTER_COINS, starterSpheres: STARTER_SPHERES, newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
-  luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
+  luckyCatch: percent(1 - LUCKY.catch), luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
   predatorOdds: Math.round(1 / PREDATOR.chance), predatorHp: PREDATOR.hp, predatorAtk: percent(PREDATOR.atk - 1), predatorReward: PREDATOR.reward,
   boostTime: BOOST_SECONDS / 60, xpBoost: percent(XP_BOOST), sharedXp: percent(SHARED_XP), sharedPoint: percent(SHARED_XP ** 0.25), sinCost: POTION_COSTS[SIN_POTION], catchBoost: CAPTURE_BOOST,
   dailyCount: DAILY_COUNT, dailyAll: DAILY.length, weeklyCount: WEEKLY.length, dailyTokens: DAILY_TOKENS, weeklyTokens, talentFrom: TALENT_STEPS[0][0], eggTalent: EGG_TALENT,
@@ -47,6 +49,7 @@ export const FACTS = {
   bosses: BOSSES.length, bossLevel: Math.min(...BOSSES.map(({ level }) => level)), floors: FLOORS.length, towerLevel: FLOORS[0].level, firstClear: FIRST_CLEAR,
   partyMax: PARTY_MAX, partyFriends: PARTY_MAX - 1,
   arenaTeam: ARENA_TEAM, arenaTime: ARENA_TIME, frontCut: percent(1 - ROW_BONUS.front.taken), backBonus: percent(ROW_BONUS.back.cast - 1), pointsLow: POINTS.low, pointsHigh: POINTS.high, duelRepeats: DUEL_REPEATS,
+  draftOffer: OFFER, draftPick: PICK_TIME, draftPlace: PLACE_TIME, draftLevel: DRAFT_LEVEL, draftRepeats: DRAFT_REPEATS, draftLow: draftLoss(POINTS.even * 1e3, 0), draftEven: draftLoss(0, 0), championWeeks: CHAMPION_WEEKS, championTime: PRIZE[0].amount / 60, championSpheres: PRIZE[1].amount, championXp: percent(CHAMPION.xp), championCoins: CHAMPION.coins, championCatch: CHAMPION.capture,
   raidLevel: RAID_LEVEL, raidPosts: POSTS.length, raidDaily: RAID_DAILY, defenseTime: RAID_TIME, steal: percent(STEAL), thiefLoss: THIEF.loss, thiefHours: THIEF.hours, shieldHours: SHIELD_HOURS,
   guardCut: percent(1 - GUARD_TAKEN), patrolSlow: percent(1 - PATROL_SLOW), fortMax: FORT_MAX, wallEach: percent(wallBonus(1) - 1), towerEach: percent(towerBonus(1) - 1), vaultEach: percent(vaultSafe(1)), rangeLow: percent(RANGE[0]), rangeHigh: percent(RANGE[1]), revengeDays: REVENGE_DAYS, historyDays: HISTORY_DAYS,
   leaders: LEADERS.length, keys: KEYS, leaderLevel: LEADERS[0].levels[0], leaderWait: LEADER_FOES[0][0].wait / HOUR, guestNormal: GUEST_CATCH[0] * 100, guestHard: GUEST_CATCH[1] * 100, guestExtreme: GUEST_CATCH[2] * 100, orderEvery: ORDER.every, orderFury: ORDER.fury, orderWarning: ORDER.warning, orderPower: ORDER.power, orderDodge: percent(1 - ORDER.dodge),

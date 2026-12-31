@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ARENA_TEAM, AUTO_CELLS, CELLS, COLUMNS, RANKS, ROWS, boardOf, lossPoints, rankOf, rowOf, winPoints } from './arenaRules'
+import { ARENA_TEAM, AUTO_CELLS, CELLS, RANKS, boardOf, lossPoints, rankOf, rowOf, winPoints } from './arenaRules'
 import { SPECIES, talentsOf } from './balance'
 import { powerOf, totalPower } from './duelRules'
 import { stopwatch } from './clock'
@@ -10,6 +10,7 @@ import { palName, talentText, useIdleText } from './strings'
 import { usePalDrag } from './usePalDrag'
 import { useServer } from './useServer'
 import boardUrl from './raid/board.png'
+import Board from './Board'
 import Duel from './Duel'
 import Elements from './Elements'
 import Icon from './Icon'
@@ -17,33 +18,6 @@ import PalPicker, { Power } from './PalPicker'
 import PalSprite from './PalSprite'
 import { Emblem, Progress } from './Tier'
 import TierIcon from './TierIcon'
-
-// A parte de baixo de board.png, com as casas de quem joga por cima (as medidas são as de duelDraw.js).
-const HEIGHT = 184
-const placeOf = (n) => ({ left: `${((50 + 76 * (n % COLUMNS)) / 480) * 100}%`, top: `${((28 + 42 * Math.floor(n / COLUMNS)) / HEIGHT) * 100}%`, width: `${(76 / 480) * 100}%`, height: `${(42 / HEIGHT) * 100}%` })
-
-// at: Map de casa -> Pal. spot: a casa escolhida; over: a que está embaixo do Pal arrastado.
-function Board({ at, spot, over, onCell }) {
-  const { t } = useIdleText()
-  return (
-    <div className="ph-formation">
-      <ul>
-        {ROWS.map((row) => <li key={row}><b>{t(`row_${row}`)}</b><small>{t(`row_${row}Text`)}</small></li>)}
-      </ul>
-      <div className="ph-board" style={{ backgroundImage: `url(${boardUrl})` }}>
-        {CELLS.map((cell, n) => {
-          const pal = at.get(cell)
-          const label = `${t(`row_${rowOf(cell)}`)}, ${(n % COLUMNS) + 1}: ${pal ? `${palName(pal)} ${t('level')} ${pal.level}` : t('freeCell')}`
-          return (
-            <button key={cell} style={placeOf(n)} data-drop={cell} data-over={over === cell || undefined} data-pal={pal?.id} data-from={pal && 'board'} aria-pressed={spot === cell} title={label} aria-label={label} onClick={() => onCell(cell)}>
-              {pal ? <PalSprite id={pal.species} kind={pal.kind} size={64} /> : <Icon name="plus" size={16} />}
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
 
 // Um Pal da equipe: nível, poder, elementos e talentos, para comparar sem abrir a ficha.
 function PalCard({ pal, cell, caught }) {
@@ -97,7 +71,7 @@ function Formation({ engine, game }) {
         <button className="ph-btn" aria-pressed={editing} title={t('tipEditTeam')} onClick={() => (editing ? close() : setEditing(true))}>{t(editing ? 'editDone' : 'editTeam')}</button>
         <button className="ph-btn" title={t('tipAutoFill')} onClick={() => { setSpot(null); engine.autoPlace('arena') }}>{t('autoFill')}</button>
       </header>
-      <Board at={at} spot={spot} over={drag?.over} onCell={(cell) => setSpot(spot === cell ? null : cell)} />
+      <Board art={boardUrl} at={at} spot={spot} over={drag?.over} onCell={(cell) => setSpot(spot === cell ? null : cell)} />
       {team.length > 0 && <p className="ph-note">{t('boardHint')}</p>}
       {(spot || editing) && (
         <PalPicker

@@ -53,7 +53,7 @@ const toRuns = (rows) => rows.flatMap((row, y) => [...row.matchAll(/([^.])\1*/g)
 const RUNS = Object.fromEntries(Object.entries(ICONS).map(([name, rows]) => [name, toRuns(rows)]))
 
 // Os mais detalhados são imagens: a folha de 28 pontos para os grandes (56) e a de 36 para os do menu e os menores.
-const ART = ['shop', 'journal', 'map', 'book', 'help', 'playerXp', 'palXp', 'bothXp', 'cleaver', 'fright', 'loot', 'leaders', 'raid', 'thief', 'market']
+const ART = ['shop', 'journal', 'map', 'book', 'help', 'playerXp', 'palXp', 'bothXp', 'cleaver', 'fright', 'loot', 'leaders', 'raid', 'thief', 'market', 'colosseum', 'champion']
 
 // Ao lado de um texto que já diz o que é, o ícone fica sem alt para o leitor de tela não repetir.
 export default function Icon({ name, size = 20, alt }) {

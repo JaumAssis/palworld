@@ -15,7 +15,7 @@ const R = {
   rust: ramp('4c2824 74402e 9c5c40 c08058 e4ac80'), steel: ramp('2c303c 484e5c 6c7484 98a2b0 d0d8e0'), silver: ramp('4c5468 747e94 a0acbe ccd6e2 ffffff'), dark: ramp('12121c 1e1e2c 2e2e40 444458 686880'),
   teal: ramp('14444c 1c6468 2c8c8c 54b8b4 a4ece4'), red: ramp('4c1018 78181c a82824 d44c38 f48c6c'), blue: ramp('102c5c 184888 2468b4 4494dc 90ccf8'), violet: ramp('281848 402870 5c3c98 8460c0 b898e4'),
   gold: ramp('6c4414 9c6c1c d0982c f0c44c fcec9c'), bone: ramp('58504c 847a70 b4a898 dcd2c0 fcf8ec'), coral: ramp('7c2c34 b04848 e07060 f49c80 fcd0b0'), robot: ramp('1c2c5c 2c448c 4464bc 6c8cdc a8c0f8'), depresso: ramp('142c5c 1c4480 2c64a4 4888c8 78b4e8'),
-  pink: ramp('6c1c44 a83468 e0588c f488b0 fcc0d4'), leaf: ramp('2c4c30 4c7c3c 78ac54 a8d078 dcf0b4'),
+  royal: ramp('1c1450 2c2080 4434b4 6c5cdc a89cf8'), pink: ramp('6c1c44 a83468 e0588c f488b0 fcc0d4'), leaf: ramp('2c4c30 4c7c3c 78ac54 a8d078 dcf0b4'),
 }
 const GLOW = { cyan: [124, 252, 244], gold: [252, 220, 84], red: [255, 84, 72], ice: [190, 240, 255], white: [255, 255, 255], violet: [206, 140, 255] }
 
@@ -50,6 +50,8 @@ const STYLES = {
   leader_bjorn: { chest: R.hide, legs: R.rust, boots: R.hide, trim: R.steel, pads: { tones: R.bone, size: 5 }, skirt: R.steel, beard: R.snow },
   leader_auri: { chest: R.snow, arms: R.snow, legs: R.blue, boots: R.gold, trim: R.gold, skirt: R.snow, cape: R.blue, glow: GLOW.cyan },
   leader_zenara: { chest: R.dark, arms: R.fur, legs: R.fur, boots: R.fur, trim: R.gold, collar: R.gold, skirt: R.fur, cape: R.fur, pads: { tones: R.fur, size: 5 } },
+  // As skins (skins.js).
+  skin_champion: { chest: R.ivory, arms: R.silver, legs: R.snow, boots: R.gold, trim: R.gold, skirt: R.royal, pads: { tones: R.gold, size: 5 }, collar: R.gold, cape: R.royal, glow: GLOW.cyan },
   depresso_armor: { chest: R.depresso, arms: R.depresso, legs: R.depresso, boots: R.depresso, trim: R.depresso, skirt: R.depresso, tail: R.depresso },
 }
 const GEMS = { fire: GLOW.red, ice: GLOW.ice, water: [84, 160, 255], electric: GLOW.gold, grass: [120, 224, 96], ground: [224, 148, 72], dark: GLOW.violet, dragon: [240, 104, 220], normal: GLOW.white }
@@ -67,6 +69,25 @@ const HAIR = {
 const KEYS = Object.fromEntries(Object.entries(PARTS).map(([trainer, parts]) => [trainer, new Map(
   Object.entries(parts).flatMap(([part, colors]) => colors.map((hex, n) => [parseInt(hex, 16), [part, n / (colors.length - 1)]])),
 )]))
+// A barreira do escudo, na cor da raridade dele (as mesmas de .ph-rare-N, em hud.css).
+const BARRIER = [[206, 218, 236], [108, 226, 112], [84, 178, 255], [204, 124, 255], [255, 194, 72]]
+const HEX = 5.2 // raio de cada favo
+// A distância de um ponto até a borda do favo onde ele está, e a linha desse favo.
+function comb(x, y) {
+  const [w, h] = [HEX * Math.sqrt(3), HEX * 1.5]
+  let [first, second, line] = [Infinity, Infinity, 0]
+  for (let row = Math.floor(y / h); row <= Math.floor(y / h) + 1; row++) {
+    const shift = row % 2 ? w / 2 : 0
+    for (let col = Math.floor((x - shift) / w); col <= Math.floor((x - shift) / w) + 1; col++) {
+      const far = Math.hypot(x - col * w - shift, y - row * h)
+      if (far < first) [first, second, line] = [far, first, row * 3 + col]
+      else if (far < second) second = far
+    }
+  }
+  return { edge: (second - first) / 2, line }
+}
+const STRAP = [R.hide[3], R.hide[1]]
+
 const tone = (tones, k) => tones[Math.round(k * (tones.length - 1))]
 
 // O que se vê de cada quadro: onde ficam a cabeça e o tronco, e a parte de cada pixel.
@@ -99,13 +120,14 @@ function study(source, width, frame, trainer, left, top) {
 // não dá para medir isso no quadro; são estes os pontos que o equipamento anda em cada um.
 const BREATH = [0, 0, -1, -1, 0, 0, 1, 1]
 
-// worn: { head, body, under, weapon, shield, neck1, neck2 }, com o id da peça. source: os pixels originais, de antes de trocar
+// worn: { head, body, under, weapon, shield, neck1, neck2 }, com o id da peça, e costume, a skin (skins.js), que cobre a roupa e a cabeça. source: os pixels originais, de antes de trocar
 // as cores. atlas e heads: { data, width } de gear/wear.png e de gear/heads.png.
 export function dress(data, source, width, frame, trainer, worn, atlas, heads) {
-  const style = STYLES[worn.body] ?? STYLES[worn.under]
+  const skin = worn.costume && `skin_${worn.costume}`
+  const style = STYLES[skin] ?? STYLES[worn.body] ?? STYLES[worn.under]
   const [weapon, shield] = [worn.weapon, worn.shield].map((id) => GEAR[id])
-  const hat = HEADS[worn.head]
-  const gem = [worn.neck1, worn.neck2].map((id) => GEAR[id]).find(Boolean)
+  const hat = HEADS[skin] ?? HEADS[worn.head]
+  const gem = !skin && [worn.neck1, worn.neck2].map((id) => GEAR[id]).find(Boolean)
   if (!style && !hat && !weapon && !shield && !gem) return
   let first = null
   for (let n = 0; n < (data.length / 4 / width / frame) * 8; n++) {
@@ -130,6 +152,14 @@ export function dress(data, source, width, frame, trainer, worn, atlas, heads) {
       data[i + 2] = color[2]
       data[i + 3] = 255
     }
+    // Uma cor translúcida por cima do que já está ali.
+    const glaze = (x, y, color, alpha) => {
+      if (x < 0 || y < 0 || x >= frame || y >= frame) return
+      const i = at(x, y)
+      const under = (data[i + 3] / 255) * (1 - alpha)
+      for (let c = 0; c < 3; c++) data[i + c] = Math.round((color[c] * alpha + data[i + c] * under) / (alpha + under))
+      data[i + 3] = Math.round((alpha + under) * 255)
+    }
     // Uma mancha arredondada, com luz de cima e contorno.
     const blob = (cx, cy, rx, ry, tones, behind) => {
       for (let y = -ry - 1; y <= ry + 1; y++) {
@@ -141,11 +171,12 @@ export function dress(data, source, width, frame, trainer, worn, atlas, heads) {
       }
     }
     // Um quadro de uma das folhas. mirror vira para o outro lado.
-    const stamp = (cell, x0, y0, { mirror, behind, from = atlas, size = WEAR.size, columns = WEAR.columns } = {}) => {
+    // free: só pinta onde ela deixar.
+    const stamp = (cell, x0, y0, { mirror, behind, free, from = atlas, size = WEAR.size, columns = WEAR.columns } = {}) => {
       for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
           const i = ((Math.floor(cell / columns) * size + y) * from.width + (cell % columns) * size + (mirror ? size - 1 - x : x)) * 4
-          if (from.data[i + 3] > 0) put(x0 + x, y0 + y, [from.data[i], from.data[i + 1], from.data[i + 2]], behind)
+          if (from.data[i + 3] > 0 && (!free || free(x0 + x, y0 + y))) put(x0 + x, y0 + y, [from.data[i], from.data[i + 1], from.data[i + 2]], behind)
         }
       }
     }
@@ -250,15 +281,48 @@ export function dress(data, source, width, frame, trainer, worn, atlas, heads) {
         }
       }
     }
-    if (weapon && !weapon.hip) stamp(weapon.wear, bodyX - WEAR.size / 2 - side * 7, shoulders + 8 - WEAR.size / 2, { mirror: view === 'back' || side < 0, behind: view !== 'back' })
-    if (weapon?.hip) stamp(weapon.wear, bodyX - WEAR.size / 2 + (side ? -side * 2 : view === 'front' ? -9 : 9), shoulders + 23 - WEAR.size / 2, { mirror: side < 0 })
-    if (shield && !(side < 0)) stamp(shield.wear, bodyX - WEAR.size / 2 + (side ? 3 : view === 'front' ? 11 : -11), shoulders + 13 - WEAR.size / 2)
+    if (weapon?.gun && !weapon.hip) {
+      // Arma de tiro grande: pendurada nas costas pela alça que cruza o peito.
+      if (!side) {
+        const lean = view === 'front' ? 1 : -1
+        for (let y = 0; y < 20; y++) {
+          for (let x = 0; x < 3; x++) {
+            const [px, py] = [bodyX + lean * (Math.round(y * 0.75) - 7 + x), shoulders + y]
+            if (['shirt', 'belt'].includes(parts[py * frame + px]?.[0])) put(px, py, STRAP[x === 1 ? 0 : 1])
+          }
+        }
+      }
+      stamp(weapon.wear + (side ? 1 : 0), bodyX - WEAR.size / 2 - side * 9, shoulders + (side ? 8 : 7) - WEAR.size / 2, { mirror: view === 'back' || side < 0, behind: view !== 'back' })
+    } else if (weapon?.gun) {
+      // Pistola: no coldre da coxa direita, por trás da mão. Do lado esquerdo não se vê.
+      if (side >= 0) stamp(weapon.wear, bodyX - WEAR.size / 2 + (side ? 0 : view === 'front' ? -5 : 5), shoulders + 29 - WEAR.size / 2, { mirror: view === 'back', free: (x, y) => parts[y * frame + x]?.[0] !== 'skin' })
+    } else if (weapon && !weapon.hip) stamp(weapon.wear, bodyX - WEAR.size / 2 - side * 7, shoulders + 8 - WEAR.size / 2, { mirror: view === 'back' || side < 0, behind: view !== 'back' })
+    else if (weapon) stamp(weapon.wear, bodyX - WEAR.size / 2 + (side ? -side * 2 : view === 'front' ? -4 : 5), shoulders + 22 - WEAR.size / 2, { mirror: side < 0, free: (x, y) => parts[y * frame + x]?.[0] !== 'skin' })
     if (hat) {
       const turn = side ? 1 : view === 'front' ? 0 : 2
       const place = [headX - SHEET.middle, head - SHEET.head]
       const how = { mirror: side < 0, from: heads, size: SHEET.size, columns: SHEET.columns }
       stamp(hat.cell + turn, ...place, how)
       if (hat.behind) stamp(hat.behind + turn, ...place, { ...how, behind: true })
+    }
+    if (shield) {
+      // Uma cúpula de favos em volta do corpo. Uma onda de luz sobe por ela, e o meio fica claro para não esconder a roupa.
+      const color = BARRIER[shield.rars[0]]
+      const [cx, cy, rx, ry] = [bodyX, frame - 38, 26, 37]
+      for (let y = 0; y < frame; y++) {
+        for (let x = 0; x < frame; x++) {
+          const [u, v] = [(x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry]
+          const far = Math.hypot(u, v)
+          if (far > 1) continue
+          const bulge = 1 + 0.3 * far * far
+          const { edge, line } = comb((x - cx) * bulge + 200, (y - cy) * bulge + 200)
+          const wave = (line + n) % 8 === 0
+          const shine = u < -0.35 && v < -0.45 && far < 0.86
+          if (far > 0.955) glaze(x, y, color, 0.85)
+          else if (edge < 0.55) glaze(x, y, color, 0.16 + 0.5 * far ** 3)
+          else glaze(x, y, shine ? GLOW.white : color, (wave ? 0.2 : 0.05) + 0.16 * far ** 3)
+        }
+      }
     }
   }
 }

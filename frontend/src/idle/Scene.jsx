@@ -10,6 +10,7 @@ import { HIDE_KEY, useHotkeys } from './useHotkeys'
 import { useZoom } from './useZoom'
 import { Economy } from './Economy'
 import DungeonRun from './DungeonRun'
+import HuntStats from './HuntStats'
 import Icon from './Icon'
 import { LeaderFace } from './LeaderArt'
 import PartyList from './PartyList'
@@ -74,15 +75,19 @@ export default function Scene({ engine, game, onDeposit, onResources, onStorage,
       {base && !eco && <WalkPad engine={engine} />}
 
       <div className="ph-area" data-tour="area">
-        {!battle && !run && <p className="ph-plate">
-          <Icon name={base ? 'home' : 'map'} />
-          <strong>{t(base ? 'base' : game.hunt)}</strong>
-          {!base && <span>{t('levelWord')} {game.hunt === LAST_HUNT ? `${lo}+` : `${lo}–${hi}`}</span>}
-        </p>}
+        {!battle && !run && <div className="ph-spot">
+          <p className="ph-plate">
+            <Icon name={base ? 'home' : 'map'} />
+            <strong>{t(base ? 'base' : game.hunt)}</strong>
+            {!base && <span>{t('levelWord')} {game.hunt === LAST_HUNT ? `${lo}+` : `${lo}–${hi}`}</span>}
+          </p>
+          {!base && game.hunting && <HuntStats hunting={game.hunting} fighter={game.team.find((pal) => pal.id === game.active)} />}
+        </div>}
         {run && <DungeonRun engine={engine} run={run} />}
         {battle && <BattlePanel engine={engine} battle={battle} onLeave={() => engine.setHunt(game.hunt)} />}
         {game.party && <PartyList party={game.party} />}
         {base && game.rescued && <p className="ph-tag" role="status">{t('rescued')}</p>}
+        {base && game.returnIn > 0 && <p className="ph-tag ph-return">{t('returning').replace('{n}', game.returnIn)} <button className="ph-btn" title={t('tipStayBase')} onClick={engine.stayAtBase}>{t('stayBase')}</button></p>}
         {base && <button className="ph-btn" title={`${t('tipHunt')}: ${t(game.hunt)}`} onClick={() => engine.setHunt(game.hunt)}><Icon name="map" />{t('backToHunt')}</button>}
         {game.fainted && !base && !game.party?.out && <p className="ph-tag">{t('recovering')}</p>}
         <div className="ph-bodies" role="group" aria-label={t('bodiesLabel')}>

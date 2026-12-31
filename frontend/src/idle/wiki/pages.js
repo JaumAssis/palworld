@@ -6,8 +6,8 @@ export const GROUPS = [
   { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'special', 'temperature'] },
   { id: 'pals', pages: ['pals', 'talents', 'team'] },
   { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money'] },
-  { id: 'battles', pages: ['boss', 'tower', 'leaders', 'dungeon', 'party', 'pvp', 'raid'] },
-  { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles'] },
+  { id: 'battles', pages: ['boss', 'tower', 'leaders', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
+  { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles', 'skins'] },
   { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'account', 'soon'] },
 ]
 
@@ -96,6 +96,7 @@ The level that counts here is **your character's**, in the left panel.
 - Embaixo, os **seus Pals**. Em cima está quem luta. Para trocar, arraste outro para cima ou use o botão Trocar. Clique em um para ver a ficha.
 - Por último, os atalhos do [[bless|Bless]] e da [[effigies|estátua de Anubis]].
 ## No meio: o mapa
+- Ao lado do nome da área, os números da caçada: quantos o Pal em campo derruba e deve derrubar por segundo, a XP por segundo e quantos você já derrotou, capturou e viu ali. O − recolhe.
 - Os Pals derrotados aparecem em uma lista. Clique em um para jogar a esfera.
 - O botão dourado mostra a **esfera ativa**. O zoom é pelo + e pelo −, pela roda do mouse ou com dois dedos, e fica guardado neste aparelho.
 - O botão da tela esconde todos os painéis e deixa só o mapa. Clique de novo para voltar.
@@ -107,7 +108,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Inventário:** as suas esferas, poções e [[materials|recursos]], a caixa, a coleção, a incubadora, o Sacrifício, o Bless e a estátua de Anubis.
 - **Wiki:** esta aqui.
 ## À direita: o celular
-- **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]] e [[raid|Invasão]].
+- **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]], [[colosseum|Arena]] e [[raid|Invasão]].
 - Logo embaixo, o chat. Ao lado do nome aparecem os ícones, a sigla da guilda e o [[titles|título]] de quem escreveu; dá para desligar em [[settings|Configurações]], Painéis. A aba Avisos mostra capturas, níveis e desmaios.
 ## Recolher e atalhos
 - O **−** no título de cada painel recolhe só ele, e o **+** abre de novo. O jogo lembra da sua escolha.
@@ -125,6 +126,7 @@ The level that counts here is **your character's**, in the left panel.
 - Below, **your Pals**. On top is the one fighting. To switch, drag another one up or use the Switch button. Click one to see its sheet.
 - Last, the shortcuts to the [[bless|Bless]] and the [[effigies|Anubis statue]].
 ## In the middle: the map
+- Next to the area name, the hunt numbers: how many the Pal in the field defeats and should defeat per second, the XP per second, and how many you have defeated, captured and seen there. The − folds it.
 - Defeated Pals show up in a list. Click one to throw a sphere.
 - The golden button shows your **active sphere**. Zoom with + and −, the mouse wheel or two fingers. It is kept on this device.
 - The screen button hides every panel and leaves only the map. Click it again to go back.
@@ -136,7 +138,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Inventory:** your spheres, potions and [[materials|resources]], the box, the collection, the incubator, the Sacrifice, the Bless and the Anubis statue.
 - **Wiki:** this one.
 ## On the right: the phone
-- **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]] and [[raid|Raid]] are inside Battles.
+- **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]], [[colosseum|Arena]] and [[raid|Raid]] are inside Battles.
 - Right below it, the chat. Next to the name you see the icons, the guild tag and the [[titles|title]] of whoever wrote; you can turn it off in [[settings|Settings]], Panels. The Alerts tab shows captures, levels and faints.
 ## Collapsing and shortcuts
 - The **−** in each panel title collapses just that one, and the **+** opens it again. The game remembers your choice.
@@ -339,7 +341,7 @@ Duas versões especiais podem aparecer em qualquer área, no lugar de um selvage
 - Aparece 1 vez em cada {luckyOdds}. Ele brilha, e pode tocar um som.
 - Tem {luckyHp}% a mais de vida e {luckyAtk}% a mais de ataque e defesa, e nenhum [[talents|talento]] abaixo de {luckyTalent}.
 - Paga {luckyReward} vezes mais moedas e XP.
-- **Dá para capturar**, com a mesma chance da espécie. Vale guardar as melhores esferas para ele.
+- **Dá para capturar**, mas a chance é {luckyCatch}% menor que a normal da espécie. Vale guardar as melhores esferas para ele.
 - Se a caixa estiver cheia, um Pal comum de lá sai para ele entrar.
 ## Predador
 - Aparece 1 vez em cada {predatorOdds}.
@@ -353,7 +355,7 @@ Two special versions can show up in any area, in place of a wild one.
 - Shows up 1 time in {luckyOdds}. It shines, and can play a sound.
 - Has {luckyHp}% more health and {luckyAtk}% more attack and defense, and no [[talents|talent]] below {luckyTalent}.
 - Pays {luckyReward} times more coins and XP.
-- **It can be captured**, with the same chance as its species. Your best spheres are worth saving for it.
+- **It can be captured**, but the chance is {luckyCatch}% lower than normal for its species. Your best spheres are worth saving for it.
 - If the box is full, a common Pal from there leaves to make room.
 ## Predator
 - Shows up 1 time in {predatorOdds}.
@@ -696,6 +698,17 @@ Clique em Automações no celular: abre uma janela com a lista de um lado e os a
 - **Repor esferas:** compra a esfera ativa quando ela acaba. Você escolhe quantas.
 - **Usar poção:** cura o Pal em campo quando a vida chega na porcentagem que você escolher, de {potionMin}% a {potionMax}%.
 - **Repor poções:** compra a poção escolhida quando ela acaba.
+## Caçada automática
+Leva você para a área em que o Pal em campo mais ganha **XP por segundo**. Um selvagem fraco que cai em 2 segundos pode render mais que um forte que leva 10.
+- Só escolhe entre as [[areas|áreas]] que o seu nível de jogador já abriu.
+- A conta usa os status, os golpes, os elementos, o equipamento e a temperatura. Aparece no máximo um selvagem a cada {spawnEvery} segundos, então um Pal muito forte rende mais em áreas mais altas.
+- Pula as áreas perigosas, em que o Pal aguenta menos de {endure} lutas seguidas. Com Usar poção ligada, bastam {endurePotion}, se as poções gastarem até {potionShare}% das moedas ganhas ali.
+- Se todas forem perigosas, fica na que o Pal aguenta mais.
+- Confere a cada {huntCheck} segundos e só viaja no fim da luta. Se você escolher outra área no Mapa, ela se desliga.
+## Voltar à caçada
+Quando o time todo desmaia, ele acorda curado na [[base|base]] e volta a caçar sozinho depois de {returnTime} segundos.
+- Com a Caçada automática ligada, volta para a melhor área. Sem ela, para a mesma.
+- O botão **Ficar na base** cancela. Se você foi para a base por vontade própria, ela não tira você de lá.
 ## Auto Coleção
 Quando você captura um Pal com o [[team|time]] cheio, ele iria para a caixa. Se passar em **uma** das regras ligadas, vai direto para a coleção:
 - **Chefes:** capturados de um [[boss|Boss ou da Torre]].
@@ -721,6 +734,17 @@ Click Automations on the phone: it opens a window with the list on one side and 
 - **Restock spheres:** buys the active sphere when it runs out. You choose how many.
 - **Use potion:** heals the Pal in the field when its health reaches the percentage you choose, from {potionMin}% to {potionMax}%.
 - **Restock potions:** buys the chosen potion when it runs out.
+## Auto Hunt
+Takes you to the area where the Pal in the field earns the most **XP per second**. A weak wild Pal that falls in 2 seconds can be worth more than a strong one that takes 10.
+- It only chooses among the [[areas|areas]] your player level has already opened.
+- The math uses stats, moves, elements, equipment and temperature. At most one wild Pal shows up every {spawnEvery} seconds, so a very strong Pal earns more in higher areas.
+- It skips dangerous areas, where the Pal can take fewer than {endure} fights in a row. With Use potion on, {endurePotion} are enough, if the potions cost up to {potionShare}% of the coins earned there.
+- If they are all dangerous, it stays in the one the Pal can take the longest.
+- It checks every {huntCheck} seconds and only travels at the end of a fight. If you choose another area on the Map, it turns itself off.
+## Back to the hunt
+When the whole team faints, it wakes up healed at the [[base|base]] and goes back to hunting by itself after {returnTime} seconds.
+- With Auto Hunt on, it goes to the best area. Without it, to the same one.
+- The **Stay at the base** button cancels it. If you went to the base on your own, it does not take you away.
 ## Auto Collection
 When you capture a Pal with a full [[team|team]], it would go to the box. If it passes **one** of the rules that are on, it goes straight to the collection:
 - **Bosses:** captured from a [[boss|Boss or the Tower]].
@@ -898,6 +922,54 @@ One number per Pal, joining health, defense, attack, speed and moves. It is on i
 The ranking shows your nickname, points, wins and losses. Your opponent also sees the Pals on the board, in the fight.
 The list of latest matches is only yours. It keeps the opponent's nickname, the result and the points, and is gone after {historyDays} days.`],
   },
+  colosseum: {
+    pt: ['Arena', `
+O **evento da semana**. Partidas ao vivo em que os dois montam o time na hora, com Pals sorteados. Fica no celular, em Batalhas. Quem terminar a semana no topo do ranking ganha o prêmio.
+## Como jogar
+1. Aperte "Entrar na Arena". Dá para fechar a janela e continuar caçando: quando achar alguém, ela abre sozinha.
+2. Vocês têm {draftPick} segundos para escolher {arenaTeam} Pals, um de cada vez. A cada escolha aparecem {draftOffer}, os mesmos para os dois. "Detalhes" mostra os status, os talentos e os golpes.
+3. Depois, são {draftPlace} segundos para arrumar o tabuleiro, **sem ver o time do outro**. As fileiras valem como no [[pvp|PvP]].
+4. A luta começa e segue as regras do PvP. Com os dois prontos antes, nada espera o tempo acabar.
+## O que conta
+- Todos os Pals são do nível {draftLevel}. O seu nível, os seus Pals, o equipamento, as medalhas e os boosts **não** contam: quem começou hoje joga de igual para igual.
+- Se o tempo acabar, o jogo sorteia o que faltou escolher. O tabuleiro fica como estava.
+- Se a sua conexão cair, a partida continua e vale. Voltando a tempo, você segue de onde parou.
+- A sua caçada continua rodando durante a partida toda. Só a fila do PvP espera.
+## Pontos
+- Vencer dá de {pointsLow} a {pointsHigh} pontos: mais contra quem tem mais pontos que você. Perder tira menos do que vencer dá: {draftEven} contra alguém com os mesmos pontos, e no máximo {draftLow}. Ninguém fica abaixo de zero.
+- Contra a mesma pessoa, só as primeiras {draftRepeats} partidas do dia valem pontos.
+- Com os mesmos pontos, fica na frente quem venceu mais e, depois, quem chegou lá primeiro.
+## O prêmio da semana
+A semana vira no **domingo, às 00:00 de Brasília**, e todos voltam a zero. Quem estiver em 1º recebe, como presente:
+- O boost **Campeão da Arena**, por {championTime} horas: +{championXp}% de XP para você e os Pals, +{championCoins}% de moedas e a chance de captura vezes {championCatch}. A XP soma com a dos boosts da [[shop|Loja]]; a captura não soma com o boost de Captura. O tempo só passa durante a caçada.
+- {championSpheres} Exotic Spheres.
+- A [[skins|skin]] de campeão, sua para sempre.
+## Quem vê o quê
+O ranking mostra o seu nickname, os seus pontos, as vitórias e as derrotas. O oponente vê os Pals que você escolheu só quando a luta começa. Tudo é apagado na virada da semana; só o campeão fica guardado, por {championWeeks} semanas.`],
+    en: ['Arena', `
+The **event of the week**. Live matches where both build the team on the spot, with Pals drawn at random. It is on the phone, under Battles. Whoever ends the week at the top of the ranking gets the prize.
+## How to play
+1. Press "Enter the Arena". You can close the window and keep hunting: when someone is found, it opens on its own.
+2. You both have {draftPick} seconds to pick {arenaTeam} Pals, one at a time. Each pick shows {draftOffer}, the same for both. "Details" shows the stats, talents and moves.
+3. Then there are {draftPlace} seconds to set up the board, **without seeing the other team**. The rows work as in [[pvp|PvP]].
+4. The fight starts and follows the PvP rules. If both are ready sooner, nothing waits for the time to run out.
+## What counts
+- Every Pal is level {draftLevel}. Your level, your Pals, equipment, medals and boosts do **not** count: whoever started today plays on equal terms.
+- If time runs out, the game draws whatever was left to pick. The board stays as it was.
+- If your connection drops, the match goes on and counts. Come back in time and you carry on from there.
+- Your hunt keeps running during the whole match. Only the PvP queue waits.
+## Points
+- Winning gives {pointsLow} to {pointsHigh} points: more against people with more points than you. Losing takes less than winning gives: {draftEven} against someone with the same points, and {draftLow} at most. Nobody goes below zero.
+- Against the same person, only the first {draftRepeats} matches of the day count for points.
+- With the same points, whoever won more comes first and, after that, whoever got there first.
+## The prize of the week
+The week turns on **Sunday, at 00:00 Brasília time**, and everyone goes back to zero. Whoever is 1st gets, as a gift:
+- The **Arena champion** boost, for {championTime} hours: +{championXp}% XP for you and the Pals, +{championCoins}% coins and the capture chance times {championCatch}. The XP adds to the boosts of the [[shop|Shop]]; the capture does not add to the Capture boost. Time only runs during the hunt.
+- {championSpheres} Exotic Spheres.
+- The champion [[skins|skin]], yours forever.
+## Who sees what
+The ranking shows your nickname, points, wins and losses. Your opponent sees the Pals you picked only when the fight starts. It is all erased when the week turns; only the champion is kept, for {championWeeks} weeks.`],
+  },
   raid: {
     pt: ['Invasão', `
 Coloque Pals para defender a sua base e invada a dos outros para levar materiais. Fica no celular, em Batalhas, e abre no **nível {raidLevel}**. Antes disso, ninguém invade você.
@@ -1048,6 +1120,8 @@ Abra pela **armadura** no painel do personagem. O que você veste aparece no per
 - São {slots} vagas: cabeça, dois colares, escudo, corpo, roupa de baixo, arma e dois anéis.
 - Os bônus são em porcentagem: ataque, defesa, vida, moedas, chance de achar itens, chance de captura, e dano ou proteção de um elemento.
 - Cada peça pede um nível do seu personagem.
+- O escudo aparece como uma barreira de energia em volta de você, na cor da raridade dele.
+- Para mudar só a aparência, sem mexer nos bônus, use uma [[skins|skin]].
 ## Raridade
 Uma peça pode existir em até cinco: Comum, Incomum, Raro, Épico e Lendário. O bônus cresce até 80% do Comum para o Lendário.
 ## De onde vêm
@@ -1064,6 +1138,8 @@ Open it with the **armor** in the character panel. What you wear shows on the ch
 - There are {slots} slots: head, two necklaces, shield, body, underwear, weapon and two rings.
 - Bonuses are percentages: attack, defense, health, coins, chance to find items, capture chance, and damage or protection for an element.
 - Each piece asks for a level of your character.
+- The shield shows as an energy barrier around you, in the color of its rarity.
+- To change only the look, without touching the bonuses, use a [[skins|skin]].
 ## Rarity
 A piece can exist in up to five: Common, Uncommon, Rare, Epic and Legendary. The bonus grows up to 80% from Common to Legendary.
 ## Where they come from
@@ -1147,6 +1223,22 @@ The title shows above your character. You earn it by the deepest floor you ever 
 There are also **special** titles, which only the game's administration gives. If you get one, it arrives as a gift.
 To use one, open [[equipment|Equipment]] and click "Choose a title". The title in use also shows next to your name in the chat, with your [[guild|guild]] tag. To hide yours, choose "None".
 The administration also gives **icons**, which sit before the name in the chat. They show on their own; hover to read the name.`],
+  },
+  skins: {
+    pt: ['Skins', `
+A skin é uma aparência que fica **por cima** da roupa e da peça de cabeça. Ela não muda nenhum número: os bônus continuam os do [[equipment|equipamento]] que você veste, e a proteção contra frio e calor também.
+@skins
+- A skin é um prêmio. Ela chega como presente e é sua para sempre.
+- Para usar, abra o Equipamento e escolha em "Skins". "Nenhuma" volta a mostrar a roupa.
+- A arma e a barreira do escudo continuam aparecendo. Os outros jogadores também veem a sua skin.
+- Quem ganha uma skin que já tem não recebe nada no lugar dela.`],
+    en: ['Skins', `
+A skin is a look that goes **over** the clothes and the head piece. It changes no number: the bonuses are still the ones from the [[equipment|equipment]] you wear, and so is the protection against cold and heat.
+@skins
+- A skin is a prize. It arrives as a gift and is yours forever.
+- To use one, open Equipment and choose it under "Skins". "None" shows the clothes again.
+- The weapon and the shield barrier still show. Other players see your skin too.
+- If you win a skin you already have, you get nothing in its place.`],
   },
   base: {
     pt: ['Base', `
@@ -1304,12 +1396,14 @@ It is in the **Guild** tab of the chat. Only members read it, and messages are g
 - A guilda em que você está, o seu cargo e quanto você ajudou. Pedidos e convites sem resposta somem em {guildAskDays} dias.
 - As mensagens do chat Global e as da guilda ficam no máximo 2 horas.
 - O histórico das invasões e as suas últimas partidas do PvP ficam {historyDays} dias.
+- Os seus pontos na [[colosseum|Arena]], até a semana virar. Quem venceu a semana fica guardado por {championWeeks} semanas.
 - Um cookie, só para manter você dentro da conta.
 ## Quem vê
 - Os amigos veem o que está em [[friends|Amigos e chat]].
 - Quem está na sua [[guild|guilda]] vê o seu nickname, nível, personagem, cargo, quanto você ajudou e se você está online.
 - No ranking das Masmorras aparecem só o nickname, o andar e o tempo.
 - No [[pvp|PvP]] e na [[raid|Invasão]], quem joga vê o seu nickname, nível, personagem, poder e os Pals da formação.
+- Na [[colosseum|Arena]], o ranking mostra o seu nickname, pontos, vitórias e derrotas, e o oponente vê os Pals que você escolheu, na luta.
 - Quem administra o jogo pode ver o seu progresso, para dar suporte e enviar presentes.
 ## Os seus direitos
 Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Configurações, na aba Suporte, com o assunto "Problema com a conta".
@@ -1339,12 +1433,14 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - The guild you are in, your role and how much you helped. Unanswered requests and invites disappear in {guildAskDays} days.
 - Global chat and guild messages stay for 2 hours at most.
 - The raid history and your latest PvP matches stay for {historyDays} days.
+- Your points in the [[colosseum|Arena]], until the week turns. The winner of the week is kept for {championWeeks} weeks.
 - One cookie, only to keep you logged in.
 ## Who sees it
 - Your friends see what is listed in [[friends|Friends and chat]].
 - The people in your [[guild|guild]] see your nickname, level, character, role, how much you helped and whether you are online.
 - The Dungeon ranking shows only the nickname, the floor and the time.
 - In [[pvp|PvP]] and [[raid|Raids]], players see your nickname, level, character, power and the Pals in the formation.
+- In the [[colosseum|Arena]], the ranking shows your nickname, points, wins and losses, and your opponent sees the Pals you picked, in the fight.
 - Whoever runs the game can see your progress, to give support and send gifts.
 ## Your rights
 Under the LGPD, the Brazilian data law, you can ask to see, correct or delete your data. Use Settings, in the Support tab, with the subject "Account problem".

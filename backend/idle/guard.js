@@ -9,7 +9,7 @@
 const { prepareSchema } = require('./schema');
 const { createTitles } = require('./titles');
 
-const RULES = ['balance', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'engine', 'gear/gear', 'gear/recipes'];
+const RULES = ['balance', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 const HOUR = 60 * 60 * 1000;
@@ -121,7 +121,7 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
+  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
@@ -140,6 +140,7 @@ function createGuard(db) {
     const save = full(clean);
     const only = (map, has) => Object.fromEntries(Object.entries(map).filter(([id, n]) => has(id) && n !== 0));
     save.gear = only(save.gear, (key) => r.pieceOf(key));
+    save.skins = r.loadSkins(save.skins);
     save.mats = only(save.mats, (id) => Object.hasOwn(r.MATERIALS, id));
     save.spheres = only(save.spheres, (id) => Object.hasOwn(r.SPHERES, id));
     save.potions = only(save.potions, (id) => Object.hasOwn(r.POTION_COSTS, id));
@@ -153,6 +154,7 @@ function createGuard(db) {
     const worn = {};
     for (const slot of r.SLOTS) if (save.worn[slot] && r.canWear({ ...save, worn }, slot, save.worn[slot])) worn[slot] = save.worn[slot];
     save.worn = worn;
+    if (save.look?.costume && !save.skins.includes(save.look.costume)) delete save.look.costume;
     if (!r.earnedTitles(save.dungeon.record, save.leaders).some(({ id }) => id === save.title)) save.title = '';
     return save;
   }
@@ -192,8 +194,9 @@ function createGuard(db) {
 
     const today = r.dayOf(now);
     const lastDay = today + 1; // o relógio do aparelho pode estar um dia adiantado
-    const grant = { coins: 0, doge: 0, tokens: 0, wealth: 0, xp: 0, mats: {}, any: [], gear: {}, pieces: [], eggs: [0, 0], pals: [], traded: [], caught: 0 };
-    const boostWorth = (key) => (key === 'capture' ? r.BOOSTS.capture.cost : r.BOOSTS.bothXp.cost / 2) / r.BOOST_SECONDS;
+    const grant = { champion: 0, skins: [], coins: 0, doge: 0, tokens: 0, wealth: 0, xp: 0, mats: {}, any: [], gear: {}, pieces: [], eggs: [0, 0], pals: [], traded: [], caught: 0 };
+    // champion não se compra: tem conta própria, logo depois dos presentes.
+    const boostWorth = (key) => (key === 'champion' ? 0 : key === 'capture' ? r.BOOSTS.capture.cost : r.BOOSTS.bothXp.cost / 2) / r.BOOST_SECONDS;
 
     function reward(items, level) {
       for (const item of items) {
@@ -203,7 +206,9 @@ function createGuard(db) {
         else if (kind === 'token') grant.tokens += amount;
         else if (kind === 'sphere') grant.wealth += (r.SPHERES[key]?.cost ?? 0) * amount;
         else if (kind === 'potion') grant.wealth += (r.POTION_COSTS[key] ?? 0) * amount;
+        else if (kind === 'boost' && key === 'champion') grant.champion += amount * 60;
         else if (kind === 'boost') grant.wealth += boostWorth(key) * amount * 60;
+        else if (kind === 'skin') grant.skins.push(key);
         else if (kind === 'egg') grant.eggs[(key ? r.eggOf(key).rare : rare) ? 1 : 0] += amount;
         else if (kind === 'material') add(grant.mats, key, amount);
         else if (kind === 'gear') add(grant.gear, key, amount);
@@ -222,6 +227,10 @@ function createGuard(db) {
       if (!gifts.some((gift) => gift.id === next.giftId)) refuse('gift');
       gifts.forEach((gift) => reward(JSON.parse(gift.items), 1));
     }
+
+    if (count(next.boosts, 'champion') > count(prev.boosts, 'champion') + grant.champion + 1) refuse('gift');
+    if (next.skins.some((skin) => !prev.skins.includes(skin) && !grant.skins.includes(skin))) refuse('gift');
+    const champion = grant.champion > 0 || count(prev.boosts, 'champion') > 0;
 
     // ---- Quantos foram derrotados, e onde.
     const run = next.dungeon.run;
@@ -256,10 +265,10 @@ function createGuard(db) {
       const both = [of(prev, from), of(next, now)];
       return { xp: Math.max(...both.map(({ xp }) => xp)), coins: Math.max(...both.map(({ coins }) => coins)), loot: Math.max(...both.map(({ loot }) => loot)) };
     })();
-    const boosted = (key) => (long || count(prev.boosts, key) > 0 || count(next.boosts, key) > 0 ? 1 + r.XP_BOOST : 1);
+    const boosted = (key) => 1 + (long || count(prev.boosts, key) > 0 || count(next.boosts, key) > 0 ? r.XP_BOOST : 0) + (champion ? r.CHAMPION.xp : 0);
     const more = 1 + bonus.xp / 100;
     const guild = guildPoints.get(id);
-    const richer = 1 + (bonus.coins + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100;
+    const richer = 1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100;
     // O melhor derrotado comum, para quem está em um nível.
     const bestXp = (level) => Math.max(...places.filter(({ id: hunt }) => r.HUNTS[hunt].minLevel <= level || !long).map(({ id: hunt, worth }) => r.xpOf(topOf(hunt, level)) * worth)) * more + 1;
     const bestCoins = Math.max(...places.map(({ id: hunt, worth }) => r.coinsOf(topOf(hunt, next.level)) * worth)) * richer + 1;

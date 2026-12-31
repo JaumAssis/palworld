@@ -67,8 +67,9 @@ export const HEADS = {
   zoe_hat: {"cell": 198, "mane": [[110, 65, 99], [174, 103, 132], [244, 144, 168], [247, 177, 186], [252, 222, 210]]},
   auri_hat: {"cell": 201, "mane": [[50, 75, 113], [68, 120, 157], [88, 168, 204], [141, 194, 210], [211, 228, 219]], "behind": 204},
   zenara_hat: {"cell": 207, "mane": [[90, 78, 96], [139, 125, 127], [192, 176, 160], [212, 199, 180], [238, 230, 208]], "behind": 210},
-  axel_hat: {"cell": 213},
-  splatterina_hat: {"cell": 216},
-  eye_of_cthulhu_mask: {"cell": 219},
-  moon_lord_mask: {"cell": 222},
+  skin_champion: {"cell": 213},
+  axel_hat: {"cell": 216},
+  splatterina_hat: {"cell": 219},
+  eye_of_cthulhu_mask: {"cell": 222},
+  moon_lord_mask: {"cell": 225},
 }

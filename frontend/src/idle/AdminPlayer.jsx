@@ -6,10 +6,11 @@ import { eggName } from './gearText'
 import { useAdminText } from './adminText'
 import { TitleTag } from './AdminTitles'
 import { giftText } from './giftText'
+import { SKIN_IDS } from './skins'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
-const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'egg', 'pal']
-const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, pal: LEVEL_MAX } // iguais aos de backend/idle/admin.js
+const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'egg', 'skin', 'pal']
+const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, skin: 1, pal: LEVEL_MAX } // iguais aos de backend/idle/admin.js
 const ITEMS_MAX = 10
 const BY_NAME = [...SPECIES_IDS].sort((a, b) => PAL_NAMES[a].localeCompare(PAL_NAMES[b]))
 
@@ -128,6 +129,7 @@ function Gift({ busy, onAct }) {
     potion: Object.keys(POTION_COSTS).map((one) => [one, game(`potion_${one}`)]),
     boost: BOOST_EFFECTS.map((one) => [one, game(`boost_${one}`)]),
     egg: EGG_KEYS.map((one) => [one, eggName(one, game)]),
+    skin: SKIN_IDS.map((one) => [one, game(`skin_${one}`)]),
     pal: BY_NAME.map((one) => [one, PAL_NAMES[one]]),
   }[kind]
   const number = Number(amount)
@@ -137,12 +139,12 @@ function Gift({ busy, onAct }) {
 
   function pickKind(next) {
     setKind(next)
-    setId({ sphere: SPHERE_IDS[0], potion: Object.keys(POTION_COSTS)[0], boost: BOOST_EFFECTS[0], egg: EGG_KEYS[0], pal: BY_NAME[0] }[next] ?? '')
-    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1', egg: '1' }[next] ?? '10')
+    setId({ sphere: SPHERE_IDS[0], potion: Object.keys(POTION_COSTS)[0], boost: BOOST_EFFECTS[0], egg: EGG_KEYS[0], skin: SKIN_IDS[0], pal: BY_NAME[0] }[next] ?? '')
+    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1', egg: '1', skin: '1' }[next] ?? '10')
   }
 
   function add() {
-    const item = kind === 'pal' ? { kind, species: id, level: number, lucky: canLucky && lucky } : { kind, ...(options && { id }), amount: number }
+    const item = kind === 'pal' ? { kind, species: id, level: number, lucky: canLucky && lucky } : kind === 'skin' ? { kind, id } : { kind, ...(options && { id }), amount: number }
     setItems([...items, item])
   }
 
@@ -168,7 +170,7 @@ function Gift({ busy, onAct }) {
       <div className="pa-row">
         <label>{t('what')}<select value={kind} onChange={(e) => pickKind(e.target.value)}>{KINDS.map((one) => <option key={one} value={one}>{t(`kind_${one}`)}</option>)}</select></label>
         {options && <label>{t('which')}<select value={id} onChange={(e) => setId(e.target.value)}>{options.map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>}
-        <label>{t(kind === 'pal' ? 'level' : kind === 'boost' ? 'minutes' : 'amount')}<input type="number" min="1" max={MAX[kind]} value={amount} onChange={(e) => setAmount(e.target.value)} onKeyDown={addOnEnter} /></label>
+        {kind !== 'skin' && <label>{t(kind === 'pal' ? 'level' : kind === 'boost' ? 'minutes' : 'amount')}<input type="number" min="1" max={MAX[kind]} value={amount} onChange={(e) => setAmount(e.target.value)} onKeyDown={addOnEnter} /></label>}
         {canLucky && <label className="pa-check"><input type="checkbox" checked={lucky} onChange={(e) => setLucky(e.target.checked)} />{t('lucky')}</label>}
         <button type="button" className="pi-btn" title={t('tipAdd')} disabled={!canAdd} onClick={add}>{t('add')}</button>
       </div>

@@ -5,6 +5,7 @@ import { GEAR } from './gear/gear'
 import { useIdleText } from './strings'
 import Icon from './Icon'
 import ItemIcon from './ItemIcon'
+import SkinPicker from './SkinPicker'
 import TitlePicker from './TitlePicker'
 import { useTitles } from './specialTitles'
 import TrainerSprite from './TrainerSprite'
@@ -131,6 +132,7 @@ export default function Equipment({ engine, game }) {
         </div>
       </section>
       <TitlePicker record={game.dungeon.record} won={game.leaders} title={game.title} onChoose={engine.setTitle} />
+      <SkinPicker owned={game.skins} worn={game.look.costume} trainer={game.trainer} onChoose={engine.setSkin} />
       <section className="ph-card">
         <strong>{t('gearTotal')}</strong>
         {total.length === 0 ? <p>{t('gearTotalNone')}</p> : <ul className="ph-tags">{total.map((line) => <li key={line}>{line}</li>)}</ul>}

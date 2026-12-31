@@ -12,6 +12,10 @@ export function timeLeft(now) {
   return { daily: until(day + 1), weekly: until((weekOf(day) + 1) * 7 - 3) }
 }
 
+// A semana dos eventos, como a Arena: vira no domingo, à 00:00 de Brasília. eventLeft é quanto falta, em minutos.
+export const eventWeekOf = (day) => Math.floor((day + 4) / 7)
+export const eventLeft = (now) => Math.ceil((((eventWeekOf(dayOf(now)) + 1) * 7 - 4) * DAY + BRASILIA - now) / 60000)
+
 // kind é o que conta (engine.js, track). kills: moedas de quantos selvagens do nível do jogador.
 const mission = (group, kind, goal, { kills = 0, items = [], hard = false }) => ({ id: `${group[0]}_${kind}`, group, kind, goal, kills, items, hard })
 export const DAILY = [

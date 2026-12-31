@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MOVE_SLOTS, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentBonus, talentsOf, variantsOf, xpToNext } from './balance'
+import { LUCKY, MOVE_SLOTS, PREDATOR, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentBonus, talentsOf, variantsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
 import { TEAM_MAX } from './engine'
 import { powerOf } from './duelRules'
@@ -29,7 +29,7 @@ function NoEnglish({ texts }) {
 
 const share = (value) => `${Math.min(100, (value / STAT_MAX) * 100)}%`
 
-function Stats({ pal, sheet, game }) {
+export function Stats({ pal, sheet, game }) {
   const { t, num } = useIdleText()
   const { power, defense, speed } = palStats(pal, game.caught[pal.species])
   const { bonus } = game
@@ -69,8 +69,8 @@ function Stats({ pal, sheet, game }) {
   )
 }
 
-// Alguns golpes da ficha não existem na luta e ficam de fora.
-function Moves({ pal, sheet, engine }) {
+// Alguns golpes da ficha não existem na luta e ficam de fora. Sem engine, é só para ver (Arena).
+export function Moves({ pal, sheet, engine }) {
   const { t, num } = useIdleText()
   const say = useSay()
   const inUse = movesOf(pal)
@@ -84,7 +84,7 @@ function Moves({ pal, sheet, engine }) {
           <strong>{say(move.name)}</strong>
           {pal.level < move.level
             ? <span>{t('level')} {move.level}</span>
-            : <button className="ph-btn" aria-pressed={inUse.includes(move.id)} title={`${t(inUse.includes(move.id) ? 'dropMove' : 'pickMove')}: ${say(move.name)}`} onClick={() => engine.toggleMove(pal.id, move.id)}>{t(inUse.includes(move.id) ? 'inUse' : 'use')}</button>}
+            : !engine ? inUse.includes(move.id) && <span>{t('inUse')}</span> : <button className="ph-btn" aria-pressed={inUse.includes(move.id)} title={`${t(inUse.includes(move.id) ? 'dropMove' : 'pickMove')}: ${say(move.name)}`} onClick={() => engine.toggleMove(pal.id, move.id)}>{t(inUse.includes(move.id) ? 'inUse' : 'use')}</button>}
           <small>{say(move.element)} · {t('movePower')} {move.power} · {t('moveCooldown')} {num(Math.round(moveWait(pal, move.id) * 10) / 10)} s</small>
           <p>{say(move.text)}</p>
         </div>
@@ -136,7 +136,7 @@ function Variants({ pal, game, onZoom }) {
         <div>
           <strong>{PAL_NAMES[pal.species]} {t(`variant_${kind}`)}</strong>
           <p className={count > 0 ? 'ph-friend-ok' : undefined}>{count > 0 ? `${done}: ${num(count)}` : pending}</p>
-          <small>{t(`variant_${kind}Text`)}</small>
+          <small>{t(`variant_${kind}Text`).replace('{n}', num(Math.round(1 / (kind === 'lucky' ? LUCKY : PREDATOR).chance)))}</small>
         </div>
       </section>
     )

@@ -176,6 +176,7 @@ try {
 let idleBanOf = () => undefined;
 let attachParty = () => {}; // salas do Palidle (backend/idle/parties.js)
 let attachQueue = () => {}; // e a fila do PvP (backend/idle/queue.js)
+let attachColosseum = () => {}; // e a Arena da semana (backend/idle/colosseum.js)
 let idleTagOf = () => null; // guilda e título ao lado do nome no chat (backend/idle/titles.js)
 let attachGuild = () => {}; // e a conversa das guildas (backend/idle/guilds.js)
 try {
@@ -192,6 +193,7 @@ try {
   idleBanOf = createBanCheck(idleDb);
   attachParty = require('./idle/parties').createParties(idleDb, idleBanOf, guard.group);
   attachQueue = require('./idle/queue').createQueue(idleDb, idleBanOf);
+  attachColosseum = idleRouter.attachColosseum;
 } catch (err) {
   console.error('[idle] rota desativada:', err.message);
 }
@@ -4553,6 +4555,7 @@ io.on('connection', (socket) => {
   connectedSockets.set(playerId, socket);
   attachParty(socket, playerId);
   attachQueue(socket, playerId);
+  attachColosseum(socket, playerId);
   attachGuild(socket, playerId);
 
   // Instrumenta automaticamente todo handler match:*/bot:* registrado nessa conexão daqui pra frente

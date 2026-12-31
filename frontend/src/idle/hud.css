@@ -247,9 +247,27 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 /* Área atual e Pals no chão */
 .ph-area { top: 20px; left: 50%; display: grid; justify-items: center; gap: 12px; transform: translateX(-50%); }
 .ph-plate { display: flex; align-items: center; gap: 10px; padding: 5px 14px; color: var(--ink); background: var(--gold-light); border: 0; box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink); white-space: nowrap; }
+/* Os números da caçada: ao lado do nome da área ou, sem espaço ali, embaixo dele em uma faixa. */
+.ph-spot { position: relative; display: grid; justify-items: center; gap: 12px; }
+.ph-hunt { position: absolute; top: -4px; right: calc(100% + 20px); width: 222px; padding: 6px 8px 8px 12px; background: rgba(11, 27, 66, 0.92); box-shadow: 0 0 0 3px var(--ink); }
+.ph-hunt h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--gold-light); font: 700 14px/1.3 var(--sans); letter-spacing: 0; }
+.ph-hunt dl { display: grid; gap: 3px; margin: 6px 4px 0 0; }
+.ph-hunt dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 18px; cursor: help; }
+.ph-hunt dt { color: var(--soft); }
+.ph-hunt dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ph-hunt .ph-hunt-area_defeated { margin-top: 4px; padding-top: 6px; border-top: 2px solid var(--ink); }
+.ph-hunt > p { margin-top: 6px; color: #ffb27a; font-size: 13px; cursor: help; }
+.ph-hunt.ph-hunt-folded { width: auto; padding-bottom: 6px; white-space: nowrap; }
+@media (max-width: 1500px) {
+  .ph-hunt { position: static; width: auto; max-width: min(430px, 100vw - 24px); }
+  .ph-hunt dl { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .ph-hunt dl div { gap: 6px; }
+  .ph-hunt .ph-hunt-area_defeated { margin: 0; padding: 0; border: 0; }
+}
 .ph-plate strong { font-size: 16px; }
 .ph-plate span { color: #7a4310; }
 .ph-tag { padding: 5px 10px; background: rgba(11, 27, 66, 0.9); }
+.ph-return { display: flex; align-items: center; gap: 12px; }
 .ph-bodies { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 /* O dourado desce conforme o tempo do Pal no chão acaba. */
 .ph-body { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; background: linear-gradient(0deg, var(--gold) var(--left), var(--deep) 0); border: 3px solid var(--ink); cursor: pointer; }
@@ -492,6 +510,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-tile-tower { background: #3f78b8; }
 .ph-tile-dungeon { background: #4f5b7c; }
 .ph-tile-pvp { background: #d99a3a; }
+.ph-tile-colosseum { background: #b8503c; }
 .ph-app-icon:hover .ph-tile { filter: brightness(1.15); }
 .ph-badge { position: absolute; top: -12px; right: -14px; min-width: 26px; padding: 0 5px; color: #fff; background: #c9252d; box-shadow: 0 -2px var(--ink), 0 2px var(--ink), -2px 0 var(--ink), 2px 0 var(--ink); font-size: 13px; line-height: 22px; text-align: center; }
 .ph-news { grid-column: 1 / -1; align-self: end; min-width: 0; padding: 8px 10px; color: var(--cream); background: rgba(255, 255, 255, 0.16); border: 0; text-align: left; text-shadow: inherit; overflow-wrap: anywhere; cursor: pointer; }
@@ -597,7 +616,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-scene { position: relative; inset: auto; grid-column: 1 / -1; height: 68vh; min-height: 460px; margin: 0 -20px; }
   .ph-col { position: static; width: auto; }
   .ph-bottom { right: 12px; bottom: 20px; left: 12px; gap: 20px; }
-  .ph-toasts { top: 130px; left: 12px; display: grid; justify-items: start; gap: 5px; pointer-events: none; }
+  .ph-toasts { top: 210px; left: 12px; display: grid; justify-items: start; gap: 5px; pointer-events: none; }
   .ph-window { position: fixed; top: 50%; width: min(620px, 100% - 40px); max-height: calc(100% - 60px); }
   .ph-phone { flex: none; width: min(300px, 100% - 32px); height: 440px; margin: 16px auto; }
   .ph-phone.ph-phone-min { height: auto; }
@@ -740,6 +759,13 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-auto-facts li { display: flex; align-items: center; gap: 12px; }
 .ph-auto-facts .ph-icon { flex: none; }
 .ph-auto-warn { border-color: #ff9d5c; }
+.ph-hud .ph-travel { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ph-travel li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; border-left: 4px solid var(--ink); }
+.ph-travel li[data-on] { border-left-color: var(--sun); }
+.ph-travel strong { flex: 1; min-width: 150px; }
+.ph-travel span { color: var(--soft); font-size: 13px; }
+.ph-travel b { color: var(--cream); font-variant-numeric: tabular-nums; }
+.ph-travel em { padding: 1px 8px; color: var(--ink); background: #ff9d5c; font-size: 13px; font-style: normal; font-weight: 700; }
 @container (max-width: 640px) {
   .ph-automations { grid-template-columns: minmax(0, 1fr); }
   .ph-automations nav { position: static; }
@@ -874,6 +900,10 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-made { min-height: 20px; margin: 0; color: #7ee89a; font-weight: 700; }
 .ph-dialog { width: min(340px, 100% - 32px); max-height: calc(100% - 32px); margin: auto; padding: 0; overflow: auto; color: inherit; background: none; border: 0; }
 .ph-dialog::backdrop { background: rgba(8, 20, 40, 0.6); }
+.ph-skins p { margin: 6px 0; font-size: 13px; }
+.ph-skin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.ph-skin-list .ph-btn { display: flex; align-items: center; gap: 8px; padding: 6px 10px; text-align: left; }
+.ph-skin-list .ph-btn > span:last-child { display: grid; min-width: 0; }
 .ph-title-list { display: grid; gap: 8px; margin: 8px; padding: 12px; }
 .ph-title-list header { display: flex; align-items: center; justify-content: space-between; }
 .ph-doll-title { min-height: 20px; color: var(--gold-light); }
@@ -1006,7 +1036,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 
 /* PvP e Invasão */
 .ph-tile-raid { background: #5c7a3c; }
-.ph-window.ph-window-pvp, .ph-window.ph-window-raid { left: 50%; z-index: 2; width: min(900px, 100% - 40px); max-height: calc(100% - 60px); box-shadow: 0 0 0 3px var(--ink), 0 12px 40px 10px rgba(6, 12, 30, 0.75); }
+.ph-window.ph-window-pvp, .ph-window.ph-window-colosseum, .ph-window.ph-window-raid { left: 50%; z-index: 2; width: min(900px, 100% - 40px); max-height: calc(100% - 60px); box-shadow: 0 0 0 3px var(--ink), 0 12px 40px 10px rgba(6, 12, 30, 0.75); }
 .ph-group:has(> small, > .ph-btn) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .ph-group > small { color: var(--soft); font-weight: 600; }
 .ph-group > .ph-btn { padding: 3px 9px; font-size: 13px; }
@@ -1083,8 +1113,8 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 [data-tier='platinum'] { --tier: #6fdccb; }
 [data-tier='diamond'] { --tier: #6cb0ff; }
 [data-tier='master'] { --tier: #cf86f5; }
-.ph-window.ph-window-pvp { width: min(1180px, 100% - 40px); }
-.ph-window-pvp .ph-scroll { container-type: inline-size; }
+.ph-window.ph-window-pvp, .ph-window.ph-window-colosseum { width: min(1180px, 100% - 40px); }
+:is(.ph-window-pvp, .ph-window-colosseum) .ph-scroll { container-type: inline-size; }
 .ph-pvp { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 12px; }
 .ph-pvp > div { display: grid; min-width: 0; gap: 12px; }
 .ph-pvp-head { flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; }
@@ -1211,6 +1241,55 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-queue small { display: block; color: var(--soft); }
 @media (max-width: 1100px) {
   .ph-queue { position: fixed; top: 20px; width: min(460px, 100% - 40px); }
+}
+
+/* Arena, o evento da semana */
+.ph-arena-top { position: relative; overflow: hidden; border: 2px solid var(--ink); }
+.ph-arena-top img { display: block; width: 100%; height: auto; min-height: 130px; object-fit: cover; image-rendering: pixelated; }
+.ph-arena-top p { position: absolute; bottom: 8px; left: 8px; display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 14px 6px 8px; background: rgba(6, 12, 30, 0.86); border: 2px solid var(--gold); }
+.ph-arena-top p > span:last-child { display: grid; line-height: 1.25; }
+.ph-arena-top small { color: var(--gold-light); font-weight: 700; }
+.ph-arena-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
+.ph-arena-stats div { display: flex; flex-direction: column-reverse; padding: 8px 6px; text-align: center; background: var(--deep); border: 2px solid var(--ink); }
+.ph-arena-stats dt { color: var(--soft); font-size: 12px; }
+.ph-arena-stats dt::first-letter { text-transform: uppercase; }
+.ph-arena-stats dd { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ph-arena-prize { background: linear-gradient(100deg, #5c4312, var(--well) 70%); border-color: var(--gold); }
+.ph-arena-prize ul { display: grid; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.ph-arena-prize li, .ph-arena-champion { display: flex; align-items: center; gap: 12px; }
+.ph-arena-prize li > span:last-child { display: grid; min-width: 0; }
+.ph-arena-prize li strong { color: var(--gold-light); }
+.ph-arena-champion { margin: 8px 0 0; padding-top: 8px; border-top: 2px dashed #37589c; overflow-wrap: anywhere; }
+.ph-arena-steps { display: grid; gap: 4px; margin: 6px 0 0; padding-left: 22px; }
+.ph-draft { display: grid; gap: 12px; }
+.ph-draft > * { min-width: 0; }
+/* O relógio não some quando a ficha de um Pal faz a janela rolar. */
+.ph-draft-head { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr minmax(110px, 220px) 1fr; align-items: center; gap: 12px; }
+.ph-draft-head > div { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.ph-draft-head > div:last-child { text-align: right; }
+.ph-draft-head small { color: var(--soft); font-weight: 700; }
+.ph-draft-time { justify-items: center; gap: 4px; }
+.ph-draft-time b { font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ph-draft-time i { display: block; width: 100%; height: 10px; background: var(--well); border: 2px solid var(--ink); }
+.ph-draft-time u { display: block; height: 100%; background: var(--sun); transition: width 0.3s linear; }
+.ph-draft-time[data-hurry] b { color: #ff8a7a; }
+.ph-draft-time[data-hurry] u { background: #ff6b5b; }
+.ph-draft-team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ph-draft-team li { position: relative; display: grid; place-items: center; height: 60px; background: var(--deep); border: 2px solid var(--ink); }
+.ph-draft-team li[data-next] { border: 2px dashed var(--sun); }
+.ph-draft-team small { position: absolute; top: 1px; left: 5px; color: var(--soft); }
+.ph-offers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.ph-offers li { display: grid; align-content: start; justify-items: center; gap: 5px; padding-bottom: 8px; text-align: center; background: var(--deep); border: 2px solid var(--ink); }
+.ph-offers .ph-offer-open { border-color: var(--sun); }
+.ph-offers .ph-els { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.ph-offers strong { padding: 0 4px; line-height: 1.2; overflow-wrap: anywhere; }
+.ph-offers .ph-btn { width: calc(100% - 16px); padding: 4px; }
+.ph-hud .ph-offer-pick:not(:disabled) { color: var(--ink); background: var(--sun); font-weight: 800; }
+.ph-hud .ph-offer-pick:hover:not(:disabled) { background: #ffdf70; }
+.ph-draft-wait { padding: 24px; text-align: center; }
+@container (max-width: 700px) {
+  .ph-offers { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .ph-arena-stats { grid-template-columns: 1fr 1fr; }
 }
 
 /* Mercado Clandestino. A Loja gira e vira o mercado: meia volta para sair, meia para chegar (TURN_MS em Hud.jsx). */

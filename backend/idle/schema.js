@@ -106,6 +106,29 @@ function prepareSchema(db) {
       at INTEGER NOT NULL         -- em ms; apagado depois de RAID_DAYS
     );
     CREATE INDEX IF NOT EXISTS idx_idle_duels_player ON idle_duels(player_id, id);
+    -- Arena, o evento da semana (colosseum.js): os pontos, apagados quando a semana vira.
+    CREATE TABLE IF NOT EXISTS idle_colosseum (
+      week INTEGER NOT NULL,
+      player_id INTEGER NOT NULL,
+      points INTEGER NOT NULL,
+      wins INTEGER NOT NULL,
+      losses INTEGER NOT NULL,
+      at INTEGER NOT NULL,        -- a última partida, em ms: desempata
+      PRIMARY KEY (week, player_id)
+    );
+    -- Quem já se enfrentou no dia, para o limite de partidas que valem pontos. a_id < b_id. Apagado no dia seguinte.
+    CREATE TABLE IF NOT EXISTS idle_colosseum_fights (
+      a_id INTEGER NOT NULL,
+      b_id INTEGER NOT NULL,
+      day INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_colosseum_fights ON idle_colosseum_fights(a_id, b_id, day);
+    -- Quem ganhou cada semana. A chave garante um prêmio só. Apagado depois de algumas semanas.
+    CREATE TABLE IF NOT EXISTS idle_colosseum_winners (
+      week INTEGER PRIMARY KEY,
+      player_id INTEGER NOT NULL,
+      points INTEGER NOT NULL
+    );
     -- Guildas (guilds.js). name_key e tag_key: sem acento, maiúscula nem espaço, para não haver duas iguais.
     CREATE TABLE IF NOT EXISTS idle_guilds (
       id INTEGER PRIMARY KEY AUTOINCREMENT,

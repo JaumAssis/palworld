@@ -56,7 +56,8 @@ export const CATCH_MAX = 0.6
 export const NEWCOMER = { until: 5, times: 4 }
 
 // Versões especiais. chance é por Pal que aparece.
-export const LUCKY = { chance: 1 / 1000, hp: 1.2, atk: 1.15, def: 1.15, talent: 50, reward: 20 }
+// catch multiplica a chance de captura da espécie.
+export const LUCKY = { chance: 1 / 5000, catch: 0.5, hp: 1.2, atk: 1.15, def: 1.15, talent: 50, reward: 20 }
 // Só as espécies que têm o desenho da versão (floor, em species.js).
 export const variantsOf = (id) => ['lucky', 'predator'].filter((_, n) => SPECIES[id].floor[2 + n] > 0)
 export const PREDATOR = { chance: 1 / 400, hp: 6, atk: 1.5, reward: 15 }

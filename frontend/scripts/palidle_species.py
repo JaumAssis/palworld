@@ -215,6 +215,8 @@ def by_time(order):
 
 # Tamanho no mapa: até quantos metros vai cada classe e quantos pixels o Pal ocupa. O jogador tem 71.
 SIZES = [('tiny', 0.95, 34), ('small', 1.4, 42), ('medium', 2.1, 56), ('large', 3.3, 76), ('giant', 99, 104)]
+# Quem é comprido e muito fino some na conta de baixo: a escala é escolhida à mão.
+SCALES = {'skutlass': 2, 'skutlass_ignis': 2}
 METERS = {'chikipi': 0.7, 'lamball': 0.9, 'cattiva': 1.0}  # sem altura nos arquivos
 
 
@@ -235,7 +237,7 @@ def size(i, sheet):
         meters = max(meters, 2)
     name, _, pixels = next(c for c in SIZES if meters <= c[1])
     # Só os gigantes crescem, e pouco: esticar demais estragaria o pixel art.
-    return {'size': name, 'scale': round(min(1.35 if name == 'giant' else 1, pixels / extent), 2)}
+    return {'size': name, 'scale': SCALES.get(i) or round(min(1.35 if name == 'giant' else 1, pixels / extent), 2)}
 
 
 def read(path):

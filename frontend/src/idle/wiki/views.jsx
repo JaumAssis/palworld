@@ -29,6 +29,8 @@ import GiftArt from '../GiftArt'
 import Icon from '../Icon'
 import ItemIcon from '../ItemIcon'
 import PotionIcon from '../PotionIcon'
+import SkinArt from '../SkinArt'
+import { SKIN_IDS } from '../skins'
 import SphereIcon from '../SphereIcon'
 import Stars from '../Stars'
 import TierIcon from '../TierIcon'
@@ -386,4 +388,9 @@ export function TitleTable() {
   const floors = TITLES.map(({ id, at }) => [id, 'cave', `${t('wk_deepFloor')} ${at} ${t('wk_inDungeon')}`])
   const leaders = LEADER_TITLES.map(({ id }) => [id, 'leaders', t(id === 'keeper' ? 'wk_allKeys' : 'wk_beatZenara')])
   return <Table head={[t('title'), t('wk_how')]} rows={[...floors, ...leaders].map(([id, icon, how]) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><Icon name={icon} size={24} />{t(`title_${id}`)}</span>, how] }))} />
+}
+
+export function SkinTable() {
+  const { t } = useWikiText()
+  return <Table head={[t('skinOne'), t('wk_how')]} rows={SKIN_IDS.map((id) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><SkinArt id={id} size={96} />{t(`skin_${id}`)}</span>, t(`skinFrom_${id}`)] }))} />
 }

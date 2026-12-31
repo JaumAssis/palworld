@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { socket } from '../socket'
 import { createEngine } from './engine'
+import { createDrafts } from './drafts'
 import { createDuels } from './duels'
 import { createGuild } from './guildDeals'
 import { createMarket } from './marketDeals'
@@ -63,6 +64,7 @@ function Play({ store }) {
     return store.flush()
   })
   const [duels] = useState(() => createDuels(socket, beforeLeave))
+  const [drafts] = useState(() => createDrafts(socket))
   const game = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
   const requests = useSyncExternalStore(store.subscribe, store.getRequests)
@@ -72,12 +74,16 @@ function Play({ store }) {
   const answers = useSyncExternalStore(store.subscribe, store.getAnswers)
   const { eco, ultra, duelScreen } = useSettings()
   const { phase } = useSyncExternalStore(duels.subscribe, duels.getSnapshot)
-  const resting = ultra && game.active && game.tour && phase !== 'fight' && (phase === 'idle' || !duelScreen) // sem as telas, ninguém veria a luta
+  const { phase: draftPhase } = useSyncExternalStore(drafts.subscribe, drafts.getSnapshot)
+  const drafting = draftPhase !== 'idle'
+  const resting = ultra && game.active && game.tour && ['idle', 'queue'].includes(draftPhase) && phase !== 'fight' && (phase === 'idle' || !duelScreen) // sem as telas, ninguém veria a luta
 
   // Sem o mapa, a tela não precisa mudar 20 vezes por segundo.
   useEngineClock(engine, resting ? 10000 : eco ? 250 : 50)
   useEffect(() => party.connect(), [party])
   useEffect(() => duels.connect(), [duels])
+  useEffect(() => drafts.connect(), [drafts])
+  useEffect(() => duels.hold(drafting), [duels, drafting])
   useEffect(() => guilds.chat.connect(), [guilds])
   const { id: guildId, level: guildLevel = 0 } = guild.guild ?? {}
   useEffect(() => { guilds.chat.refresh() }, [guilds, guildId])
@@ -100,7 +106,7 @@ function Play({ store }) {
 
   return (
     <BeforeLeave value={beforeLeave}>
-      {resting ? <UltraEconomy game={game} /> : game.active ? <Hud engine={engine} game={game} onSync={beforeLeave} party={party} duels={duels} market={market} guilds={guilds} guild={guild} people={people} requests={requests} onRequests={store.setRequests} answers={answers} onAnswers={store.readAnswers} /> : <Welcome engine={engine} nick={store.getNick()} />}
+      {resting ? <UltraEconomy game={game} /> : game.active ? <Hud engine={engine} game={game} onSync={beforeLeave} party={party} duels={duels} drafts={drafts} market={market} guilds={guilds} guild={guild} people={people} requests={requests} onRequests={store.setRequests} answers={answers} onAnswers={store.readAnswers} /> : <Welcome engine={engine} nick={store.getNick()} />}
       {status === 'offline' && <p className="pi-unsaved" role="alert">{t('unsaved')}</p>}
     </BeforeLeave>
   )

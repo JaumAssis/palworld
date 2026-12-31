@@ -1,12 +1,13 @@
 import { loadImage } from './loadImage'
 import { palSheet } from './sprites'
 import { HEAD, drawActor, drawBar, drawBlast, drawFainted, drawText, topOf } from './drawing'
+import arenaUrl from './colosseum/board.png'
 import boardUrl from './raid/board.png'
 import fieldUrl from './raid/field.png'
 import fortUrl from './raid/fort.png'
 
-// O desenho de uma luta entre jogadores (duelRules.js): o tabuleiro do PvP, visto de cima, e a Invasão, vista de perto, da altura do chão.
-export const VIEW = { arena: { w: 480, h: 360 }, raid: { w: 480, h: 270 } }
+// O desenho de uma luta entre jogadores (duelRules.js): o tabuleiro do PvP e o da Arena, vistos de cima, e a Invasão, vista de perto, da altura do chão.
+export const VIEW = { arena: { w: 480, h: 360 }, colosseum: { w: 480, h: 360 }, raid: { w: 480, h: 270 } }
 const TOWER = { w: 112, h: 200, x: 4, y: 40, tops: [84, 68, 68] } // tops: onde pisa quem está em cima, em cada material
 const WALL = { w: 96, h: 144, x: 78, y: 110 }
 const EFFECT = 0.45 // segundos de um golpe na tela
@@ -14,7 +15,7 @@ const FLOAT = 0.9 // e do número do dano
 
 const images = {}
 export async function loadDuel(kind) {
-  const urls = kind === 'arena' ? { board: boardUrl } : { field: fieldUrl, fort: fortUrl }
+  const urls = { arena: { board: boardUrl }, colosseum: { sand: arenaUrl }, raid: { field: fieldUrl, fort: fortUrl } }[kind]
   await Promise.all(Object.entries(urls).map(async ([key, url]) => { images[key] ??= await loadImage(url) }))
   return images
 }
@@ -22,8 +23,8 @@ export async function loadDuel(kind) {
 // Onde uma casa da conta fica no desenho.
 // No PvP, quem está no lado 1 vê o tabuleiro virado: os próprios Pals ficam sempre embaixo.
 function spotOf(kind, unit, { tower, mine }) {
-  if (kind === 'arena' && mine === 1) return { x: 88 + 76 * (4 - unit.x), y: 67 + 42 * (6 - unit.y) }
-  if (kind === 'arena') return { x: 88 + 76 * unit.x, y: 67 + 42 * unit.y }
+  if (kind !== 'raid' && mine === 1) return { x: 88 + 76 * (4 - unit.x), y: 67 + 42 * (6 - unit.y) }
+  if (kind !== 'raid') return { x: 88 + 76 * unit.x, y: 67 + 42 * unit.y }
   const x = 20 + 23 * unit.x
   return unit.post?.startsWith('tower') ? { x, y: TOWER.y + TOWER.tops[tower] + (unit.y > 0 ? 3 : 0) } : { x, y: 222 + 18 * unit.y }
 }
@@ -51,7 +52,7 @@ export function noteHits(view, duel) {
 export function drawDuel(ctx, art, kind, setup, duel, view, now, passed) {
   const { w, h } = VIEW[kind]
   ctx.imageSmoothingEnabled = false
-  ctx.drawImage(kind === 'arena' ? art.board : art.field, 0, 0, w, h)
+  ctx.drawImage({ arena: art.board, colosseum: art.sand, raid: art.field }[kind], 0, 0, w, h)
   const actors = duel.units.map((unit) => {
     const spot = spotOf(kind, unit, setup)
     const last = view.at.get(unit.id) ?? spot

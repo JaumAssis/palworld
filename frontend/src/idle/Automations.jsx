@@ -2,14 +2,15 @@ import { memo, useMemo, useState } from 'react'
 import { AUTOMATIONS, POTION_AT, POTION_IDS, RESTOCK_MAX } from './engine'
 import { KEEP_RULES, QUALITY_STEPS, RARITY_STEPS, TALENT_KEYS, activeRules, keepsPal } from './keepRules'
 import { QUALITIES } from './marketRules'
-import { SPHERE_NAMES, useIdleText } from './strings'
+import { HUNT_CHECK, RETURN_SECONDS } from './huntRules'
+import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Icon from './Icon'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
 
 const STEP = 5 // quanto o − e o + mudam
 const TALENT_STEP = 5
-const GROUPS = { autoHunt: ['auto', 'restock', 'autoPotion', 'restockPotion'], autoPals: ['autoKeep', 'autoSell'] }
+const GROUPS = { autoHunt: ['auto', 'restock', 'autoPotion', 'restockPotion', 'autoTravel', 'autoReturn'], autoPals: ['autoKeep', 'autoSell'] }
 
 // Número com − e +. O que está sendo digitado só vale quando é aceito pelo jogo.
 function Amount({ label, value, max, onSet }) {
@@ -139,11 +140,49 @@ function SellSetup({ game, onOpen }) {
   )
 }
 
+const SHOWN = 3
+// As melhores áreas abertas para o Pal em campo, e a de agora se não estiver entre elas.
+function TravelSetup({ engine, game }) {
+  const { t, num } = useIdleText()
+  const ranked = engine.rankHunts()
+  const list = ranked.filter(({ id }, n) => n < SHOWN || id === game.hunt)
+  const rate = (n, digits) => n.toLocaleString(t('locale'), { maximumFractionDigits: digits })
+  return (
+    <>
+      <h3 className="ph-group">{t('bestForPal')} {palName(game.team.find((pal) => pal.id === game.active))}</h3>
+      <ol className="ph-travel">
+        {list.map(({ id, kills, xp, safe }) => (
+          <li key={id} className="ph-card" data-on={id === game.hunt || undefined}>
+            <strong>{ranked.findIndex((one) => one.id === id) + 1}. {t(id)}{id === game.hunt && <small>{t('youAreHere')}</small>}</strong>
+            <span>{t('xpRate')} <b>{xp < 10 ? rate(xp, 1) : num(Math.round(xp))}</b></span>
+            <span>{t('killRate')} <b>{rate(kills, 2)}</b></span>
+            {!safe && <em title={t('areaDangerHint')}>{t('dangerous')}</em>}
+          </li>
+        ))}
+      </ol>
+      <ul className="ph-auto-facts">
+        {[['map', 'travelFactOpen'], ['cross', 'travelFactSafe'], ['swords', 'travelFactWhen'], ['home', 'travelFactManual']].map(([icon, key]) => <li key={key} className="ph-card"><Icon name={icon} size={24} /><span>{t(key).replace('{n}', HUNT_CHECK)}</span></li>)}
+      </ul>
+    </>
+  )
+}
+
+function ReturnSetup() {
+  const { t } = useIdleText()
+  return (
+    <ul className="ph-auto-facts">
+      {[['cross', 'returnFactHeal'], ['map', 'returnFactWhere'], ['home', 'returnFactStay']].map(([icon, key]) => <li key={key} className="ph-card"><Icon name={icon} size={24} /><span>{t(key).replace('{n}', RETURN_SECONDS)}</span></li>)}
+    </ul>
+  )
+}
+
 const ICONS = {
   auto: (game, size) => <SphereIcon id={game.sphere} size={size} />,
   restock: (_game, size) => <Icon name="shop" size={size} />,
   autoPotion: (_game, size) => <Icon name="cross" size={size} />,
   restockPotion: (game) => <PotionIcon id={game.potion} small />,
+  autoTravel: (_game, size) => <Icon name="map" size={size} />,
+  autoReturn: (_game, size) => <Icon name="home" size={size} />,
   autoKeep: (_game, size) => <Icon name="chest" size={size} />,
   autoSell: (_game, size) => <Icon name="coin" size={size} />,
 }
@@ -158,6 +197,8 @@ export default function Automations({ engine, game }) {
     restock: () => `+${game.restockAmount}`,
     autoPotion: () => t('autoAt').replace('{n}', game.potionAt),
     restockPotion: () => `+${game.potionAmount}`,
+    autoTravel: () => t(game.hunt),
+    autoReturn: () => t(game.autoTravel ? 'returnBest' : 'returnSame'),
     autoKeep: () => `${activeRules(game.keep).length} ${t(activeRules(game.keep).length === 1 ? 'ruleOne' : 'ruleMany')}`,
     autoSell: () => `${num(game.sold.n)} ${t('soldPals')}`,
   }
@@ -166,6 +207,8 @@ export default function Automations({ engine, game }) {
     restock: () => <div className="ph-card"><Amount label={t('restockAmount')} value={game.restockAmount} max={RESTOCK_MAX} onSet={engine.setRestockAmount} /></div>,
     autoPotion: () => <div className="ph-card"><PotionSetup engine={engine} game={game} /></div>,
     restockPotion: () => <div className="ph-card"><Amount label={t('restockAmount')} value={game.potionAmount} max={RESTOCK_MAX} onSet={engine.setPotionAmount} /></div>,
+    autoTravel: () => <TravelSetup engine={engine} game={game} />,
+    autoReturn: () => <ReturnSetup />,
     autoKeep: () => <KeepRules engine={engine} saved={game.keep} box={game.box} on={game.autoKeep} />,
     autoSell: () => <SellSetup game={game} onOpen={choose} />,
   }

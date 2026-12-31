@@ -55,6 +55,7 @@ export default function MapWindow({ engine, game, onClose }) {
   return (
     <>
       <p className="ph-note">{t(!game.base && (game.fighting || game.baseLock > 0) ? 'mapHeld' : 'mapHint')}</p>
+      {game.autoTravel && <p className="ph-card ph-auto-warn" role="note">{t('mapAuto')}</p>}
       <h3 className="ph-group">{t('bestArea')}</h3>
       {row(best)}
       {next && <p className="ph-card">{t('nextArea')}: <strong>{t(next)}</strong>, {t('levelWord')} {HUNTS[next].minLevel}</p>}

@@ -25,6 +25,7 @@ export function createDuels(socket, onSync) {
   let late = null
   let hide = null
   let live = false
+  let held = false // na Arena (drafts.js) a fila do PvP espera
 
   function set(change) {
     state = { ...state, ...change }
@@ -45,17 +46,24 @@ export function createDuels(socket, onSync) {
 
   function again(ms) {
     clearTimeout(next)
-    if (live && getSettings().duelAuto) next = setTimeout(join, ms)
+    if (live && !held && getSettings().duelAuto) next = setTimeout(join, ms)
   }
 
   // O servidor luta com os Pals que estão gravados, então o progresso é gravado antes.
   async function join() {
     if (state.phase !== 'idle' || state.busy) return
+    if (held) {
+      set({ message: 'draftFirst' })
+      return
+    }
     clearTimeout(next)
     set({ busy: true, message: null })
     const answer = await Promise.resolve(onSync?.()).then(() => ask('join', { auto: getSettings().duelAuto }), () => ({ error: 'offline' }))
     if (!live) return
-    if (answer.error) {
+    if (held) {
+      if (!answer.error) ask('leave')
+      set({ ...FREE })
+    } else if (answer.error) {
       if (STOPS.includes(answer.error)) setSetting('duelAuto', false)
       set({ busy: false, message: ERRORS[answer.error] ?? 'offline' })
       again(RETRY)
@@ -86,7 +94,7 @@ export function createDuels(socket, onSync) {
     'duel:count': ({ count }) => { if (state.phase === 'queue') set({ count }) },
     'duel:fight': (fight) => {
       playSound('friend')
-      if (!getSettings().duelScreen || document.hidden) {
+      if (held || !getSettings().duelScreen || document.hidden) {
         tell(fight)
         return
       }
@@ -140,6 +148,21 @@ export function createDuels(socket, onSync) {
       setSetting('duelAuto', true)
       if (state.phase === 'queue') ask('join', { auto: true }) // já estava esperando: só avisa o servidor, sem perder a vez
       else join()
+    },
+    // Sai da fila sem desligar a automática, que volta sozinha depois.
+    hold(on) {
+      if (held === on) return
+      held = on
+      if (!on) {
+        set({ message: null })
+        again(1000)
+        return
+      }
+      clearTimeout(next)
+      if (state.phase === 'queue') {
+        ask('leave')
+        set({ ...FREE, message: null })
+      }
     },
     finish,
     closeResult: () => set({ result: null }),

@@ -81,6 +81,7 @@ const APPS = {
   leaders: { icon: 'leaders', size: 56, parent: 'battles' },
   dungeon: { icon: 'cave', size: 54, parent: 'battles' },
   pvp: { icon: 'pvp', size: 54, parent: 'battles' },
+  colosseum: { icon: 'colosseum', size: 56, parent: 'battles' },
   raid: { icon: 'raid', size: 54, parent: 'battles' },
 }
 const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)

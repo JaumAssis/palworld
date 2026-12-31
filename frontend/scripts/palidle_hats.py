@@ -678,6 +678,26 @@ def golden_crown(h):
     f.flat(f.arc(5.6, half, 2, 0.9) & (f.px[..., 3] > 0), GOLD[0])
 
 
+def laurel(h):
+    """Coroa de louros de ouro, da skin de campeão da Arena: as folhas sobem dos lados e se abrem na testa."""
+    f, half = h.f, h.wide(9.8, 11.2)
+    line = lambda x: 5 + 2.2 * math.sqrt(max(0, 1 - (x / half) ** 2))
+    leaves = []
+    for s in ((1,) if h.side else (1, -1)):
+        for x in ((7.4, 3, -1.4, -5.8, -9.8) if h.side else (3, 6.4, 9.4)):
+            x, way = (x, -1) if h.side else (s * x, s)
+            y = line(x) + 0.8
+            leaves.append((f.poly((x - way * 1.6, y), (x - way * 1.2, y - 2.6), (x + way * 1.8, y - 5), (x + way * 1.6, y - 1.6)), (x - way, y - 0.8), (x + way * 1.2, y - 3.8)))
+    band = f.arc(5, half, 2.2, 1.8)
+    f.part(np.logical_or.reduce([band, *(leaf for leaf, *_ in leaves)]), GOLD, tone=3)
+    f.flat(band, GOLD[1])
+    for _, foot, tip in leaves:
+        f.flat(f.line(foot, tip, w=0.9), GOLD[4])
+    if not h.back:
+        x = half * 0.94 if h.side else 0
+        f.part(f.ell(x, line(x) + 0.4, 1.3 if h.side else 1.8, 2), CYAN, tone=2)
+
+
 def royal(h, velvet, metal):
     """Coroa fechada: veludo, arcos de metal e a barra com pedras."""
     f, half = h.f, h.wide(10.4, 11.8)
@@ -1259,7 +1279,7 @@ HATS = {
     'marcus_hat': (marcus, {'mane': tint(T('#d4a850'))}), 'victor_hat': (victor, {'mane': tint(ramp('#4c4c5c', '#84848f', '#c4c4cc', '#ececf0', '#ffffff'))}),
     'lily_hat': (lily, {'mane': tint(T('#d0e4d8'))}), 'bjorn_hat': (bjorn, {'mane': tint(ramp('#6c7894', '#a4b0c8', '#d8e0ec', '#f4f8fc', '#ffffff'))}),
     'saya_hat': (saya, {'mane': tint(T('#5454b4'))}), 'zoe_hat': (zoe, {'mane': tint(T('#f490a8'))}), 'auri_hat': (auri, {'mane': tint(T('#58a8cc'))}), 'zenara_hat': (zenara, {'mane': tint(T('#c0b0a0'))}),
-    'axel_hat': (axel, {}), 'splatterina_hat': (splatterina, {}), 'eye_of_cthulhu_mask': (cthulhu, {}), 'moon_lord_mask': (moon_lord, {}),
+    'skin_champion': (laurel, {}), 'axel_hat': (axel, {}), 'splatterina_hat': (splatterina, {}), 'eye_of_cthulhu_mask': (cthulhu, {}), 'moon_lord_mask': (moon_lord, {}),
 }
 
 

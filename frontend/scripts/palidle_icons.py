@@ -383,9 +383,43 @@ def market(i):
         i.flat(i.rect(x - 0.3, 16.4, x + 0.5, 18.4), INK)
 
 
+def colosseum(i):
+    """O estádio, com arcos e o portão, e uma flâmula em cima."""
+    stone = ramp('#8a5a44', '#b98660', '#dcb384', '#f3d9ae', '#fff3d8')
+    i.part(i.rect(15.2, 1, 16.8, 9), WOOD, tone=3)
+    i.part(i.poly((16.8, 1.4), (25, 3.8), (16.8, 6.4)), RED, tone=3)
+    bowl = i.part(i.poly((2, 9.6), (7, 8), (16, 7.4), (25, 8), (30, 9.6), (30, 28.4), (16, 30), (2, 28.4)), stone, tone=2)
+    i.flat(i.ell(16, 9.6, 12.4, 1.7), stone[0])
+    i.flat(i.rect(2, 18, 30, 19.2) & bowl, stone[0])
+    i.flat(i.rect(2, 19.2, 30, 20.4) & bowl, stone[4])
+    for x in (6, 11, 16, 21, 26):
+        i.flat(i.ell(x, 14, 1.5) | i.rect(x - 1.5, 14, x + 1.5, 17.2), INK)
+    for x in (6, 26):
+        i.flat(i.ell(x, 23.4, 1.5) | i.rect(x - 1.5, 23.4, x + 1.5, 27.4), INK)
+    i.part(i.ell(16, 24, 4.4) | i.rect(11.6, 24, 20.4, 30), GOLD, tone=2)
+    i.flat(i.ell(16, 24.4, 2.7) | i.rect(13.3, 24.4, 18.7, 30), INK)
+
+
+def champion(i):
+    """Um troféu com a coroa de louros."""
+    for side in (-1, 1):
+        for n in range(5):
+            a = np.radians(64 - n * 30)
+            x, y = 16 + side * np.cos(a) * 12.4, 15 + np.sin(a) * 11.6
+            i.part(i.ell(x, y, 2.5, 3.1), GREEN, tone=2 + n % 2)
+    i.part(i.line((9.6, 9.4), (7.6, 12), (11.6, 16.4), w=2) | i.line((22.4, 9.4), (24.4, 12), (20.4, 16.4), w=2), GOLD, tone=1)
+    i.part(i.rect(14.4, 18, 17.6, 24.4), GOLD, tone=1)
+    i.part(i.poly((9.4, 6), (22.6, 6), (21.6, 14.6), (16, 20), (10.4, 14.6)), GOLD, tone=2)
+    i.part(i.rect(8.6, 4.4, 23.4, 7.2, 1), GOLD, tone=3)
+    i.flat(i.poly((16, 8.6), (17.3, 11), (19.8, 11.3), (17.9, 13), (18.5, 15.6), (16, 14.2), (13.5, 15.6), (14.1, 13), (12.2, 11.3), (14.7, 11)), RED[2])
+    i.part(i.rect(10.4, 24, 21.6, 29.4, 1), WOOD, tone=2)
+    i.flat(i.rect(13, 25.8, 19, 27.4), GOLD[3])
+
+
 ICONS = {
     'shop': shop, 'journal': journal, 'map': treasure_map, 'book': paldex, 'help': wiki,
     'playerXp': player_xp, 'palXp': pal_xp, 'bothXp': both_xp, 'cleaver': cleaver, 'fright': horror, 'loot': loot, 'leaders': leaders, 'raid': palisade, 'thief': thief, 'market': market,
+    'colosseum': colosseum, 'champion': champion,
 }
 
 

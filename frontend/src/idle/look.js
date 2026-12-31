@@ -1,3 +1,5 @@
+import { isSkin } from './skins.js'
+
 // Aparência do jogador: troca as cores originais do sprite por outra paleta, sem criar arquivo novo.
 // Aqui não há DOM: recolor() recebe os pixels prontos (ver sprites.js).
 
@@ -56,12 +58,14 @@ export const swatch = (trainer, part, id) => {
   return `#${tones[Math.floor(tones.length * 0.6)]}`
 }
 
-// Vem do localStorage, que a pessoa pode editar: só passa opção conhecida.
+// Vem do localStorage, que a pessoa pode editar: só passa opção conhecida. costume é a skin em uso (skins.js); se a pessoa tem
+// mesmo a skin, quem confere é engine.js e, no servidor, guard.js.
 export function cleanLook(raw) {
-  return Object.fromEntries(PARTS.map((part) => {
+  const colors = Object.fromEntries(PARTS.map((part) => {
     const id = raw?.[part]
     return [part, typeof id === 'string' && Object.hasOwn(COLORS[part], id) ? id : 'original']
   }))
+  return isSkin(raw?.costume) ? { ...colors, costume: raw.costume } : colors
 }
 
 export const NICK_MAX = 16
