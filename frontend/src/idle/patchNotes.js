@@ -6,10 +6,16 @@ export const PATCH_NOTES = [
     pt: [
       'Arena: a vitória e a derrota agora entram no placar em todas as partidas. Antes, da quarta do dia contra a mesma pessoa em diante, nada era contado. Os pontos continuam só nas três primeiras, e a tela avisa antes.',
       'Armário de recursos: agora não tem mais limite, e a melhoria dele saiu. O depósito de Pals continua com melhorias, até 10.000.',
+      'Telas: o tamanho dos painéis agora acompanha a tela. Em monitor pequeno tudo cabe sem a página rolar, e em monitor muito grande os painéis crescem.',
+      'Equipamento: a peça que você ganha agora aparece com o aviso Novo, no começo da mochila, até você clicar nela.',
+      'Invasão: a trava por poder parecido saiu. Do nível 50 em diante, qualquer base pode ser invadida, e um aviso conta quando você chega lá. O escudo de 8 horas depois de uma invasão continua, e quem está com ele pode invadir.',
     ],
     en: [
       'Arena: wins and losses now go to your record in every match. Before, from the fourth of the day against the same person on, nothing was counted. Points still come only from the first three, and the screen tells you before.',
       'Resources cabinet: it has no limit anymore, and its upgrade is gone. The Pal storage still has upgrades, up to 10,000.',
+      'Screens: the panel size now follows your screen. On a small monitor everything fits without scrolling the page, and on a very large one the panels grow.',
+      'Equipment: a piece you get now shows a New tag, at the start of the bag, until you click it.',
+      'Raid: the similar power lock is gone. From level 50 on, any base can be raided, and a notice tells you when you get there. The 8-hour shield after a raid stays, and whoever has it can still raid.',
     ],
   },
   {

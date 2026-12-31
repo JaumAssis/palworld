@@ -110,6 +110,8 @@ function cleanSave(raw) {
       }
     }),
     gear: map(raw.gear, (n) => int(n, 0, 999), MAX_GEAR), // equipamento guardado: peça e raridade -> quantas
+    ...(typeof raw.raidTold === 'boolean' && { raidTold: raw.raidTold }), // já viu o aviso de que as invasões abriram
+    newGear: (Array.isArray(raw.newGear) ? raw.newGear : []).slice(-200).map(id).filter(Boolean), // as que ainda mostram "Novo"
     worn: map(raw.worn, id, 9), // o que está vestido em cada vaga
     mats: map(raw.mats, (n) => int(n, 0, 1e6)),
     skins: (Array.isArray(raw.skins) ? raw.skins : []).slice(0, SKINS_MAX).map(id).filter(Boolean), // a em uso é look.costume; guard.js confere

@@ -12,7 +12,7 @@ import Automations from './Automations'
 import Badge from './Badge'
 import { BLESSINGS } from './blessRules'
 import { statLine } from './gearText'
-import { THIEF } from './raidRules'
+import { RAID_LEVEL, STEAL, THIEF } from './raidRules'
 import { offersOf } from './statueRules'
 import { BUTCHER, FRIGHT } from './sacrificeRules'
 import Bless from './Bless'
@@ -452,6 +452,26 @@ function PartyNews({ party, state: { invite, message, room } }) {
   )
 }
 
+// Uma vez só, ao chegar ao nível das invasões.
+function RaidsOpen({ guarded, onOpen, onLater }) {
+  const { t } = useIdleText()
+  return (
+    <div className="ph-panel ph-window ph-window-gift ph-victory" role="dialog" aria-label={t('raidsOpenTitle')}>
+      <h2 className="ph-title"><PixelText>{t('raidsOpenTitle')}</PixelText></h2>
+      <div className="ph-scroll">
+        <Icon name="raid" size={112} />
+        <p><strong>{t('raidsOpenLead').replace('{n}', RAID_LEVEL)}</strong></p>
+        <p>{t('raidsOpenText').replace('{steal}', Math.round(STEAL * 100))}</p>
+        <p className="ph-card">{t(guarded ? 'raidsOpenGuarded' : 'raidsOpenGuard')}</p>
+        <div className="ph-ask">
+          <button className="ph-btn" autoFocus title={t('tipSetGuard')} onClick={onOpen}>{t(guarded ? 'seeRaids' : 'setGuard')}</button>
+          <button className="ph-btn" title={t('tipLater')} onClick={onLater}>{t('later')}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // A base sem ninguém para defender. "Depois" esconde o aviso até o jogo ser aberto de novo; o número no ícone fica.
 function GuardAlert({ onOpen, onLater }) {
   const { t } = useIdleText()
@@ -590,6 +610,8 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   const locked = !game.base && !game.dungeon.run && (game.fighting || game.baseLock > 0)
 
   const inRoom = lobby.room && !lobby.room.started
+  // Nada na frente da caçada: dá para mostrar um aviso.
+  const calm = !touring && !game.battle && !game.dungeon.run && !open && !inRoom && !watching && !game.victory && game.inbox.length === 0 && !duel.result && !showing
   const openRoom = (foe) => {
     setOpen(null)
     party.open(foe)
@@ -664,7 +686,8 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
         {draft.result && !touring && !duel.result && <DraftResult fight={draft.result} onClose={drafts.closeResult} />}
         {draft.phase !== 'idle' && open !== 'colosseum' && !touring && <DraftBar draft={draft} onOpen={() => setOpen('colosseum')} onLeave={drafts.leave} />}
         {draft.phase === 'idle' && (duel.phase === 'queue' || (duelAuto && duel.phase === 'idle' && arena)) && open !== 'pvp' && !touring && <QueueBar duel={duel} auto={duelAuto} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
-        {game.unguarded && draft.phase === 'idle' && (duel.phase !== 'queue' || duelAuto) && !later && !touring && !game.battle && !game.dungeon.run && !open && !inRoom && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
+        {game.raidsOpen && calm && <RaidsOpen guarded={!game.unguarded} onOpen={() => { engine.seeRaids(); setOpen('raid') }} onLater={() => { engine.seeRaids(); setLater(true) }} />}
+        {game.unguarded && !game.raidsOpen && calm && draft.phase === 'idle' && (duel.phase !== 'queue' || duelAuto) && !later && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
         {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} drafts={drafts} draft={draft} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} />}
         {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}

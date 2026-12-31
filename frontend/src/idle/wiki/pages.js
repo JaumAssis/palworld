@@ -988,13 +988,13 @@ Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], at
 @fort
 ## Invadir
 - Quem luta é o seu time de agora, com a vida cheia. São {raidDaily} invasões por dia, e não dá para repetir a mesma pessoa no dia.
-- Só aparecem bases com um poder entre {rangeLow}% e {rangeHigh}% do seu.
+- Pode aparecer a base de qualquer pessoa do nível {raidLevel} em diante, mais forte ou mais fraca que você.
 - **Se vencer:** você leva {steal}% de cada material do [[base|armário]]. O cofre da pessoa diminui isso.
 - **Se perder:** você vira **Ladrão**: os Pals deixam {thiefLoss}% menos itens por {thiefHours} horas, e você não invade nesse tempo. A Poção dos pecados, da [[shop|Loja]], pode tirar isso antes.
 - Moedas, Dogecoins, ovos, peças e Pals **nunca** são roubados.
 ## Depois de ser invadido
-- A base ganha um escudo de {shieldHours} horas.
-- No Histórico, o botão **Vingança** deixa invadir de volta uma vez, em até {revengeDays} dias, mesmo que o poder seja outro.
+- A base ganha um escudo de {shieldHours} horas. Com ele, ninguém invade você, mas você continua podendo invadir.
+- No Histórico, o botão **Vingança** deixa invadir essa pessoa de volta uma vez, em até {revengeDays} dias.
 ## Quem vê o quê
 Quem procura bases pode ver o seu nickname, nível, personagem, poder, os Pals da defesa, os níveis do muro e da torre e quantos materiais dá para levar. O histórico fica guardado por {historyDays} dias.`],
     en: ['Raid', `
@@ -1014,13 +1014,13 @@ They open at level {raidLevel}. Paid with coins and [[materials|materials]], up 
 @fort
 ## Raiding
 - Your current team fights, with full health. There are {raidDaily} raids a day, and you cannot repeat the same person on the same day.
-- Only bases with power between {rangeLow}% and {rangeHigh}% of yours show up.
+- The base of anyone from level {raidLevel} on can show up, stronger or weaker than you.
 - **If you win:** you take {steal}% of each material in the [[base|cabinet]]. Their vault lowers that.
 - **If you lose:** you become a **Thief**: Pals leave {thiefLoss}% fewer items for {thiefHours} hours, and you cannot raid during that time. The Potion of Sins, from the [[shop|Shop]], can remove it sooner.
 - Coins, Dogecoins, eggs, pieces and Pals are **never** stolen.
 ## After being raided
-- The base gets a {shieldHours}-hour shield.
-- In the History, the **Revenge** button lets you raid back once, within {revengeDays} days, even if their power is different.
+- The base gets a {shieldHours}-hour shield. While it is on nobody raids you, but you can still raid.
+- In the History, the **Revenge** button lets you raid that person back once, within {revengeDays} days.
 ## Who sees what
 People looking for bases can see your nickname, level, character, power, the Pals on defense, the wall and tower levels and how many materials can be taken. The history is kept for {historyDays} days.`],
   },
@@ -1120,6 +1120,7 @@ Abra pela **armadura** no painel do personagem. O que você veste aparece no per
 - São {slots} vagas: cabeça, dois colares, escudo, corpo, roupa de baixo, arma e dois anéis.
 - Os bônus são em porcentagem: ataque, defesa, vida, moedas, chance de achar itens, chance de captura, e dano ou proteção de um elemento.
 - Cada peça pede um nível do seu personagem.
+- A peça que você acabou de ganhar aparece com **Novo**, no começo da mochila. O aviso sai quando você clica nela.
 - O escudo aparece como uma barreira de energia em volta de você, na cor da raridade dele.
 - Para mudar só a aparência, sem mexer nos bônus, use uma [[skins|skin]].
 ## Raridade
@@ -1138,6 +1139,7 @@ Open it with the **armor** in the character panel. What you wear shows on the ch
 - There are {slots} slots: head, two necklaces, shield, body, underwear, weapon and two rings.
 - Bonuses are percentages: attack, defense, health, coins, chance to find items, capture chance, and damage or protection for an element.
 - Each piece asks for a level of your character.
+- A piece you just got shows a **New** tag, at the start of the bag. The tag goes away when you click it.
 - The shield shows as an energy barrier around you, in the color of its rarity.
 - To change only the look, without touching the bonuses, use a [[skins|skin]].
 ## Rarity
@@ -1308,7 +1310,7 @@ In the [[base|Base]], the green arrow next to the chest opens the space upgrades
     pt: ['Configurações', `
 Abra pela engrenagem no painel do personagem. Cada opção tem um **?** que explica o que ela faz.
 - **Áudio:** o volume e que sons tocar, como o de Lucky.
-- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, atalhos do teclado e o tamanho dos painéis.
+- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, atalhos do teclado e o tamanho dos painéis, que no automático acompanha a sua tela.
 - **Desempenho:** se o computador ou o celular sofre, ligue o Modo otimizado. O **Modo Economia** troca o mapa por números, e o **Ultra Economia** deixa só texto. A caçada continua nos três.
 - **Contas:** vincule o Google ou o Discord à sua conta, para entrar nela sem digitar a senha. Veja [[account|Conta e privacidade]].
 - **Suporte:** mande um pedido e leia a resposta ali mesmo. Dá para ter 3 esperando resposta.
@@ -1317,7 +1319,7 @@ As opções ficam guardadas neste aparelho.`],
     en: ['Settings', `
 Open it with the gear in the character panel. Each option has a **?** that explains what it does.
 - **Audio:** the volume and which sounds play, like the Lucky one.
-- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, keyboard shortcuts and the size of the panels.
+- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, keyboard shortcuts and the size of the panels, which on automatic follows your screen.
 - **Performance:** if your computer or phone struggles, turn on the Optimized mode. The **Economy Mode** swaps the map for numbers, and the **Ultra Economy** leaves only text. The hunt goes on in all three.
 - **Accounts:** link Google or Discord to your account, to log in without typing the password. See [[account|Account and privacy]].
 - **Support:** send a request and read the answer right there. You can have 3 waiting.

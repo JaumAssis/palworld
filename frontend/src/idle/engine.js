@@ -143,7 +143,7 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
 const SEEN_RANGE = 360 // distância em que o selvagem já aparece na tela, mesmo em celular
 function newSave() {
-  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, space: {}, thief: 0, gear: {}, worn: {}, mats: {}, skins: [], title: '' }
+  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '' }
 }
 
 // Antes havia um registro por espécie, com a conta de capturas. Vira um Pal com aquele nível e os
@@ -156,6 +156,8 @@ function fromSpecies(raw) {
   const all = [...mains, ...copies]
   return { ...raw, team: all.slice(0, TEAM_MAX), box: all.slice(TEAM_MAX), caught: Object.fromEntries(owned.map((id) => [id, count(id)])) }
 }
+
+const NEW_GEAR_MAX = 200 // peças com o aviso de "Novo", contando as mais recentes
 
 // Tudo que vem do progresso salvo é validado. Campo novo precisa entrar também em backend/idle/routes.js.
 function loadSave(storage, now, random) {
@@ -172,6 +174,7 @@ function loadSave(storage, now, random) {
   save.dungeon = loadDungeon(raw.dungeon, now)
   // O equipamento vem antes dos Pals: a vida máxima deles depende dele. Vestido sem ter a peça, ou o nível, não vale.
   for (const [key, count] of Object.entries(raw.gear ?? {})) if (pieceOf(key) && int(count, 0, COUNT_MAX, 0) > 0) save.gear[key] = int(count, 0, COUNT_MAX, 0)
+  if (Array.isArray(raw.newGear)) save.newGear = [...new Set(raw.newGear)].filter((key) => typeof key === 'string' && Object.hasOwn(save.gear, key)).slice(-NEW_GEAR_MAX)
   for (const slot of SLOTS) if (canWear({ ...save, level: int(raw.level, 1, LEVEL_MAX, 1) }, slot, raw.worn?.[slot])) save.worn[slot] = raw.worn[slot]
   for (const id of Object.keys(MATERIALS)) if (int(raw.mats?.[id], 0, MATERIAL_MAX, 0) > 0) save.mats[id] = int(raw.mats[id], 0, MATERIAL_MAX, 0)
   save.leaders = loadLeaders(raw.leaders)
@@ -276,6 +279,8 @@ function loadSave(storage, now, random) {
   if (save.active && Object.hasOwn(HUNTS, raw.hunt)) {
     save.hunt = save.level >= HUNTS[raw.hunt].minLevel ? raw.hunt : HUNT_IDS.findLast((id) => HUNTS[id].minLevel <= save.level)
   }
+  // Quem já defendia a base antes de o aviso existir não precisa dele.
+  save.raidTold = raw.raidTold === true || (raw.raidTold === undefined && save.level >= RAID_LEVEL && !needsGuard(save))
   return save
 }
 
@@ -609,6 +614,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       debuffs: debuffs(),
       thiefLeft: Math.max(0, Math.ceil((save.thief - now()) / 1000)),
       unguarded: needsGuard(save),
+      raidsOpen: save.level >= RAID_LEVEL && !save.raidTold, // acabou de chegar ao nível das invasões
       eggsReady: nests.filter((nest) => nest?.left === 0).length,
       crowded: !roomFor(1),
       // box vai sem cópia: a lista é trocada a cada mudança, e a tela do depósito só redesenha nessa hora.
@@ -1097,6 +1103,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   function addGear(key, amount = 1) {
     save.gear = { ...save.gear, [key]: Math.min(COUNT_MAX, (save.gear[key] ?? 0) + amount) }
+    save.newGear = [...save.newGear.filter((one) => one !== key), key].slice(-NEW_GEAR_MAX)
     freshGear += 1
   }
 
@@ -1494,7 +1501,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   function dropGear(key, amount) {
     save.gear = { ...save.gear, [key]: save.gear[key] - amount }
-    if (save.gear[key] === 0) delete save.gear[key]
+    if (save.gear[key] === 0) {
+      delete save.gear[key]
+      save.newGear = save.newGear.filter((one) => one !== key)
+    }
   }
 
   function sell(key, amount) {
@@ -1679,6 +1689,12 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       freshGear = 0
       publish()
     },
+    // Tira o "Novo" de uma peça ou, sem dizer qual, de todas.
+    seePiece(key) {
+      if (key ? !save.newGear.includes(key) : save.newGear.length === 0) return
+      save.newGear = key ? save.newGear.filter((one) => one !== key) : []
+      commit()
+    },
     // Vende exemplares que não estão vestidos.
     sellGear(key, amount = 1) {
       if (!pieceOf(key) || !Number.isInteger(amount) || amount < 1 || spareOf(save, key) < amount) return
@@ -1727,6 +1743,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     setTitle(id) {
       if (id && !isSpecial(id) && !earnedTitles(save.dungeon.record, save.leaders).some((title) => title.id === id)) return
       save.title = id
+      commit()
+    },
+    seeRaids() {
+      save.raidTold = true
       commit()
     },
     finishTour() {

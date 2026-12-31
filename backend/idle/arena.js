@@ -38,7 +38,7 @@ function createArena(db, banOf) {
   const others = `FROM idle_arena a JOIN idle_nicks n ON n.player_id = a.player_id
     WHERE a.player_id <> @me AND a.seen > @since AND NOT EXISTS (SELECT 1 FROM idle_bans b WHERE b.player_id = a.player_id)`;
   const targets = db.prepare(`SELECT a.player_id AS id ${others}
-    AND a.level >= @open AND a.shield <= @now AND MAX(a.team, a.guard) BETWEEN @low AND @high
+    AND a.level >= @open AND a.shield <= @now
     AND NOT EXISTS (SELECT 1 FROM idle_raids r WHERE r.from_id = @me AND r.to_id = a.player_id AND r.day = @day)
     ORDER BY RANDOM() LIMIT ${TARGETS}`);
   // Só tem escudo quem foi roubado há pouco. Tira o que sobrou do antigo escudo de quem chegava ao nível das invasões.
@@ -126,13 +126,12 @@ function createArena(db, banOf) {
     forgetRaids.run(now - rules.HISTORY_DAYS * DAY);
     const row = rowOf.get(me);
     const open = row?.level >= rules.RAID_LEVEL;
-    const strength = Math.max(row?.team ?? 0, row?.guard ?? 0);
     return {
       open,
       left: Math.max(0, rules.RAID_DAILY - usedToday(row, 'raids')),
       thief: Math.max(0, (row?.thief ?? 0) - now),
       shield: Math.max(0, (row?.shield ?? 0) - now),
-      targets: !open ? [] : targets.all({ me, now, open: rules.RAID_LEVEL, since: now - ACTIVE_DAYS * DAY, low: strength * rules.RANGE[0], high: strength * rules.RANGE[1], day: dayNow() }).map(({ id }) => targetOf(id)),
+      targets: !open ? [] : targets.all({ me, now, open: rules.RAID_LEVEL, since: now - ACTIVE_DAYS * DAY, day: dayNow() }).map(({ id }) => targetOf(id)),
       history: history.all({ me }).map((raid) => ({
         id: raid.id, at: raid.at, mine: raid.from_id === me, won: raid.won === 1, nick: raid.nick ?? '?', items: JSON.parse(raid.items),
         revenge: raid.to_id === me && raid.won === 1 && raid.avenged === 0 && Boolean(canAvenge(me, raid.from_id))
@@ -150,9 +149,8 @@ function createArena(db, banOf) {
     if (row.thief > now) fail(409, 'raid_thief');
     if (usedToday(row, 'raids') >= rules.RAID_DAILY) fail(409, 'raid_daily');
     if (raidedToday.get({ me, other, day })) fail(409, 'raid_again');
-    const strength = Math.max(row.team, row.guard);
-    const theirs = Math.max(target.team, target.guard);
-    if (target.level < rules.RAID_LEVEL || target.shield > now || (!back && (theirs < strength * rules.RANGE[0] || theirs > strength * rules.RANGE[1]))) fail(409, 'raid_shield');
+    // Do nível das invasões em diante, qualquer um pode invadir qualquer um. O escudo é só para não ser invadido: quem está com ele invade.
+    if (target.level < rules.RAID_LEVEL || target.shield > now) fail(409, 'raid_shield');
     const [a, b] = [full(me), full(other)];
     a.team = a.team.filter((pal) => Object.hasOwn(rules.SPECIES, pal.species ?? ''));
     if (a.team.length === 0) fail(409, 'arena_empty');

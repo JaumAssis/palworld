@@ -3,7 +3,7 @@
   --well: #0b1b42;
   --soft: #b8cdf0;
   --side: 272px;
-  --chat: clamp(272px, 100vw - 930px, 500px);
+  --chat: clamp(272px, 100vw / var(--ui, 1) - 930px, 500px);
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -58,10 +58,11 @@
 .ph-stage { position: relative; flex: 1; min-height: 0; }
 .ph-scene { position: absolute; inset: 0; overflow: hidden; }
 .ph-scene > :not(.pi-view) { position: absolute; }
-.ph-col { position: absolute; top: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 28px; width: var(--side); pointer-events: none; }
+/* A folga em volta é para a moldura dos painéis. Se ainda assim não couber, a coluna rola, e a página não. */
+.ph-col { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; gap: 28px; width: calc(var(--side) + 32px); padding: 28px 16px; overflow-y: auto; scrollbar-width: none; pointer-events: none; }
 .ph-col > * { pointer-events: auto; }
-.ph-left { left: 28px; gap: 24px; }
-.ph-right { right: 28px; }
+.ph-left { left: 12px; gap: 24px; }
+.ph-right { right: 12px; width: calc(var(--chat) + 32px); }
 /* O chat é mais largo que o celular e cresce para a esquerda, sem chegar no menu. */
 .ph-right > .ph-chat { align-self: flex-end; width: var(--chat); }
 
@@ -242,7 +243,7 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-medal-guide li { display: grid; grid-template-columns: 24px 1fr 1fr 1fr; align-items: center; gap: 10px; }
 .ph-medal-guide li > .ph-wiki-named { grid-column: 2 / -1; }
 
-.ph-pals { display: flex; flex: 0 1 auto; flex-direction: column; gap: 24px; min-height: 0; }
+.ph-pals { display: flex; flex: none; flex-direction: column; gap: 24px; }
 
 /* Área atual e Pals no chão */
 .ph-area { top: 20px; left: 50%; display: grid; justify-items: center; gap: 12px; transform: translateX(-50%); }
@@ -470,9 +471,11 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   --body: #3b3e48;
   position: relative;
   display: flex;
-  flex: 0 1 440px;
+  flex: none;
   flex-direction: column;
-  min-height: 0;
+  align-self: flex-end;
+  width: calc(var(--side) - 16px);
+  height: 480px;
   margin: 12px 8px;
   padding: 8px 12px 0;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0 22%, transparent 22% 30%, rgba(255, 255, 255, 0.1) 30% 36%, transparent 36%), rgba(10, 22, 52, 0.62);
@@ -498,7 +501,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-status i:nth-child(3) { height: 10px; }
 .ph-status i:nth-child(4) { height: 13px; }
 .ph-home { display: grid; flex: 1; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 16px 8px; min-height: 0; padding-top: 24px; }
-.ph-folder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 0; padding-top: 14px; }
+.ph-folder { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 16px 0; min-height: 0; padding-top: 14px; overflow-y: auto; scrollbar-width: thin; }
 .ph-app-icon { display: grid; justify-items: center; align-content: start; gap: 12px; padding: 4px 0; color: var(--cream); background: none; border: 0; text-shadow: inherit; cursor: pointer; }
 .ph-tile { position: relative; display: grid; place-items: center; width: 64px; height: 64px; box-shadow: inset 0 4px rgba(255, 255, 255, 0.35), 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink); }
 .ph-tile-automations { background: #e3bd80; }
@@ -598,8 +601,18 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-window-inventory, .ph-window-deposit { width: min(780px, 100% - var(--side) - var(--chat) - 120px); }
   .ph-window-palInfo { width: min(720px, 100% - var(--side) - var(--chat) - 120px); }
 }
-/* Tela baixa: botões menores para a equipe continuar cabendo embaixo do personagem. */
-@media (max-height: 800px) {
+/* Aqui a página nunca rola: o tamanho dos painéis acompanha a tela (preferences.js). */
+@media (min-width: 1101px) {
+  .ph-hud:not(.ph-ultra) { overflow: clip; }
+}
+/* Tela baixa: tudo mais junto e botões menores. A altura que isso ocupa é o NEED de preferences.js. */
+@media (min-width: 1101px) and (max-height: 930px) {
+  .ph-col { gap: 20px; padding: 20px 16px 16px; }
+  .ph-pals { gap: 20px; }
+  .ph-phone { height: 408px; }
+  .ph-chat { min-height: 210px; }
+}
+@media (max-height: 930px) {
   .ph-square { height: 36px; }
   .ph-square .ph-icon { width: 27px; height: 27px; }
   .ph-home { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr; gap: 8px 0; }
@@ -613,11 +626,11 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-hud { height: auto; min-height: 100dvh; }
   .ph-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px; padding: 0 20px 28px; }
   .ph-scene { position: relative; inset: auto; grid-column: 1 / -1; height: 68vh; min-height: 460px; margin: 0 -20px; }
-  .ph-col { position: static; width: auto; }
+  .ph-col { position: static; width: auto; padding: 0; overflow: visible; }
   .ph-bottom { right: 12px; bottom: 20px; left: 12px; gap: 20px; }
   .ph-toasts { top: 210px; left: 12px; display: grid; justify-items: start; gap: 5px; pointer-events: none; }
   .ph-window { position: fixed; top: 50%; width: min(620px, 100% - 40px); max-height: calc(100% - 60px); }
-  .ph-phone { flex: none; width: min(300px, 100% - 32px); height: 440px; margin: 16px auto; }
+  .ph-phone { flex: none; width: min(300px, 100% - 32px); height: 480px; margin: 16px auto; }
   .ph-phone.ph-phone-min { height: auto; }
   .ph-right > .ph-chat { align-self: stretch; flex: none; width: auto; height: 320px; }
   .ph-pad { bottom: 180px; left: 12px; }
@@ -681,7 +694,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 }
 
 /* Tamanho dos painéis (Configurações): só eles mudam, o mapa continua inteiro. */
-.ph-hud :is(.ph-top, .ph-col, .ph-area, .ph-bottom, .ph-pad, .ph-window) { zoom: var(--ui); }
+.ph-hud :is(.ph-top, .ph-col, .ph-area, .ph-bottom, .ph-pad, .ph-window, .ph-alert, .ph-queue) { zoom: var(--ui); }
 /* No toque, botões do tamanho do dedo. */
 @media (pointer: coarse) {
   .ph-icon-btn, .ph-btn.ph-fold, .ph-chat-toggle { width: 42px; height: 42px; }
@@ -915,6 +928,8 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-slot[class*='ph-rare-'][aria-pressed='true'] { background: var(--blue); box-shadow: inset 0 0 0 2px var(--rare), 0 0 0 2px var(--sun); }
 .ph-rare-text { color: color-mix(in srgb, var(--rare) 75%, white); }
 .ph-bag-gear { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+.ph-bag-gear i { position: absolute; bottom: 3px; left: 3px; padding: 0 5px; color: #fff; background: #c9252d; font-size: 11px; font-style: normal; }
+.ph-sorts .ph-badge { position: static; min-width: 20px; padding: 0 3px; font-size: 11px; line-height: 16px; }
 .ph-bag-gear em { position: absolute; top: 3px; left: 3px; padding: 0 5px; color: var(--ink); background: var(--sun); font-size: 11px; font-style: normal; }
 .ph-missing .ph-item-icon { filter: grayscale(1) brightness(0.55); }
 .ph-gear-detail { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; border-color: var(--rare); }

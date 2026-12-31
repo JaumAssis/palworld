@@ -44,14 +44,22 @@ function subscribe(fn) {
 }
 export const useSettings = () => useSyncExternalStore(subscribe, getSettings)
 
-// Tamanho da interface no automático: diminui quando a tela é baixa, para os painéis caberem. Na tela
-// estreita a página rola (hud.css, 1100px), então não precisa.
-const height = () => (window.innerWidth <= 1100 ? Infinity : window.innerHeight)
+// Tamanho da interface no automático, em %: diminui até os painéis caberem na tela e cresce nos monitores
+// muito grandes. Na tela estreita a página rola (hud.css, 1100px), então fica em 100.
+const NEED = { w: 1250, h: 810 } // o que os painéis ocupam em 100%, já no formato compacto (hud.css, 930px)
+const ROOMY = { w: 1900, h: 1000 }
+export function autoSize(w, h) {
+  if (w <= 1100) return 100
+  const small = Math.min(w / NEED.w, h / NEED.h)
+  if (small < 1) return Math.max(60, Math.floor(small * 100))
+  // Para cima, de 25 em 25, para o desenho em pixels não ficar torto.
+  return Math.max(100, Math.min(250, Math.floor(Math.min(w / ROOMY.w, h / ROOMY.h) * 4) * 25))
+}
+const fitting = () => autoSize(window.innerWidth, window.innerHeight)
 function onResize(fn) {
   window.addEventListener('resize', fn)
   return () => window.removeEventListener('resize', fn)
 }
 export function useAutoSize() {
-  const tall = useSyncExternalStore(onResize, height)
-  return tall >= 700 ? 100 : tall >= 620 ? 90 : 80
+  return useSyncExternalStore(onResize, fitting)
 }
