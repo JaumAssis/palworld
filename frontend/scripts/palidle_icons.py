@@ -5,6 +5,7 @@ Uso: python scripts/palidle_icons.py src/idle/icons      (de frontend/; precisa 
 Cada ícone é desenhado em um espaço de 32 x 32 e sai em dois tamanhos: o de 28 pontos aparece 2 vezes maior
 (celular, loja e roleta) e o de 36, ponto por ponto (menu) ou menor (buffs e botões). As duas folhas têm os
 ícones em fila, na ordem de ICONS, que é a mesma de ART em Icon.jsx.
+Depois deste, rode scripts/palidle_boosts.py, que troca os três ícones de boost de XP pelos do jogo.
 """
 import sys
 from pathlib import Path

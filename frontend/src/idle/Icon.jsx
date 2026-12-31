@@ -41,6 +41,7 @@ const ICONS = {
   cabinet: ['kkkkkkkkkk', 'kyyyyyyyyk', 'kooooooook', 'k333kk333k', 'k344kk443k', 'k341kk143k', 'k341kk143k', 'k344kk443k', 'kooooooook', 'kkkkkkkkkk'],
   chest: ['.kkkkkkkk.', 'kQQkQQkQQk', 'kQQkQQkQQk', 'kPPkPPkPPk', 'kkkkyykkkk', 'kQQkyykQQk', 'kQQkkkkQQk', 'kQQkQQkQQk', 'kPPkPPkPPk', 'kkkkkkkkkk'],
   upgrade: ['....kk....', '...kttk...', '..kttggk..', '.kttggggk.', 'kttggggggk', 'kkkkggkkkk', '...kggk...', '.kkkggkkk.', '.kggggggk.', '.kkkkkkkk.'],
+  gift: ['..................', '...kkkk....kkkk...', '..kAyyyk..kyyAok..', '..kykkyykkyykkok..', '..kyykkyyyykkyok..', '...kyyyyyyyyyyk...', 'kkkkkkkkkkkkkkkkkk', 'kwwrrrkyyyokrrrrSk', 'krrrrrkyyyokrrrrSk', 'kSSSSSkooookSSSSSk', 'kkkkkkkkkkkkkkkkkk', '.kwrrrkyyyokrrrSk.', '.krrrrkyyyokrrrSk.', '.krrrrkyyyokrrrSk.', '.krrrrkyyyokrrrSk.', '.krrrrkyyyokrrrSk.', '.kSSSSkooookSSSSk.', '.kkkkkkkkkkkkkkkk.'],
   plus: ['..........', '...kkkk...', '...kwwk...', '.kkkwwkkk.', '.kwwwwwwk.', '.kwwwwwwk.', '.kkkwwkkk.', '...kwwk...', '...kkkk...', '..........'],
   minus: ['..........', '..........', '..........', '.kkkkkkkk.', '.kwwwwwwk.', '.kwwwwwwk.', '.kkkkkkkk.', '..........', '..........', '..........'],
   close: ['..........', '.kk....kk.', '.kwk..kwk.', '..kwkkwk..', '...kwwk...', '...kwwk...', '..kwkkwk..', '.kwk..kwk.', '.kk....kk.', '..........'],

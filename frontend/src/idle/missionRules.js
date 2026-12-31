@@ -52,4 +52,19 @@ function dailyOn(day) {
 export const missionsOn = (day) => [...dailyOn(day), ...WEEKLY]
 export const MISSION_IDS = [...DAILY, ...WEEKLY].map(({ id }) => id)
 
+// Presente diário: um por dia, em sequência; depois do último, recomeça. Quem falta continua de onde parou.
+// O progresso guarda { day, step }: o dia do último presente e quantos já foram desta volta.
+export const GIFT_DAYS = [
+  { kills: 300, items: [] },
+  { kills: 0, items: [{ kind: 'sphere', id: 'ultra', amount: 5 }] },
+  { kills: 0, items: [{ kind: 'potion', id: 'full', amount: 5 }] },
+  { kills: 0, items: [{ kind: 'doge', amount: 2 }] },
+  { kills: 0, items: [{ kind: 'boost', id: 'capture', amount: 60 }] },
+  { kills: 0, items: [{ kind: 'egg', amount: 1 }] },
+  { kills: 600, items: [{ kind: 'token', amount: 2 }] },
+]
+export const newGift = () => ({ day: 0, step: 0 })
+export const giftReady = (gift, today) => today > gift.day
+export const nextGift = (gift, today) => ({ day: today, step: (gift.step % GIFT_DAYS.length) + 1 })
+
 export const rewardOf = ({ kills, items }, level) => (kills > 0 ? [{ kind: 'coins', amount: Math.round(coinsOf(level) * kills) }, ...items] : items)

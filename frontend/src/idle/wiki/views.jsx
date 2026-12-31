@@ -8,7 +8,7 @@ import { HEADS_MAX, HEADS_MIN, ITEMS_EACH, OUTCOMES, oddsOf } from '../sacrifice
 import { QUALITIES, valueOf } from '../marketRules'
 import { EFFIGIES, EFFIGY_IDS, MIMOG_AT, biomesOf, effigyBonus, needAll } from '../statueRules'
 import { eggName, statLine } from '../gearText'
-import { DAILY, WEEKLY } from '../missionRules'
+import { DAILY, GIFT_DAYS, WEEKLY } from '../missionRules'
 import { DEPTH, DUNGEONS, TITLES, chestOf, levelAt } from '../dungeonRules'
 import { GRADES, KEYS, LEADERS, LEADER_FOES, LEADER_TITLES } from '../leaderRules'
 import { LeaderFace, LeaderKey } from '../LeaderArt'
@@ -145,13 +145,19 @@ export function XpTable() {
   )
 }
 
+const prizeText = ({ kills, items }, t) => [kills > 0 && t('wk_coinsOf').replace('{n}', kills.toLocaleString(t('locale'))), ...items.map((item) => giftText(item, t))].filter(Boolean).join(' + ')
+
+export function GiftTable() {
+  const { t } = useWikiText()
+  return <Table head={[t('giftDay'), t('wk_prize')]} rows={GIFT_DAYS.map((day, n) => ({ key: n, cells: [n + 1, prizeText(day, t)] }))} />
+}
+
 export function MissionTable() {
   const { t } = useWikiText()
-  const prize = ({ kills, items }) => [kills > 0 && t('wk_coinsOf').replace('{n}', kills.toLocaleString(t('locale'))), ...items.map((item) => giftText(item, t))].filter(Boolean).join(' + ')
   return [['missions_daily', DAILY], ['missions_weekly', WEEKLY]].map(([key, list]) => (
     <section key={key}>
       <h3>{t(key)}</h3>
-      <Table head={[t('wk_mission'), t('wk_prize')]} rows={list.map((one) => ({ key: one.id, cells: [t(`mission_${one.kind}`).replace('{n}', one.goal.toLocaleString(t('locale'))), prize(one)] }))} />
+      <Table head={[t('wk_mission'), t('wk_prize')]} rows={list.map((one) => ({ key: one.id, cells: [t(`mission_${one.kind}`).replace('{n}', one.goal.toLocaleString(t('locale'))), prizeText(one, t)] }))} />
     </section>
   ))
 }

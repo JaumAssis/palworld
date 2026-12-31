@@ -128,6 +128,7 @@ function createGuard(db) {
     save.box = known(save.box);
     save.dungeon = { day: 0, week: 0, best: 0, time: 0, record: 0, run: null, ...save.dungeon };
     save.missions = { day: 0, week: 0, count: {}, done: {}, ...save.missions };
+    save.gift = { ...r.newGift(), ...save.gift };
     save.bless = { day: 0, stat: '', tier: 0, until: 0, ...save.bless };
     save.ritual = { fright: 0, butcher: 0, ...save.ritual };
     if (save.nests.length === 0) save.nests = [null];
@@ -434,6 +435,17 @@ function createGuard(db) {
       const period = mission.group === 'daily' ? missions.day : missions.week;
       if (!doneOnce(mission, period)) refuse('mission');
       pay(mission, period);
+    }
+
+    // ---- Presente diário: um por dia, na ordem. Sem internet na virada, dois ou mais podem chegar juntos.
+    const { gift } = next;
+    if (gift.day !== prev.gift.day || gift.step !== prev.gift.step) {
+      const size = r.GIFT_DAYS.length;
+      const last = Math.max(ledger.gift ?? 0, prev.gift.day);
+      const took = (gift.step - prev.gift.step + size) % size || size;
+      if (gift.step < 1 || gift.day <= last || gift.day > lastDay || took > Math.min(gift.day - last, Math.max(1, gift.day - r.dayOf(from) + 1))) refuse('daily');
+      ledger.gift = gift.day;
+      for (let n = 0; n < took; n++) reward(r.rewardOf(r.GIFT_DAYS[(prev.gift.step + n) % size], next.level), next.level);
     }
 
     // ---- Sacrifício: Pals da caixa que saíram, da mesma espécie.
@@ -752,11 +764,13 @@ function createGuard(db) {
     take('coin', fielded * LUMPS, Math.max(0, earned) / bestCoins, 'coins');
 
     // Talentos altos são raros: 90 ou mais sai em 3% dos sorteios (um pouco mais no Lucky, no ovo e com a estátua).
-    if (fresh.length > 0) {
+    // Os que a Auto Venda vendeu também foram sorteados: ela só deixa os bons, e sem eles na conta a pessoa pareceria ter sorte demais.
+    if (fresh.length + sold > 0) {
       const high = fresh.map((pal) => talents(pal.iv ?? []));
-      take('one90', fresh.length * 0.3, sum(high), 'talents');
-      take('two90', fresh.length * 0.025, high.filter((n) => n >= 2).length, 'talents');
-      take('three90', fresh.length * 0.001, high.filter((n) => n >= 3).length, 'talents');
+      const rolls = fresh.length + sold;
+      take('one90', rolls * 0.3, sum(high), 'talents');
+      take('two90', rolls * 0.025, high.filter((n) => n >= 2).length, 'talents');
+      take('three90', rolls * 0.001, high.filter((n) => n >= 3).length, 'talents');
     }
     return ledger;
   }

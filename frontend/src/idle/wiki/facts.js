@@ -9,7 +9,7 @@ import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, ROW_BONUS } from '../aren
 import { CHAMPION_WEEKS, DRAFT_LEVEL, DRAFT_REPEATS, OFFER, PICK_TIME, PLACE_TIME, PRIZE, draftLoss } from '../colosseumRules'
 import { FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
 import { FEELS, LOSS, PROTECTION } from '../climate'
-import { DAILY, DAILY_COUNT, DAILY_TOKENS, WEEKLY } from '../missionRules'
+import { DAILY, DAILY_COUNT, DAILY_TOKENS, GIFT_DAYS, WEEKLY } from '../missionRules'
 import { EGG_TALENT, HATCH_HOURS, NEST_MAX, RARE_FROM, WILD_EGG, WILD_RARE } from '../eggRules'
 import { BLESS_COST, BLESS_HOURS } from '../blessRules'
 import { ASK_DAYS, CATCHES_POINT, COINS_POINT, DONATE_DAY, GOALS as GUILD_GOALS, GOAL_DOGE, GOAL_KILLS, GOAL_PEOPLE, GOAL_POINTS, GUILD_COST, GUILD_LEVEL, GUILD_TOP, HELPED, KILLS_POINT, LEADER_AWAY, coinBonus, seatsAt } from '../guildRules'
@@ -37,7 +37,7 @@ export const FACTS = {
   luckyCatch: percent(1 - LUCKY.catch), luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,
   predatorOdds: Math.round(1 / PREDATOR.chance), predatorHp: PREDATOR.hp, predatorAtk: percent(PREDATOR.atk - 1), predatorReward: PREDATOR.reward,
   boostTime: BOOST_SECONDS / 60, xpBoost: percent(XP_BOOST), sharedXp: percent(SHARED_XP), sharedPoint: percent(SHARED_XP ** 0.25), sinCost: POTION_COSTS[SIN_POTION], catchBoost: CAPTURE_BOOST,
-  dailyCount: DAILY_COUNT, dailyAll: DAILY.length, weeklyCount: WEEKLY.length, dailyTokens: DAILY_TOKENS, weeklyTokens, talentFrom: TALENT_STEPS[0][0], eggTalent: EGG_TALENT,
+  dailyCount: DAILY_COUNT, dailyAll: DAILY.length, weeklyCount: WEEKLY.length, dailyTokens: DAILY_TOKENS, giftDays: GIFT_DAYS.length, giftTokens: GIFT_DAYS.at(-1).items.find(({ kind }) => kind === 'token').amount, weeklyTokens, talentFrom: TALENT_STEPS[0][0], eggTalent: EGG_TALENT,
   eggTime: HATCH_HOURS.common, rareEggTime: HATCH_HOURS.rare, nests: NEST_MAX, eggOdds: Math.round(1 / WILD_EGG), rareEggOdds: percent(WILD_RARE), eggLow: RARE_FROM - 1, eggHigh: RARE_FROM,
   blessHours: BLESS_HOURS, blessCost: BLESS_COST, effigyOdds: Math.round(1 / EFFIGY_CHANCE), rareEffigyOdds: Math.round(1 / RARE_CHANCE), mimogAt: MIMOG_AT,
   headsMin: HEADS_MIN, headsMax: HEADS_MAX, headItems: ITEMS_EACH, frightLoss: FRIGHT.loss, frightTime: FRIGHT.minutes, butcherAtk: BUTCHER.atk, butcherXp: BUTCHER.xp, butcherTime: BUTCHER.minutes, butcherMax: RITUAL_HOURS,

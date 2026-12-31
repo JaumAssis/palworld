@@ -30,7 +30,7 @@ import { bornOf, valueOf } from './marketRules.js'
 import { HEADS_MAX, HEADS_MIN, canOffer, endOf, frightLoss, loadRitual, newRitual, ritualBonus, ritualLeft, spinWheel } from './sacrificeRules.js'
 import { BLESS_MS, blessBonus, costNow, drawBless, loadBless, newBless } from './blessRules.js'
 import { EFFIGY_IDS, MIMOG_AT, loadEffigies, loadStatue, offerOf, statueBonuses, wildEffigies } from './statueRules.js'
-import { MISSION_IDS, dayOf, missionsOn, rewardOf, timeLeft, weekOf } from './missionRules.js'
+import { GIFT_DAYS, MISSION_IDS, dayOf, giftReady, missionsOn, newGift, nextGift, rewardOf, timeLeft, weekOf } from './missionRules.js'
 
 export const WORLD = { w: 2400, h: 1680 }
 // Onde os Pals circulam; a faixa de fora é a mata que fecha o mapa.
@@ -54,16 +54,16 @@ export const RESTOCK_MAX = 999 // maior quantidade de uma reposição
 export const TRAINERS = ['jogador', 'jogadora']
 // heal é a parte da vida máxima que volta para o Pal em campo. Não levanta quem desmaiou.
 export const POTIONS = {
-  small: { cost: 30, heal: 0.25 },
-  medium: { cost: 80, heal: 0.5 },
-  large: { cost: 150, heal: 0.75 },
-  full: { cost: 250, heal: 1 },
+  small: { cost: 70, heal: 0.25 },
+  medium: { cost: 100, heal: 0.5 },
+  large: { cost: 250, heal: 0.75 },
+  full: { cost: 500, heal: 1 },
 }
 export const POTION_AT = { min: 10, max: 90, step: 10 } // % de vida em que a automação usa a poção
 export const POTION_IDS = Object.keys(POTIONS)
 // A Poção dos pecados não cura: tira um debuff de tempo, sorteado. Por isso fica fora de POTIONS, que a automação de cura usa.
 export const SIN_POTION = 'sin'
-export const POTION_COSTS = { ...Object.fromEntries(Object.entries(POTIONS).map(([id, { cost }]) => [id, cost])), [SIN_POTION]: 20000 }
+export const POTION_COSTS = { ...Object.fromEntries(Object.entries(POTIONS).map(([id, { cost }]) => [id, cost])), [SIN_POTION]: 50000 }
 // Cada boost à venda soma BOOST_SECONDS a um ou mais efeitos. O tempo só corre com o jogo rodando.
 export const BOOST_SECONDS = 30 * 60
 export const XP_BOOST = 0.5 // +50% de XP
@@ -72,10 +72,10 @@ export const BOOST_EFFECTS = ['playerXp', 'palXp', 'capture', 'champion']
 // O boost de quem vence a semana da Arena (colosseumRules.js), que não se compra: XP soma com o boost da loja; captura vale o maior dos dois.
 export const CHAMPION = { xp: 0.6, coins: 20, capture: 2 }
 export const BOOSTS = {
-  playerXp: { cost: 5000, gives: ['playerXp'] },
-  palXp: { cost: 5000, gives: ['palXp'] },
-  bothXp: { cost: 9000, gives: ['playerXp', 'palXp'] },
-  capture: { cost: 8000, gives: ['capture'] },
+  playerXp: { cost: 10000, gives: ['playerXp'] },
+  palXp: { cost: 10000, gives: ['palXp'] },
+  bothXp: { cost: 14000, gives: ['playerXp', 'palXp'] },
+  capture: { cost: 13000, gives: ['capture'] },
 }
 export const BODY_SECONDS = 30
 export const TEAM_MAX = 5 // contando o que está em campo
@@ -143,7 +143,7 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
 const SEEN_RANGE = 360 // distância em que o selvagem já aparece na tela, mesmo em celular
 function newSave() {
-  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '' }
+  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, gift: newGift(), dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '' }
 }
 
 // Antes havia um registro por espécie, com a conta de capturas. Vira um Pal com aquele nível e os
@@ -252,6 +252,7 @@ function loadSave(storage, now, random) {
   save.tokens = int(raw.tokens, 0, TOKEN_MAX, 0)
   save.eggs = loadEggs(raw.eggs)
   save.nests = loadNests(raw.nests, now)
+  save.gift = { day: int(raw.gift?.day, 0, 1e6, 0), step: int(raw.gift?.step, 0, GIFT_DAYS.length, 0) }
   save.missions.day = int(raw.missions?.day, 0, 1e6, 0)
   save.missions.week = int(raw.missions?.week, 0, 1e6, 0)
   for (const id of MISSION_IDS) {
@@ -438,6 +439,12 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     return got
   }
 
+  // O elemento do ovo é surpresa: uma janela mostra qual veio.
+  function showEggs(got) {
+    const eggs = got.filter((item) => item.kind === 'egg')
+    if (eggs.length > 0) inbox = [...inbox, { id: `egg${nextId++}`, items: eggs, noteKey: 'eggGot' }]
+  }
+
   // Devolve o que entregou, ou null se não havia prêmio.
   function pay(mission) {
     const { count, done } = save.missions
@@ -470,6 +477,12 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     const { count, done } = save.missions
     const list = missions.map((mission) => ({ ...mission, count: count[mission.id] ?? 0, claimed: Boolean(done[mission.id]), reward: rewardOf(mission, save.level) }))
     return { list, left: timeLeft(now()), ready: list.filter((mission) => mission.count >= mission.goal && !mission.claimed).length }
+  }
+
+  // done: quantos presentes diários já foram desta volta. Depois do último, a volta nova aparece quando o próximo dia chega.
+  function giftState() {
+    const ready = Boolean(save.active) && giftReady(save.gift, dayOf(now()))
+    return { ready, done: ready ? save.gift.step % GIFT_DAYS.length : save.gift.step }
   }
 
   // As vagas da incubadora como a tela as mostra: left são os segundos que faltam.
@@ -614,6 +627,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       debuffs: debuffs(),
       thiefLeft: Math.max(0, Math.ceil((save.thief - now()) / 1000)),
       unguarded: needsGuard(save),
+      gift: giftState(),
       raidsOpen: save.level >= RAID_LEVEL && !save.raidTold, // acabou de chegar ao nível das invasões
       eggsReady: nests.filter((nest) => nest?.left === 0).length,
       crowded: !roomFor(1),
@@ -1824,13 +1838,22 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       commit()
     },
     chanceOf: captureChance,
+    // Pega o presente do dia. Devolve se havia um.
+    takeGift() {
+      const today = dayOf(now())
+      if (!save.active || !giftReady(save.gift, today)) return false
+      save.gift = nextGift(save.gift, today)
+      const got = rewardOf(GIFT_DAYS[save.gift.step - 1], save.level).map(giveReward)
+      showEggs(got)
+      commit()
+      return true
+    },
     // Resgata o prêmio de uma missão completa.
     claim(id) {
       const mission = missions.find((one) => one.id === id)
       const got = mission && pay(mission)
       if (!got) return
-      const eggs = got.filter((item) => item.kind === 'egg')
-      if (eggs.length > 0) inbox = [...inbox, { id: `egg${nextId++}`, items: eggs, noteKey: 'eggGot' }]
+      showEggs(got)
       commit()
     },
     // Põe um ovo em uma vaga livre da incubadora.

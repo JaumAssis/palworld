@@ -102,6 +102,7 @@ function cleanSave(raw) {
     ...(isObject(raw.missions) && {
       missions: { day: int(raw.missions.day, 0, 1e6), week: int(raw.missions.week, 0, 1e6), count: map(raw.missions.count, (n) => int(n, 0, 1e6)), done: map(raw.missions.done, (n) => int(n, 0, 1)) }
     }),
+    ...(isObject(raw.gift) && { gift: { day: int(raw.gift.day, 0, 1e6), step: int(raw.gift.step, 0, 7) } }), // presente diário; guard.js confere
     // Masmorras: a última entrada, o melhor andar da semana (é o que vai para o ranking), o recorde e a descida em andamento.
     ...(isObject(raw.dungeon) && {
       dungeon: {

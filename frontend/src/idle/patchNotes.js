@@ -4,6 +4,8 @@ export const PATCH_NOTES = [
   {
     date: '2026-12-31',
     pt: [
+      'Presente diário: clique no presente em cima da tela e pegue um prêmio por dia. São 7 seguidos, e o último dá 2 Fichas de chefe. Se faltar um dia, você continua de onde parou.',
+      'Loja: os preços mudaram. Poções: Pequena 70, Média 100, Grande 250, Suprema 500 e Poção dos pecados 50.000 moedas. Cada boost ficou 5.000 moedas mais caro, e os de XP têm figuras novas.',
       'Arena: a vitória e a derrota agora entram no placar em todas as partidas. Antes, da quarta do dia contra a mesma pessoa em diante, nada era contado. Os pontos continuam só nas três primeiras, e a tela avisa antes.',
       'Armário de recursos: agora não tem mais limite, e a melhoria dele saiu. O depósito de Pals continua com melhorias, até 10.000.',
       'Telas: o tamanho dos painéis agora acompanha a tela. Em monitor pequeno tudo cabe sem a página rolar, e em monitor muito grande os painéis crescem.',
@@ -11,6 +13,8 @@ export const PATCH_NOTES = [
       'Invasão: a trava por poder parecido saiu. Do nível 50 em diante, qualquer base pode ser invadida, e um aviso conta quando você chega lá. O escudo de 8 horas depois de uma invasão continua, e quem está com ele pode invadir.',
     ],
     en: [
+      'Daily gift: click the gift box at the top of the screen and take a prize every day. There are 7 in a row, and the last one gives 2 Boss tokens. If you miss a day, you continue from where you stopped.',
+      'Shop: prices changed. Potions: Small 70, Medium 100, Large 250, Supreme 500 and Potion of Sins 50,000 coins. Each boost costs 5,000 coins more, and the XP ones have new pictures.',
       'Arena: wins and losses now go to your record in every match. Before, from the fourth of the day against the same person on, nothing was counted. Points still come only from the first three, and the screen tells you before.',
       'Resources cabinet: it has no limit anymore, and its upgrade is gone. The Pal storage still has upgrades, up to 10,000.',
       'Screens: the panel size now follows your screen. On a small monitor everything fits without scrolling the page, and on a very large one the panels grow.',

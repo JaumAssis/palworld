@@ -23,6 +23,7 @@ import Bar from './Bar'
 import Battles from './Battles'
 import ChatBox from './ChatBox'
 import Colosseum from './Colosseum'
+import DailyGift from './DailyGift'
 import Dungeon from './Dungeon'
 import Leaders from './Leaders'
 import Equipment from './Equipment'
@@ -71,6 +72,7 @@ import { HIDE_KEY, WINDOW_KEYS, keyFor, useHotkeys } from './useHotkeys'
 import { useStoredFlag } from './useStoredFlag'
 import Temperature from './Temperature'
 import Tour from './Tour'
+import BoostArt from './BoostArt'
 import TrainerSprite from './TrainerSprite'
 import './hud.css'
 
@@ -94,7 +96,9 @@ function TopBar({ game, open, people, onOpen, onNews }) {
       <p className="ph-fan">{site('fanDisclaimer')}</p>
       <div className="ph-chips">
         <p className="ph-chip" title={t('onlineNow')}><SphereIcon id="pal" size={28} /><strong>{num(people)}</strong> {t('online')}</p>
-        <p className="ph-chip">{t('teamLevel')} <strong>{sum(game.team.map((pal) => pal.level))}</strong></p>
+        <button className={`ph-chip ph-gift${game.gift.ready ? ' ph-gift-ready' : ''}`} title={t(game.gift.ready ? 'tipGiftReady' : 'tipDailyGift')} aria-label={t('dailyGift')} aria-pressed={open === 'dailyGift'} onClick={() => onOpen(open === 'dailyGift' ? null : 'dailyGift')}>
+          <Icon name="gift" size={36} /><Badge count={game.gift.ready ? 1 : 0} label="dailyGiftReady" />
+        </button>
         {[['coins', 'coin'], ['doge', 'doge'], ['tokens', 'token']].map(([key, icon]) => (
           <p key={key} className="ph-chip" title={t(key)}><Icon name={icon} size={36} /><span className="ph-label">{t(key)}</span> <strong>{num(game[key])}</strong></p>
         ))}
@@ -343,7 +347,7 @@ function BoostShop({ engine, game }) {
         const left = Math.min(...gives.map((effect) => game.boosts[effect]))
         return (
           <div key={id} className="ph-card ph-entry">
-            <BoostIcon id={id} size={id === 'capture' ? 44 : 56} />
+            {id === 'capture' ? <span className="ph-boost-art"><SphereIcon id="pal" size={44} /></span> : <BoostArt id={id} />}
             <div>
               <strong>{t(`boost_${id}`)}</strong>
               <small>{t(`boost_${id}Text`)} · {BOOST_SECONDS / 60} min</small>
@@ -387,7 +391,7 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, settings: Settings, automations: Automations, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
 
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
 const PASSAGE = { shop: 'market', market: 'shop' }

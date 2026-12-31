@@ -86,6 +86,7 @@ The level that counts here is **your character's**, in the left panel.
     pt: ['Onde fica cada coisa', `
 ## Em cima
 - **Moedas, Dogecoins e fichas de chefe:** o que você tem. Veja [[money|Moedas e fichas]].
+- **Presente:** o [[missions|presente diário]]. O número avisa que o de hoje está pronto.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
 - **Porta:** sai da conta.
@@ -116,6 +117,7 @@ The level that counts here is **your character's**, in the left panel.
     en: ['Where everything is', `
 ## At the top
 - **Coins, Dogecoins and Boss tokens:** what you have. See [[money|Coins and tokens]].
+- **Gift box:** the [[missions|daily gift]]. The number tells you that today's is ready.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
 - **Door:** logs you out.
@@ -153,7 +155,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Por que o Pal escapou?** Cada Pal derrotado aceita **uma** esfera. Se ela falhar, ele foge. Veja [[catch|Captura]].
 - **Para onde foi o Pal que capturei?** Com o time cheio, ele vai para a caixa, no Inventário. Veja [[team|Time, caixa e coleção]].
 - **Por que não consigo trocar o time?** Trocar quem luta dá em qualquer lugar. Colocar ou tirar do time é só no baú da [[base|Base]].
-- **Como ganho Fichas de chefe?** Em [[missions|missões]]: uma das diárias e a semanal mais difícil.
+- **Como ganho Fichas de chefe?** Em [[missions|missões]]: uma das diárias e a semanal mais difícil. O presente do 7º dia também dá.
 - **Para que servem os Dogecoins?** Para abrir mais vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]].
 - **O jogo tem compra com dinheiro de verdade?** Não.
 ## Palavras do jogo
@@ -175,7 +177,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Why did the Pal escape?** Each defeated Pal takes **one** sphere. If it fails, the Pal runs away. See [[catch|Capturing]].
 - **Where did the Pal I caught go?** With a full team, it goes to the box, in the Inventory. See [[team|Team, box and collection]].
 - **Why can't I change my team?** You can switch who fights anywhere. Adding to or removing from the team is only at the chest in the [[base|Base]].
-- **How do I get Boss tokens?** From [[missions|missions]]: one of the dailies and the hardest weekly.
+- **How do I get Boss tokens?** From [[missions|missions]]: one of the dailies and the hardest weekly. The gift of day 7 gives them too.
 - **What are Dogecoins for?** To open more slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]].
 - **Are there real-money purchases?** No.
 ## Game words
@@ -489,9 +491,14 @@ O cartão das missões fica no painel do personagem.
 - **Semanais:** {weeklyCount}, sempre as mesmas. Recomeçam na segunda-feira.
 - Clique em Resgatar para receber. Se esquecer, o jogo entrega o prêmio na virada.
 ## Fichas de chefe
-Todo dia **uma** das diárias dá também {dailyTokens} fichas, quase sempre a mais difícil. A semanal mais difícil dá {weeklyTokens}. É o único jeito de ganhar fichas, então planeje onde gastar: em um [[boss|Boss]] ou nas [[dungeon|Masmorras]].
+Todo dia **uma** das diárias dá também {dailyTokens} fichas, quase sempre a mais difícil. A semanal mais difícil dá {weeklyTokens}. Fora isso, só o presente diário dá fichas, então planeje onde gastar: em um [[boss|Boss]] ou nas [[dungeon|Masmorras]].
 ## Ovos
 O ovo vai para a [[incubator|Incubadora]], de um elemento sorteado. Lá você o põe para chocar.
+## Presente diário
+O presente em cima da tela dá um prêmio por dia. São {giftDays} em sequência, e o último dá {giftTokens} fichas. Depois recomeça.
+- O próximo chega à meia-noite de Brasília.
+- Se faltar um dia, você continua de onde parou.
+@gifts
 @missions`],
     en: ['Missions', `
 The missions card is in the character panel.
@@ -499,9 +506,14 @@ The missions card is in the character panel.
 - **Weekly:** {weeklyCount}, always the same. They restart on Monday.
 - Click Claim to get the prize. If you forget, the game delivers it when they renew.
 ## Boss tokens
-Every day **one** of the dailies also gives {dailyTokens} tokens, almost always the hardest one. The hardest weekly gives {weeklyTokens}. That is the only way to get tokens, so plan where to spend them: on a [[boss|Boss]] or in the [[dungeon|Dungeons]].
+Every day **one** of the dailies also gives {dailyTokens} tokens, almost always the hardest one. The hardest weekly gives {weeklyTokens}. Other than that, only the daily gift gives tokens, so plan where to spend them: on a [[boss|Boss]] or in the [[dungeon|Dungeons]].
 ## Eggs
 The egg goes to the [[incubator|Incubator]], with a random element. There you put it to hatch.
+## Daily gift
+The gift box at the top of the screen gives a prize every day. There are {giftDays} in a row, and the last one gives {giftTokens} tokens. Then it starts again.
+- The next one arrives at midnight in Brasília.
+- If you miss a day, you continue from where you stopped.
+@gifts
 @missions`],
   },
   incubator: {
@@ -770,7 +782,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Como ganhar:** cada Pal derrotado, missões, baús das Masmorras, e vendendo peças, materiais e Pals. O nível da [[guild|guilda]] aumenta as dos derrotados.
 - **Onde usar:** na [[shop|Loja]], na [[crafting|Criação]], no [[market|Mercado Clandestino]] e nas doações para a guilda.
 ## Fichas de chefe
-- **Como ganhar:** só em [[missions|missões]]. Uma diária dá {dailyTokens}, e a semanal mais difícil, {weeklyTokens}.
+- **Como ganhar:** em [[missions|missões]] e no presente diário. Uma diária dá {dailyTokens}, a semanal mais difícil, {weeklyTokens}, e o presente do último dia, {giftTokens}.
 - **Onde usar:** cada luta de [[boss|Boss]] custa 1. As [[dungeon|Masmorras]] custam de {costMin} a {costMax}, conforme até onde você quer descer.
 ## Dogecoins
 - **Como ganhar:** missões, baús das Masmorras, metas da guilda e a primeira vitória contra cada um dos [[leaders|Líderes]].
@@ -780,7 +792,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **How to get:** every defeated Pal, missions, Dungeon chests, and selling pieces, materials and Pals. The [[guild|guild]] level raises the ones from defeated Pals.
 - **Where to use:** in the [[shop|Shop]], at [[crafting|Crafting]], at the [[market|Black Market]] and in donations to the guild.
 ## Boss tokens
-- **How to get:** only from [[missions|missions]]. One daily gives {dailyTokens}, and the hardest weekly gives {weeklyTokens}.
+- **How to get:** from [[missions|missions]] and the daily gift. One daily gives {dailyTokens}, the hardest weekly gives {weeklyTokens}, and the gift of the last day gives {giftTokens}.
 - **Where to use:** each [[boss|Boss]] fight costs 1. The [[dungeon|Dungeons]] cost from {costMin} to {costMax}, depending on how deep you want to go.
 ## Dogecoins
 - **How to get:** missions, Dungeon chests, guild goals and the first win against each of the [[leaders|Leaders]].
