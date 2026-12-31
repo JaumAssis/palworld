@@ -197,8 +197,6 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-mission-done { opacity: 0.6; }
 .ph-hud .ph-pain { color: #ffa08c; }
 .ph-friend-ok { color: #7ee89a; }
-.ph-soon { display: grid; justify-items: center; gap: 8px; padding: 24px; text-align: center; }
-.ph-soon strong { color: var(--gold-light); font-size: 18px; }
 .ph-field { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px; }
 .ph-bar { position: relative; height: 18px; margin-top: 5px; overflow: hidden; background: var(--ink); border: 2px solid var(--ink); }
 .ph-bar div { height: 100%; }

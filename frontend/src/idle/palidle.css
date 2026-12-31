@@ -69,7 +69,7 @@
 .pi-view-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #fff; line-height: 1.45; text-align: center; }
 
 .pi-login :where(p) { margin: 0; }
-.pi-login { display: grid; gap: 12px; width: min(100%, 340px); padding: 0 18px 16px; color: #fff2dc; background: #10265a; border: 3px solid #0d0d1b; box-shadow: inset 0 0 0 2px #f0ac3c, 0 10px 0 rgba(18, 13, 38, 0.35); }
+.pi-login { display: grid; gap: 12px; width: min(100%, 346px); padding: 0 18px 16px; color: #fff2dc; background: #10265a; border: 3px solid #0d0d1b; box-shadow: inset 0 0 0 2px #f0ac3c, 0 10px 0 rgba(18, 13, 38, 0.35); }
 .pi-login h2.pi-login-title { margin: 2px -16px 0; padding: 12px 16px; color: #ffcb4c; background: #0b1b42; border-bottom: 2px solid #f0ac3c; font-size: 20px; }
 .pi-login form { display: grid; gap: 10px; }
 .pi-login label { display: grid; gap: 4px; font-weight: bold; }
@@ -128,4 +128,11 @@
 
 /* Avisos da conta */
 .pi-notice-btn { margin: 18px auto 0; }
+.human-check { display: grid; gap: 4px; min-width: 0; }
+.human-check small { font-size: 0.8em; opacity: 0.85; }
+.pi-human { position: fixed; right: 12px; bottom: 12px; z-index: 7; }
+section.pi-human { display: grid; gap: 10px; width: min(346px, calc(100vw - 24px)); padding: 14px; color: #fff2dc; background: #10265a; border: 3px solid #0d0d1b; box-shadow: inset 0 0 0 2px #f0ac3c; font: 15px/1.4 system-ui, sans-serif; }
+.pi-human p { margin: 0; }
+.pi-human .pi-error { color: #ffa08c; }
+.pi-human > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
 .pi-unsaved { position: fixed; bottom: 12px; left: 50%; z-index: 6; margin: 0; padding: 8px 14px; transform: translateX(-50%); color: #fff6dc; background: #8c2f2f; border: 2px solid #160f1c; font: 600 15px/1.4 system-ui, sans-serif; }

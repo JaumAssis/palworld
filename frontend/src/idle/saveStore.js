@@ -39,6 +39,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
   let requests = 0 // convites de amizade esperando resposta
   let online = first // quantas pessoas estão com o jogo aberto
   let guild = firstGuild // { guild: { id, name, tag, emblem, level } ou null, news: convites, pedidos e prêmios esperando }
+  let check = false // o servidor pediu o teste de humano
   let answers = 0 // respostas do suporte ainda não lidas
   let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta) | changed (o admin mudou um nível) | refused (o servidor não aceitou o que foi ganho; vale o último progresso aceito)
   let banReason = ''
@@ -75,6 +76,12 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
     listeners.forEach((fn) => fn())
   }
 
+  function setCheck(next) {
+    if (next === check) return
+    check = next
+    listeners.forEach((fn) => fn())
+  }
+
   function setAnswers(next) {
     if (next === answers) return
     answers = next
@@ -95,11 +102,12 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
       const text = savedBox && sent ? `${head},"save":${withoutBox()},"box":${JSON.stringify(boxChanges(savedBox, sent))}}` : `${head},"save":${data}}`
       const { body, headers } = text.length < ZIP_FROM ? { body: text } : await packed(text)
       // keepalive: o envio termina mesmo se a aba estiver fechando.
-      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
+      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles, check: asked = false } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
       savedBox = parts ? sent : null
       if (!ended()) setStatus('ok')
       setRequests(waiting)
       setAnswers(replies)
+      setCheck(asked)
       setGuild(card)
       setSpecialTitles(titles)
       setOnline(people)
@@ -179,6 +187,8 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
     getOnline: () => online,
     getGuild: () => guild,
     setGuild,
+    getCheck: () => check,
+    setCheck,
     getAnswers: () => answers,
     readAnswers: () => setAnswers(0),
     getNick: () => nick,

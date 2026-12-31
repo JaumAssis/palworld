@@ -6,6 +6,7 @@ export const PATCH_NOTES = [
     pt: [
       'Presente diário: clique no presente em cima da tela e pegue um prêmio por dia. São 7 seguidos, e o último dá 2 Fichas de chefe. Se faltar um dia, você continua de onde parou.',
       'Loja: os preços mudaram. Poções: Pequena 70, Média 100, Grande 250, Suprema 500 e Poção dos pecados 50.000 moedas. Cada boost ficou 5.000 moedas mais caro, e os de XP têm figuras novas.',
+      'Jogo justo: as regras agora estão na wiki e em Configurações, na aba Segurança. As Automações do jogo continuam liberadas; programa ou extensão jogando por você, não. Às vezes o jogo pode pedir um teste rápido contra robôs.',
       'Arena: a vitória e a derrota agora entram no placar em todas as partidas. Antes, da quarta do dia contra a mesma pessoa em diante, nada era contado. Os pontos continuam só nas três primeiras, e a tela avisa antes.',
       'Armário de recursos: agora não tem mais limite, e a melhoria dele saiu. O depósito de Pals continua com melhorias, até 10.000.',
       'Telas: o tamanho dos painéis agora acompanha a tela. Em monitor pequeno tudo cabe sem a página rolar, e em monitor muito grande os painéis crescem.',
@@ -15,6 +16,7 @@ export const PATCH_NOTES = [
     en: [
       'Daily gift: click the gift box at the top of the screen and take a prize every day. There are 7 in a row, and the last one gives 2 Boss tokens. If you miss a day, you continue from where you stopped.',
       'Shop: prices changed. Potions: Small 70, Medium 100, Large 250, Supreme 500 and Potion of Sins 50,000 coins. Each boost costs 5,000 coins more, and the XP ones have new pictures.',
+      'Fair play: the rules are now in the wiki and in Settings, in the Security tab. The Automations in the game are still fine; a program or extension playing for you is not. Now and then the game may ask for a quick robot test.',
       'Arena: wins and losses now go to your record in every match. Before, from the fourth of the day against the same person on, nothing was counted. Points still come only from the first three, and the screen tells you before.',
       'Resources cabinet: it has no limit anymore, and its upgrade is gone. The Pal storage still has upgrades, up to 10,000.',
       'Screens: the panel size now follows your screen. On a small monitor everything fits without scrolling the page, and on a very large one the panels grow.',

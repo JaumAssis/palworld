@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../auth/AuthContext'
+import HumanCheck from '../auth/HumanCheck'
+import { useHuman } from '../auth/useHuman'
 import { useLearningT } from './learningI18n'
 import './learning.css'
 
@@ -16,6 +18,7 @@ export default function LearningAuthModal({ initialMode = 'login', onClose }) {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [showRegisterConfirm, setShowRegisterConfirm] = useState(false)
+  const human = useHuman()
 
   const submit = async (e) => {
     e.preventDefault()
@@ -27,10 +30,11 @@ export default function LearningAuthModal({ initialMode = 'login', onClose }) {
     }
     setSubmitting(true)
     try {
-      await login(username, password)
+      await login(username, password, human.token)
       onClose()
     } catch (err) {
       setError(t(`authError_${err.code || 'unknown'}`))
+      human.again()
     } finally {
       setSubmitting(false)
     }
@@ -41,11 +45,12 @@ export default function LearningAuthModal({ initialMode = 'login', onClose }) {
   const confirmRegister = async () => {
     setSubmitting(true)
     try {
-      await register(username, password)
+      await register(username, password, human.token)
       setShowRegisterConfirm(false)
       onClose()
     } catch (err) {
       setError(t(`authError_${err.code || 'unknown'}`))
+      human.again()
       setShowRegisterConfirm(false)
     } finally {
       setSubmitting(false)
@@ -75,8 +80,9 @@ export default function LearningAuthModal({ initialMode = 'login', onClose }) {
               onChange={e => setConfirmPassword(e.target.value)} autoComplete="new-password"
             />
           )}
+          <HumanCheck {...human.box} />
           {error && <p className="learn-error">{error}</p>}
-          <button className="learn-btn" type="submit" disabled={submitting}>
+          <button className="learn-btn" type="submit" disabled={submitting || !human.ready}>
             {mode === 'login' ? t('authLoginBtn') : t('authRegisterBtn')}
           </button>
         </form>

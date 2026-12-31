@@ -15,6 +15,8 @@ const { createGuilds } = require('./guilds');
 const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
 const { createTitles } = require('./titles');
+const { createSuspects } = require('./suspects');
+const { createHuman } = require('../auth/human');
 const { cleanNick, nickKey } = require('./nicks');
 const crypto = require('crypto');
 
@@ -158,8 +160,9 @@ const createBanCheck = (db) => {
   return (playerId) => banOf.get(playerId);
 };
 
-function createIdleRouter(db, guard = createGuard(db)) {
+function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
   prepareSchema(db);
+  const suspects = createSuspects(db, human);
   const openStmt = db.prepare(`
     INSERT INTO idle_saves (player_id, session) VALUES (?, ?)
     ON CONFLICT(player_id) DO UPDATE SET session = excluded.session
@@ -271,6 +274,23 @@ function createIdleRouter(db, guard = createGuard(db)) {
   router.tagOf = titles.tagOf; // a tag do nome no chat Global (server.js)
   router.attachGuild = guilds.attach; // a conversa da guilda, por socket (server.js)
 
+  // Sinais de robô contados pelo jogo, e a resposta do teste de humano (suspects.js).
+  router.post('/signs', (req, res) => {
+    suspects.note(req.playerId, isObject(req.body) ? req.body : {});
+    res.json({ check: suspects.needs(req.playerId) });
+  });
+  router.post('/human', (req, res, next) => {
+    human.check(req.body?.human).then((answer) => {
+      if (answer === 'down') return res.status(503).json({ error: 'offline' });
+      if (answer === 'no') return res.status(403).json({ error: 'human_failed' });
+      suspects.pass(req.playerId);
+      res.json({ check: false });
+    }).catch(next);
+  });
+  // Enquanto o teste não for respondido, o que mexe com os outros jogadores espera.
+  router.post(['/raid', '/market/sell', '/market/announce', '/market/buy'], (req, res, next) => (suspects.needs(req.playerId) ? res.status(403).json({ error: 'human_needed' }) : next()));
+  router.needsCheck = suspects.needs; // o mesmo para a fila do PvP, em server.js
+
   const support = createSupportRouter(db);
   router.use('/support', support.router);
 
@@ -279,7 +299,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
 
   const arena = createArena(db, banOf);
   router.use(arena.router);
-  const colosseum = createColosseum(db, banOf);
+  const colosseum = createColosseum(db, banOf, suspects.needs);
   router.use(colosseum.router);
   router.attachColosseum = colosseum.attach; // a fila e as partidas da Arena, por socket (server.js)
   router.use('/market', createMarket(db));
@@ -290,6 +310,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
     const clean = { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' };
     const { error, save: saved, before } = saveAndConfirm(req.playerId, session, clean, isObject(box) ? box : null);
+    if (error === 'refused') suspects.consider(req.playerId);
     if (error) return res.status(409).json({ error });
     lastSeen.set(req.playerId, Date.now());
     arena.note(req.playerId, saved, before);
@@ -300,6 +321,7 @@ function createIdleRouter(db, guard = createGuard(db)) {
       gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
       titles: titles.wearable(req.playerId), // os especiais, dados pelo admin
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
+      check: suspects.needs(req.playerId), // falta provar que há uma pessoa aqui
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta
       answers: support.answers(req.playerId) // respostas do suporte ainda não lidas
     });

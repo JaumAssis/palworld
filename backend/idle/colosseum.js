@@ -23,7 +23,8 @@ const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 const random = () => crypto.randomInt(2 ** 32) / 2 ** 32;
 
-function createColosseum(db, banOf) {
+// needsCheck(id): a conta ainda precisa responder ao teste de humano (suspects.js).
+function createColosseum(db, banOf, needsCheck = () => false) {
   let rules = null;
   const ready = Promise.all(['duelRules', 'missionRules', 'colosseumRules'].map(load)).then((parts) => {
     rules = Object.assign({}, ...parts);
@@ -230,6 +231,7 @@ function createColosseum(db, banOf) {
     join(id) {
       if (!rules) fail('offline');
       if (matches.has(id)) return now(id);
+      if (needsCheck(id)) fail('human_needed');
       const nick = nickOf.get(id);
       if (!nick || !playing.get(id)) fail('arena_not_ready');
       if (!queue.has(id)) queue.set(id, { id, nick, since: Date.now() });

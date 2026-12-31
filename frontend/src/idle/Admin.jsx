@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { apiJson } from '../api'
 import { useAdminText } from './adminText'
 import AdminPlayer from './AdminPlayer'
+import AdminSuspects from './AdminSuspects'
 import AdminTickets from './AdminTickets'
 import AdminTitles from './AdminTitles'
 import LangButton from './LangButton'
@@ -102,6 +103,7 @@ function Panel({ onOut }) {
   return (
     <div className="pa-panel">
       <AdminTickets api={api} onOpen={open} onOut={onOut} />
+      <AdminSuspects api={api} onOpen={open} onOut={onOut} />
       <AdminTitles api={api} titles={titles} onTitles={setTitles} onOut={onOut} />
       <section className="pa-list">
         <h2>{t('players')} {list && `(${list.total})`}</h2>

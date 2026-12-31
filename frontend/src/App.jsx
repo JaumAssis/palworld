@@ -19,6 +19,8 @@ import Roguelike from './Roguelike'
 import { useLanguage } from './i18n/LanguageContext'
 import { translations } from './i18n/translations'
 import { useAuth } from './auth/AuthContext'
+import HumanCheck from './auth/HumanCheck'
+import { useHuman } from './auth/useHuman'
 import { useTheme } from './theme/ThemeContext'
 import { apiFetch, apiJson } from './api'
 import OnlineBadge from './OnlineBadge'
@@ -176,6 +178,7 @@ function AuthPanel({ onBlockedAction }) {
   const [submitting, setSubmitting] = useState(false)
   const [showRank, setShowRank] = useState(false)
   const [showRegisterConfirm, setShowRegisterConfirm] = useState(false)
+  const human = useHuman()
 
   if (loading) return <div className="auth-panel" />
 
@@ -215,9 +218,10 @@ function AuthPanel({ onBlockedAction }) {
     }
     setSubmitting(true)
     try {
-      await login(username, password)
+      await login(username, password, human.token)
     } catch (err) {
       setError(t(`authError_${err.code || 'unknown'}`))
+      human.again()
     } finally {
       setSubmitting(false)
     }
@@ -228,10 +232,11 @@ function AuthPanel({ onBlockedAction }) {
   const confirmRegister = async () => {
     setSubmitting(true)
     try {
-      await register(username, password)
+      await register(username, password, human.token)
       setShowRegisterConfirm(false)
     } catch (err) {
       setError(t(`authError_${err.code || 'unknown'}`))
+      human.again()
       setShowRegisterConfirm(false)
     } finally {
       setSubmitting(false)
@@ -249,8 +254,9 @@ function AuthPanel({ onBlockedAction }) {
           <input className="auth-input" type="password" placeholder={t('authConfirmPasswordPlaceholder')} value={confirmPassword}
                  onChange={e => setConfirmPassword(e.target.value)} autoComplete="new-password" />
         )}
+        <HumanCheck {...human.box} />
         {error && <p className="auth-error">{error}</p>}
-        <button className="sign-button auth-submit" type="submit" disabled={submitting}>
+        <button className="sign-button auth-submit" type="submit" disabled={submitting || !human.ready}>
           {mode === 'login' ? t('authLoginBtn') : t('authRegisterBtn')}
         </button>
         <button type="button" className="auth-toggle-mode" onClick={() => { setMode(m => m === 'login' ? 'register' : 'login'); setError('') }}>

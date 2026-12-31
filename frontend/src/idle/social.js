@@ -7,6 +7,7 @@ import { cleanLook, cleanNick } from './look'
 
 // Nicknames e amigos, no servidor. Os textos de erro ficam em strings.js.
 const ERRORS = {
+  human_needed: 'human_needed',
   invalid_nick: 'nickError', nick_taken: 'nickTaken', nick_set: 'nickSet', too_many_requests: 'tooFast',
   friend_unknown: 'friendUnknown', friend_self: 'friendSelf', friend_already: 'friendAlready', friend_waiting: 'friendWaiting',
   friends_full: 'friendsFull', friend_busy: 'friendBusy', request_gone: 'requestGone', not_authenticated: 'sessionEnded', not_friend: 'notFriend',

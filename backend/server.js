@@ -192,7 +192,7 @@ try {
   idleTagOf = idleRouter.tagOf;
   idleBanOf = createBanCheck(idleDb);
   attachParty = require('./idle/parties').createParties(idleDb, idleBanOf, guard.group);
-  attachQueue = require('./idle/queue').createQueue(idleDb, idleBanOf);
+  attachQueue = require('./idle/queue').createQueue(idleDb, idleBanOf, idleRouter.needsCheck);
   attachColosseum = idleRouter.attachColosseum;
 } catch (err) {
   console.error('[idle] rota desativada:', err.message);

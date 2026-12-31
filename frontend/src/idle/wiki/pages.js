@@ -8,7 +8,7 @@ export const GROUPS = [
   { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money'] },
   { id: 'battles', pages: ['boss', 'tower', 'leaders', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
   { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles', 'skins'] },
-  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'account', 'soon'] },
+  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'fair', 'account', 'soon'] },
 ]
 
 export const PAGES = {
@@ -1386,6 +1386,44 @@ To leave, the leader hands over leadership first. If the leader goes {leaderAway
 ## Chat
 It is in the **Guild** tab of the chat. Only members read it, and messages are gone within 2 hours. Do not share passwords or personal data.`],
   },
+  fair: {
+    pt: ['Jogo justo', `
+O Palidle foi feito para jogar sozinho, então deixar a aba aberta o dia todo **é permitido**. O que não vale é outro programa jogar no seu lugar.
+## Pode
+- Usar tudo o que está em [[automations|Automações]].
+- Usar extensões que não mexem no jogo, como tradutor, leitor de tela ou bloqueador de anúncios.
+- Fazer contas, planilhas e guias com os números do jogo.
+## Não pode
+- Programa, macro, clicador automático, extensão ou inteligência artificial que clique ou jogue por você.
+- Mudar o jogo no navegador, ou mandar ao servidor o que você não ganhou.
+- Usar um erro do jogo para ganhar vantagem. Achou um? Conte ao Suporte, nas Configurações.
+## Como o jogo percebe
+- O servidor confere se cada avanço cabe no tempo jogado.
+- O jogo conta sinais de robô: navegador controlado por programa, cliques feitos por programa, cliques sempre no mesmo ritmo e em quantas horas do dia houve cliques.
+- Não olhamos o que você digita, onde está o mouse, nem quais extensões você tem.
+## O teste contra robôs
+- Ele pode aparecer ao entrar na conta ou, durante o jogo, no aviso "Confirme que é você".
+- Enquanto você não responde, a caçada continua. Só [[pvp|PvP]], [[colosseum|Arena]], [[raid|Invasão]] e [[market|mercado]] esperam.
+- O teste **não é punição**. Uma conta só é suspensa por uma pessoa, depois de olhar o caso. Se achar que foi engano, fale com o Suporte.`],
+    en: ['Fair play', `
+Palidle was made to play on its own, so leaving the tab open all day **is allowed**. What does not count is another program playing for you.
+## You can
+- Use everything in [[automations|Automations]].
+- Use extensions that do not touch the game, such as a translator, a screen reader or an ad blocker.
+- Make calculations, spreadsheets and guides with the numbers of the game.
+## You cannot
+- Use a program, macro, auto clicker, extension or artificial intelligence that clicks or plays for you.
+- Change the game in the browser, or send the server what you did not earn.
+- Use a game error to get ahead. Found one? Tell Support, in Settings.
+## How the game notices
+- The server checks whether each gain fits the time played.
+- The game counts signs of a robot: a browser controlled by a program, clicks made by a program, clicks always at the same pace and in how many hours of the day there were clicks.
+- We do not look at what you type, where the mouse is, or which extensions you have.
+## The robot test
+- It can show up when you log in or, during the game, in the "Confirm it is you" notice.
+- While you do not answer, the hunt goes on. Only [[pvp|PvP]], the [[colosseum|Arena]], [[raid|Raids]] and the [[market|market]] wait.
+- The test **is not a punishment**. An account is only suspended by a person, after looking at the case. If you think it was a mistake, contact Support.`],
+  },
   account: {
     pt: ['Conta e privacidade', `
 ## Progresso
@@ -1402,6 +1440,8 @@ It is in the **Guild** tab of the chat. Only members read it, and messages are g
 - Se você entra com o **Google** ou o **Discord**: o número da sua conta de lá, só para reconhecer você. O Discord também manda o nome e a foto, que são descartados na hora. Se a conta foi criada por eles, não há senha nossa.
 - O seu progresso no jogo, os seus amigos e os convites.
 - Quantos avanços o servidor recusou, e o último motivo.
+- Contagens de sinais de robô por dia, apagadas em {signDays} dias, e quando você passou no teste. Veja [[fair|Jogo justo]].
+- O teste contra robôs é da **Cloudflare**, que recebe o seu endereço IP e dados do navegador para responder. Nós não mandamos o seu nome nem a sua conta.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
 - Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
 - Convites sem resposta somem depois de 180 dias.
@@ -1439,6 +1479,8 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - If you log in with **Google** or **Discord**: the number of your account there, only to recognize you. Discord also sends the name and picture, which are thrown away at once. If the account was created through them, there is no password of ours.
 - Your progress in the game, your friends and the invites.
 - How many gains the server refused, and the last reason.
+- Counts of robot signs per day, deleted in {signDays} days, and when you passed the test. See [[fair|Fair play]].
+- The robot test is from **Cloudflare**, which receives your IP address and browser data to answer it. We do not send your name or your account.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
 - The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.
 - Unanswered invites disappear after 180 days.
@@ -1465,12 +1507,10 @@ Under the LGPD, the Brazilian data law, you can ask to see, correct or delete yo
   soon: {
     pt: ['Em breve', `
 Estas coisas já têm um lugar na tela, mas **ainda não funcionam**:
-- **Segurança**, nas Configurações.
 - **Habilidades de parceiro:** a ficha mostra, mas elas ainda não mudam a luta.
 Quando uma delas chegar, aparece nas novidades, na exclamação no alto da tela.`],
     en: ['Coming soon', `
 These things already have a place on the screen, but **do not work yet**:
-- **Security**, in Settings.
 - **Partner skills:** the sheet shows them, but they do not change the fight yet.
 When one of them arrives, it shows in the news, on the exclamation mark at the top of the screen.`],
   },

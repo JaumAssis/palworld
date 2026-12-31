@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { CHOICES, SOUNDS, setSetting, useAutoSize, useSettings } from './preferences'
+import { SIGN_DAYS } from './signs'
 import { playSound } from './sounds'
 import { useIdleText } from './strings'
 import Accounts from './Accounts'
@@ -79,10 +80,10 @@ function Panels() {
 
 const Performance = () => ['light', 'eco', 'ultra'].map((id) => <Switch key={id} id={id} />)
 
-// Ainda não há nada aqui.
+// As regras de jogo justo e o que o jogo conta para cumpri-las. A versão completa está na wiki (página fair).
 function Security() {
   const { t } = useIdleText()
-  return <div className="ph-card ph-soon"><Icon name="shield" size={90} /><strong>{t('bagSoon')}</strong><p>{t('securityText')}</p></div>
+  return ['fairRules', 'fairSigns', 'fairPassword'].map((id) => <div key={id} className="ph-card"><strong>{t(id)}</strong><p>{t(`${id}Text`).replace('{days}', SIGN_DAYS)}</p></div>)
 }
 
 const TABS = { audio: ['sound', Audio], interaction: ['pointer', Interaction], panels: ['screen', Panels], performance: ['gauge', Performance], accounts: ['person', Accounts], security: ['shield', Security], support: ['ticket', Support] }

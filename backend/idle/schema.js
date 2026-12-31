@@ -206,6 +206,24 @@ function prepareSchema(db) {
       reason TEXT,
       refused_at INTEGER
     );
+    -- Sinais de robô (suspects.js), por dia: só contagens. Apagados em 30 dias.
+    CREATE TABLE IF NOT EXISTS idle_signs (
+      player_id INTEGER NOT NULL,
+      day INTEGER NOT NULL,
+      driver INTEGER NOT NULL DEFAULT 0,  -- navegador controlado por programa
+      fake INTEGER NOT NULL DEFAULT 0,    -- cliques feitos por programa
+      steady INTEGER NOT NULL DEFAULT 0,  -- sequências de cliques com intervalo igual demais
+      hours INTEGER NOT NULL DEFAULT 0,   -- em quantas horas do dia houve clique
+      PRIMARY KEY (player_id, day)
+    );
+    -- O teste de humano de cada conta, em ms; 0 = não. asked_at: pedido e ainda sem resposta.
+    CREATE TABLE IF NOT EXISTS idle_checks (
+      player_id INTEGER PRIMARY KEY,
+      asked_at INTEGER NOT NULL DEFAULT 0,
+      passed_at INTEGER NOT NULL DEFAULT 0,
+      cleared_at INTEGER NOT NULL DEFAULT 0,      -- o admin olhou e está tudo bem
+      cleared_refused INTEGER NOT NULL DEFAULT 0  -- quantas recusas já havia nessa hora
+    );
   `);
   // Só uma vez por banco (user_version marca): um admin apagado de propósito não volta sozinho.
   if (db.pragma('user_version', { simple: true }) < 1) {

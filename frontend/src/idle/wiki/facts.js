@@ -20,6 +20,7 @@ import { BOX_TOP, SPACE } from '../storageRules'
 import { GEAR, MATERIALS } from '../gear/gear'
 import { MADE, RECIPES } from '../gear/recipes'
 import { MOVES } from '../moves'
+import { SIGN_DAYS } from '../signs'
 
 const HOUR = 60 * 60 * 1000
 const legend = BOSSES.find(({ group }) => group === 'legendary')
@@ -56,7 +57,7 @@ export const FACTS = {
   depth: DEPTH, costMin: costOf(GOALS[0]), costMax: costOf(DEPTH), pairFrom: PAIR_FROM, chestKills: CHEST_KILLS, firstTitle: TITLES[0].at,
   pieces: Object.keys(GEAR).length, variants: ALL_GEAR.length, slots: SLOTS.length, craftable: Object.keys(RECIPES).length, materials: Object.keys(MATERIALS).length, made: Object.keys(MADE).length,
   areaOdds: Math.round(1 / AREA_CHANCE), speciesOdds: Math.round(1 / SPECIES_CHANCE), bossOdds: percent(BOSS_CHANCE),
-  lossSome: LOSS.cold, lossBig: LOSS.freezing, guard: PROTECTION, mildLow: topOf('cold'), mildHigh: topOf('mild'),
+  lossSome: LOSS.cold, lossBig: LOSS.freezing, guard: PROTECTION, mildLow: topOf('cold'), mildHigh: topOf('mild'), signDays: SIGN_DAYS,
 }
 
 export const fill = (text, locale) => text.replace(/\{(\w+)\}/g, (_, name) => FACTS[name].toLocaleString(locale))

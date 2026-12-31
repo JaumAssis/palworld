@@ -13,12 +13,14 @@ import { BeforeLeave, useLeave } from './session'
 import { useIdleText } from './strings'
 import { UltraEconomy } from './Economy'
 import Hud from './Hud'
+import HumanAsk from './HumanAsk'
 import Landing from './Landing'
 import NickGate from './NickGate'
 import Welcome from './Welcome'
 import { PAGE } from './page'
 import { useSettings } from './preferences'
 import { listenGame, listenRequests } from './sounds'
+import { watchSigns } from './signs'
 import { useEngineClock } from './useEngineClock'
 import { usePageMeta } from './usePageMeta'
 import './palidle.css'
@@ -72,6 +74,7 @@ function Play({ store }) {
   const people = useSyncExternalStore(store.subscribe, store.getOnline)
   const guild = useSyncExternalStore(store.subscribe, store.getGuild)
   const answers = useSyncExternalStore(store.subscribe, store.getAnswers)
+  const check = useSyncExternalStore(store.subscribe, store.getCheck)
   const { eco, ultra, duelScreen } = useSettings()
   const { phase } = useSyncExternalStore(duels.subscribe, duels.getSnapshot)
   const { phase: draftPhase } = useSyncExternalStore(drafts.subscribe, drafts.getSnapshot)
@@ -90,6 +93,7 @@ function Play({ store }) {
   useEffect(() => engine.setGuild(guildLevel), [engine, guildLevel])
   useEffect(() => listenGame(engine), [engine])
   useEffect(() => listenRequests(store), [store])
+  useEffect(() => watchSigns(store.setCheck), [store])
   useEffect(() => store.listenGifts(engine.receive), [engine, store])
 
   useEffect(() => {
@@ -107,6 +111,7 @@ function Play({ store }) {
   return (
     <BeforeLeave value={beforeLeave}>
       {resting ? <UltraEconomy game={game} /> : game.active ? <Hud engine={engine} game={game} onSync={beforeLeave} party={party} duels={duels} drafts={drafts} market={market} guilds={guilds} guild={guild} people={people} requests={requests} onRequests={store.setRequests} answers={answers} onAnswers={store.readAnswers} /> : <Welcome engine={engine} nick={store.getNick()} />}
+      {check && <HumanAsk onDone={() => store.setCheck(false)} />}
       {status === 'offline' && <p className="pi-unsaved" role="alert">{t('unsaved')}</p>}
     </BeforeLeave>
   )

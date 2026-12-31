@@ -4,7 +4,7 @@ import { playSound } from './sounds'
 // aqui se mostra o último estado que ele mandou. socket pode ser null (sem servidor).
 const ANSWER_TIME = 8000
 const LATE = 30000 // com a aba escondida, a luta não anda: passado este tempo além do fim, vem só o resultado
-const ERRORS = { too_many_requests: 'tooFast', arena_not_ready: 'arena_not_ready', duel_gone: 'duelGone', banned: 'banned' }
+const ERRORS = { too_many_requests: 'tooFast', arena_not_ready: 'arena_not_ready', duel_gone: 'duelGone', banned: 'banned', human_needed: 'human_needed' }
 
 export function createDrafts(socket) {
   const listeners = new Set()

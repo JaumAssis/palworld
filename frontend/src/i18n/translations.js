@@ -34,6 +34,9 @@ const pt = {
   authError_username_taken: 'Esse usuário já existe.',
   authError_invalid_credentials: 'Usuário ou senha incorretos.',
   authError_too_many_attempts: 'Muitas tentativas. Aguarde um pouco e tente de novo.',
+  authError_human_failed: 'O teste de humano não passou. Responda de novo e tente outra vez.',
+  humanNote: 'Proteção contra robôs, feita pela Cloudflare.',
+  humanBlocked: 'O teste contra robôs não abriu. Libere challenges.cloudflare.com no bloqueador de anúncios e recarregue a página.',
   authError_not_authenticated: 'Faça login pra continuar.',
   authError_unknown: 'Não foi possível completar a ação. Tente de novo.',
 
@@ -742,6 +745,9 @@ const en = {
   authError_username_taken: 'That username is already taken.',
   authError_invalid_credentials: 'Incorrect username or password.',
   authError_too_many_attempts: 'Too many attempts. Please wait and try again.',
+  authError_human_failed: 'The human test did not pass. Answer it again and retry.',
+  humanNote: 'Protection against robots, by Cloudflare.',
+  humanBlocked: 'The robot test did not open. Allow challenges.cloudflare.com in your ad blocker and reload the page.',
   authError_not_authenticated: 'Log in to continue.',
   authError_unknown: "Couldn't complete the action. Please try again.",
 

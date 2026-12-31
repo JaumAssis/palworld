@@ -14,14 +14,15 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  const login = useCallback(async (username, password) => {
-    const data = await apiJson('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) })
+  // human: o código do teste de humano (useHuman.js), quando o servidor usa um.
+  const login = useCallback(async (username, password, human) => {
+    const data = await apiJson('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password, human }) })
     setUser(data.user)
     return data.user
   }, [])
 
-  const register = useCallback(async (username, password) => {
-    const data = await apiJson('/api/auth/register', { method: 'POST', body: JSON.stringify({ username, password }) })
+  const register = useCallback(async (username, password, human) => {
+    const data = await apiJson('/api/auth/register', { method: 'POST', body: JSON.stringify({ username, password, human }) })
     setUser(data.user)
     return data.user
   }, [])

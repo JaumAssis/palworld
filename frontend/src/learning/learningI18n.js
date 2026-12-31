@@ -225,6 +225,7 @@ const t = {
   authError_username_taken: 'Esse usuário já existe.',
   authError_invalid_credentials: 'Usuário ou senha incorretos.',
   authError_too_many_attempts: 'Muitas tentativas. Aguarde um pouco e tente de novo.',
+  authError_human_failed: 'O teste de humano não passou. Responda de novo e tente outra vez.',
   authError_not_authenticated: 'Faça login pra continuar.',
   authError_unknown: 'Não foi possível completar a ação. Tente de novo.',
 

@@ -2,6 +2,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { hashPassword, verifyPassword, needsRehash, unusableHash, PASSWORD_MAX } = require('./passwords');
 const { createSocialRouter } = require('./social');
+const { createHuman } = require('./human');
 
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,24}$/;
 
@@ -28,7 +29,8 @@ function safeUser(row) {
 // Sem e-mail de propósito: só usuário + senha, pra não guardar dado pessoal (e-mail) que
 // não é usado pra nada no jogo — menos exposição em caso de vazamento.
 // social: só para os testes, que trocam o Google e o Discord de verdade por falsos.
-function createAuthRouter(db, { onUserCreated, social }) {
+// human: idem, o teste de humano (human.js).
+function createAuthRouter(db, { onUserCreated, social, human = createHuman() }) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -103,7 +105,10 @@ function createAuthRouter(db, { onUserCreated, social }) {
 
   const router = express.Router();
 
-  router.post('/register', authLimiter, async (req, res, next) => {
+  // A chave pública do teste de humano, ou null se ele está desligado.
+  router.get('/human', (_req, res) => res.json({ siteKey: human.siteKey }));
+
+  router.post('/register', authLimiter, human.guard, async (req, res, next) => {
     try {
       const { username, password } = req.body || {};
 
@@ -130,7 +135,7 @@ function createAuthRouter(db, { onUserCreated, social }) {
     }
   });
 
-  router.post('/login', authLimiter, async (req, res, next) => {
+  router.post('/login', authLimiter, human.guard, async (req, res, next) => {
     try {
       const { username, password } = req.body || {};
       if (typeof username !== 'string' || typeof password !== 'string' || password.length > PASSWORD_MAX) {
@@ -145,7 +150,7 @@ function createAuthRouter(db, { onUserCreated, social }) {
   });
 
   router.use('/social', createSocialRouter(db, {
-    checkPassword, enter, limiter: authLimiter, ...social,
+    checkPassword, enter, limiter: authLimiter, human: human.guard, ...social,
     nameOk: (name) => typeof name === 'string' && USERNAME_RE.test(name),
     createUser: (username, linkTo) => createUser(username, unusableHash(), linkTo)
   }));

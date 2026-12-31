@@ -18,7 +18,7 @@ const fail = (code) => { throw Object.assign(new Error(code), { code, known: tru
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
-function createQueue(db, banOf) {
+function createQueue(db, banOf, needsCheck = () => false) {
   let rules = null;
   Promise.all(['balance', 'duelRules', 'arenaRules'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); }, (err) => console.error('[idle] fila do PvP desligada:', err.message));
 
@@ -135,6 +135,7 @@ function createQueue(db, banOf) {
     // auto: a pessoa deixou a fila ligada e volta para ela sozinha.
     join(id, { auto }) {
       if (!rules) fail('offline');
+      if (needsCheck(id)) fail('human_needed'); // suspects.js
       const nick = nickOf.get(id);
       if (!nick || ratingOf.get(id) === undefined) fail('arena_not_ready');
       if (rules.boardOf(readSave(id)).length === 0) fail('arena_empty');

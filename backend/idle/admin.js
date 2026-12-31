@@ -6,6 +6,8 @@ const { prepareSchema, RESET_SESSION, CHANGED_SESSION } = require('./schema');
 const { createLeave } = require('./guilds');
 const { cleanText, TEXT_MAX } = require('./support');
 const { createTitles, cleanTitle } = require('./titles');
+const { createSuspects } = require('./suspects');
+const { createHuman } = require('../auth/human');
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const PAGE = 20;
@@ -37,8 +39,9 @@ function cleanItem(raw) {
 
 // accounts vem de quem conhece as contas (server.js): find(ids, busca, limite, pulo), count(ids, busca) e get(id).
 // Só chegam aqui contas que já abriram o /idle.
-function createIdleAdminRouter(db, accounts) {
+function createIdleAdminRouter(db, accounts, human = createHuman()) {
   prepareSchema(db);
+  const suspects = createSuspects(db, human);
   const adminByName = db.prepare('SELECT * FROM idle_admins WHERE username = ?');
   const adminByKey = db.prepare('SELECT username FROM idle_admins WHERE session_key = ?');
   const playerIds = db.prepare('SELECT player_id FROM idle_saves').pluck();
@@ -200,6 +203,26 @@ function createIdleAdminRouter(db, accounts) {
     next();
   });
 
+  // Contas com sinais de robô. ready: o teste de humano está ligado neste servidor.
+  const suspectList = () => ({
+    ready: suspects.on,
+    suspects: suspects.list().flatMap((one) => {
+      const username = accounts.get(one.id)?.username;
+      const { nick, banned } = summary.get(one.id) ?? {};
+      return username ? [{ ...one, username, nick, banned }] : [];
+    })
+  });
+  router.get('/suspects', (_req, res) => res.json(suspectList()));
+  for (const action of ['ask', 'clear']) {
+    router.post(`/suspects/:id/${action}`, (req, res) => {
+      if (!isObject(req.body)) return res.status(400).json({ error: 'invalid_request' });
+      if (action === 'ask' && !suspects.on) return res.status(409).json({ error: 'human_off' });
+      suspects[action](req.target.id);
+      addLog.run(req.admin, req.target.id, action);
+      res.json(suspectList());
+    });
+  }
+
   const squadOf = (id) => (JSON.parse(saveOf.get(id) ?? 'null')?.team ?? []).map(({ id: pal, species, level, kind }) => ({ id: pal, species, level, lucky: kind === 'lucky' }));
 
   const profile = ({ id, username, since }) => ({
@@ -276,6 +299,7 @@ function createIdleAdminRouter(db, accounts) {
       clearTickets.run(req.target.id);
       clearArena.run(req.target.id);
       clearGuard.run(req.target.id);
+      suspects.drop(req.target.id);
       clearRaids.run({ id: req.target.id });
       clearDuels.run({ id: req.target.id });
       clearColosseum.forEach((clear) => clear.run({ id: req.target.id }));

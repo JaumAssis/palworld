@@ -44,8 +44,8 @@ function settings(env) {
 }
 
 // checkPassword(username, password) devolve a conta ou null; createUser(username, vincular) cria uma conta sem senha; enter(req, conta, depois, comSenha)
-// abre uma sessão nova. nameOk diz se o nome serve. limiter é o mesmo das tentativas de senha.
-function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limiter, env = process.env, fetch = globalThis.fetch }) {
+// abre uma sessão nova. nameOk diz se o nome serve. limiter é o mesmo das tentativas de senha, e human, o teste de humano.
+function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limiter, human = (_req, _res, next) => next(), env = process.env, fetch = globalThis.fetch }) {
   db.exec(`
     -- Que conta do Google ou do Discord abre cada conta daqui. subject é o número dela lá.
     CREATE TABLE IF NOT EXISTS user_logins (
@@ -171,7 +171,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
   const taken = (err, column) => String(err.message).includes(column);
 
   // Conta nova, sem senha: só se entra nela pelo Google ou pelo Discord.
-  router.post('/new', limiter, needWaiting, (req, res, next) => {
+  router.post('/new', limiter, needWaiting, human, (req, res, next) => {
     const username = req.body?.username;
     if (!nameOk(username)) return res.status(400).json({ error: 'invalid_username' });
     const { provider, subject } = req.waiting;
@@ -187,7 +187,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
   });
 
   // Ligar a uma conta que a pessoa já tem. A senha dela prova que é a dona.
-  router.post('/link', limiter, needWaiting, async (req, res, next) => {
+  router.post('/link', limiter, needWaiting, human, async (req, res, next) => {
     try {
       const { username, password } = req.body ?? {};
       const user = await checkPassword(username, password);

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { API_URL, apiJson } from '../api'
 import { useAuth } from '../auth/AuthContext'
+import HumanCheck from '../auth/HumanCheck'
+import { useHuman } from '../auth/useHuman'
 import { useLanguage } from '../i18n/LanguageContext'
 import { refreshSocket } from './session'
 import { useIdleText } from './strings'
@@ -25,6 +27,7 @@ export default function LoginPanel({ onDone }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirming, setConfirming] = useState(false)
+  const human = useHuman()
   const [params] = useSearchParams()
   const back = params.get('entrar')
   const [social, setSocial] = useState(null) // { providers, waiting }
@@ -41,7 +44,7 @@ export default function LoginPanel({ onDone }) {
     setBusy(true)
     setError('')
     try {
-      await action(username, password)
+      await action(username, password, human.token)
       refreshSocket()
       navigate('/idle/app')
       onDone()
@@ -49,6 +52,7 @@ export default function LoginPanel({ onDone }) {
       setError(message(err))
       setConfirming(false)
       setBusy(false)
+      human.again()
     }
   }
 
@@ -95,7 +99,7 @@ export default function LoginPanel({ onDone }) {
       {confirming ? (
         <>
           <p>{site('authRegisterConfirmMsg')}</p>
-          <button className="pi-btn pi-btn-main" title={site('authRegisterConfirmYes')} disabled={busy} onClick={() => send(register)}>{site('authRegisterConfirmYes')}</button>
+          <button className="pi-btn pi-btn-main" title={site('authRegisterConfirmYes')} disabled={busy || !human.ready} onClick={() => send(register)}>{site('authRegisterConfirmYes')}</button>
           <button className="pi-btn" title={site('authRegisterConfirmNo')} disabled={busy} onClick={() => setConfirming(false)}>{site('authRegisterConfirmNo')}</button>
         </>
       ) : (
@@ -112,13 +116,14 @@ export default function LoginPanel({ onDone }) {
             </label>
           )}
           {(error || problem) && <p className="pi-error" role="alert">{error || t(problem)}</p>}
-          <button className="pi-btn pi-btn-main" title={t(isLogin ? 'tipLogin' : 'tipRegister')} disabled={busy}>{site(isLogin ? 'authLoginBtn' : 'authRegisterBtn')}</button>
+          <button className="pi-btn pi-btn-main" title={t(isLogin ? 'tipLogin' : 'tipRegister')} disabled={busy || !human.ready}>{site(isLogin ? 'authLoginBtn' : 'authRegisterBtn')}</button>
           <button type="button" className="pi-btn" title={t(isLogin ? 'tipToRegister' : 'tipToLogin')} onClick={() => changeMode(isLogin ? 'register' : 'login')}>
             {t(isLogin ? 'register' : 'login')}
           </button>
-          {!isLogin && <p className="pi-small">{t('noEmail')}</p>}
+          {!isLogin && <p className="pi-small">{t('noEmail')} {t('fairShort')}</p>}
         </form>
       )}
+      <HumanCheck {...human.box} />
       {!confirming && (
         <>
           <div className="pi-social">
