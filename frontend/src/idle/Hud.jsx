@@ -473,10 +473,16 @@ function QueueBar({ duel: { phase, seconds, count }, auto, onOpen, onLeave }) {
   const searching = phase === 'queue'
   return (
     <div className={`ph-panel ph-queue${auto ? ' ph-queue-auto' : ''}`} role="status">
-      <Icon name="pvp" size={auto ? 24 : 36} />
-      <span>{t(auto ? 'autoQueue' : 'searching')} {searching && <b>{stopwatch(seconds)}</b>}{!auto && <small>{t('inQueue')}: {count}</small>}</span>
-      <button className="ph-btn" title={t('tip_pvp')} onClick={onOpen}>{t('openQueue')}</button>
-      <button className="ph-btn" title={t(auto ? 'tipStopAuto' : 'tipLeaveQueue')} onClick={onLeave}>{t(auto ? 'turnOff' : 'leaveQueue')}</button>
+      <Icon name="pvp" size={auto ? 24 : 50} />
+      <div className="ph-queue-text">
+        {!auto && <strong>{t('pvp')}</strong>}
+        <span>{t(auto ? 'autoQueue' : 'searching')} {searching && <b>{stopwatch(seconds)}</b>}</span>
+        {!auto && <small>{t('inQueue')}: {count}</small>}
+      </div>
+      <div className="ph-queue-go">
+        <button className="ph-btn" title={t('tip_pvp')} onClick={onOpen}>{t('openQueue')}</button>
+        <button className="ph-btn" title={t(auto ? 'tipStopAuto' : 'tipLeaveQueue')} onClick={onLeave}>{t(auto ? 'turnOff' : 'leaveQueue')}</button>
+      </div>
     </div>
   )
 }
@@ -487,10 +493,16 @@ function DraftBar({ draft: { phase, seconds, count }, onOpen, onLeave }) {
   const searching = phase === 'queue'
   return (
     <div className="ph-panel ph-queue" role="status">
-      <Icon name="colosseum" size={36} />
-      <span>{t('colosseum')}: {t(searching ? 'searching' : 'draftOn')} {searching && <><b>{stopwatch(seconds)}</b><small>{t('inQueue')}: {count}</small></>}</span>
-      <button className="ph-btn" title={t('tip_colosseum')} onClick={onOpen}>{t('openQueue')}</button>
-      {searching && <button className="ph-btn" title={t('tipLeaveQueue')} onClick={onLeave}>{t('leaveQueue')}</button>}
+      <Icon name="colosseum" size={56} />
+      <div className="ph-queue-text">
+        <strong>{t('colosseum')}</strong>
+        <span>{t(searching ? 'searching' : 'draftOn')} {searching && <b>{stopwatch(seconds)}</b>}</span>
+        {searching && <small>{t('inQueue')}: {count}</small>}
+      </div>
+      <div className="ph-queue-go">
+        <button className="ph-btn" title={t('tip_colosseum')} onClick={onOpen}>{t('openQueue')}</button>
+        {searching && <button className="ph-btn" title={t('tipLeaveQueue')} onClick={onLeave}>{t('leaveQueue')}</button>}
+      </div>
     </div>
   )
 }

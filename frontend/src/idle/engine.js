@@ -137,7 +137,7 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // ritual, até quando valem os efeitos do Sacrifício (sacrificeRules.js);
 // leaders, quantas dificuldades de cada líder já venceu (leaderRules.js); guests, os líderes capturados;
 // arena e guard, em que casa do PvP e em que posto da base está cada Pal, pelo id (arenaRules.js e raidRules.js); fort, os níveis das
-// melhorias da base; space, os do depósito e do armário (storageRules.js); thief, até quando vale o debuff Ladrão;
+// melhorias da base; space, o do depósito (storageRules.js); thief, até quando vale o debuff Ladrão;
 // skins, as que a pessoa ganhou (skins.js), e a em uso é look.costume; title, o título em uso (titleRules.js); keep, as regras da Auto Coleção (keepRules.js); sold, quantos a Auto Venda já vendeu e por quanto;
 // areas, quantos já foram derrotados, capturados e vistos em cada área (huntRules.js).
 // No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
@@ -1104,17 +1104,6 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     save.mats = { ...save.mats, [id]: Math.min(MATERIAL_MAX, (save.mats[id] ?? 0) + amount) }
   }
 
-  // O que um derrotado deixou: só entra até o limite do armário. Devolve quanto entrou. Prêmio, presente e saque entram sempre.
-  function gatherMaterial(id, amount) {
-    const have = save.mats[id] ?? 0
-    const limit = spaceOf(save, 'mats')
-    const fits = Math.min(amount, Math.max(0, limit - have))
-    if (fits === 0) return 0
-    addMaterial(id, fits)
-    if (have + fits === limit) say('matFull', save.trainer, id)
-    return fits
-  }
-
   // Gasta materiais que já se sabe que há.
   function spend(needs, times) {
     const left = { ...save.mats }
@@ -1145,9 +1134,8 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     const robber = save.thief > now()
     const kept = (list) => (robber ? list.filter(() => random() * 100 >= THIEF.loss) : list)
     const from = { ...wild, hunt: battle || run() ? undefined : save.hunt, loot: bonus.loot, random }
-    kept(wildMaterials(from)).forEach(({ id, amount: left }, n) => {
-      const amount = gatherMaterial(id, left)
-      if (amount === 0) return
+    kept(wildMaterials(from)).forEach(({ id, amount }, n) => {
+      addMaterial(id, amount)
       battle?.spoils.items.push({ kind: 'material', id, amount })
       floats.push({ x: wild.x + 14 + n * 26, y: wild.y - 30, icon: MATERIALS[id].icon, text: `+${amount}`, color: '#d8f4ff', life: 1.4 })
     })
@@ -1720,7 +1708,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       return true
     },
     craftMaterial(id, times) {
-      if (!save.base || !Number.isInteger(times) || times < 1 || timesFor(save.mats, id, spaceOf(save, 'mats')) < times) return false
+      if (!save.base || !Number.isInteger(times) || times < 1 || timesFor(save.mats, id) < times) return false
       spend(MADE[id].needs, times)
       addMaterial(id, MADE[id].gives * times)
       commit()
@@ -1939,7 +1927,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       save.fort = { ...save.fort, [id]: level + 1 }
       commit()
     },
-    // Aumenta o depósito ('box') ou o armário ('mats'), na base.
+    // Aumenta o depósito ('box'), na base.
     expand(id) {
       if (!save.base || !SPACES.includes(id) || !canExpand(save, id)) return
       const level = spaceLevel(save, id)

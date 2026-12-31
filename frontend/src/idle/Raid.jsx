@@ -3,7 +3,6 @@ import { MATERIALS } from './gear/gear'
 import { powerOf, totalPower } from './duelRules'
 import { FORT, FORT_MAX, POSTS, RAID_DAILY, RAID_LEVEL, SHIELD_HOURS, STEAL, THIEF, TIERS, canUpgrade, fortCost, fortLevel, guardOf, postKind, raidSetup, tierOf, towerBonus, vaultSafe, wallBonus } from './raidRules'
 import { duration } from './duration'
-import { spaceOf } from './storageRules'
 import { invade, loadRaid } from './social'
 import { palName, useIdleText } from './strings'
 import { useServer } from './useServer'
@@ -33,8 +32,7 @@ function Upgrade({ engine, game, id }) {
   const cost = fortCost(id, level)
   const closed = game.level < RAID_LEVEL
   const ready = canUpgrade(game, id) && !closed
-  const tooSmall = cost && Object.values(cost.needs).some((n) => n > spaceOf(game, 'mats')) // pede mais do que cabe no armário
-  const why = !cost ? 'max' : closed ? 'fortClosed' : ready ? null : tooSmall ? 'fortCabinet' : 'fortMissing'
+  const why = !cost ? 'max' : closed ? 'fortClosed' : ready ? null : 'fortMissing'
   return (
     <article className="ph-card ph-fort">
       <strong>{t(`fort_${id}`)}<small>{t('level')} {level}/{FORT_MAX}</small></strong>

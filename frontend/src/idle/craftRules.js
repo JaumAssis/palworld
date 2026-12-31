@@ -27,10 +27,10 @@ export function canCraft(state, key) {
   return Boolean(recipe) && state.level >= pieceOf(key).level && state.coins >= recipe.coins && (state.gear[key] ?? 0) < COUNT_MAX && enough(state.mats, recipe.needs) && (!recipe.from || spareOf(state, recipe.from) > 0)
 }
 
-// Quantas vezes dá para fazer um material com o que há no armário, sem passar de limit, quanto cabe de cada um. Cada vez rende MADE[id].gives.
-export function timesFor(mats, id, limit = MATERIAL_MAX) {
+// Quantas vezes dá para fazer um material com o que há no armário. Cada vez rende MADE[id].gives.
+export function timesFor(mats, id) {
   if (!Object.hasOwn(MADE, id)) return 0
   const { gives, needs } = MADE[id]
-  const room = Math.floor((Math.min(MATERIAL_MAX, limit) - (mats[id] ?? 0)) / gives)
+  const room = Math.floor((MATERIAL_MAX - (mats[id] ?? 0)) / gives)
   return Math.max(0, Math.min(room, ...Object.entries(needs).map(([part, n]) => Math.floor((mats[part] ?? 0) / n))))
 }

@@ -307,7 +307,6 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 /* O botão de melhorar fica por fora: o principal continua no meio do baú ou do armário, sem encostar no vizinho. */
 .ph-station > .ph-station-up { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; width: 40px; padding: 0; }
 .ph-station-left > .ph-station-up { right: calc(100% + 4px); }
-.ph-station-right > .ph-station-up { left: calc(100% + 4px); }
 .ph-skills { display: flex; flex: 1 0 100%; order: 1; justify-content: center; gap: 8px; pointer-events: none; }
 .ph-skill { position: relative; display: flex; align-items: center; gap: 6px; max-width: 180px; padding: 5px 8px; overflow: hidden; color: var(--soft); background: var(--deep); border: 2px solid var(--ink); font: 700 13px var(--sans); cursor: pointer; pointer-events: auto; }
 .ph-skill::after { content: ''; position: absolute; bottom: 0; left: 0; width: var(--wait); height: 3px; background: var(--soft); }
@@ -1086,7 +1085,6 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-space-to { display: grid; transform: rotate(90deg); }
 .ph-space-next { color: #7ee89a; }
 .ph-more { display: block; margin: 8px auto 0; }
-.ph-slot-full strong { color: #ff9a9a; }
 .ph-raids { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ph-raids li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-left: 4px solid #ff6b5b; }
 .ph-raids .ph-raid-good { border-left-color: #5ee06a; }
@@ -1233,14 +1231,17 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 }
 .ph-person-rank { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
 .ph-ranking li { align-items: center; }
-.ph-queue { position: absolute; top: 90px; left: 50%; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: min(460px, 100% - 2 * var(--side) - 40px); transform: translateX(-50%); }
-.ph-queue span { flex: 1 1 160px; }
+.ph-queue { position: absolute; top: 90px; left: 50%; z-index: 1; display: flex; align-items: center; gap: 14px; width: min(420px, 100% - 2 * var(--side) - 40px); padding: 10px 14px; transform: translateX(-50%); }
+.ph-queue-text { display: grid; flex: 1; min-width: 0; line-height: 1.35; }
+.ph-queue-text strong { color: var(--gold-light); font-size: 17px; }
+.ph-queue-text b { font-variant-numeric: tabular-nums; }
+.ph-queue-go { display: grid; flex: none; gap: 6px; }
 .ph-queue.ph-queue-auto { gap: 6px; width: auto; max-width: calc(100% - 2 * var(--side) - 40px); padding: 4px 8px; font-size: 13px; }
-.ph-queue-auto span { flex: none; }
+.ph-queue-auto .ph-queue-go { display: flex; }
 .ph-queue-auto .ph-btn { padding: 2px 8px; font-size: 12px; }
-.ph-queue small { display: block; color: var(--soft); }
+.ph-queue small { color: var(--soft); }
 @media (max-width: 1100px) {
-  .ph-queue { position: fixed; top: 20px; width: min(460px, 100% - 40px); }
+  .ph-queue { position: fixed; top: 20px; width: min(420px, 100% - 40px); }
 }
 
 /* Arena, o evento da semana */

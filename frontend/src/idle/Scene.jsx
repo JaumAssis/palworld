@@ -31,20 +31,18 @@ const OVER_INCUBATOR = over(BASE.incubator, 84)
 function Stations({ engine, team, eggsReady, onDeposit, onResources, onStorage, onCrafting, onIncubator }) {
   const { t } = useIdleText()
   const full = team.every((p) => p.hp >= p.maxHp)
-  const upgrade = <button className="ph-btn ph-station-up" title={t('tipSpace')} aria-label={t('tipSpace')} onClick={onStorage}><Icon name="upgrade" /></button>
   return (
     <>
       <div className="ph-station ph-station-left" style={OVER_CHEST}>
-        {upgrade}
+        <button className="ph-btn ph-station-up" title={t('tipSpace')} aria-label={t('tipSpace')} onClick={onStorage}><Icon name="upgrade" /></button>
         <button className="ph-btn" title={t('openDepositHint')} onClick={onDeposit}><Icon name="chest" />{t('openDeposit')}</button>
       </div>
       <button className="ph-btn ph-station" style={OVER_BENCH} disabled={full} title={t(full ? 'teamHealed' : 'healTeamHint')} onClick={engine.healAtBench}>
         <Icon name="cross" />{t(full ? 'teamHealed' : 'healTeam')}
       </button>
-      <div className="ph-station ph-station-right" style={OVER_CABINET}>
-        <button className="ph-btn" title={t('tipResources')} onClick={onResources}><Icon name="cabinet" />{t('resources')}</button>
-        {upgrade}
-      </div>
+      <button className="ph-btn ph-station" style={OVER_CABINET} title={t('tipResources')} onClick={onResources}>
+        <Icon name="cabinet" />{t('resources')}
+      </button>
       <button className="ph-btn ph-station" style={OVER_CRAFTER} title={t('tipCrafting')} onClick={onCrafting}>
         <Icon name="craft" />{t('crafting')}
       </button>

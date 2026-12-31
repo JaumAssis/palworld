@@ -981,7 +981,7 @@ São {raidPosts} postos. Pode ser qualquer Pal do time ou da caixa, e ele contin
 - **Patrulha:** um Pal. Vai ao encontro dos invasores e os deixa {patrolSlow}% mais lentos enquanto está de pé.
 Se a defesa aguentar {defenseTime} segundos, ela vence.
 ## Melhorias da base
-Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], até o nível {fortMax}. As mais altas pedem mais do que cabe no armário do começo: [[storage|melhore o armário]] antes.
+Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], até o nível {fortMax}.
 - **Muro:** cada nível dá mais {wallEach}% de vida. O de madeira sofre mais com Fogo; o de pedra, com Terra; o de metal, com Elétrico.
 - **Torre:** cada nível dá mais {towerEach}% de dano a quem está nas torres.
 - **Cofre:** cada nível guarda {vaultEach}% do que seria roubado.
@@ -1007,7 +1007,7 @@ There are {raidPosts} posts. It can be any Pal from the team or the box, and it 
 - **Patrol:** one Pal. It goes out to meet the raiders and makes them {patrolSlow}% slower while it stands.
 If the defense holds for {defenseTime} seconds, it wins.
 ## Base upgrades
-They open at level {raidLevel}. Paid with coins and [[materials|materials]], up to level {fortMax}. The higher ones ask for more than the starting cabinet holds: [[storage|upgrade the cabinet]] first.
+They open at level {raidLevel}. Paid with coins and [[materials|materials]], up to level {fortMax}.
 - **Wall:** each level gives {wallEach}% more health. Wood suffers more from Fire; stone, from Ground; metal, from Electric.
 - **Tower:** each level gives {towerEach}% more damage to whoever is on the towers.
 - **Vault:** each level keeps {vaultEach}% of what would be stolen.
@@ -1166,7 +1166,7 @@ São {materials} materiais. Eles vêm sozinhos para o **armário de Recursos**, 
 - Selvagens comuns deixam às vezes. Lucky, Predadores e chefes deixam bem mais.
 - Peças com "chance de achar itens" ajudam aqui também.
 - Dá para vender, mas veja antes se uma receita não vai precisar.
-- O armário tem limite por material. Veja [[storage|Armazenamento]].
+- O armário não tem limite: guarde quanto quiser.
 - Também pagam as melhorias da base, e uma [[raid|Invasão]] pode levar uma parte.
 @materials`],
     en: ['All materials', `
@@ -1174,7 +1174,7 @@ There are {materials} materials. They go by themselves to the **Resources cabine
 - Common wild Pals leave them sometimes. Lucky ones, Predators and bosses leave them far more often.
 - Pieces with "chance to find items" help here too.
 - You can sell them, but check first if a recipe will need them.
-- The cabinet has a limit per material. See [[storage|Storage space]].
+- The cabinet has no limit: keep as much as you want.
 - They also pay for the base upgrades, and a [[raid|Raid]] can take part of them.
 @materials`],
   },
@@ -1246,7 +1246,7 @@ O botão Base, no menu, leva você até lá. Não há selvagens, então ninguém
 - **Bancada de medicina:** cura o time todo, de graça.
 - **Baú:** o depósito. É o **único lugar** para colocar ou tirar Pals do time.
 - **Armário:** os seus [[materials|Recursos]].
-- **Seta verde** ao lado do baú e do armário: aumenta o espaço deles. Veja [[storage|Armazenamento]].
+- **Seta verde** ao lado do baú: aumenta o espaço dele. Veja [[storage|Armazenamento]].
 - **Bancada de Criação:** faz peças e materiais. Veja [[crafting|Criação]].
 - **Incubadora:** choca os seus ovos. Veja [[incubator|Ovos e Incubadora]].
 Clique em cada coisa para abrir, de qualquer distância. Para passear, use as setas da tela ou do teclado.
@@ -1258,7 +1258,7 @@ The Base button, in the menu, takes you there. There are no wild Pals, so nobody
 - **Medicine bench:** heals the whole team, for free.
 - **Chest:** the storage. It is the **only place** to add or remove Pals from the team.
 - **Cabinet:** your [[materials|Resources]].
-- **Green arrow** next to the chest and the cabinet: makes them bigger. See [[storage|Storage space]].
+- **Green arrow** next to the chest: makes it bigger. See [[storage|Storage space]].
 - **Crafting bench:** makes pieces and materials. See [[crafting|Crafting]].
 - **Incubator:** hatches your eggs. See [[incubator|Eggs and Incubator]].
 Click each thing to open it, from any distance. To walk around, use the arrows on the screen or keyboard.
@@ -1268,17 +1268,15 @@ From level {raidLevel} on, other players can raid it. See [[raid|Raid]].`],
   },
   storage: {
     pt: ['Armazenamento', `
-Na [[base|Base]], a seta verde ao lado do baú e do armário abre as melhorias de espaço. Elas custam moedas e [[materials|materiais]], e valem para sempre.
+Na [[base|Base]], a seta verde ao lado do baú abre as melhorias de espaço. Elas custam moedas e [[materials|materiais]], e valem para sempre.
 - **Depósito:** começa com {box} Pals, contando caixa e coleção, e chega a {boxTop} no nível {spaceBox}.
-- **Armário:** começa com {cabinet} unidades de cada material. No nível {spaceMats}, não tem mais limite.
-- Com o armário cheio de um material, os derrotados não deixam mais dele e a bancada não faz mais. Prêmios, presentes e saques entram mesmo assim.
+- **Armário:** não tem limite e não precisa de melhoria.
 - Nada do que você já guardou se perde.
 @storage`],
     en: ['Storage space', `
-In the [[base|Base]], the green arrow next to the chest and the cabinet opens the space upgrades. They cost coins and [[materials|materials]], and last forever.
+In the [[base|Base]], the green arrow next to the chest opens the space upgrades. They cost coins and [[materials|materials]], and last forever.
 - **Storage:** starts with {box} Pals, counting box and collection, and reaches {boxTop} at level {spaceBox}.
-- **Cabinet:** starts with {cabinet} units of each material. At level {spaceMats}, it has no limit anymore.
-- With the cabinet full of a material, defeated Pals leave no more of it and the bench makes no more. Prizes, gifts and loot still go in.
+- **Cabinet:** has no limit and needs no upgrade.
 - Nothing you already stored is ever lost.
 @storage`],
   },

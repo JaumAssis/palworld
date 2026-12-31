@@ -5,9 +5,11 @@ export const PATCH_NOTES = [
     date: '2026-12-31',
     pt: [
       'Arena: a vitória e a derrota agora entram no placar em todas as partidas. Antes, da quarta do dia contra a mesma pessoa em diante, nada era contado. Os pontos continuam só nas três primeiras, e a tela avisa antes.',
+      'Armário de recursos: agora não tem mais limite, e a melhoria dele saiu. O depósito de Pals continua com melhorias, até 10.000.',
     ],
     en: [
       'Arena: wins and losses now go to your record in every match. Before, from the fourth of the day against the same person on, nothing was counted. Points still come only from the first three, and the screen tells you before.',
+      'Resources cabinet: it has no limit anymore, and its upgrade is gone. The Pal storage still has upgrades, up to 10,000.',
     ],
   },
   {

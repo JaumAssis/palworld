@@ -3,7 +3,6 @@ import { MATERIALS } from './gear/gear'
 import { MADE, RECIPES } from './gear/recipes'
 import { KINDS, RARITIES, pieceOf, spareOf } from './gearRules'
 import { canCraft, recipeOf, timesFor } from './craftRules'
-import { spaceOf } from './storageRules'
 import { bonusLines, gearName, materialSource } from './gearText'
 import { useIdleText } from './strings'
 import Icon from './Icon'
@@ -94,8 +93,7 @@ function PartDetail({ engine, game, id, onPart, onMade }) {
   const { t, num } = useIdleText()
   const { icon, rarity } = MATERIALS[id]
   const recipe = Object.hasOwn(MADE, id) ? MADE[id] : null
-  const max = timesFor(game.mats, id, spaceOf(game, 'mats'))
-  const missing = max === 0 && timesFor(game.mats, id) > 0 ? 'matFull' : 'craftMissing' // há material, mas não lugar
+  const max = timesFor(game.mats, id)
   const source = materialSource(id, t)
   return (
     <section className={`ph-card ph-gear-detail ph-rare-${rarity}`} aria-live="polite">
@@ -109,7 +107,7 @@ function PartDetail({ engine, game, id, onPart, onMade }) {
       {recipe && (
         <div className="ph-pal-actions">
           {[1, 10, max].filter((n, at, list) => n > 0 && list.indexOf(n) === at).map((n) => (
-            <button key={n} className="ph-btn" disabled={max < n} title={t(max < n ? missing : 'tipCraft')} onClick={() => { if (engine.craftMaterial(id, n)) onMade(`${num(n * recipe.gives)} ${t(`item_${id}`)}`) }}>
+            <button key={n} className="ph-btn" disabled={max < n} title={t(max < n ? 'craftMissing' : 'tipCraft')} onClick={() => { if (engine.craftMaterial(id, n)) onMade(`${num(n * recipe.gives)} ${t(`item_${id}`)}`) }}>
               {t('craftDo')} {n === max && n > 1 ? `${t('craftMax')} (${num(n * recipe.gives)})` : num(n * recipe.gives)}
             </button>
           ))}

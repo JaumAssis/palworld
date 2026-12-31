@@ -39,7 +39,7 @@ export function eggName(key, t) {
 }
 
 const leaderName = (id) => LEADERS.find((leader) => leader.id === id)?.name
-const NAMED = { autoMoved: (id, t) => t(id), guestJoined: leaderName, guestFled: leaderName, gearFound: gearName, eggFound: eggName, matFull: (id, t) => t(`item_${id}`), effigyFound: (id, t) => t(`effigy_${id}`), sac_items: ([amount, id], t) => `${amount}x ${t(`item_${id}`)}` }
+const NAMED = { autoMoved: (id, t) => t(id), guestJoined: leaderName, guestFled: leaderName, gearFound: gearName, eggFound: eggName, effigyFound: (id, t) => t(`effigy_${id}`), sac_items: ([amount, id], t) => `${amount}x ${t(`item_${id}`)}` }
 export const eventValue = ({ key, value }, t) => NAMED[key]?.(value, t) ?? value
 
 const LABELS = { atk: 'gearAtk', def: 'gearDef', hp: 'gearHp', coins: 'gearCoins', loot: 'gearLoot', catch: 'gearCatch' }

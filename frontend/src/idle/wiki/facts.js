@@ -31,7 +31,7 @@ const weeklyTokens = WEEKLY.flatMap(({ items }) => items).filter(({ kind }) => k
 // Os números que os textos citam como {nome}. Saem das regras do jogo, então a wiki muda junto com elas.
 export const FACTS = {
   pals: SPECIES_IDS.length, areas: HUNT_IDS.length, lastLevel: HUNTS[LAST_HUNT].minLevel, moves: Object.keys(MOVES).length, moveSlots: MOVE_SLOTS,
-  team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, cabinet: SPACE.mats[0], spaceBox: SPACE.box.length, spaceMats: SPACE.mats.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, spawnEvery: SPAWN_EVERY, endure: ENDURE, endurePotion: ENDURE_POTION, potionShare: percent(POTION_SHARE), huntCheck: HUNT_CHECK, returnTime: RETURN_SECONDS, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
+  team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, spaceBox: SPACE.box.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, spawnEvery: SPAWN_EVERY, endure: ENDURE, endurePotion: ENDURE_POTION, potionShare: percent(POTION_SHARE), huntCheck: HUNT_CHECK, returnTime: RETURN_SECONDS, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
   strong: percent(typeMult(['fire'], ['grass']) - 1), weak: percent(1 - typeMult(['grass'], ['fire'])),
   catchMax: percent(CATCH_MAX), starterLevel: STARTER_LEVEL, starterCoins: STARTER_COINS, starterSpheres: STARTER_SPHERES, newUntil: NEWCOMER.until, newTimes: NEWCOMER.times,
   luckyCatch: percent(1 - LUCKY.catch), luckyOdds: Math.round(1 / LUCKY.chance), luckyHp: percent(LUCKY.hp - 1), luckyAtk: percent(LUCKY.atk - 1), luckyTalent: LUCKY.talent, luckyReward: LUCKY.reward,

@@ -231,7 +231,7 @@ export function StorageTable() {
         head={[t('level'), t('wk_fits'), t('coins'), t('wk_needs')]}
         rows={SPACE[id].map((size, n) => {
           const cost = n > 0 && spaceCost(id, n - 1)
-          return { key: size, cells: [n + 1, Number.isFinite(size) ? num(size) : t('noLimit'), cost ? num(cost.coins) : '–', cost ? <Needs key="n" needs={cost.needs} /> : '–'] }
+          return { key: size, cells: [n + 1, num(size), cost ? num(cost.coins) : '–', cost ? <Needs key="n" needs={cost.needs} /> : '–'] }
         })}
       />
     </section>
