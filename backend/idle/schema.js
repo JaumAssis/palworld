@@ -113,7 +113,7 @@ function prepareSchema(db) {
       points INTEGER NOT NULL,
       wins INTEGER NOT NULL,
       losses INTEGER NOT NULL,
-      at INTEGER NOT NULL,        -- a última partida, em ms: desempata
+      at INTEGER NOT NULL,        -- a última partida que valeu pontos, em ms: desempata
       PRIMARY KEY (week, player_id)
     );
     -- Quem já se enfrentou no dia, para o limite de partidas que valem pontos. a_id < b_id. Apagado no dia seguinte.

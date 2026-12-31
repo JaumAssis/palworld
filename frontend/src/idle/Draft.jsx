@@ -2,7 +2,7 @@ import { Suspense, lazy, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { SPECIES } from './balance'
 import { rowOf } from './arenaRules'
-import { PICKS, PICK_TIME, PLACE_TIME } from './colosseumRules'
+import { DRAFT_REPEATS, PICKS, PICK_TIME, PLACE_TIME } from './colosseumRules'
 import { powerOf } from './duelRules'
 import { palName, useIdleText } from './strings'
 import { useCountdown } from './useCountdown'
@@ -144,6 +144,7 @@ export default function Draft({ drafts, draft: { match, until, busy, message }, 
         <Timer key={`${match.phase} ${Math.round(until / 2000)}`} until={until} total={picking ? PICK_TIME : PLACE_TIME} />
         <div><strong>{match.foe}</strong><small>{picking ? `${match.foePicks}/${PICKS}` : t(match.foeReady ? 'draftIsReady' : 'draftPlacing')}</small></div>
       </header>
+      {match.counts === false && <p className="ph-note" role="status">{t('draftNoStakes').replace('{n}', DRAFT_REPEATS)}</p>}
       {message && <p className="ph-chat-error" role="alert">{t(message)}</p>}
       <Step drafts={drafts} match={match} busy={busy} />
     </div>

@@ -36,10 +36,10 @@ function createColosseum(db, banOf) {
   const playing = db.prepare("SELECT 1 FROM idle_saves WHERE player_id = ? AND json_extract(data, '$.active') IS NOT NULL").pluck();
   const rowOf = db.prepare('SELECT * FROM idle_colosseum WHERE week = ? AND player_id = ?');
   const setRow = db.prepare(`INSERT INTO idle_colosseum (week, player_id, points, wins, losses, at) VALUES (@week, @id, @points, @won, @lost, @now)
-    ON CONFLICT(week, player_id) DO UPDATE SET points = @points, wins = wins + @won, losses = losses + @lost, at = @now`);
-  // Com os mesmos pontos, fica na frente quem venceu mais e, depois, quem chegou lá antes.
+    ON CONFLICT(week, player_id) DO UPDATE SET points = @points, wins = wins + @won, losses = losses + @lost, at = CASE WHEN @counts THEN @now ELSE at END`);
+  // Com os mesmos pontos, fica na frente quem chegou lá antes. As vitórias não desempatam: elas contam também sem valer pontos.
   const ranking = db.prepare(`SELECT c.player_id AS id, n.nick, c.points, c.wins, c.losses FROM idle_colosseum c JOIN idle_nicks n ON n.player_id = c.player_id
-    WHERE c.week = ? AND NOT EXISTS (SELECT 1 FROM idle_bans b WHERE b.player_id = c.player_id) ORDER BY c.points DESC, c.wins DESC, c.at, c.player_id`);
+    WHERE c.week = ? AND NOT EXISTS (SELECT 1 FROM idle_bans b WHERE b.player_id = c.player_id) ORDER BY c.points DESC, c.at, c.player_id`);
   const addFight = db.prepare('INSERT INTO idle_colosseum_fights (a_id, b_id, day) VALUES (?, ?, ?)');
   const fightsToday = db.prepare('SELECT COUNT(*) FROM idle_colosseum_fights WHERE a_id = ? AND b_id = ? AND day = ?').pluck();
   const oldWeeks = db.prepare('SELECT DISTINCT week FROM idle_colosseum WHERE week < ? ORDER BY week').pluck();
@@ -107,7 +107,7 @@ function createColosseum(db, banOf) {
     const mine = match.sides[side];
     const foe = match.sides[1 - side];
     return {
-      phase: match.phase, left: Math.max(0, match.until - Date.now()), foe: foe.nick, foePicks: foe.picks.length, foeReady: foe.ready,
+      phase: match.phase, left: Math.max(0, match.until - Date.now()), foe: foe.nick, foePicks: foe.picks.length, foeReady: foe.ready, counts: match.counts,
       picks: mine.picks, cells: mine.cells, ready: mine.ready,
       offer: match.phase === 'pick' ? match.offers[mine.picks.length] ?? null : null
     };
@@ -137,7 +137,7 @@ function createColosseum(db, banOf) {
   }
 
   function start(a, b) {
-    const match = { offers: rules.drawOffers(random), sides: [a, b].map(({ id, nick }) => ({ id, nick, picks: [], cells: rules.FIRST_CELLS, ready: false })) };
+    const match = { counts: worth(a.id, b.id), offers: rules.drawOffers(random), sides: [a, b].map(({ id, nick }) => ({ id, nick, picks: [], cells: rules.FIRST_CELLS, ready: false })) };
     match.sides.forEach(({ id }, side) => {
       queue.delete(id);
       matches.set(id, { match, side });
@@ -150,11 +150,14 @@ function createColosseum(db, banOf) {
     enter(match, 'place', rules.PLACE_TIME, fight);
   }
 
+  // A partida vale pontos? Só as primeiras do dia entre as mesmas duas pessoas; vitória e derrota entram no placar sempre.
+  const worth = (a, b) => fightsToday.get(Math.min(a, b), Math.max(a, b), today()) < rules.DRAFT_REPEATS;
+
   const score = db.transaction((sides, winner) => {
     const week = weekNow();
     const now = Date.now();
     const pair = sides.map(({ id }) => id).sort((x, y) => x - y);
-    const counts = fightsToday.get(...pair, today()) < rules.DRAFT_REPEATS;
+    const counts = worth(...pair);
     addFight.run(...pair, today());
     const before = sides.map(({ id }) => rowOf.get(week, id)?.points ?? 0);
     return sides.map(({ id }, side) => {
@@ -162,7 +165,7 @@ function createColosseum(db, banOf) {
       const gain = !counts ? 0 : won ? rules.draftWin(before[side], before[1 - side]) : -rules.draftLoss(before[side], before[1 - side]);
       const points = Math.max(0, before[side] + gain); // ninguém fica abaixo de zero
       // Conta suspensa no meio da partida não pontua.
-      if (!banOf(id)) setRow.run({ week, id, points, won: won && counts ? 1 : 0, lost: won || !counts ? 0 : 1, now });
+      if (!banOf(id)) setRow.run({ week, id, points, won: won ? 1 : 0, lost: won ? 0 : 1, counts: counts ? 1 : 0, now });
       return { won, points, change: points - before[side], counts };
     });
   });

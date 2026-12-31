@@ -937,8 +937,8 @@ O **evento da semana**. Partidas ao vivo em que os dois montam o time na hora, c
 - A sua caçada continua rodando durante a partida toda. Só a fila do PvP espera.
 ## Pontos
 - Vencer dá de {pointsLow} a {pointsHigh} pontos: mais contra quem tem mais pontos que você. Perder tira menos do que vencer dá: {draftEven} contra alguém com os mesmos pontos, e no máximo {draftLow}. Ninguém fica abaixo de zero.
-- Contra a mesma pessoa, só as primeiras {draftRepeats} partidas do dia valem pontos.
-- Com os mesmos pontos, fica na frente quem venceu mais e, depois, quem chegou lá primeiro.
+- Contra a mesma pessoa, só as primeiras {draftRepeats} partidas do dia valem pontos. As outras só entram na conta de vitórias e derrotas, e a tela avisa antes.
+- Com os mesmos pontos, fica na frente quem chegou lá primeiro.
 ## O prêmio da semana
 A semana vira no **domingo, às 00:00 de Brasília**, e todos voltam a zero. Quem estiver em 1º recebe, como presente:
 - O boost **Campeão da Arena**, por {championTime} horas: +{championXp}% de XP para você e os Pals, +{championCoins}% de moedas e a chance de captura vezes {championCatch}. A XP soma com a dos boosts da [[shop|Loja]]; a captura não soma com o boost de Captura. O tempo só passa durante a caçada.
@@ -960,8 +960,8 @@ The **event of the week**. Live matches where both build the team on the spot, w
 - Your hunt keeps running during the whole match. Only the PvP queue waits.
 ## Points
 - Winning gives {pointsLow} to {pointsHigh} points: more against people with more points than you. Losing takes less than winning gives: {draftEven} against someone with the same points, and {draftLow} at most. Nobody goes below zero.
-- Against the same person, only the first {draftRepeats} matches of the day count for points.
-- With the same points, whoever won more comes first and, after that, whoever got there first.
+- Against the same person, only the first {draftRepeats} matches of the day count for points. The others only go to the count of wins and losses, and the screen tells you before.
+- With the same points, whoever got there first comes first.
 ## The prize of the week
 The week turns on **Sunday, at 00:00 Brasília time**, and everyone goes back to zero. Whoever is 1st gets, as a gift:
 - The **Arena champion** boost, for {championTime} hours: +{championXp}% XP for you and the Pals, +{championCoins}% coins and the capture chance times {championCatch}. The XP adds to the boosts of the [[shop|Shop]]; the capture does not add to the Capture boost. Time only runs during the hunt.

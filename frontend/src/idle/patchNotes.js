@@ -2,6 +2,15 @@
 // topo, com a data em AAAA-MM-DD e o texto nos dois idiomas.
 export const PATCH_NOTES = [
   {
+    date: '2026-12-31',
+    pt: [
+      'Arena: a vitória e a derrota agora entram no placar em todas as partidas. Antes, da quarta do dia contra a mesma pessoa em diante, nada era contado. Os pontos continuam só nas três primeiras, e a tela avisa antes.',
+    ],
+    en: [
+      'Arena: wins and losses now go to your record in every match. Before, from the fourth of the day against the same person on, nothing was counted. Points still come only from the first three, and the screen tells you before.',
+    ],
+  },
+  {
     date: '2026-12-30',
     pt: [
       'Arena: chegou o evento da semana, em Batalhas. Você e o oponente escolhem 5 Pals entre os mesmos sorteados, arrumam o tabuleiro e lutam. No domingo, às 00:00 de Brasília, quem estiver no topo ganha um boost especial de 12 horas e 100 Exotic Spheres.',
