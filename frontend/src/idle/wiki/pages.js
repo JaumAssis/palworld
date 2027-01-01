@@ -88,7 +88,7 @@ The level that counts here is **your character's**, in the left panel.
     pt: ['Onde fica cada coisa', `
 ## Em cima
 - **Presente:** o [[missions|presente diário]]. O número avisa que o de hoje está pronto.
-- **Votar:** abre a votação do jogo, no site IdleHub, em outra aba. Cada voto dá um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
+- **Vote e Ganhe:** abre a votação do jogo, no site IdleHub, em outra aba. A cada 2 votos, você ganha um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
 - **Balão:** o servidor do jogo no Discord, em outra aba.
@@ -120,7 +120,7 @@ The level that counts here is **your character's**, in the left panel.
     en: ['Where everything is', `
 ## At the top
 - **Gift box:** the [[missions|daily gift]]. The number tells you that today's is ready.
-- **Vote:** opens the voting page of the game, on the IdleHub website, in another tab. Each vote gives one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
+- **Vote and Win:** opens the voting page of the game, on the IdleHub website, in another tab. Every 2 votes give you one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
 - **Speech bubble:** the game server on Discord, in another tab.
@@ -894,7 +894,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Como ganhar:** missões, baús das Masmorras, metas da guilda e a primeira vitória contra cada um dos [[leaders|Líderes]].
 - **Onde usar:** para abrir vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]]. É só um item do jogo, sem valor em dinheiro.
 ## Orbes de Dragão Valiosos
-- **Como ganhar:** votando no Palidle, no site IdleHub. O botão fica em cima da tela e abre a votação em outra aba. Cada voto dá 1, e o mesmo nickname ganha uma vez a cada 24 horas. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
+- **Como ganhar:** votando no Palidle, no site IdleHub. O botão fica em cima da tela e abre a votação em outra aba. A cada 2 votos, você ganha 1. Cada nickname pode votar uma vez a cada 24 horas, e os votos não precisam ser em dias seguidos. Com o mouse no botão, você vê se já tem 1 dos 2. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
 - **Onde usar:** por enquanto, só dá para juntar. Não dá para vender nem trocar com outros jogadores.`],
     en: ['Coins, tokens, Dogecoins and Orbs', `
 ## Coins
@@ -907,7 +907,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **How to get:** missions, Dungeon chests, guild goals and the first win against each of the [[leaders|Leaders]].
 - **Where to use:** to open slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]]. It is only a game item, with no money value.
 ## Precious Dragon Orbs
-- **How to get:** by voting for Palidle on the IdleHub website. The button is at the top of the screen and opens the voting page in another tab. Each vote gives 1, and the same nickname earns it once every 24 hours. The Orb arrives by itself, with the game open or the next time you log in.
+- **How to get:** by voting for Palidle on the IdleHub website. The button is at the top of the screen and opens the voting page in another tab. Every 2 votes give you 1. Each nickname can vote once every 24 hours, and the votes do not need to be on days in a row. Hover the button to see if you already have 1 of the 2. The Orb arrives by itself, with the game open or the next time you log in.
 - **Where to use:** for now, you can only collect them. They cannot be sold or traded with other players.`],
   },
   boss: {
@@ -1621,7 +1621,7 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - Quantos avanços o servidor recusou, e o último motivo.
 - Contagens de sinais de robô por dia, apagadas em {signDays} dias, e quando você passou no teste. Veja [[fair|Jogo justo]].
 - O teste contra robôs é da **Cloudflare**, que recebe o seu endereço IP e dados do navegador para responder. Nós não mandamos o seu nome nem a sua conta.
-- Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Votar; nada mais vai junto.
+- Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Vote e Ganhe; nada mais vai junto.
 - O nosso servidor no **Discord** é opcional. O que você faz lá segue a política de privacidade do Discord, e o jogo não envia nada da sua conta para ele.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
 - Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
@@ -1666,7 +1666,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - How many gains the server refused, and the last reason.
 - Counts of robot signs per day, deleted in {signDays} days, and when you passed the test. See [[fair|Fair play]].
 - The robot test is from **Cloudflare**, which receives your IP address and browser data to answer it. We do not send your name or your account.
-- The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote; nothing else goes with it.
+- The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote and Win; nothing else goes with it.
 - Our **Discord** server is optional. What you do there follows the privacy policy of Discord, and the game sends nothing from your account to it.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
 - The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.

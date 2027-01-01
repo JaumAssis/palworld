@@ -1,6 +1,6 @@
 # Prêmio por voto no IdleHub
 
-Quando alguém vota no Palidle em https://idlehub.io, o site deles avisa o nosso servidor, e a pessoa ganha **1 Orbe de Dragão Valioso**. Cada nickname ganha no máximo 1 a cada 24 horas; quem conta isso é o IdleHub.
+Quando alguém vota no Palidle em https://idlehub.io, o site deles avisa o nosso servidor, e **a cada 2 votos** a pessoa ganha **1 Orbe de Dragão Valioso**. Cada nickname vota no máximo 1 vez a cada 24 horas; quem conta isso é o IdleHub.
 
 **A chave é como uma senha:** quem a tiver consegue criar Orbes. Ela fica só no `backend/.env`, que não vai para o Git. Não mande por chat nem coloque no código.
 
@@ -37,15 +37,15 @@ Não precisa mudar o Nginx: o endereço fica dentro de `/api`, que já vai para 
 
 Gere outra no painel (a antiga para na hora), troque a linha no `.env` da VM, reinicie o backend e clique em **Enviar teste** de novo.
 
-Sem a chave, o botão **Votar** não aparece no jogo.
+Sem a chave, o botão **Vote e Ganhe** não aparece no jogo.
 
 ## Mudar o prêmio ou o botão
 
-- **Quantos Orbes por voto:** `PRIZE`, em `backend/idle/idlehub.js`. Os textos que dizem "1 Orbe" ficam em `frontend/src/idle/strings.js` (`tipVote`, em português e inglês) e na wiki (`frontend/src/idle/wiki/pages.js`, página `money`).
-- **Link do botão:** `VoteLink`, em `frontend/src/idle/Hud.jsx`.
+- **Quantos votos e quantos Orbes:** `VOTES_NEEDED` e `PRIZE`, em `backend/idle/idlehub.js`. Os textos que dizem "2 votos" e "1 Orbe" ficam em `frontend/src/idle/strings.js` (`tipVote` e `voteHalf`, em português e inglês) e na wiki (`frontend/src/idle/wiki/pages.js`, página `money`).
+- **Link do botão:** `VOTE`, em `frontend/src/idle/links.js`.
 - **Texto do botão:** `vote`, em `frontend/src/idle/strings.js`.
 
 ## O que é guardado
 
-- `idle_votes`: o número de cada aviso pago, a conta, a data e quando o próximo voto dá prêmio. Apagado depois de 180 dias. Ao reiniciar a conta, fica só o número do aviso, sem a pessoa.
+- `idle_votes`: o número de cada aviso pago, a conta, a data, quando a pessoa pode votar de novo e se o voto ainda espera outro para dar o Orbe. Apagado depois de 180 dias. Ao reiniciar a conta, fica só o número do aviso, sem a pessoa.
 - Para o IdleHub vai só o nickname, e só quando a pessoa clica no botão. Está escrito na wiki, em Conta e privacidade.

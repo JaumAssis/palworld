@@ -71,7 +71,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const clearNick = db.prepare('DELETE FROM idle_nicks WHERE player_id = ?');
   const clearFriends = db.prepare('DELETE FROM idle_friends WHERE from_id = @id OR to_id = @id');
   const clearGifts = db.prepare('DELETE FROM idle_gifts WHERE player_id = ?');
-  const clearVotes = db.prepare('UPDATE idle_votes SET player_id = NULL, next_at = 0 WHERE player_id = ?'); // o aviso continua pago
+  const clearVotes = db.prepare('UPDATE idle_votes SET player_id = NULL, next_at = 0, waiting = 0 WHERE player_id = ?'); // o aviso continua pago
   const clearTickets = db.prepare('DELETE FROM idle_tickets WHERE player_id = ?');
   const clearMember = db.prepare('DELETE FROM idle_guild_people WHERE player_id = ?');
 

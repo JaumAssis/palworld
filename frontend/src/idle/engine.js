@@ -360,6 +360,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   let guildLevel = 0 // 0: sem guilda. Vem do servidor, e não do progresso
   let events = [] // bônus do servidor, valendo ou para começar (serverBonus.js). Também vêm do servidor
   let voteAt = null // quando o voto no IdleHub volta a dar prêmio; null esconde o botão
+  let voteCount = 0 // votos já contados para o próximo Orbe
   const eventsOn = () => events.filter((one) => isOn(one, now()))
   let extra = sumOf([]) // a soma dos que estão valendo, em %
   const allBonuses = () => {
@@ -665,6 +666,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       camps: campList(),
       events: events.filter(({ until }) => until > now()).map((one) => ({ ...one, wait: Math.max(0, Math.ceil((one.from - now()) / 1000)), left: Math.ceil((one.until - now()) / 1000) })), // segundos
       voteWait: voteAt === null ? null : Math.max(0, Math.ceil((voteAt - now()) / 1000)), // segundos
+      voteCount,
       campsReady: Object.values(save.camps).filter(({ until }) => until > 0 && until <= now()).length,
       // box vai sem cópia: a lista é trocada a cada mudança, e a tela do depósito só redesenha nessa hora.
       team: save.team.map((p) => ({ ...p, maxHp: lifeMax(p) })),
@@ -2065,8 +2067,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       redress()
       publish()
     },
-    setVote(at) {
+    setVote(at, count = 0) {
       voteAt = at
+      voteCount = count
       publish()
     },
     setGuild(level) {

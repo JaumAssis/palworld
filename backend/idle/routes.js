@@ -255,7 +255,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
     const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: bonuses.shown(), vote: votes.nextFor(req.playerId), save: save && { ...save, nick } });
+    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: bonuses.shown(), vote: votes.nextFor(req.playerId), voteCount: votes.countFor(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -337,6 +337,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
       titles: titles.wearable(req.playerId), // os especiais, dados pelo admin
       bonuses: bonuses.shown(), // os do servidor, para todos
       vote: votes.nextFor(req.playerId), // quando o voto no IdleHub volta a dar prêmio
+      voteCount: votes.countFor(req.playerId), // e quantos já contam para o próximo prêmio
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
       check: suspects.needs(req.playerId), // falta provar que há uma pessoa aqui
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta

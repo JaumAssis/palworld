@@ -91,9 +91,9 @@ function Title({ children, extra }) {
 }
 
 // Abre a votação no IdleHub, em outra aba. Só o nickname vai junto. O prêmio chega pelo servidor (backend/idle/idlehub.js).
-function VoteLink({ nick, wait }) {
+function VoteLink({ nick, wait, count }) {
   const { t } = useIdleText()
-  const label = wait > 0 ? `${t('voteAgain').replace('{time}', timeLeft(wait))} ${t('voteNick')}` : `${t('tipVote')} ${t('voteNick')}`
+  const label = [wait > 0 ? t('voteAgain').replace('{time}', timeLeft(wait)) : t('tipVote'), count > 0 && t('voteHalf'), t('voteNick')].filter(Boolean).join(' ')
   return (
     <a className={`ph-chip ph-gift ph-vote${wait > 0 ? '' : ' ph-gift-ready'}`} href={`${VOTE}${encodeURIComponent(nick)}`} target="_blank" rel="noopener noreferrer" title={label} aria-label={`${t('vote')}. ${label}`}>
       <Icon name="orb" size={27} /><span>{wait > 0 ? timeLeft(wait) : t('vote')}</span><Badge count={wait > 0 ? 0 : 1} label="voteReady" />
@@ -114,7 +114,7 @@ function TopBar({ game, open, people, onOpen, onNews }) {
         <button className={`ph-chip ph-gift${game.gift.ready ? ' ph-gift-ready' : ''}`} title={t(game.gift.ready ? 'tipGiftReady' : 'tipDailyGift')} aria-label={t('dailyGift')} aria-pressed={open === 'dailyGift'} onClick={() => onOpen(open === 'dailyGift' ? null : 'dailyGift')}>
           <Icon name="gift" size={36} /><Badge count={game.gift.ready ? 1 : 0} label="dailyGiftReady" />
         </button>
-        {game.voteWait !== null && game.nick && <VoteLink nick={game.nick} wait={game.voteWait} />}
+        {game.voteWait !== null && game.nick && <VoteLink nick={game.nick} wait={game.voteWait} count={game.voteCount} />}
       </div>
       <Shrines game={game} open={open} onOpen={onOpen} />
       <button className="ph-news-btn" onClick={onNews} title={t('patch')} aria-label={t('patch')}><Icon name="news" size={30} /></button>

@@ -278,6 +278,8 @@ function prepareSchema(db) {
   db.prepare("DELETE FROM idle_gifts WHERE source <> '' AND delivered_at < datetime('now', ?)").run(`-${RAID_DAYS} days`);
   for (const table of ['idle_raids', 'idle_duels']) db.prepare(`DELETE FROM ${table} WHERE at < ?`).run(Date.now() - RAID_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
+  // 1: o voto ainda espera outro para completar um Orbe (idlehub.js). Os de antes já foram pagos.
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_votes') WHERE name = 'waiting'").get()) db.exec('ALTER TABLE idle_votes ADD COLUMN waiting INTEGER NOT NULL DEFAULT 0');
   db.prepare('DELETE FROM idle_votes WHERE at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
   db.prepare('DELETE FROM idle_bonuses WHERE ends_at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_friends WHERE accepted = 0 AND created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
