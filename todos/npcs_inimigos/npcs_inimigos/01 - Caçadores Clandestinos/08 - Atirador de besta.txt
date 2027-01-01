@@ -1,0 +1,54 @@
+﻿ATIRADOR DE BESTA DOS CAÇADORES CLANDESTINOS (Syndicate Crossbowman) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Atira de longe com besta.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 40, ângulo de 90 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                  ARMA   NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                   Besta  42 a 50  2.390 a 2.750  258 a 288  208 a 238  1x              1x               1x
+Plataforma de Feybreak  Besta  56       7.160          310        260        10x             1x               1,5x
+
+STATUS BASE
+VERSÃO                  ARMA   VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                   Besta  80    50      10                    50      1x                     Hunter_BowGun
+Plataforma de Feybreak  Besta  100   50      100                   50      2x                     Hunter_BowGun_Oilrig
+
+STATUS POR NÍVEL (versão comum, besta)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      545    104     54
+5      725    119     69
+10     950    138     88
+20     1.400  175     125
+30     1.850  212     162
+40     2.300  250     200
+50     2.750  288     238
+60     3.200  325     275
+70     3.650  362     312
+80     4.100  400     350
+
+ONDE APARECE
+- Plataforma de Feybreak (-1730, -1450): 6 pontos, nível 56
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                      FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Elite dos Caçadores Clandestinos  41 a 60  42                2
+Tropa Lendária dos Caçadores Clandestinos  61 a 80  50                2
+
+O QUE DERRUBA
+Comum (besta):
+  ITEM             QUANTIDADE  CHANCE
+  Esfera Mega      1 a 2       40%
+  Moeda de Ouro    50 a 200    40%
+  Chave de Bronze  1           1%
+  Flecha           1 a 2       100%
+
+Plataforma de Feybreak (besta):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    30 a 150    40%
+  Óleo cru         1           30%
+  Chave de Bronze  1           1%

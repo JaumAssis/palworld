@@ -53,6 +53,7 @@
 .ph-gift { position: relative; padding: 0 8px; border: 0; cursor: pointer; }
 .ph-gift:hover, .ph-gift[aria-pressed='true'] { background: var(--blue); box-shadow: inset 0 0 0 2px var(--gold); }
 .ph-gift .ph-badge { top: -6px; right: -6px; min-width: 20px; padding: 0 3px; font-size: 11px; line-height: 16px; }
+.ph-vote { color: var(--cream); text-decoration: none; }
 .ph-gift-ready { box-shadow: inset 0 0 0 2px var(--gold); }
 .ph-gift-ready .ph-icon { animation: ph-gift-hop 2.4s steps(6) infinite; }
 @keyframes ph-gift-hop { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: translateY(-4px) rotate(-8deg); } 82%, 94% { transform: rotate(8deg); } }
@@ -78,6 +79,11 @@
 .ph-news-btn:hover { background: #2859b4; }
 .ph-leave-error { position: absolute; top: 100%; right: 28px; z-index: 1; padding: 6px 10px; background: var(--deep); }
 
+/* Bônus do servidor: uma faixa entre a barra e o mapa. */
+.ph-hud .ph-events { flex: none; }
+.ph-events li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; padding: 4px 12px; color: var(--ink); background: var(--sun); border-bottom: 2px solid var(--gold); font-size: 14px; text-align: center; overflow-wrap: anywhere; }
+.ph-events .ph-event-soon { color: var(--cream); background: var(--blue); }
+
 /* Mapa e colunas */
 .ph-stage { position: relative; flex: 1; min-height: 0; }
 .ph-scene { position: absolute; inset: 0; overflow: hidden; }
@@ -85,7 +91,7 @@
 /* A folga em volta é para a moldura dos painéis. Se ainda assim não couber, a coluna rola, e a página não. */
 .ph-col { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; gap: 28px; width: calc(var(--side) + 32px); padding: 28px 16px; overflow-y: auto; scrollbar-width: none; pointer-events: none; }
 .ph-col > * { pointer-events: auto; }
-.ph-left { left: 12px; gap: 24px; }
+.ph-left { left: 12px; gap: 18px; }
 .ph-right { right: 12px; width: calc(var(--chat) + 32px); }
 /* O chat é mais largo que o celular e cresce para a esquerda, sem chegar no menu. */
 .ph-right > .ph-chat { align-self: flex-end; width: var(--chat); }
@@ -94,13 +100,13 @@
 .ph-title { display: flex; align-items: center; justify-content: space-between; height: 26px; margin: -4px 0 14px; color: var(--gold-light); font: 700 15px/1 var(--sans); letter-spacing: 0; }
 .ph-title .px-text { --px: 2px; flex-wrap: nowrap; }
 /* Recolher um painel: sobra só o título, com um resumo. */
-.ph-left .ph-title { gap: 8px; }
+.ph-left .ph-title { gap: 8px; margin-bottom: 10px; }
 .ph-left .ph-title .px-text { margin-right: auto; }
 .ph-left .ph-title .ph-badge { position: static; flex: none; }
 .ph-btn.ph-fold { flex: none; width: 28px; height: 28px; padding: 0; }
 .ph-fold-note { min-width: 0; overflow: hidden; color: var(--cream); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
 .ph-panel.ph-folded { padding-bottom: 8px; background: var(--blue); }
-.ph-folded .ph-title { margin-bottom: 0; }
+.ph-panel.ph-folded .ph-title { margin-bottom: 0; }
 .ph-card { padding: 8px 10px; color: var(--cream); background: var(--well); border: 2px solid var(--ink); }
 .ph-card[aria-pressed='true'] { border-color: var(--gold); }
 button.ph-card:hover:not(:disabled) { background: var(--blue); }
@@ -124,13 +130,21 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-char-info b { color: var(--cream); font-variant-numeric: tabular-nums; }
 .ph-char-info .ph-bar { margin: 3px 0 8px; color: var(--cream); }
 .ph-char-info p { display: flex; justify-content: space-between; }
-.ph-char-info h3 { margin: 12px 0 6px; color: var(--gold-light); font: 700 13px/1.3 var(--sans); letter-spacing: 0; }
-.ph-buffs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-.ph-buffs > * { height: 38px; background: var(--well); border: 2px solid var(--gold); }
+.ph-wallet { display: grid; gap: 4px; color: var(--soft); }
+.ph-hud .ph-wallet p { display: flex; align-items: center; justify-content: flex-start; gap: 6px; line-height: 20px; white-space: nowrap; }
+/* Um nome comprido quebra em duas linhas. */
+.ph-wallet span { line-height: 15px; white-space: normal; }
+.ph-wallet b { margin-left: auto; color: var(--cream); font-variant-numeric: tabular-nums; }
+.ph-folded .ph-wallet { grid-auto-flow: column; justify-content: space-between; margin-top: 6px; font-size: 13px; }
+.ph-folded .ph-wallet span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ph-buffs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ph-buffs > * { height: 36px; background: var(--well); border: 2px solid var(--gold); }
 .ph-buffs .ph-debuff { background: #4a1626; border-color: #ff6b6b; }
 .ph-hud .ph-buffs .ph-debuff small { color: #ffb3b3; font-weight: 700; }
 .ph-buffs .ph-debuff-cold { background: #123a6b; border-color: #6fc4ff; }
 .ph-hud .ph-buffs .ph-debuff-cold small { color: #c4e6ff; }
+.ph-hud .ph-buffs .ph-debuff { position: relative; }
+.ph-times { position: absolute; top: 0; right: 2px; color: var(--sun); font-size: 10px; line-height: 12px; }
 .ph-buffs i { border: 2px dashed #37589c; }
 .ph-buffs span[title] { display: grid; align-content: center; justify-items: center; }
 .ph-hud .ph-buffs small { color: var(--cream); font-size: 9px; line-height: 11px; white-space: nowrap; }
@@ -149,7 +163,7 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-friend-ask { display: flex; align-items: center; gap: 6px; }
 .ph-friend-add label { font-weight: 700; }
 .ph-shortcuts { display: flex; gap: 6px; margin-top: 8px; }
-.ph-shortcuts .ph-square { width: 64px; }
+.ph-shortcuts .ph-square { width: 44px; }
 .ph-shortcuts .ph-temp { display: flex; flex: 1; align-items: center; justify-content: center; gap: 4px; cursor: default; }
 .ph-shortcuts .ph-temp:hover { background: var(--well); box-shadow: inset 0 0 0 2px var(--blue); }
 .ph-temp b { min-width: 34px; color: var(--temp); font-size: 16px; }
@@ -266,7 +280,7 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-medal-guide li { display: grid; grid-template-columns: 24px 1fr 1fr 1fr; align-items: center; gap: 10px; }
 .ph-medal-guide li > .ph-wiki-named { grid-column: 2 / -1; }
 
-.ph-pals { display: flex; flex: none; flex-direction: column; gap: 24px; }
+.ph-pals { display: flex; flex: none; flex-direction: column; gap: 18px; }
 
 /* Área atual e Pals no chão */
 .ph-area { top: 20px; left: 50%; display: grid; justify-items: center; gap: 12px; transform: translateX(-50%); }
@@ -614,9 +628,6 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-chat-error { margin-top: 6px; color: #ffa08c; }
 .ph-hud .ph-chat-note { font-size: 12px; }
 
-@media (max-width: 899px) {
-  .ph-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
 /* O menu e as janelas ficam no meio do espaço entre a coluna esquerda e o chat. */
 @media (min-width: 1101px) and (max-width: 1850px) {
   .ph-bottom { right: calc(var(--chat) + 48px); }
@@ -631,7 +642,8 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 /* Tela baixa: tudo mais junto e botões menores. A altura que isso ocupa é o NEED de preferences.js. */
 @media (min-width: 1101px) and (max-height: 930px) {
   .ph-col { gap: 20px; padding: 20px 16px 16px; }
-  .ph-pals { gap: 20px; }
+  .ph-left, .ph-pals { gap: 16px; }
+  .ph-buffs > * { height: 34px; }
   .ph-phone { height: 408px; }
   .ph-chat { min-height: 210px; }
 }
@@ -726,7 +738,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-slot-move { padding: 9px; }
   .ph-sorts .ph-btn, .ph-market-tools :is(input, select) { min-height: 40px; }
 }
-.ph-immersive :is(.ph-top, .ph-col, .ph-dock) { display: none; }
+.ph-immersive :is(.ph-top, .ph-events, .ph-col, .ph-dock) { display: none; }
 .ph-leave-immersive { position: absolute; top: 16px; right: 16px; }
 
 /* Configurações */
@@ -1006,6 +1018,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-wiki-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.04); }
 .ph-wiki-table .ph-el { margin: 0 4px 2px 0; }
 .ph-wiki-list { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.ph-wiki-who { display: flex; align-items: center; gap: 8px; }
 .ph-wiki-named { display: inline-flex; align-items: center; gap: 6px; }
 .ph-wiki-needs { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
 .ph-wiki-table .ph-item-icon, .ph-wiki-needs .ph-item-icon { display: inline-block; margin-right: 5px; vertical-align: middle; }
@@ -1426,3 +1439,39 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-guild-goal { grid-template-columns: minmax(0, 1fr); }
   .ph-guild-goal .ph-listing-do { justify-items: stretch; }
 }
+
+/* O mapa-múndi, os Procurados e os Acampamentos. */
+.ph-world { position: relative; max-width: 900px; margin: 0 auto; border: 2px solid var(--ink); }
+.ph-world img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.ph-world-spot { position: absolute; min-width: 38px; height: 26px; padding: 0 6px; color: var(--ink); background: var(--gold-light); border: 2px solid var(--ink); font: inherit; font-size: 13px; font-weight: 700; line-height: 20px; transform: translate(-50%, -50%); cursor: pointer; }
+.ph-world-spot:hover, .ph-world-spot:focus-visible { z-index: 1; background: var(--cream); }
+.ph-world-spot[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--cream); }
+.ph-world-shut { color: var(--cream); background: #6b6472; }
+.ph-world-here { background: #7fd67a; }
+.ph-world-raided::after { content: ''; position: absolute; top: -7px; right: -7px; width: 10px; height: 10px; background: #ef5b5b; border: 2px solid var(--ink); }
+.ph-raided { display: flex; grid-column: 1 / -1; align-items: center; gap: 6px; color: #ff9a9a; font-size: 13px; }
+.ph-raided-list { display: grid; gap: 6px; }
+.ph-raided-list p { margin: 0; }
+.ph-raided-list div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ph-tile-wanted { background: #a8763e; }
+.ph-tile-camps { background: #49705a; }
+.ph-posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.ph-poster { display: grid; align-content: start; justify-items: center; gap: 8px; text-align: center; }
+.ph-poster h3, .ph-poster p { margin: 0; }
+.ph-poster-art { display: grid; place-items: center; width: 100%; height: 176px; overflow: hidden; background: var(--deep); border: 2px solid var(--ink); }
+.ph-poster .ph-leader-prizes { justify-content: center; }
+.ph-poster > .ph-btn { margin-top: auto; }
+.ph-camps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ph-camp { display: grid; justify-items: start; gap: 8px; }
+.ph-camp > .ph-choose { width: 100%; }
+.ph-camp > p { margin: 0; }
+.ph-camp header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ph-camp header > div:last-child { display: grid; flex: 1 1 200px; gap: 4px; }
+.ph-camp-people { display: flex; }
+.ph-camp-people > * + * { margin-left: -28px; }
+.ph-camp-shut { opacity: 0.7; }
+.ph-camp-shut .pi-sprite { filter: brightness(0) invert(0.6); }
+.ph-camp-squad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ph-camp-squad .ph-slot, .ph-camp-squad .ph-post-free { width: 96px; min-height: 96px; }
+.ph-camp-squad .ph-post-free { display: grid; place-items: center; }
+.ph-camp-squad p { margin: 0; }

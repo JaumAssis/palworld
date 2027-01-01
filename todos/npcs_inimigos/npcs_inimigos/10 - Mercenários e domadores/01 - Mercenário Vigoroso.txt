@@ -1,0 +1,39 @@
+﻿MERCENÁRIO VIGOROSO (Sturdy Mercenary) - PALWORLD 1.1
+Grupo: Mercenários e domadores
+
+COMO LUTA
+Mercenário com escopeta. Aparece como capanga: dois deles protegem a procurada Jade.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA      NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum   Escopeta  -      -     -       -       1x              1x               1x
+Comum   Escopeta  -      -     -       -       1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO  ARMA      VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum   Escopeta  50    50      20                    50      1x                     Male_Soldier01_EnemyGroup
+Comum   Escopeta  50    50      20                    50      1x                     Male_Soldier02_EnemyGroup
+
+STATUS POR NÍVEL (versão comum, escopeta)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    104     54
+5      650    119     69
+10     800    138     88
+20     1.100  175     125
+30     1.400  212     162
+40     1.700  250     200
+50     2.000  288     238
+60     2.300  325     275
+70     2.600  362     312
+80     2.900  400     350
+
+ONDE APARECE
+Junto da procurada Jade (-323, -117).
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

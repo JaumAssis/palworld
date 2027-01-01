@@ -1,0 +1,26 @@
+﻿SURRUPIADOR SKIM (Serial Embezzler Skim) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 42
+Arma: Pistola
+Onde: -91, 145 (perto de Sopé da Montanha Sagrada, Neve)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 42
+Vida:             3.520
+Vida na prática:  23.467 (contando que ele recebe só 15% do dano)
+Ataque:           258
+Defesa:           208
+Dano que causa:   5x
+
+STATUS BASE
+Vida 50 | Ataque 50 | Corpo a corpo 20 | Defesa 50 | Multiplicador de vida 2x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  3           100%
+  Pão                               1 a 2       40%
+  Moeda de Ouro                     300 a 500   40%
+
+Código no jogo: BOSS_Male_Trader01

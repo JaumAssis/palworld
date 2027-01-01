@@ -2,7 +2,7 @@
 // O progresso vai para o `storage` recebido: no jogo, a conta da pessoa (saveStore.js).
 
 import {
-  BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, LEVEL_MAX, LUCKY, NEWCOMER, PREDATOR, SPECIES, SPECIES_IDS, STARTERS, STARTER_COINS, STARTER_LEVEL, STARTER_SPHERES, arenaOf, catchRate, coinsOf,
+  ALL_IDS, BOSSES, CATCH_MAX, FIRST_CLEAR, FLOORS, HUNTS, HUNT_IDS, huntOf, LEVEL_MAX, LUCKY, NEWCOMER, PREDATOR, SPECIES, SPECIES_IDS, STARTERS, STARTER_COINS, STARTER_LEVEL, STARTER_SPHERES, arenaOf, catchRate, coinsOf, isHuman,
   MOVE_DIVISOR, SHARED_XP, MOVE_SLOTS, defenseOf, gameClock, hasOldTalents, hitEvery, learnedMoves, maxHpOf, moveWait, movesOf, palStats, rareShare, rarityBonus, rollTalents, talentsOf, typeMult, toggleMove, underLevel, wildAttack, wildHp, xpOf, xpToNext,
 } from './balance.js'
 import { climateOf } from './climate.js'
@@ -18,8 +18,12 @@ import { createGuests, stepGuests } from './guests.js'
 import { earnedTitles, isSpecial } from './titleRules.js'
 import { ARENA_TEAM, AUTO_CELLS, CELLS, boardOf } from './arenaRules.js'
 import { byPower } from './duelRules.js'
-import { FORT, FORT_MAX, POSTS, RAID_LEVEL, THIEF, canUpgrade, fortCost, fortLevel, needsGuard } from './raidRules.js'
+import { isOn, sumOf, withServer } from './serverBonus.js'
+import { FORT, FORT_MAX, POSTS, RAID_LEVEL, canUpgrade, fortCost, fortLevel, needsGuard, thiefEnd, thiefLoss } from './raidRules.js'
 import { foeOf, partyForce } from './partyRules.js'
+import { DEFENDERS_MAX, nightOf, pairAt, raidedAt } from './peopleRules.js'
+import { GROW_SECONDS, beatenOn, bountyBonus, bountyLeft, loadWanted, newWanted, periodOf, wonWanted } from './wantedRules.js'
+import { CAMPS_AT_ONCE, CAMP_MS, SQUAD, awayPals, campChance, campOf, campPrize, loadCamps } from './campRules.js'
 import { autoSells, keepsPal, loadKeep, newKeep } from './keepRules.js'
 import { FOE_HIT, HUNT_CHECK, MOVE_GAP, RATE_FROM, RATE_WINDOW, RETURN_SECONDS, SPAWN_EVERY, TALLIES, forecast, loadAreas, nextHunt, rankHunts, wildLevels } from './huntRules.js'
 import { COUNT_MAX, MATERIAL_MAX, SLOTS, bossGear, canWear, chestGear, dressOf, extraOf, lifeOf, pieceOf, priceOf, spareOf, totalOf, wildGear, wildMaterials } from './gearRules.js'
@@ -27,10 +31,10 @@ import { MATERIALS } from './gear/gear.js'
 import { EGG_KEYS, EGG_MAX, NEST_COSTS, drawEgg, hatch, hatchTime, loadEggs, loadNests, wildEgg } from './eggRules.js'
 import { coinBonus } from './guildRules.js'
 import { bornOf, valueOf } from './marketRules.js'
-import { HEADS_MAX, HEADS_MIN, canOffer, endOf, frightLoss, loadRitual, newRitual, ritualBonus, ritualLeft, spinWheel } from './sacrificeRules.js'
+import { HEADS_MAX, HEADS_MIN, canOffer, frightLoss, loadRitual, newRitual, ritualBonus, ritualLeft, spinWheel, struck } from './sacrificeRules.js'
 import { BLESS_MS, blessBonus, costNow, drawBless, loadBless, newBless } from './blessRules.js'
 import { EFFIGY_IDS, MIMOG_AT, loadEffigies, loadStatue, offerOf, statueBonuses, wildEffigies } from './statueRules.js'
-import { GIFT_DAYS, MISSION_IDS, dayOf, giftReady, missionsOn, newGift, nextGift, rewardOf, timeLeft, weekOf } from './missionRules.js'
+import { GIFT_DAYS, MISSION_IDS, claimDayOf, dayOf, giftReady, missionsOn, newGift, nextGift, rewardOf, timeLeft, weekOf } from './missionRules.js'
 
 export const WORLD = { w: 2400, h: 1680 }
 // Onde os Pals circulam; a faixa de fora é a mata que fecha o mapa.
@@ -124,6 +128,7 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // base; com 0 ele está desmaiado. Os da equipe têm também slot, a vaga
 // em que estão (0 a 4); a lista fica sempre nessa ordem e pode haver vaga livre no meio. active é o id do que está em campo,
 // sempre um da equipe; caught conta as capturas por espécie, para a Palpédia e o bônus de ataque;
+// humanos (peopleRules.js) ficam na mesma lista, mas nunca em campo;
 // lucky, quantos Lucky; predators, quantos Predadores a pessoa venceu, também por espécie.
 // seen, quantos de cada espécie o jogador já viu de perto.
 // tower é quantos andares já venceu; bossAt, quando cada chefe volta a aceitar luta (em ms).
@@ -137,13 +142,14 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // ritual, até quando valem os efeitos do Sacrifício (sacrificeRules.js);
 // leaders, quantas dificuldades de cada líder já venceu (leaderRules.js); guests, os líderes capturados;
 // arena e guard, em que casa do PvP e em que posto da base está cada Pal, pelo id (arenaRules.js e raidRules.js); fort, os níveis das
-// melhorias da base; space, o do depósito (storageRules.js); thief, até quando vale o debuff Ladrão;
+// melhorias da base; space, o do depósito (storageRules.js); thief, até quando vale o debuff Ladrão, e thiefTimes, quantas vezes ele somou;
 // skins, as que a pessoa ganhou (skins.js), e a em uso é look.costume; title, o título em uso (titleRules.js); keep, as regras da Auto Coleção (keepRules.js); sold, quantos a Auto Venda já vendeu e por quanto;
+// wanted, o que já se venceu dos Procurados e até quando vale a recompensa (wantedRules.js); camps, os Acampamentos (campRules.js);
 // areas, quantos já foram derrotados, capturados e vistos em cada área (huntRules.js).
 // No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
 const SEEN_RANGE = 360 // distância em que o selvagem já aparece na tela, mesmo em celular
 function newSave() {
-  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, gift: newGift(), dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '' }
+  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, orbs: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, gift: newGift(), dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, thiefTimes: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '', wanted: newWanted(), camps: {} }
 }
 
 // Antes havia um registro por espécie, com a conta de capturas. Vira um Pal com aquele nível e os
@@ -184,10 +190,11 @@ function loadSave(storage, now, random) {
   save.effigies = loadEffigies(raw.effigies)
   save.bless = loadBless(raw.bless, now)
   save.ritual = loadRitual(raw.ritual, now)
+  save.wanted = loadWanted(raw.wanted, now)
   const total = bonusOf(save, now)
   // Os ids são refeitos a cada abertura, em sequência.
   let nextPal = 1
-  const pals = (list, max) => (Array.isArray(list) ? list : []).filter((p) => SPECIES_IDS.includes(p?.species)).slice(0, max).map((p) => {
+  const pals = (list, max) => (Array.isArray(list) ? list : []).filter((p) => ALL_IDS.includes(p?.species)).slice(0, max).map((p) => {
     const level = int(p.level, 1, LEVEL_MAX, 1)
     const pal = { id: nextPal++, species: p.species, level, xp: int(p.xp, 0, xpToNext(level) - 1, 0), iv: hasOldTalents(p) ? rollTalents(random, p.kind === 'lucky' ? LUCKY.talent : 0) : talentsOf({}).map((old, n) => int(p.iv[n], 0, 100, old)) }
     pal.born = int(p.born, 1, level, bornOf({ species: p.species, level }))
@@ -196,25 +203,27 @@ function loadSave(storage, now, random) {
     const moves = learnedMoves(pal).filter((id) => Array.isArray(p.moves) && p.moves.includes(id)).slice(0, MOVE_SLOTS)
     if (moves.length > 0) pal.moves = moves
     pal.hp = int(p.hp, 0, lifeOf(pal, total), lifeOf(pal, total))
-    if (p.id !== undefined && p.id === raw.active) save.active = pal.id
+    if (p.id !== undefined && p.id === raw.active && !isHuman(p.species)) save.active = pal.id
     if (p.id !== undefined && !newIds.has(p.id)) newIds.set(p.id, pal.id)
     return pal
   })
   const newIds = new Map() // os ids são refeitos: as formações acompanham
-  const slots = (Array.isArray(raw.team) ? raw.team : []).filter((p) => SPECIES_IDS.includes(p?.species)).map((p) => p.slot)
+  const slots = (Array.isArray(raw.team) ? raw.team : []).filter((p) => ALL_IDS.includes(p?.species)).map((p) => p.slot)
   const team = []
   pals(raw.team, TEAM_MAX).forEach((p, n) => {
     const taken = !Number.isInteger(slots[n]) || slots[n] < 0 || slots[n] >= TEAM_MAX || team.some((other) => other.slot === slots[n])
     team.push({ ...p, slot: taken ? freeSlot(team) : slots[n] })
   })
   save.team = bySlot(team)
-  save.active ??= save.team[0]?.id ?? null
+  save.active ??= save.team.find((p) => !isHuman(p.species))?.id ?? null
   save.box = pals(raw.box, BOX_TOP) // mais do que cabe não se perde: só não entra outro
   for (const [key, places] of [['arena', CELLS], ['guard', POSTS]]) for (const place of places) if (newIds.has(raw[key]?.[place])) save[key][place] = newIds.get(raw[key][place])
+  save.camps = loadCamps(raw.camps, now, (id) => newIds.get(id))
   for (const id of FORT) save.fort[id] = int(raw.fort?.[id], 0, FORT_MAX, 0)
   for (const id of SPACES) save.space[id] = int(raw.space?.[id], 0, spaceTop(id), 0)
-  save.thief = int(raw.thief, 0, now + THIEF.hours * 3600000, 0)
-  for (const id of SPECIES_IDS) {
+  save.thief = int(raw.thief, 0, thiefEnd(now), 0)
+  save.thiefTimes = int(raw.thiefTimes, 0, 100, 0)
+  for (const id of ALL_IDS) {
     const owned = [...save.team, ...save.box].filter((p) => p.species === id).length
     const caught = int(raw.caught?.[id], owned, 1e6, owned)
     if (caught > 0) save.caught[id] = caught
@@ -231,6 +240,7 @@ function loadSave(storage, now, random) {
   save.xp = int(raw.xp, 0, xpToNext(save.level) - 1, 0)
   save.coins = int(raw.coins, 0, 1e12, 0)
   save.doge = int(raw.doge, 0, 1e12, 0)
+  save.orbs = int(raw.orbs, 0, 1e9, 0) // Orbes de Dragão Valiosos; só chegam por presente do servidor
   // Antes havia um tipo só de esfera, guardado como número.
   const bag = typeof raw.spheres === 'number' ? { pal: raw.spheres } : raw.spheres
   for (const id of SPHERE_IDS) save.spheres[id] = int(bag?.[id], 0, 1e6, 0)
@@ -277,16 +287,17 @@ function loadSave(storage, now, random) {
   // tour: já viu a apresentação. Quem jogava antes de ela existir não precisa ver.
   save.tour = raw.tour === true || (raw.tour === undefined && save.active !== null)
   // Se a área agora pede mais nível do que a pessoa tem, vai para a melhor que já abriu.
-  if (save.active && Object.hasOwn(HUNTS, raw.hunt)) {
-    save.hunt = save.level >= HUNTS[raw.hunt].minLevel ? raw.hunt : HUNT_IDS.findLast((id) => HUNTS[id].minLevel <= save.level)
+  const hunt = huntOf(raw.hunt)
+  if (save.active && hunt) {
+    save.hunt = save.level >= HUNTS[hunt].minLevel ? hunt : HUNT_IDS.findLast((id) => HUNTS[id].minLevel <= save.level)
   }
   // Quem já defendia a base antes de o aviso existir não precisa dele.
   save.raidTold = raw.raidTold === true || (raw.raidTold === undefined && save.level >= RAID_LEVEL && !needsGuard(save))
   return save
 }
 
-// Tudo o que soma nos Pals: as peças vestidas, a estátua de Anubis, a bênção e o Açougueiro que estiverem valendo.
-const bonusOf = (save, now, ritual = save.ritual) => totalOf(save.worn, [...statueBonuses(save.statue), blessBonus(save.bless, now), ritualBonus(ritual, now)])
+// Tudo o que soma nos Pals: as peças vestidas, a estátua de Anubis, a bênção, o Açougueiro e a recompensa dos Procurados que estiverem valendo.
+const bonusOf = (save, now, ritual = save.ritual) => totalOf(save.worn, [...statueBonuses(save.statue), blessBonus(save.bless, now), ritualBonus(ritual, now), bountyBonus(save.wanted, now)])
 
 const PLACES = { arena: CELLS, guard: POSTS }
 const AUTO = { arena: AUTO_CELLS, guard: ['wall1', 'tower1', 'wall2', 'tower2', 'patrol'] }
@@ -328,6 +339,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   let party = null
   let lastReport = null // o último relato de um grupo que acabou, para party.js ainda enviar
   let guests = [] // os líderes capturados, passeando na base (guests.js)
+  let warned = '' // a última área e noite em que o aviso dos humanos saiu
   let steer = null // para onde as setas da base apontam: { x, y }, de -1 a 1
   let rescued = false // foi parar na base porque todos desmaiaram
   let returnIn = 0 // e segundos até voltar sozinho para a caçada; 0, não volta
@@ -346,9 +358,14 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   const debuffs = () => [ritualLeft(ritual(), 'fright', now()) > 0 && 'fright', save.thief > now() && 'thief'].filter(Boolean)
   let snapshot = null
   let guildLevel = 0 // 0: sem guilda. Vem do servidor, e não do progresso
+  let events = [] // bônus do servidor, valendo ou para começar (serverBonus.js). Também vêm do servidor
+  let voteAt = null // quando o voto no IdleHub volta a dar prêmio; null esconde o botão
+  const eventsOn = () => events.filter((one) => isOn(one, now()))
+  let extra = sumOf([]) // a soma dos que estão valendo, em %
   const allBonuses = () => {
+    extra = sumOf(eventsOn())
     const total = bonusOf(save, now(), ritual())
-    return guildLevel > 0 ? { ...total, coins: total.coins + coinBonus(guildLevel) } : total
+    return withServer(guildLevel > 0 ? { ...total, coins: total.coins + coinBonus(guildLevel) } : total, extra)
   }
   let bonus = allBonuses() // em %
   let dressed = dress()
@@ -361,7 +378,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   }
   const lifeMax = (p) => lifeOf(p, bonus)
 
-  let butchering = ritualLeft(ritual(), 'butcher', now()) > 0 // o Açougueiro já está em bonus?
+  // Os bônus de tempo que estão valendo: quando isto muda, bonus tem de ser refeito.
+  const timed = () => [ritualLeft(ritual(), 'butcher', now()) > 0, bountyLeft(save.wanted, now()) > 0, ...eventsOn().map(({ id }) => id)].join()
+  let counted = timed()
 
   function tellOmen() {
     say(omen.key, save.trainer, omen.value)
@@ -371,7 +390,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   // Depois de vestir ou tirar algo, ou de mudar outro bônus: a vida de cada Pal não passa do novo máximo.
   function redress() {
     bonus = allBonuses()
-    butchering = ritualLeft(ritual(), 'butcher', now()) > 0
+    counted = timed()
     dressed = dress()
     const fit = (p) => (p.hp > lifeMax(p) ? { ...p, hp: lifeMax(p) } : p)
     save.team = save.team.map(fit)
@@ -380,7 +399,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   const captures = () => Object.values(save.caught).reduce((a, b) => a + b, 0)
   const run = () => save.dungeon.run // a descida em andamento nas Masmorras
-  const place = () => (save.base ? 'base' : run() ? dungeonOn(run().day) : battle ? arenaOf(battle.foe.species) : HUNTS[save.hunt].biome)
+  const place = () => (save.base ? 'base' : run() ? dungeonOn(run().day) : battle ? battle.foe.map ?? arenaOf(battle.foe.species) : HUNTS[save.hunt].map)
   // Temperatura de onde o jogador está: { degrees, felt, feel, loss }. A roupa muda o que ele sente, e o desconforto tira dano (loss, em %).
   const climate = () => climateOf(place(), gameClock(now()).minutes, bonus)
   const maxHp = () => lifeMax(pal())
@@ -392,10 +411,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   // Para as contas de huntRules.js: quem luta, e o resto que muda o ritmo.
   const fighter = () => ({ pal: pal(), power: basePower(), life: maxHp() })
   function about() {
-    const { minutes, night } = gameClock(now())
+    const { minutes } = gameClock(now())
     const { heal, cost } = POTIONS[save.potion]
     const potion = save.autoPotion && save.potions[save.potion] > 0 ? { heal: heal * (1 + bonus.potion / 100), cost } : null
-    return { level: save.level, minutes, night, bonus, potion }
+    return { level: save.level, minutes, now: now(), bonus, potion }
   }
 
   function tally(key) {
@@ -457,17 +476,17 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   // Na virada, o que estava completo e não foi resgatado é entregue, e as missões recomeçam.
   function renewMissions() {
-    const day = dayOf(now())
-    if (day === save.missions.day || !save.active) return
-    const week = weekOf(day)
-    const newWeek = week !== save.missions.week
-    const over = missions.filter(({ group }) => group === 'daily' || newWeek) // as do dia vêm antes: contam para a semanal
+    const day = claimDayOf(now())
+    const week = weekOf(dayOf(now()))
+    const turned = { daily: day !== save.missions.day, weekly: week !== save.missions.week } // em horas diferentes: cada grupo recomeça na sua
+    if (!save.active || !(turned.daily || turned.weekly)) return
+    const over = missions.filter(({ group }) => turned[group]) // as do dia vêm antes: contam para a semanal
     const items = over.flatMap((mission) => pay(mission) ?? [])
-    if (items.length > 0) inbox = [...inbox, { id: `missions${save.missions.day}`, items, noteKey: 'missionsLeft' }]
+    if (items.length > 0) inbox = [...inbox, { id: `missions${save.missions.day}_${save.missions.week}`, items, noteKey: 'missionsLeft' }]
     missions = missionsOn(day)
     save.missions = { day, week, count: { ...save.missions.count }, done: { ...save.missions.done } }
-    for (const { id } of [...missions, ...over]) {
-      if (!newWeek && id.startsWith('w_')) continue
+    for (const { id, group } of [...missions, ...over]) {
+      if (!turned[group]) continue
       save.missions.count[id] = 0
       save.missions.done[id] = 0
     }
@@ -481,7 +500,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   // done: quantos presentes diários já foram desta volta. Depois do último, a volta nova aparece quando o próximo dia chega.
   function giftState() {
-    const ready = Boolean(save.active) && giftReady(save.gift, dayOf(now()))
+    const ready = Boolean(save.active) && giftReady(save.gift, claimDayOf(now()))
     return { ready, done: ready ? save.gift.step % GIFT_DAYS.length : save.gift.step }
   }
 
@@ -492,7 +511,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   function dungeonState() {
     const { dungeon } = save
     const going = run()
-    const today = dayOf(now())
+    const today = claimDayOf(now())
     return {
       ...dungeon,
       today,
@@ -501,6 +520,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       run: going && { ...going, kills: Math.floor((going.kills * needOn(going.day, going.floor)) / needHere()), time: Math.floor(going.time), need: needOn(going.day, going.floor), id: dungeonOn(going.day), bosses: wilds.filter((w) => w.boss && !w.dead).map(({ id, species, level, hp, maxHp: max }) => ({ id, species, level, ...bossLife({ hp, maxHp: max }) })) },
     }
   }
+
+  // Os acampamentos como a tela os mostra: left são os segundos que faltam para o esquadrão voltar. O resultado só aparece na volta.
+  const campList = () => Object.fromEntries(Object.entries(save.camps).map(([id, { wins, until, pals }]) => [id, { wins, away: until > 0, pals, left: Math.max(0, Math.ceil((until - now()) / 1000)) }]))
+  const isAway = (id) => awayPals(save.camps).has(id)
 
   // ---- Em grupo.
   const poolOf = (key) => party.others.reduce((sum, { totals }) => sum + (totals[key] ?? 0), party.mine[key] ?? 0)
@@ -589,13 +612,14 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (hero.hp <= 0) return 'swapFainted'
     if (which === 'dungeon') {
       if (!GOALS.includes(n)) return 'foeLocked'
-      if (save.dungeon.day === dayOf(now())) return 'dungeonUsed'
+      if (save.dungeon.day === claimDayOf(now())) return 'dungeonUsed'
       if (save.tokens < costOf(n)) return 'dungeonTokens'
       return save.base ? null : 'dungeonFromBase'
     }
-    const foe = foeOf({ which, n, grade })
+    const foe = foeOf({ which, n, grade }, now())
     if (!foe || foe.floor > save.tower + 1 || (which === 'leaders' && lockOf(save.leaders, n, grade))) return 'foeLocked'
     if (!foe.floor && save.level < foe.level) return 'foeLevel'
+    if (which === 'wanted' && beatenOn(save.wanted, now(), grade)) return grade === 1 ? 'wantedWeek' : 'wantedDay'
     if (waitOf(foe) > 0) return 'foeResting'
     return which === 'boss' && save.tokens < 1 ? 'noToken' : null
   }
@@ -605,11 +629,11 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     const { which, n } = foe
     if (which !== 'dungeon') {
       if (which === 'boss') save.tokens -= 1 // vale ganhando ou perdendo
-      startBattle(foeOf(foe))
+      startBattle(foeOf(foe, now()))
       return
     }
     save.tokens -= costOf(n)
-    save.dungeon.day = dayOf(now())
+    save.dungeon.day = claimDayOf(now())
     save.dungeon.run = { day: party?.day ?? save.dungeon.day, goal: n, floor: 1, kills: 0, time: 0 }
     loot = []
     save.base = false
@@ -622,15 +646,26 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     snapshot = {
       ...save,
       bless: { ...save.bless, left: Math.max(0, Math.ceil((save.bless.until - now()) / 1000)), cost: costNow(save.bless, now()) },
-      ritual: Object.fromEntries(Object.keys(save.ritual).map((id) => [id, Math.ceil(ritualLeft(ritual(), id, now()) / 1000)])), // segundos
+      ritual: Object.fromEntries(['fright', 'butcher'].map((id) => [id, Math.ceil(ritualLeft(ritual(), id, now()) / 1000)])), // segundos
       nests,
       debuffs: debuffs(),
+      frightLoss: frightLoss(ritual(), now()),
+      thiefLoss: thiefLoss({ until: save.thief, times: save.thiefTimes }, now()),
       thiefLeft: Math.max(0, Math.ceil((save.thief - now()) / 1000)),
       unguarded: needsGuard(save),
       gift: giftState(),
       raidsOpen: save.level >= RAID_LEVEL && !save.raidTold, // acabou de chegar ao nível das invasões
       eggsReady: nests.filter((nest) => nest?.left === 0).length,
       crowded: !roomFor(1),
+      wantedNow: [0, 1].map((grade) => periodOf(now(), grade)),
+      gameNight: nightOf(now()),
+      raided: raidedAt(now(), save.level), // áreas abertas que os humanos tomaram nesta noite
+      bountyLeft: Math.ceil(bountyLeft(save.wanted, now()) / 1000),
+      wantedDone: [0, 1].map((grade) => beatenOn(save.wanted, now(), grade)),
+      camps: campList(),
+      events: events.filter(({ until }) => until > now()).map((one) => ({ ...one, wait: Math.max(0, Math.ceil((one.from - now()) / 1000)), left: Math.ceil((one.until - now()) / 1000) })), // segundos
+      voteWait: voteAt === null ? null : Math.max(0, Math.ceil((voteAt - now()) / 1000)), // segundos
+      campsReady: Object.values(save.camps).filter(({ until }) => until > 0 && until <= now()).length,
       // box vai sem cópia: a lista é trocada a cada mudança, e a tela do depósito só redesenha nessa hora.
       team: save.team.map((p) => ({ ...p, maxHp: lifeMax(p) })),
       look: dressed,
@@ -775,7 +810,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   // O próximo da equipe, na ordem das vagas, que ainda está de pé.
   function nextStanding() {
     const at = save.team.indexOf(pal())
-    return [...save.team.slice(at + 1), ...save.team.slice(0, at)].find((p) => p.hp > 0)
+    return [...save.team.slice(at + 1), ...save.team.slice(0, at)].find((p) => p.hp > 0 && !isHuman(p.species))
   }
 
   // Troca no mesmo lugar, sem mexer na caçada. Quem entra vem com a vida que tinha.
@@ -853,7 +888,13 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   }
 
   function spawn() {
-    const { tier, [gameClock(now()).night ? 'night' : 'day']: ids } = HUNTS[save.hunt]
+    const { tier } = HUNTS[save.hunt]
+    const ids = pairAt(save.hunt, now())
+    const visit = `${save.hunt} ${nightOf(now())}`
+    if (isHuman(ids[0]) && warned !== visit) {
+      warned = visit
+      say('raidersHere', save.trainer, save.hunt)
+    }
     const [from, top] = wildLevels(save.hunt, save.level)
     const hunted = { hpTimes: tier, atkTimes: tier, reward: tier }
     const angry = random() < PREDATOR.chance ? ids.filter((id) => SPECIES[id].floor[3]) : []
@@ -864,7 +905,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
     const species = ids[random() < rareShare(ids[1]) ? 1 : 0]
     const level = from + Math.floor(random() * (top - from + 1))
-    const lucky = SPECIES[species].floor[2] > 0 && random() < LUCKY.chance
+    const lucky = SPECIES[species].floor[2] > 0 && random() < LUCKY.chance * (1 + extra.lucky / 100)
     wilds.push({ ...makeWild({ species, level, ...hunted, ...(lucky && { kind: 'lucky', reward: tier * LUCKY.reward }) }), ...edgePoint() })
     if (lucky) {
       session.luckySeen += 1
@@ -946,7 +987,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     clearScene()
     battle = { foe, left: foe.seconds, won: false, spoils: { items: [] } }
     victory = null
-    wilds = [{ ...makeWild({ pool: party ? 'boss' : undefined, species: foe.species, level: foe.level, hpTimes: foe.hpTimes, atkTimes: foe.atkTimes, reward: foe.reward }), boss: true, x: hero.x + 260, y: hero.y }]
+    wilds = [{ ...makeWild({ pool: party ? 'boss' : undefined, species: foe.species, level: foe.level, hpTimes: foe.hpTimes, atkTimes: foe.atkTimes, reward: foe.reward }), boss: true, x: hero.x + 260, y: hero.y, ...(foe.wanted !== undefined && { look: 'predator', grown: 0 }) }]
     if (foe.leader !== undefined) Object.assign(battle, { leader: { x: hero.x + 340, y: hero.y - 8, dir: 'left', moving: false }, order: null, orderIn: ORDER.every })
   }
 
@@ -981,6 +1022,14 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     target.lunge = 0.2
     blasts.push({ from: { x: target.x, y: target.y }, target: hero, el, t: 0, big: true })
     hurt(suffer(wildAttack(target) * underLevel(target, pal()) * ORDER.power * (order.dodged ? ORDER.dodge : 1), [el]), '#ffb03a')
+  }
+
+  // O procurado chega do tamanho de uma pessoa e vira gigante quando a luta começa.
+  function growStep(dt) {
+    const [foe] = wilds
+    if (!(foe?.grown < 1) || (foe.grown === 0 && !inFight())) return
+    if (foe.grown === 0) floats.push({ x: foe.x, y: foe.y - 96, text: '!', color: '#ff5a4a', life: 1.2 })
+    foe.grown = Math.min(1, foe.grown + dt / GROW_SECONDS)
   }
 
   // O líder anda atrás do parceiro, do lado de fora da luta.
@@ -1021,7 +1070,11 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
     battle.won = true
     battle.order = null
-    save.bossAt[foe.key] = now() + foe.wait
+    if (foe.wanted !== undefined) {
+      save.wanted = wonWanted(save.wanted, foe.wanted, foe.rank, now())
+      battle.spoils.items.push(...foe.prizes.map(giveReward))
+      redress()
+    } else save.bossAt[foe.key] = now() + foe.wait
     if (foe.floor) track('tower')
     if (foe.floor > save.tower) {
       save.tower = foe.floor
@@ -1032,7 +1085,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (!foe.catch) {
       wild.dead = SHORT_BODY
       if (random() < foe.egg) {
-        keep({ species: foe.species, level: 1, iv: wild.iv })
+        keep({ species: foe.species, level: 1, iv: wild.iv, boss: true }) // a Auto Venda não vende o que veio de chefe
         battle.spoils.items.push({ kind: 'pal', species: foe.species, level: 1 })
       }
     }
@@ -1057,6 +1110,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       return
     }
     battle.left -= dt
+    growStep(dt)
     if (battle.left > 0) orderStep(dt)
     if (battle.left > (party ? -PARTY_WAIT : 0)) return
     say('bossTime', battle.foe.species)
@@ -1111,7 +1165,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     tally('defeated')
     recent = [...recent.filter((at) => at > clockTime - RATE_WINDOW), clockTime]
     track(gameClock(now()).night ? 'night' : 'day')
-    if (species === day[1] || species === night[1]) track('rare')
+    if ([day[1], night[1], pairAt(save.hunt, now())[1]].includes(species)) track('rare')
     if (save.hunt === HUNT_IDS.findLast((id) => HUNTS[id].minLevel <= save.level)) track('best')
   }
 
@@ -1151,9 +1205,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   // O que o selvagem deixa além das moedas.
   function dropLoot(wild) {
-    if (battle && battle.foe.leader !== undefined) return // o parceiro de um líder não deixa nada: os prêmios são os da primeira vitória
-    const robber = save.thief > now()
-    const kept = (list) => (robber ? list.filter(() => random() * 100 >= THIEF.loss) : list)
+    if (battle && (battle.foe.leader !== undefined || battle.foe.wanted !== undefined)) return // o parceiro de um líder e o procurado não deixam nada: os prêmios já são outros
+    const stolen = thiefLoss({ until: save.thief, times: save.thiefTimes }, now())
+    const kept = (list) => (stolen > 0 ? list.filter(() => random() * 100 >= stolen) : list)
     const from = { ...wild, hunt: battle || run() ? undefined : save.hunt, loot: bonus.loot, random }
     kept(wildMaterials(from)).forEach(({ id, amount }, n) => {
       addMaterial(id, amount)
@@ -1165,7 +1219,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       save.effigies = { ...save.effigies, [id]: (save.effigies[id] ?? 0) + 1 }
       say('effigyFound', save.trainer, id)
     }
-    const [egg] = kept(from.hunt ? [wildEgg(wild.species, random)] : [])
+    const [egg] = kept(from.hunt && !isHuman(wild.species) ? [wildEgg(wild.species, random, extra.egg)] : [])
     if (egg) {
       addEgg(egg)
       say('eggFound', save.trainer, egg)
@@ -1190,7 +1244,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
     dropLoot(wild)
     const prize = wild.reward * rarityBonus(wild.species)
-    const coins = Math.round(coinsOf(wild.level) * prize * (1 + (bonus.coins + (save.boosts.champion > 0 ? CHAMPION.coins : 0)) / 100))
+    const coins = Math.round(coinsOf(wild.level) * prize * (1 + (bonus.coins + (save.boosts.champion > 0 ? CHAMPION.coins * (1 + extra.coins / 100) : 0)) / 100))
     save.coins += coins
     session.coins += coins
     session.xp += Math.round(xpOf(wild.level) * prize)
@@ -1407,9 +1461,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   }
 
   // Um item de presente: { kind, ... } (backend/idle/admin.js). O que o jogo não conhece é ignorado.
-  function receiveItem({ kind, id, amount, species, level, lucky, until, traded, xp, iv, born }) {
-    if (kind === 'thief') save.thief = Math.min(until, now() + THIEF.hours * 3600000)
+  function receiveItem({ kind, id, amount, species, level, lucky, until, times, traded, xp, iv, born }) {
+    if (kind === 'thief') Object.assign(save, { thief: Math.min(until, thiefEnd(now())), thiefTimes: times ?? 1 })
     if (kind === 'coins' || kind === 'doge') save[kind] = Math.min(1e12, save[kind] + amount)
+    else if (kind === 'orb') save.orbs += amount
     else if (kind === 'token') save.tokens = Math.min(TOKEN_MAX, save.tokens + amount)
     else if (kind === 'sphere' && Object.hasOwn(SPHERES, id)) save.spheres[id] = Math.min(1e6, (save.spheres[id] ?? 0) + amount)
     else if (kind === 'potion' && Object.hasOwn(POTION_COSTS, id)) save.potions[id] = Math.min(1e6, (save.potions[id] ?? 0) + amount)
@@ -1444,7 +1499,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     const caught = { id: nextId++, species, level, xp, iv, born, ...(kind === 'lucky' && { kind }) }
     const how = { boss, fresh: before === 0 }
     const chosen = !gift && save.autoKeep && keepsPal(caught, save.keep, how)
-    if (gift || chosen) caught.kept = true
+    if (gift || chosen || isHuman(species)) caught.kept = true // humano vai sempre para a coleção
     const stored = gift ? news : chosen ? 'autoKept' : 'stored'
     caught.hp = lifeMax(caught)
     if (save.team.length < TEAM_MAX) {
@@ -1532,6 +1587,8 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     for (const effect of BOOSTS[id].gives) save.boosts[effect] += BOOST_SECONDS
     return true
   }
+
+  const speciesOf = (id) => [...save.team, ...save.box].find((p) => p.id === id)?.species
 
   const freeBodies = () => (run() ? [] : wilds).filter((w) => w.dead && !w.targeted && w.kind !== 'predator' && !(w.boss && !battle?.foe.catch))
 
@@ -1662,7 +1719,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
         save.bless = { ...newBless(), day: save.bless.day }
         redress()
       }
-      if (butchering !== ritualLeft(ritual(), 'butcher', now()) > 0) redress() // começou ou acabou
+      if (counted !== timed()) redress() // um começou ou acabou
       if (omen && omen.at <= now()) tellOmen()
       while (pending >= STEP) {
         step(STEP)
@@ -1768,7 +1825,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       commit()
     },
     setActive(id) {
-      if (id === save.active || !save.team.some((p) => p.id === id && p.hp > 0)) return
+      if (id === save.active || !save.team.some((p) => p.id === id && p.hp > 0 && !isHuman(p.species))) return
       field(id)
       commit()
     },
@@ -1840,7 +1897,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     chanceOf: captureChance,
     // Pega o presente do dia. Devolve se havia um.
     takeGift() {
-      const today = dayOf(now())
+      const today = claimDayOf(now())
       if (!save.active || !giftReady(save.gift, today)) return false
       save.gift = nextGift(save.gift, today)
       const got = rewardOf(GIFT_DAYS[save.gift.step - 1], save.level).map(giveReward)
@@ -1879,7 +1936,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       const cost = costNow(save.bless, now())
       if (!save.active || save.doge < cost) return
       save.doge -= cost
-      save.bless = { ...drawBless(random), day: dayOf(now()), until: now() + BLESS_MS }
+      save.bless = { ...drawBless(random), day: claimDayOf(now()), until: now() + BLESS_MS }
       redress()
       commit()
     },
@@ -1894,7 +1951,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       save.box = save.box.filter((p) => !heads.includes(p))
       omen = { at: now() + wait, key: `sac_${got.outcome}`, value: got.item && [got.amount, got.item], before }
       if (got.item) addMaterial(got.item, got.amount)
-      else save.ritual = { ...save.ritual, [got.outcome]: endOf(save.ritual, got.outcome, now(), wait) }
+      else save.ritual = struck(save.ritual, got.outcome, now(), wait)
       redress()
       commit()
       return got
@@ -1941,7 +1998,8 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       const others = Object.fromEntries(Object.entries(save[kind]).filter(([place, one]) => place !== spot && one !== id))
       if (id !== undefined) {
         if (![...save.team, ...save.box].some((p) => p.id === id)) return
-        if (kind === 'arena' && boardOf({ ...save, arena: others }).length >= ARENA_TEAM) return
+        if (kind === 'arena' && (isHuman(speciesOf(id)) || boardOf({ ...save, arena: others }).length >= ARENA_TEAM)) return
+        if (kind === 'guard' && isHuman(speciesOf(id)) && Object.values(others).filter((one) => isHuman(speciesOf(one))).length >= DEFENDERS_MAX) return
         others[spot] = id
       }
       save[kind] = others
@@ -1956,7 +2014,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     },
     // Preenche com os Pals mais fortes.
     autoPlace(kind) {
-      const strongest = byPower(save).map(({ pal: one }) => one.id)
+      let humans = 0
+      const fits = ({ pal: { species } }) => !isHuman(species) || (kind === 'guard' && (humans += 1) <= DEFENDERS_MAX)
+      const strongest = byPower(save).filter(fits).map(({ pal: one }) => one.id)
       save[kind] = Object.fromEntries(AUTO[kind].slice(0, strongest.length).map((spot, n) => [spot, strongest[n]]))
       commit()
     },
@@ -1993,6 +2053,15 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       }
       if (save.giftId !== before) commit()
     },
+    setEvents(list) {
+      events = list
+      redress()
+      publish()
+    },
+    setVote(at) {
+      voteAt = at
+      publish()
+    },
     setGuild(level) {
       if (level === guildLevel) return
       guildLevel = level
@@ -2003,7 +2072,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     // quando o servidor recusar, ou null se não der.
     trade({ ids = [], coins = 0, doge = 0 }) {
       const wanted = new Set(ids)
-      const out = save.box.filter((p) => wanted.has(p.id))
+      const out = save.box.filter((p) => wanted.has(p.id) && !isHuman(p.species) && !isAway(p.id))
       if (!save.active || out.length !== ids.length || save.coins + coins < 0 || save.doge + doge < 0) return null
       const before = save.box
       const move = (sign) => {
@@ -2054,10 +2123,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     recruit(id, slot = freeSlot(save.team)) {
       if (!save.base) return
       const found = save.box.find((p) => p.id === id)
-      if (!found || !Number.isInteger(slot) || slot < 0 || slot >= TEAM_MAX) return
+      if (!found || isAway(id) || !Number.isInteger(slot) || slot < 0 || slot >= TEAM_MAX) return
       const out = save.team.find((p) => p.slot === slot)
       if (out?.id === save.active) {
-        if (found.hp <= 0) return
+        if (found.hp <= 0 || isHuman(found.species)) return
         field(found.id)
       }
       save.box = save.box.filter((p) => p !== found)
@@ -2067,8 +2136,36 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     },
     // No depósito, passa o Pal da caixa para a coleção (kept) ou de volta.
     collect(id, kept) {
-      if (!save.box.some((p) => p.id === id)) return
+      if (!save.box.some((p) => p.id === id && !isHuman(p.species)) || isAway(id)) return
       save.box = save.box.map((p) => (p.id === id ? { ...p, kept: kept ? true : undefined } : p))
+      commit()
+    },
+    // Manda embora um humano do depósito: ele não se vende nem se sacrifica.
+    dismiss(id) {
+      if (!save.box.some((p) => p.id === id && isHuman(p.species)) || isAway(id)) return
+      save.box = save.box.filter((p) => p.id !== id)
+      commit()
+    },
+    // Manda um esquadrão da coleção a um acampamento. O resultado é sorteado já, e a pessoa só o vê na volta.
+    sendSquad(id, ids) {
+      const camp = campOf(id)
+      const pals = Array.isArray(ids) ? save.box.filter((p) => ids.includes(p.id) && p.kept && !isAway(p.id)) : []
+      const { wins = 0, until = 0 } = save.camps[id] ?? {}
+      if (!camp || save.level < camp.open || until > 0 || pals.length === 0 || pals.length !== ids.length || pals.length > SQUAD) return
+      if (Object.values(save.camps).filter((one) => one.until > 0).length >= CAMPS_AT_ONCE) return
+      const won = random() < campChance(id, wins, pals, save.caught) ? 1 : 0
+      save.camps = { ...save.camps, [id]: { wins, until: now() + CAMP_MS, won, pals: pals.map((p) => p.id) } }
+      commit()
+    },
+    // Recebe um esquadrão que voltou.
+    meetSquad(id) {
+      const camp = save.camps[id]
+      if (!(camp?.until > 0) || camp.until > now()) return
+      const items = campPrize(id, camp.wins, camp.won).map(giveReward)
+      const wins = camp.wins + camp.won
+      const others = Object.fromEntries(Object.entries(save.camps).filter(([one]) => one !== id))
+      save.camps = wins > 0 ? { ...others, [id]: { wins, until: 0, won: 0, pals: [] } } : others
+      inbox = [...inbox, { id: `camp${nextId++}`, items, noteKey: camp.won ? 'campWon' : 'campLost', value: id }]
       commit()
     },
     // Vai para a área, ou volta da base para ela.
@@ -2117,7 +2214,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       if (!save.active || !save.potions[SIN_POTION] || list.length === 0 || (omen && omen.at > now())) return null
       const id = list[Math.floor(random() * list.length)]
       if (id === 'thief') save.thief = 0
-      else save.ritual = { ...save.ritual, [id]: 0 }
+      else save.ritual = { ...save.ritual, [id]: 0, scares: 0 }
       save.potions[SIN_POTION] -= 1
       track('potion')
       say(`sin_${id}`, save.trainer)

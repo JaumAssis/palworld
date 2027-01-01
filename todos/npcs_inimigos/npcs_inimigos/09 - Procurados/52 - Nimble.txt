@@ -1,0 +1,26 @@
+﻿LADRA DE OFERENDAS NIMBLE (Dango Thief Nimble) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 52
+Arma: Fuzil de assalto
+Onde: -524, 105 (perto de Ilha das Cerejeiras: Pantanal de Cogumelos, Ilha das Cerejeiras)
+Acompanhado de: Chillet Ignis (Pal)
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 52
+Vida:             5.040
+Vida na prática:  21.000 (contando que ele recebe só 24% do dano)
+Ataque:           490
+Defesa:           440
+Dano que causa:   4x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 20 | Defesa 100 | Multiplicador de vida 1,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  3           100%
+  Esfera de Pal                     1 a 2       40%
+  Moeda de Ouro                     10 a 100    40%
+
+Código no jogo: BOSS_Female_Soldier04

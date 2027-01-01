@@ -1,9 +1,9 @@
 import { eggName, gearName } from './gearText'
-import { THIEF } from './raidRules'
+import { thiefLoss } from './raidRules'
 import { PAL_NAMES, SPHERE_NAMES } from './strings'
 
 // Um item de presente por extenso. t é o do useIdleText.
-export function giftText({ kind, id, amount, species, level, lucky, rare, pt, en, icon }, t) {
+export function giftText({ kind, id, amount, species, level, lucky, rare, pt, en, icon, until, times }, t) {
   if (kind === 'title' && icon) return `${t('chatBadge')}: ${t('locale').startsWith('pt') ? pt : en}. ${t('badgeWhere')}`
   if (kind === 'title') return `${t('title')}: ${t('locale').startsWith('pt') ? pt : en}. ${t('titleWhere')}`
   if (kind === 'skin') return `${t('skinOne')}: ${t(`skin_${id}`)}`
@@ -14,7 +14,8 @@ export function giftText({ kind, id, amount, species, level, lucky, rare, pt, en
   if (kind === 'egg') return `${amount}× ${t(rare ? 'eggRare' : 'egg')}`
   if (kind === 'material') return `${amount.toLocaleString(t('locale'))}× ${t(`item_${id}`)}`
   if (kind === 'stolen') return `-${amount.toLocaleString(t('locale'))}× ${t(`item_${id}`)}`
-  if (kind === 'thief') return `${t('thief')}: ${t('thiefText').replace('{loss}', THIEF.loss)}`
+  if (kind === 'thief') return `${t('thief')}: ${t('thiefText').replace('{loss}', thiefLoss({ until, times }))}`
+  if (kind === 'orb') return `${amount}× ${t('orb')}`
   if (kind === 'token') return `${amount}× ${t('token')}`
   if (kind === 'sphere') return `${amount}× ${SPHERE_NAMES[id] ?? id}`
   if (kind === 'key') return t(`key_${id}`)

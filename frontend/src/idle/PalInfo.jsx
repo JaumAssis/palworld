@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { LUCKY, MOVE_SLOTS, PREDATOR, SPECIES, TALENT_MAX, attackBonus, hitEvery, moveWait, movesOf, palStats, talentBonus, talentsOf, variantsOf, xpToNext } from './balance'
+import { LUCKY, MOVE_SLOTS, PREDATOR, SPECIES, isHuman, moveWait, movesOf, variantsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
 import { TEAM_MAX } from './engine'
-import { powerOf } from './duelRules'
 import { bornOf, valueOf } from './marketRules'
 import { Coins, Quality } from './SellPals'
 import { lifeOf } from './gearRules'
@@ -10,10 +9,8 @@ import { spaceOf } from './storageRules'
 import { PAL_NAMES, palName, useIdleText } from './strings'
 import { LEARNS, MOVES } from './moves'
 import Bar from './Bar'
-import Icon from './Icon'
-import PalSprite from './PalSprite'
-import StatRadar from './StatRadar'
-import { STAT_IDS, STAT_MAX } from './statScale'
+import HumanInfo from './HumanInfo'
+import { Stats, ZoomSprite } from './PalSheet'
 import info from './palInfo.json' // gerado por scripts/palidle_status.py
 
 // Os textos que só existem em português aparecem assim mesmo, com um aviso no fim (NoEnglish).
@@ -25,48 +22,6 @@ function NoEnglish({ texts }) {
   const { lang } = useLanguage()
   const { t } = useIdleText()
   return texts.some((text) => !text[lang]) && <p className="ph-note">{t('onlyPt')}</p>
-}
-
-const share = (value) => `${Math.min(100, (value / STAT_MAX) * 100)}%`
-
-export function Stats({ pal, sheet, game }) {
-  const { t, num } = useIdleText()
-  const { power, defense, speed } = palStats(pal, game.caught[pal.species])
-  const { bonus } = game
-  const now = [['fight', num(powerOf(pal, game.caught[pal.species]))], ['hp', lifeOf(pal, bonus)], ['attack', Math.round(power * (1 + bonus.atk / 100))], ['defense', Math.round(defense * (1 + bonus.def / 100))], ['speed', speed], ['rate', `${num(Math.round(100 / hitEvery(pal)) / 100)}/s`], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
-  return (
-    <>
-      <section className="ph-card">
-        <h3>{t('statsNow')}</h3>
-        <dl className="ph-tiles">
-          {now.map(([id, value]) => <div key={id} title={t(`now_${id}Hint`)}><dt>{t(`now_${id}`)}</dt><dd>{value}</dd></div>)}
-        </dl>
-        {bonus.hp + bonus.atk + bonus.def > 0 && <p className="ph-note">{t('statsGear')}</p>}
-      </section>
-      <section className="ph-card">
-        <h3>{t('talents')}</h3>
-        {['hp', 'attack', 'defense'].map((id, n) => <Bar key={id} label={`${t(`talent_${id}`)} (+${num(Math.round(talentBonus(talentsOf(pal)[n]) * 10) / 10)}%)`} value={talentsOf(pal)[n]} max={TALENT_MAX} kind="xp" />)}
-        <p className="ph-note">{t('talentsNote')}</p>
-      </section>
-      <section className="ph-card">
-        <h3>{t('statsBase')}</h3>
-        <div className="ph-stats">
-          <StatRadar stats={sheet.stats} average={info.average} label={`${t('statsBase')}: ${PAL_NAMES[pal.species]}`} />
-          <ul className="ph-stat-bars">
-            {STAT_IDS.map((id, n) => (
-              <li key={id} title={`${t(`stat_${id}`)}: ${sheet.stats[n]} (${t('statAverage')}: ${info.average[n]})`}>
-                <span>{t(`stat_${id}`)}</span>
-                <strong>{sheet.stats[n]}</strong>
-                <i><b style={{ width: share(sheet.stats[n]) }} /><u style={{ left: share(info.average[n]) }} /></i>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="ph-legend"><span className="ph-legend-pal">{PAL_NAMES[pal.species]}</span><span className="ph-legend-average">{t('statAverage')}</span></p>
-        <p className="ph-note">{t('statsNote')}</p>
-      </section>
-    </>
-  )
 }
 
 // Alguns golpes da ficha não existem na luta e ficam de fora. Sem engine, é só para ver (Arena).
@@ -143,17 +98,6 @@ function Variants({ pal, game, onZoom }) {
   })
 }
 
-function ZoomSprite({ pal, still, onZoom }) {
-  const { t } = useIdleText()
-  const label = `${t('tipZoom')}: ${PAL_NAMES[pal.species]}`
-  return (
-    <button className="ph-zoom-btn" title={label} aria-label={label} onClick={() => onZoom({ species: pal.species, kind: pal.kind })}>
-      <PalSprite id={pal.species} kind={pal.kind} size={96} walking={!still} />
-      <Icon name="plus" size={16} />
-    </button>
-  )
-}
-
 const TABS = { palStats: Stats, palMoves: Moves, palAbout: About, palVariants: Variants }
 
 // teamLocked: aberta fora do baú da base, de onde não dá para mexer no time.
@@ -165,7 +109,9 @@ export default function PalInfo({ engine, game, palId, teamLocked, onZoom, start
   const inTeam = game.team.find((p) => p.id === palId)
   const pal = inTeam ?? game.box.find((p) => p.id === palId)
   if (!pal) return <p className="ph-card">{t('palGone')}</p>
+  if (isHuman(pal.species)) return <HumanInfo engine={engine} game={game} pal={pal} inTeam={Boolean(inTeam)} teamLocked={teamLocked} onZoom={onZoom} />
   const sheet = info.pals[pal.species]
+  const camping = Object.values(game.camps).some(({ pals }) => pals.includes(pal.id))
   const Content = TABS[tab]
   const active = pal.id === game.active
   const noRoom = game.box.length >= spaceOf(game, 'box')
@@ -192,8 +138,8 @@ export default function PalInfo({ engine, game, palId, teamLocked, onZoom, start
           )
           : (
             <span className="ph-pal-actions">
-              <button className="ph-btn" title={t(pal.kept ? 'tipToBox' : 'tipToCollection')} onClick={() => engine.collect(pal.id, !pal.kept)}>{t(pal.kept ? 'toBox' : 'toCollection')}</button>
-              <button className="ph-btn" disabled={teamLocked || full} title={t(teamLocked ? 'teamAtChest' : full ? 'teamFull' : 'toTeam')} onClick={() => engine.recruit(pal.id)}>{t('toTeam')}</button>
+              <button className="ph-btn" disabled={camping} title={t(camping ? 'atCamp' : pal.kept ? 'tipToBox' : 'tipToCollection')} onClick={() => engine.collect(pal.id, !pal.kept)}>{t(pal.kept ? 'toBox' : 'toCollection')}</button>
+              <button className="ph-btn" disabled={teamLocked || full || camping} title={t(camping ? 'atCamp' : teamLocked ? 'teamAtChest' : full ? 'teamFull' : 'toTeam')} onClick={() => engine.recruit(pal.id)}>{t('toTeam')}</button>
             </span>
           )}
       </section>

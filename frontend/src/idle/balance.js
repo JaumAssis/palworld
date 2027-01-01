@@ -1,10 +1,15 @@
 // Regras de balanceamento do Palidle: áreas, raridade, experiência, atributos, elementos e batalhas.
 // Só números e contas, sem estado; quem joga com eles é engine.js.
 import { LEARNS, MOVES } from './moves.js'
-import { AREAS, SPECIES } from './species.js'
+import { AREAS, SPECIES as PALS } from './species.js'
+import { HUMANS } from './humans.js'
 
-export { SPECIES }
-export const SPECIES_IDS = Object.keys(SPECIES)
+// Os humanos têm a mesma ficha de um Pal, mas não contam como espécie: ficam fora de SPECIES_IDS, da Palpédia e dos ovos (peopleRules.js).
+export { HUMANS }
+export const SPECIES = { ...PALS, ...HUMANS }
+export const SPECIES_IDS = Object.keys(PALS)
+export const ALL_IDS = Object.keys(SPECIES)
+export const isHuman = (species) => Object.hasOwn(HUMANS, species)
 export const STARTERS = ['lamball', 'cattiva', 'chikipi']
 export const STARTER_LEVEL = 5 // o nível em que o primeiro Pal começa
 export const STARTER_COINS = 2000 // o que todo jogador novo já tem
@@ -23,6 +28,12 @@ export const HUNTS = Object.fromEntries(AREAS.map((area, n) => {
 }))
 export const HUNT_IDS = Object.keys(HUNTS)
 export const BIOMES = [...new Set(AREAS.map((a) => a.biome))]
+// Antes dos biomas oficiais as áreas tinham outros ids: ambiente e número (meadow_1). Aqui está o ambiente de cada uma, na ordem de força,
+// para um progresso antigo cair na área que hoje tem a mesma força.
+const OLD_BIOMES = { m: 'meadow', w: 'woods', b: 'beach', h: 'hills', p: 'swamp', d: 'desert', s: 'snow', n: 'night', v: 'volcano', c: 'sakura', t: 'sanctuary' }
+const OLD_ORDER = 'mmmmmwwbbhwwbbbhwbbhhhpbhdndnnbnnsnhphdvsnpsdvnvsspnvpnvpsnvcpsncpsnvvcsndcsndsntdntdntdtddvccscttdtvndsccncntddvvnntvcccttttt'
+const OLD_AREAS = new Map([...OLD_ORDER].map((letter, n) => [`${OLD_BIOMES[letter]}_${[...OLD_ORDER.slice(0, n + 1)].filter((one) => one === letter).length}`, HUNT_IDS[n]]))
+export const huntOf = (id) => (Object.hasOwn(HUNTS, id ?? '') ? id : OLD_AREAS.get(id))
 export const huntsOf = (species) => HUNT_IDS.filter((id) => HUNTS[id].day.includes(species) || HUNTS[id].night.includes(species))
 export const isNocturnal = (species) => HUNT_IDS.some((id) => HUNTS[id].night.includes(species))
 
@@ -50,7 +61,8 @@ const RARE_SHARE = [0, 0.4, 0.35, 0.3, 0.27, 0.24, 0.2, 0.16, 0.12, 0.08, 0.05]
 export const rareShare = (rare) => RARE_SHARE[Math.min(10, SPECIES[rare].rarity)]
 // Chance de captura com a esfera comum, pela raridade da espécie.
 export const CATCH_RATE = [0, 0.08, 0.065, 0.05, 0.04, 0.025, 0.02, 0.015, 0.009, 0.006, 0.004]
-export const catchRate = (id) => CATCH_RATE[Math.min(10, SPECIES[id].rarity)]
+export const HUMAN_CATCH = 0.5 // um humano é mais difícil que um Pal da mesma raridade
+export const catchRate = (id) => CATCH_RATE[Math.min(10, SPECIES[id].rarity)] * (isHuman(id) ? HUMAN_CATCH : 1)
 export const CATCH_MAX = 0.6
 // Até ter 5 capturas, a chance é maior, para montar a primeira equipe.
 export const NEWCOMER = { until: 5, times: 4 }
@@ -138,7 +150,7 @@ export function palStats(pal, caught) {
 export const MOVE_SLOTS = 3
 export const MOVE_DIVISOR = 200
 const strongest = (ids) => [...ids].sort((a, b) => MOVES[b].power - MOVES[a].power)
-export const learnedMoves = (pal) => LEARNS[pal.species].filter(([, level]) => level <= pal.level).map(([id]) => id)
+export const learnedMoves = (pal) => (LEARNS[pal.species] ?? []).filter(([, level]) => level <= pal.level).map(([id]) => id)
 // Os escolhidos pelo jogador ou, sem escolha, os mais fortes. Sempre do mais forte ao mais fraco.
 export function movesOf(pal) {
   const known = learnedMoves(pal)
@@ -195,6 +207,6 @@ export const FLOORS = [
 ].map(([species, level, realm], n) => ({ key: `realm_${species}`, group: 'tower', floor: n + 1, realm, species, level, ...strength(species, 12.5 + n * 0.7, 1 + n * 0.025), seconds: 180, wait: 4 * HOUR, reward: 30 + n * 2, catch: 0.08 }))
 export const FIRST_CLEAR = 3 // a primeira vitória em cada andar paga 3 vezes
 
-// O cenário da luta é o ambiente do elemento do chefe.
-const ARENA = { normal: 'sakura', grass: 'woods', ground: 'desert', electric: 'desert', water: 'beach', fire: 'volcano', ice: 'snow', dark: 'night', dragon: 'sanctuary' } // id do ambiente
+// O cenário da luta é o mapa do elemento do chefe.
+const ARENA = { normal: 'sakura', grass: 'woods', ground: 'desert', electric: 'desert', water: 'beach', fire: 'volcano', ice: 'snow', dark: 'night', dragon: 'sky' } // id do mapa
 export const arenaOf = (species) => ARENA[SPECIES[species].el[0]]

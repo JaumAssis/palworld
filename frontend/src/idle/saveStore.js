@@ -1,4 +1,5 @@
 import { apiJson } from '../api'
+import { readBonuses, sameBonuses } from './serverBonus'
 import { setSpecialTitles } from './specialTitles'
 
 // Progresso guardado na conta, no servidor. O motor lê e grava aqui como se fosse o localStorage;
@@ -27,11 +28,37 @@ async function packed(text) {
   return { body, headers: { 'Content-Encoding': 'gzip' } }
 }
 
+// O jogo segue o relógio do servidor: com o do aparelho errado, o dia das missões não bateria e nada seria gravado.
+let skew = 0
+const SKEW_FROM = 5000 // menos que isto é só a demora da resposta
+const clock = () => Date.now() + skew
+function setClock(now) {
+  if (Number.isFinite(now) && Math.abs(now - clock()) > SKEW_FROM) skew = now - Date.now()
+}
+
+// A versão do jogo com que esta página abriu, e a que está no ar agora.
+let pageBuild = null
+let liveBuild = null
+function setBuild(build) {
+  if (!build) return
+  pageBuild ??= build
+  liveBuild = build
+}
+const isStale = () => liveBuild !== pageBuild
+
+// Depois de uma recusa o jogo reabre sozinho. Se elas se repetem, espera mais entre uma e outra.
+const refusals = []
+const REFUSALS_IN = 10 * 60 * 1000
+function noteRefusal() {
+  refusals.push(Date.now())
+  while (refusals[0] < Date.now() - REFUSALS_IN) refusals.shift()
+}
+
 let last = Promise.resolve() // a abertura espera o último envio, para nunca ler progresso velho
 
 const NO_GUILD = { guild: null, news: 0 }
 
-function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
+function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBonuses = [], firstVote = null) {
   let data = JSON.stringify(save)
   let needsNick = !nick && (save?.active ?? null) !== null // já joga, mas está sem nickname: escolhe antes de abrir o jogo
   let box = null // o depósito como o motor o tem; null antes da primeira gravação
@@ -39,6 +66,8 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
   let requests = 0 // convites de amizade esperando resposta
   let online = first // quantas pessoas estão com o jogo aberto
   let guild = firstGuild // { guild: { id, name, tag, emblem, level } ou null, news: convites, pedidos e prêmios esperando }
+  let bonuses = readBonuses(firstBonuses, clock()) // os do servidor, valendo ou para começar
+  let vote = firstVote // quando o voto no IdleHub volta a dar prêmio; 0: já dá; null: votar não está ligado
   let check = false // o servidor pediu o teste de humano
   let answers = 0 // respostas do suporte ainda não lidas
   let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta) | changed (o admin mudou um nível) | refused (o servidor não aceitou o que foi ganho; vale o último progresso aceito)
@@ -76,6 +105,19 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
     listeners.forEach((fn) => fn())
   }
 
+  function setBonuses(list) {
+    const next = readBonuses(list, clock())
+    if (sameBonuses(next, bonuses)) return
+    bonuses = next
+    listeners.forEach((fn) => fn())
+  }
+
+  function setVote(next) {
+    if (next === vote) return
+    vote = next
+    listeners.forEach((fn) => fn())
+  }
+
   function setCheck(next) {
     if (next === check) return
     check = next
@@ -98,17 +140,21 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
   async function request() {
     const sent = box
     try {
-      const head = `{"version":${SAVE_VERSION},"session":${JSON.stringify(session)}`
+      const head = `{"version":${SAVE_VERSION},"build":${JSON.stringify(pageBuild)},"session":${JSON.stringify(session)}`
       const text = savedBox && sent ? `${head},"save":${withoutBox()},"box":${JSON.stringify(boxChanges(savedBox, sent))}}` : `${head},"save":${data}}`
       const { body, headers } = text.length < ZIP_FROM ? { body: text } : await packed(text)
       // keepalive: o envio termina mesmo se a aba estiver fechando.
-      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles, check: asked = false } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
+      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles, bonuses: events = [], vote: voteNext = null, check: asked = false, now, build } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
+      setClock(now)
+      setBuild(build)
       savedBox = parts ? sent : null
       if (!ended()) setStatus('ok')
       setRequests(waiting)
       setAnswers(replies)
       setCheck(asked)
       setGuild(card)
+      setBonuses(events)
+      setVote(voteNext)
       setSpecialTitles(titles)
       setOnline(people)
       if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
@@ -119,7 +165,10 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
       } else if (err.code === 'banned') {
         banReason = err.reason
         setStatus('banned')
-      } else if (['outdated', 'reset', 'changed', 'refused'].includes(err.code)) setStatus(err.code)
+      } else if (['outdated', 'reset', 'changed', 'refused'].includes(err.code)) {
+        if (err.code === 'refused') noteRefusal()
+        setStatus(err.code)
+      }
       else if (err.status === 409) setStatus('taken')
       else if (err.status === 401) setStatus('out')
       else if (!ended()) {
@@ -180,6 +229,10 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
         if (dirty && !ended()) schedule(0)
       }
     },
+    clock,
+    isStale,
+    // Quanto esperar, em ms, para reabrir depois de uma recusa.
+    getPause: () => (refusals.length > 2 ? 60 * 1000 : 1500),
     getStatus: () => status,
     getBanReason: () => banReason,
     getRequests: () => requests,
@@ -187,6 +240,8 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
     getOnline: () => online,
     getGuild: () => guild,
     setGuild,
+    getBonuses: () => bonuses,
+    getVote: () => vote,
     getCheck: () => check,
     setCheck,
     getAnswers: () => answers,
@@ -213,8 +268,10 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD) {
 export function openStore() {
   const opening = last.catch(() => {}).then(() => apiJson('/api/idle/open', { method: 'POST' }))
   last = opening
-  return opening.then(({ save, session, version, nick, online = 1, guild, titles = [] }) => {
+  return opening.then(({ save, session, version, nick, online = 1, guild, titles = [], bonuses = [], vote, now, build }) => {
     if (version !== SAVE_VERSION) throw Object.assign(new Error('outdated'), { code: 'outdated' })
+    setClock(now)
+    setBuild(build)
     // Sobra de quando o progresso ficava no navegador, sem dono: qualquer conta o veria.
     try {
       localStorage.removeItem('palidle.save.v1')
@@ -222,6 +279,6 @@ export function openStore() {
       // Armazenamento bloqueado: não há o que limpar.
     }
     setSpecialTitles(titles)
-    return createStore(save, session, nick, online, guild)
+    return createStore(save, session, nick, online, guild, bonuses, vote)
   })
 }

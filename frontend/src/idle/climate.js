@@ -1,14 +1,14 @@
 // Temperatura de cada lugar, em °C: a do meio da tarde e a da madrugada, no horário do jogo. O que o personagem sente
 // depende da roupa, e o desconforto tira parte do dano dos Pals (LOSS).
 export const PLACES = {
-  base: [23, 13], meadow: [24, 12], hills: [20, 8], woods: [22, 13], beach: [31, 22], swamp: [28, 20], sakura: [23, 12], sanctuary: [21, 13],
-  desert: [45, -4], volcano: [62, 54], snow: [-6, -22], night: [14, 4],
+  base: [23, 13], meadow: [24, 12], hills: [20, 8], bamboo: [25, 14], woods: [22, 13], beach: [31, 22], swamp: [28, 20], reserve: [22, 12], sakura: [23, 12], sky: [21, 13], worldtree: [22, 15],
+  desert: [45, -4], volcano: [62, 54], snow: [-6, -22], fallen: [17, 6], night: [14, 4],
   cave: [9, 9], mine: [27, 27], growth: [18, 18], // nas masmorras não há dia nem noite
 }
 const HOTTEST = 14 * 60 // minuto do dia
 const DAY = 24 * 60
 
-// place é o ambiente, a base ou a masmorra (snapshot.place); minutes, a hora do jogo.
+// place é o mapa, a base ou a masmorra (snapshot.place); minutes, a hora do jogo.
 export function temperatureOf(place, minutes) {
   const [high, low] = PLACES[place]
   return Math.round((high + low) / 2 + ((high - low) / 2) * Math.cos(((minutes - HOTTEST) / DAY) * 2 * Math.PI))

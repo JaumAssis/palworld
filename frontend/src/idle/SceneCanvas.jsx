@@ -81,7 +81,7 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
     left < camera.x + width && left + frame.w > camera.x && top < camera.y + height && top + frame.h > camera.y
   ))
   const dressed = (id) => ({ avatar: leaderById(id).trainer, look: leaderById(id).look })
-  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => (w.person ? { who: w, ...dressed(w.person) } : { who: w, species: w.species, kind: w.kind })), ...guests.flatMap((guest) => [{ who: guest.pal, species: guest.species, isGuest: true }, { who: guest.person, ...dressed(guest.id) }]), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: ally.kind, ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, ...dressed(rival.id) }] : [])]
+  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => (w.person ? { who: w, ...dressed(w.person) } : { who: w, species: w.species, kind: w.look ?? w.kind })), ...guests.flatMap((guest) => [{ who: guest.pal, species: guest.species, isGuest: true }, { who: guest.person, ...dressed(guest.id) }]), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: ally.kind, ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, ...dressed(rival.id) }] : [])]
   actors.sort((a, b) => a.who.y - b.who.y)
   const bars = [] // desenhadas depois da noite, para continuarem legíveis
   const countdown = (who) => () => {
@@ -113,7 +113,7 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
     const lying = ally ? ally.out : isHero ? who.fainted > 0 : who.dead > 0
     // Pisca nos últimos 5 segundos antes de sumir.
     if (!isHero && !ally && lying && who.dead < 5 && Math.floor(now / 200) % 2) continue
-    const zoom = who.boss ? BOSS_ZOOM : 1
+    const zoom = who.boss ? 1 + (BOSS_ZOOM - 1) * (who.grown ?? 1) : 1
     const sheet = lying ? null : palSheet(species, variant)
     if (lying) drawFainted(ctx, species, who, zoom)
     else if (sheet) drawActor(ctx, sheet.img, sheet, who, now, zoom)

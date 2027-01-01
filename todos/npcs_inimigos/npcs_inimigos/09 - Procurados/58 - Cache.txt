@@ -1,0 +1,27 @@
+﻿COLECIONADOR DE HUMANOS CACHE (Human Collector Cache) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 58
+Arma: Lança-mísseis
+Onde: -1387, -1485 (perto de Naufrágio da Terra Decaída, Terra Decaída)
+Acompanhado de: Guerreiros do Povo Decaído
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 58
+Vida:             7.380
+Vida na prática:  36.900 (contando que ele recebe só 20% do dano)
+Ataque:           535
+Defesa:           485
+Dano que causa:   1,2x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 100 | Defesa 100 | Multiplicador de vida 2x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  4           100%
+  Moeda de Ouro                     200 a 400   50%
+  Chave de Prata                    1           2%
+  Esfera Tera                       1 a 2       40%
+
+Código no jogo: BOSS_VikingElite

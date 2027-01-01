@@ -1,0 +1,40 @@
+﻿UNIDADE LIMPADORA DA MILÍCIA POPULAR (PIDF Cleaner) - PALWORLD 1.1
+Facção: Milícia Popular (PIDF)
+
+COMO LUTA
+Usa lança-chamas, que queima quem fica perto.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO          ARMA          NÍVEL  VIDA   ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Invasão à base  Lança-chamas  80     4.900  700     650     1x              1x               0,1x
+
+STATUS BASE
+VERSÃO          ARMA          VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Invasão à base  Lança-chamas  100   100     100                   100     1x                     Police_Invader_FlameThrower
+
+STATUS POR NÍVEL (versão invasão à base, lança-chamas)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      555    108     58
+5      775    138     88
+10     1.050  175     125
+20     1.600  250     200
+30     2.150  325     275
+40     2.700  400     350
+50     3.250  475     425
+60     3.800  550     500
+70     4.350  625     575
+80     4.900  700     650
+
+INVASÕES À BASE (região: Qualquer uma)
+GRUPO                                       FAIXA   NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Investigadores de falsificação de dinheiro  1 a 80  80                3
+
+O QUE DERRUBA
+  ITEM                         QUANTIDADE  CHANCE
+  Esfera Mega                  1 a 2       40%
+  Moeda de Ouro                50 a 200    40%
+  Combustível de Lança-Chamas  1           100%

@@ -69,7 +69,7 @@ function createMarket(db) {
     if (!rules.priceOk(coins, doge)) fail(400, 'market_price');
     const save = openSave(me, session);
     const pal = save.box.find(({ id }) => id === palId);
-    if (!pal || !Object.hasOwn(rules.SPECIES, pal.species)) fail(409, 'market_pal');
+    if (!pal || !rules.canTrade(pal)) fail(409, 'market_pal');
     if (countOf.get(me) >= rules.LISTINGS_MAX) fail(409, 'market_full');
     save.box = save.box.filter((one) => one !== pal);
     setData.run(JSON.stringify(save), me);

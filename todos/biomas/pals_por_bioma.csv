@@ -1,0 +1,659 @@
+﻿Bioma;Número;Pal;Elemento;Tipo;Nível mín.;Nível máx.;Horário;Pontos no mapa;Onde
+Campos;001;Lamball;Normal;Solto;1;5;Dia e noite;350;
+Campos;002;Cattiva;Normal;Solto;1;5;Dia e noite;366;
+Campos;003;Chikipi;Normal;Solto;1;5;Dia e noite;273;
+Campos;004;Lifmunk;Folha;Solto;1;14;Dia e noite;211;
+Campos;005;Fuack;Água;Solto;10;12;Dia e noite;52;
+Campos;006;Vixy;Normal;Solto;1;7;Dia e noite;67;
+Campos;007;Celaray;Água;Solto;2;14;Dia e noite;133;
+Campos;008;Cremis;Normal;Solto;1;3;Dia e noite;199;
+Campos;009;Croajiro;Água;Solto;4;12;Dia e noite;93;
+Campos;010;Herbil;Folha / Normal;Solto;5;7;Dia e noite;30;
+Campos;011;Teafant;Água;Solto;2;4;Dia e noite;168;
+Campos;012;Gumoss;Folha / Terra;Solto;2;7;Dia e noite;112;
+Campos;013;Pupperai;Terra;Solto;2;4;Dia e noite;23;
+Campos;014;Clovee;Folha / Normal;Solto;3;5;Dia e noite;60;
+Campos;015;Jolthog;Eletricidade;Solto;4;8;Dia e noite;24;
+Campos;016;Depresso;Sombra;Solto;4;14;Só à noite;240;
+Campos;017;Pengullet;Água / Gelo;Solto;2;10;Dia e noite;304;
+Campos;019;Hoocrates;Sombra;Solto;4;8;Só à noite;123;
+Campos;020;Melpaca;Normal;Solto;5;17;Dia e noite;270;
+Campos;022;Daedream;Sombra;Solto;4;16;Só à noite;163;
+Campos;023;Tanzee;Folha;Solto;4;12;Dia e noite;71;
+Campos;023B;Tanzee Ignis;Fogo;Solto;10;12;Dia e noite;27;
+Campos;024;Nox;Sombra;Solto;4;8;Só à noite;152;
+Campos;025;Flambelle;Fogo;Solto;4;14;Dia e noite;83;
+Campos;026;Rooby;Fogo;Solto;4;14;Dia e noite;134;
+Campos;028;Rushoar;Terra;Solto;5;13;Dia e noite;147;
+Campos;029;Foxparks;Fogo;Solto;5;7;Dia e noite;93;
+Campos;032;Eikthyrdeer;Normal;Solto;9;13;Dia e noite;226;
+Campos;033;Direhowl;Normal;Solto;10;14;Dia e noite;298;
+Campos;034;Caprity;Folha;Solto;14;28;Dia e noite;276;
+Campos;035;Swee;Gelo;Solto;7;9;Dia e noite;1;
+Campos;038;Hangyu;Terra;Solto;9;10;Dia e noite;9;
+Campos;039;Woolipop;Normal;Solto;9;10;Dia e noite;88;
+Campos;040;Mozzarina;Normal;Solto;9;11;Dia e noite;111;
+Campos;042;Sparkit;Eletricidade;Solto;10;12;Dia e noite;45;
+Campos;043;Kelpsea;Água;Solto;9;14;Dia e noite;101;
+Campos;044;Ribbuny;Normal;Solto;1;3;Dia e noite;265;
+Campos;047;Amione;Água;Solto;9;10;Dia e noite;36;
+Campos;050;Wispaw;Sombra;Solto;11;12;Só à noite;159;
+Campos;051;Nitewing;Normal;Solto;12;13;Dia e noite;193;
+Campos;052;Tombat;Sombra;Solto;12;15;Só à noite;159;
+Campos;056;Loupmoon;Sombra;Solto;14;16;Só à noite;88;
+Campos;057;Cawgnito;Sombra;Solto;14;20;Só à noite;88;
+Campos;078;Wixen;Fogo;Solto;32;36;Dia e noite;11;
+Campos;084;Dinossom;Folha / Dragão;Solto;25;28;Dia e noite;233;
+Campos;087;Mammorest;Folha / Terra;Solto;30;35;Dia e noite;263;
+Campos;094;Relaxaurus;Dragão / Água;Solto;40;43;Dia e noite;1;
+Campos;094B;Relaxaurus Lux;Dragão / Eletricidade;Solto;48;53;Dia e noite;7;
+Campos;108;Broncherry;Folha;Solto;33;35;Dia e noite;122;
+Campos;110;Braloha;Folha / Terra;Solto;33;35;Dia e noite;212;
+Campos;144;Mimog;Normal;Solto;10;15;Dia e noite;88;
+Campos;007;Celaray;Água;Pesca;;;;;
+Campos;009;Croajiro;Água;Pesca;;;;;
+Campos;005;Fuack;Água;Pesca;;;;;
+Campos;045;Jelliette;Água;Pesca;;;;;
+Campos;046;Jellroy;Água / Sombra;Pesca;;;;;
+Campos;043;Kelpsea;Água;Pesca;;;;;
+Campos;017;Pengullet;Água / Gelo;Pesca;;;;;
+Campos;037;Turtacle;Água;Pesca;;;;;
+Campos;103;Chillet;Gelo / Dragão;Chefe Alfa;11;11;;1;Restos da Fortaleza
+Campos;012;Gumoss;Folha / Terra;Chefe Alfa;11;11;;1;Arquipélago da Brisa Marítima
+Campos;036;Sweepa;Gelo;Chefe Alfa;11;11;;1;Arquipélago da Brisa Marítima
+Campos;109;Dumud;Terra / Água;Chefe Alfa;14;14;;1;Ilha Murmurante
+Campos;058;Arsox;Fogo;Reino Selado;15;15;;1;Colinas Douradas
+Campos;095;Foxcicle;Gelo;Reino Selado;15;15;;1;Restos da Fortaleza
+Campos;029B;Foxparks Cryst;Gelo;Reino Selado;15;15;;1;Ilha da Quietude
+Campos;018;Penking;Água / Gelo;Reino Selado;15;15;;1;Rochas das Folhas Outonais
+Campos;070;Grintale;Normal;Chefe Alfa;17;17;;1;Ilha Pantanosa: Ruínas da Igreja
+Campos;108;Broncherry;Folha;Chefe Alfa;23;23;;1;Arquipélago da Brisa Marítima
+Campos;034B;Caprity Noct;Sombra;Reino Selado;23;23;;1;Arquipélago da Brisa Marítima
+Campos;021;Kingpaca;Normal;Chefe Alfa;23;23;;1;Colinas Douradas
+Campos;102B;Mossanda Lux;Eletricidade;Chefe Alfa;31;31;;1;Ilha Desolada Oriental
+Campos;054;Univolt;Eletricidade;Chefe Alfa;31;31;;1;Arquipélago da Brisa Marítima: Igreja
+Campos;087;Mammorest;Folha / Terra;Chefe Alfa;38;38;;1;Orla dos Peixes Voadores
+Campos;134B;Wumpo Botan;Folha;Chefe Alfa;38;38;;1;Devastações da Guerra
+Campos;121;Jormuntide;Dragão / Água;Chefe Alfa;55;55;;1;Devastações da Guerra
+Bambuzal;005;Fuack;Água;Solto;10;14;Dia e noite;4;
+Bambuzal;007;Celaray;Água;Solto;2;12;Dia e noite;32;
+Bambuzal;010;Herbil;Folha / Normal;Solto;10;15;Dia e noite;158;
+Bambuzal;015B;Jolthog Cryst;Gelo;Solto;20;24;Dia e noite;63;
+Bambuzal;016;Depresso;Sombra;Solto;13;24;Só à noite;165;
+Bambuzal;019;Hoocrates;Sombra;Solto;18;22;Só à noite;140;
+Bambuzal;033;Direhowl;Normal;Solto;11;14;Dia e noite;158;
+Bambuzal;035;Swee;Gelo;Solto;18;22;Dia e noite;55;
+Bambuzal;036;Sweepa;Gelo;Solto;25;28;Dia e noite;55;
+Bambuzal;038;Hangyu;Terra;Solto;18;22;Dia e noite;132;
+Bambuzal;041;Azurobe;Água / Dragão;Solto;35;38;Dia e noite;13;
+Bambuzal;043;Kelpsea;Água;Solto;10;14;Dia e noite;28;
+Bambuzal;044;Ribbuny;Normal;Solto;10;22;Dia e noite;47;
+Bambuzal;044B;Ribbuny Botan;Folha;Solto;18;24;Dia e noite;86;
+Bambuzal;049;Galeclaw;Normal;Solto;11;15;Dia e noite;158;
+Bambuzal;051;Nitewing;Normal;Solto;12;16;Dia e noite;33;
+Bambuzal;054;Univolt;Eletricidade;Solto;20;24;Dia e noite;54;
+Bambuzal;055;Gobfin;Água;Solto;14;17;Dia e noite;24;
+Bambuzal;056;Loupmoon;Sombra;Solto;14;35;Só à noite;432;
+Bambuzal;057;Cawgnito;Sombra;Solto;14;35;Só à noite;432;
+Bambuzal;062;Puffolt;Eletricidade;Solto;18;21;Dia e noite;63;
+Bambuzal;064;Vanwyrm;Fogo / Sombra;Solto;20;35;Dia e noite;33;
+Bambuzal;064B;Vanwyrm Cryst;Gelo / Sombra;Solto;23;37;Só à noite;33;
+Bambuzal;071;Tarantriss;Sombra;Solto;30;33;Dia e noite;1;
+Bambuzal;075;Surfent;Água;Solto;12;16;Dia e noite;6;
+Bambuzal;081;Elgrove;Folha;Solto;24;26;Dia e noite;63;
+Bambuzal;087;Mammorest;Folha / Terra;Solto;26;38;Dia e noite;97;
+Bambuzal;094;Relaxaurus;Dragão / Água;Solto;30;43;Dia e noite;13;
+Bambuzal;108;Broncherry;Folha;Solto;35;38;Dia e noite;86;
+Bambuzal;109;Dumud;Terra / Água;Solto;22;25;Dia e noite;63;
+Bambuzal;144;Mimog;Normal;Solto;10;36;Dia e noite;408;
+Bambuzal;007;Celaray;Água;Pesca;;;;;
+Bambuzal;009;Croajiro;Água;Pesca;;;;;
+Bambuzal;005;Fuack;Água;Pesca;;;;;
+Bambuzal;045;Jelliette;Água;Pesca;;;;;
+Bambuzal;046;Jellroy;Água / Sombra;Pesca;;;;;
+Bambuzal;043;Kelpsea;Água;Pesca;;;;;
+Bambuzal;017;Pengullet;Água / Gelo;Pesca;;;;;
+Bambuzal;037;Turtacle;Água;Pesca;;;;;
+Bambuzal;051;Nitewing;Normal;Chefe Alfa;18;18;;1;Confins do Bambuzal
+Bambuzal;085;Bushi;Fogo;Reino Selado;25;25;;1;Vale dos Bambuzais
+Bambuzal;083;Fenglope;Normal;Chefe Alfa;25;25;;1;Vale dos Bambuzais
+Bambuzal;112;Blazehowl;Fogo;Reino Selado;30;30;;1;Confins do Bambuzal
+Bambuzal;071;Tarantriss;Sombra;Chefe Alfa;35;35;;1;Vale dos Bambuzais
+Bambuzal;041;Azurobe;Água / Dragão;Chefe Alfa;40;40;;1;Vale dos Bambuzais
+Floresta;034;Caprity;Folha;Solto;20;26;Dia e noite;114;
+Floresta;044;Ribbuny;Normal;Solto;22;24;Dia e noite;86;
+Floresta;044B;Ribbuny Botan;Folha;Solto;28;30;Dia e noite;86;
+Floresta;049;Galeclaw;Normal;Solto;16;18;Dia e noite;261;
+Floresta;053;Tocotoco;Normal;Solto;20;22;Dia e noite;3;
+Floresta;055;Gobfin;Água;Solto;20;22;Dia e noite;28;
+Floresta;056;Loupmoon;Sombra;Solto;23;38;Só à noite;588;
+Floresta;058;Arsox;Fogo;Solto;20;25;Dia e noite;28;
+Floresta;059;Muffly;Gelo;Solto;15;16;Dia e noite;249;
+Floresta;060;Bristla;Folha;Solto;16;18;Dia e noite;249;
+Floresta;061;Cinnamoth;Folha;Solto;16;18;Dia e noite;261;
+Floresta;063;Elphidran;Dragão;Solto;25;28;Dia e noite;249;
+Floresta;063B;Elphidran Aqua;Dragão / Água;Solto;33;37;Dia e noite;21;
+Floresta;064B;Vanwyrm Cryst;Gelo / Sombra;Solto;30;44;Dia e noite;20;
+Floresta;067;Beegarde;Folha;Solto;28;34;Dia e noite;44;
+Floresta;068;Elizabee;Folha;Solto;34;38;Dia e noite;42;
+Floresta;070;Grintale;Normal;Solto;25;35;Só à noite;560;
+Floresta;071;Tarantriss;Sombra;Solto;32;36;Dia e noite;42;
+Floresta;074;Gorirat;Normal;Solto;30;34;Dia e noite;67;
+Floresta;075;Surfent;Água;Solto;20;35;Mais à noite;42;
+Floresta;076;Robinquill;Folha;Solto;30;34;Dia e noite;52;
+Floresta;077;Flopie;Folha;Solto;22;24;Dia e noite;86;
+Floresta;079;Katress;Sombra;Solto;25;35;Só à noite;560;
+Floresta;080;Helzephyr;Sombra;Solto;24;38;Só à noite;588;
+Floresta;089;Petallia;Folha;Solto;28;30;Dia e noite;86;
+Floresta;090;Leafan;Folha;Solto;28;30;Dia e noite;52;
+Floresta;094;Relaxaurus;Dragão / Água;Solto;30;43;Dia e noite;12;
+Floresta;095;Foxcicle;Gelo;Solto;30;34;Dia e noite;21;
+Floresta;096;Beakon;Eletricidade;Solto;30;34;Dia e noite;67;
+Floresta;101;Reindrix;Gelo;Solto;32;36;Dia e noite;21;
+Floresta;102;Mossanda;Folha;Solto;32;36;Dia e noite;52;
+Floresta;108;Broncherry;Folha;Solto;34;54;Dia e noite;274;
+Floresta;108B;Broncherry Aqua;Folha / Água;Solto;51;55;Dia e noite;7;
+Floresta;109;Dumud;Terra / Água;Solto;20;25;Dia e noite;28;
+Floresta;111;Kitsun;Fogo;Solto;34;38;Só à noite;21;
+Floresta;113;Warsect;Terra / Folha;Solto;34;38;Dia e noite;10;
+Floresta;133;Snugloo;Gelo;Solto;32;34;Dia e noite;21;
+Floresta;144;Mimog;Normal;Solto;18;36;Dia e noite;609;
+Floresta;041;Azurobe;Água / Dragão;Pesca;;;;;
+Floresta;041B;Azurobe Cryst;Gelo / Dragão;Pesca;;;;;
+Floresta;007;Celaray;Água;Pesca;;;;;
+Floresta;007B;Celaray Lux;Água / Eletricidade;Pesca;;;;;
+Floresta;009;Croajiro;Água;Pesca;;;;;
+Floresta;005;Fuack;Água;Pesca;;;;;
+Floresta;045;Jelliette;Água;Pesca;;;;;
+Floresta;046;Jellroy;Água / Sombra;Pesca;;;;;
+Floresta;043;Kelpsea;Água;Pesca;;;;;
+Floresta;030;Killamari;Sombra / Água;Pesca;;;;;
+Floresta;086;Munchill;Gelo / Água;Pesca;;;;;
+Floresta;017;Pengullet;Água / Gelo;Pesca;;;;;
+Floresta;018;Penking;Água / Gelo;Pesca;;;;;
+Floresta;072;Polapup;Gelo / Água;Pesca;;;;;
+Floresta;075;Surfent;Água;Pesca;;;;;
+Floresta;037;Turtacle;Água;Pesca;;;;;
+Floresta;066;Vaelet;Folha;Reino Selado;27;27;;1;Antigo Local de Culto
+Floresta;078;Wixen;Fogo;Reino Selado;28;28;;1;Território do Pequeno Tubarão
+Floresta;063;Elphidran;Dragão;Chefe Alfa;30;30;;1;Antigo Local de Culto
+Floresta;082;Lunaris;Normal;Reino Selado;35;35;;1;Riacho Verdejante
+Floresta;152;Verdash;Folha;Reino Selado;35;35;;1;Riacho Verdejante
+Floresta;096;Beakon;Eletricidade;Chefe Alfa;37;37;;1;Montanha Congelante
+Floresta;068;Elizabee;Folha;Chefe Alfa;39;39;;1;Riacho Verdejante
+Floresta;116;Sibelyx;Gelo;Reino Selado;40;40;;1;Montanha Congelante
+Deserto;007B;Celaray Lux;Água / Eletricidade;Solto;26;29;Dia e noite;130;
+Deserto;030B;Killamari Primo;Normal / Água;Solto;24;28;Dia e noite;130;
+Deserto;031;Fuddler;Terra;Solto;28;38;Dia e noite;335;
+Deserto;053;Tocotoco;Normal;Solto;25;36;Dia e noite;765;
+Deserto;057;Cawgnito;Sombra;Solto;28;37;Só à noite;675;
+Deserto;069;Lovander;Sombra;Solto;30;42;Só à noite;765;
+Deserto;073;Leezpunk;Sombra;Solto;28;36;Só à noite;675;
+Deserto;074B;Gorirat Terra;Terra;Solto;35;39;Dia e noite;67;
+Deserto;075;Surfent;Água;Solto;24;28;Dia e noite;130;
+Deserto;075B;Surfent Terra;Terra;Solto;31;35;Dia e noite;325;
+Deserto;076B;Robinquill Terra;Folha / Terra;Solto;32;38;Dia e noite;545;
+Deserto;084;Dinossom;Folha / Dragão;Solto;32;34;Dia e noite;28;
+Deserto;084B;Dinossom Lux;Eletricidade / Dragão;Solto;34;39;Dia e noite;573;
+Deserto;085;Bushi;Fogo;Solto;30;42;Dia e noite;675;
+Deserto;092;Dazzi;Eletricidade;Solto;30;35;Dia e noite;140;
+Deserto;096;Beakon;Eletricidade;Solto;34;38;Dia e noite;434;
+Deserto;099;Menasting;Sombra / Terra;Solto;31;43;Dia e noite;545;
+Deserto;100;Needoll;Folha;Solto;31;34;Dia e noite;353;
+Deserto;100B;Needoll Noct;Sombra / Folha;Solto;33;36;Só à noite;325;
+Deserto;106;Palumba;Folha;Solto;34;38;Dia e noite;28;
+Deserto;107;Digtoise;Terra;Solto;33;44;Dia e noite;644;
+Deserto;109;Dumud;Terra / Água;Solto;32;37;Dia e noite;90;
+Deserto;110;Braloha;Folha / Terra;Solto;34;38;Dia e noite;28;
+Deserto;120;Gildra;Sombra / Terra;Solto;39;44;Dia e noite;325;
+Deserto;123;Dazemu;Terra;Solto;31;35;Dia e noite;325;
+Deserto;128;Skutlass;Água;Solto;30;34;Dia e noite;20;
+Deserto;140;Sekhmet;Terra;Solto;37;42;Dia e noite;325;
+Deserto;142;Tetroise;Terra;Solto;48;52;Dia e noite;325;
+Deserto;144;Mimog;Normal;Solto;25;36;Dia e noite;793;
+Deserto;109B;Dumud Gild;Terra / Água;Pesca;;;;;
+Deserto;088;Finsider;Água;Pesca;;;;;
+Deserto;017B;Pengullet Lux;Água / Eletricidade;Pesca;;;;;
+Deserto;075B;Surfent Terra;Terra;Pesca;;;;;
+Deserto;037B;Turtacle Terra;Água / Terra;Pesca;;;;;
+Deserto;099;Menasting;Sombra / Terra;Chefe Alfa;44;44;;1;Cidade no Deserto
+Deserto;122;Suzaku;Fogo;Chefe Alfa;45;45;;1;Cidade no Deserto
+Deserto;084B;Dinossom Lux;Eletricidade / Dragão;Chefe Alfa;47;47;;1;Cidade no Deserto
+Deserto;139;Anubis;Terra;Chefe Alfa;55;55;;1;Deserto do Ocaso
+Deserto;142;Tetroise;Terra;Chefe Alfa;55;55;;1;Dunas da Garganta Seca
+Deserto;199;Necromus;Sombra;Chefe Alfa;60;60;;1;Dunas da Garganta Seca
+Deserto;198;Paladius;Normal;Chefe Alfa;60;60;;1;Dunas da Garganta Seca
+Vulcão;005B;Fuack Ignis;Água / Fogo;Solto;32;36;Dia e noite;34;
+Vulcão;025;Flambelle;Fogo;Solto;18;33;Dia e noite;132;
+Vulcão;037;Turtacle;Água;Solto;34;39;Dia e noite;32;
+Vulcão;037B;Turtacle Terra;Água / Terra;Solto;40;45;Dia e noite;32;
+Vulcão;043B;Kelpsea Ignis;Fogo;Solto;20;22;Dia e noite;35;
+Vulcão;055;Gobfin;Água;Solto;22;26;Dia e noite;14;
+Vulcão;055B;Gobfin Ignis;Fogo;Solto;34;39;Dia e noite;74;
+Vulcão;058;Arsox;Fogo;Solto;20;27;Dia e noite;78;
+Vulcão;064;Vanwyrm;Fogo / Sombra;Solto;30;32;Dia e noite;72;
+Vulcão;073;Leezpunk;Sombra;Solto;21;32;Dia e noite;158;
+Vulcão;073B;Leezpunk Ignis;Fogo;Solto;28;36;Dia e noite;50;
+Vulcão;078;Wixen;Fogo;Solto;23;34;Dia e noite;26;
+Vulcão;082;Lunaris;Normal;Solto;25;29;Dia e noite;6;
+Vulcão;085;Bushi;Fogo;Solto;25;43;Dia e noite;384;
+Vulcão;091;Incineram;Fogo / Sombra;Solto;30;40;Dia e noite;105;
+Vulcão;093;Pyrin;Fogo;Solto;30;38;Dia e noite;76;
+Vulcão;093B;Pyrin Noct;Fogo / Sombra;Solto;34;42;Só à noite;384;
+Vulcão;094;Relaxaurus;Dragão / Água;Solto;40;43;Dia e noite;2;
+Vulcão;097;Ghangler;Sombra / Água;Solto;50;54;Dia e noite;13;
+Vulcão;104;Ragnahawk;Fogo;Solto;32;38;Dia e noite;129;
+Vulcão;105;Moldron;Fogo / Terra;Solto;32;38;Dia e noite;65;
+Vulcão;109;Dumud;Terra / Água;Solto;20;39;Dia e noite;101;
+Vulcão;109B;Dumud Gild;Terra / Água;Solto;25;45;Dia e noite;101;
+Vulcão;112;Blazehowl;Fogo;Solto;35;38;Dia e noite;35;
+Vulcão;112B;Blazehowl Noct;Fogo / Sombra;Solto;35;48;Só à noite;384;
+Vulcão;129;Reptyro;Fogo / Terra;Solto;46;48;Dia e noite;5;
+Vulcão;144;Mimog;Normal;Solto;20;39;Dia e noite;384;
+Vulcão;109;Dumud;Terra / Água;Pesca;;;;;
+Vulcão;005B;Fuack Ignis;Água / Fogo;Pesca;;;;;
+Vulcão;048;Gloopie;Água / Sombra;Pesca;;;;;
+Vulcão;043B;Kelpsea Ignis;Fogo;Pesca;;;;;
+Vulcão;030B;Killamari Primo;Normal / Água;Pesca;;;;;
+Vulcão;129;Reptyro;Fogo / Terra;Chefe Alfa;50;50;;1;Vulcão Obsidiano
+Vulcão;137;Blazamut;Fogo;Chefe Alfa;52;52;;1;Destroços da Cidade Fortificada
+Neve;017;Pengullet;Água / Gelo;Solto;34;35;Dia e noite;115;
+Neve;018;Penking;Água / Gelo;Solto;39;44;Dia e noite;115;
+Neve;029B;Foxparks Cryst;Gelo;Solto;30;34;Dia e noite;43;
+Neve;030;Killamari;Sombra / Água;Solto;34;38;Só à noite;16;
+Neve;035;Swee;Gelo;Solto;30;34;Dia e noite;43;
+Neve;036;Sweepa;Gelo;Solto;37;40;Dia e noite;43;
+Neve;037;Turtacle;Água;Solto;30;34;Dia e noite;16;
+Neve;038B;Hangyu Cryst;Gelo;Solto;32;40;Só à noite;332;
+Neve;056B;Loupmoon Cryst;Gelo;Solto;40;59;Só à noite;339;
+Neve;064B;Vanwyrm Cryst;Gelo / Sombra;Solto;36;46;Dia e noite;65;
+Neve;072;Polapup;Gelo / Água;Solto;33;38;Dia e noite;26;
+Neve;079;Katress;Sombra;Solto;32;46;Dia e noite;45;
+Neve;082;Lunaris;Normal;Solto;36;49;Dia e noite;45;
+Neve;085;Bushi;Fogo;Solto;30;56;Dia e noite;398;
+Neve;086;Munchill;Gelo / Água;Solto;32;35;Dia e noite;6;
+Neve;087;Mammorest;Folha / Terra;Solto;36;39;Dia e noite;122;
+Neve;087B;Mammorest Cryst;Gelo / Terra;Solto;36;42;Dia e noite;83;
+Neve;095;Foxcicle;Gelo;Solto;34;37;Dia e noite;166;
+Neve;098;Rayhound;Eletricidade;Solto;31;35;Dia e noite;115;
+Neve;098B;Rayhound Cryst;Gelo;Solto;35;38;Dia e noite;76;
+Neve;101;Reindrix;Gelo;Solto;36;39;Dia e noite;41;
+Neve;103;Chillet;Gelo / Dragão;Solto;32;36;Dia e noite;115;
+Neve;116;Sibelyx;Gelo;Solto;36;39;Dia e noite;47;
+Neve;117;Maraith;Sombra;Solto;40;59;Só à noite;355;
+Neve;119;Icelyn;Gelo;Solto;45;48;Dia e noite;38;
+Neve;124;Quivern;Dragão;Solto;40;59;Dia e noite;234;
+Neve;124B;Quivern Botan;Dragão / Folha;Solto;45;48;Dia e noite;10;
+Neve;129B;Reptyro Cryst;Gelo / Terra;Solto;48;53;Dia e noite;21;
+Neve;132;Cryolinx;Gelo;Solto;44;49;Dia e noite;38;
+Neve;134;Wumpo;Gelo;Solto;45;52;Dia e noite;52;
+Neve;138;Dualith;Terra / Folha;Solto;46;50;Dia e noite;35;
+Neve;144;Mimog;Normal;Solto;32;49;Dia e noite;398;
+Neve;041;Azurobe;Água / Dragão;Pesca;;;;;
+Neve;007B;Celaray Lux;Água / Eletricidade;Pesca;;;;;
+Neve;030;Killamari;Sombra / Água;Pesca;;;;;
+Neve;018;Penking;Água / Gelo;Pesca;;;;;
+Neve;075;Surfent;Água;Pesca;;;;;
+Neve;037;Turtacle;Água;Pesca;;;;;
+Neve;021B;Kingpaca Cryst;Gelo;Chefe Alfa;46;46;;1;Montanha Sagrada da Prata Alva
+Neve;200;Frostallion;Gelo;Chefe Alfa;60;60;;1;Montanha Sagrada da Prata Alva
+Ilha das Cerejeiras;009;Croajiro;Água;Solto;47;49;Dia e noite;59;
+Ilha das Cerejeiras;037B;Turtacle Terra;Água / Terra;Solto;46;48;Dia e noite;70;
+Ilha das Cerejeiras;053;Tocotoco;Normal;Solto;46;47;Dia e noite;150;
+Ilha das Cerejeiras;057;Cawgnito;Sombra;Solto;54;57;Dia e noite;6;
+Ilha das Cerejeiras;063B;Elphidran Aqua;Dragão / Água;Solto;53;55;Dia e noite;34;
+Ilha das Cerejeiras;066;Vaelet;Folha;Solto;55;57;Só à noite;20;
+Ilha das Cerejeiras;070;Grintale;Normal;Solto;46;48;Dia e noite;59;
+Ilha das Cerejeiras;078B;Wixen Noct;Fogo / Sombra;Solto;46;55;Só à noite;184;
+Ilha das Cerejeiras;080B;Helzephyr Lux;Sombra / Eletricidade;Solto;47;48;Dia e noite;80;
+Ilha das Cerejeiras;085;Bushi;Fogo;Solto;47;59;Dia e noite;370;
+Ilha das Cerejeiras;085B;Bushi Noct;Fogo / Sombra;Solto;47;59;Só à noite;370;
+Ilha das Cerejeiras;089;Petallia;Folha;Solto;55;57;Dia e noite;20;
+Ilha das Cerejeiras;094;Relaxaurus;Dragão / Água;Solto;47;63;Dia e noite;2;
+Ilha das Cerejeiras;094B;Relaxaurus Lux;Dragão / Eletricidade;Solto;48;65;Dia e noite;2;
+Ilha das Cerejeiras;103B;Chillet Ignis;Fogo / Dragão;Solto;53;56;Dia e noite;52;
+Ilha das Cerejeiras;109B;Dumud Gild;Terra / Água;Solto;48;49;Dia e noite;80;
+Ilha das Cerejeiras;118;Shroomer;Folha;Solto;47;49;Dia e noite;59;
+Ilha das Cerejeiras;118B;Shroomer Noct;Folha / Sombra;Solto;47;49;Dia e noite;59;
+Ilha das Cerejeiras;123;Dazemu;Terra;Solto;47;48;Dia e noite;80;
+Ilha das Cerejeiras;124B;Quivern Botan;Dragão / Folha;Solto;53;55;Dia e noite;49;
+Ilha das Cerejeiras;125;Lullu;Folha;Solto;55;57;Dia e noite;20;
+Ilha das Cerejeiras;126;Kikit;Terra;Solto;46;48;Dia e noite;70;
+Ilha das Cerejeiras;127;Yakumo;Normal;Solto;53;56;Dia e noite;52;
+Ilha das Cerejeiras;134B;Wumpo Botan;Folha;Solto;53;55;Dia e noite;83;
+Ilha das Cerejeiras;135;Sootseer;Sombra / Fogo;Solto;46;59;Só à noite;370;
+Ilha das Cerejeiras;141;Prixter;Sombra / Terra;Solto;48;49;Dia e noite;70;
+Ilha das Cerejeiras;144;Mimog;Normal;Solto;46;59;Dia e noite;370;
+Ilha das Cerejeiras;152;Verdash;Folha;Solto;52;53;Dia e noite;83;
+Ilha das Cerejeiras;155;Dogen;Normal;Solto;53;56;Dia e noite;52;
+Ilha das Cerejeiras;156;Bulldosu;Terra;Solto;53;56;Dia e noite;52;
+Ilha das Cerejeiras;009B;Croajiro Noct;Água / Sombra;Pesca;;;;;
+Ilha das Cerejeiras;097;Ghangler;Sombra / Água;Pesca;;;;;
+Ilha das Cerejeiras;048;Gloopie;Água / Sombra;Pesca;;;;;
+Ilha das Cerejeiras;018B;Penking Lux;Água / Eletricidade;Pesca;;;;;
+Ilha das Cerejeiras;159;Knocklem;Terra;Chefe Alfa;55;55;;1;Ilha das Cerejeiras: Areais do Sul
+Ilha das Cerejeiras;099B;Menasting Terra;Terra;Chefe Alfa;55;55;;1;Ilha das Cerejeiras: Rochas do Norte
+Ilha das Cerejeiras;186;Lyleen;Folha;Chefe Alfa;58;58;;1;Santuário da Chuva de Cerejeiras
+Ilha das Cerejeiras;186B;Lyleen Noct;Sombra;Chefe Alfa;58;58;;1;Santuário da Chuva de Cerejeiras
+Terra Decaída;009B;Croajiro Noct;Água / Sombra;Solto;61;62;Dia e noite;449;Planalto (61 a 62)
+Terra Decaída;030;Killamari;Sombra / Água;Solto;56;62;Dia e noite;201;Rochas (56 a 62)
+Terra Decaída;034B;Caprity Noct;Sombra;Solto;52;58;Dia e noite;51;Floresta (52 a 58)
+Terra Decaída;045;Jelliette;Água;Solto;50;58;Dia e noite;110;Praia (50 a 54), Rochas (56 a 58)
+Terra Decaída;046;Jellroy;Água / Sombra;Solto;50;63;Só à noite;405;Praia (50 a 55), Rochas (56 a 63)
+Terra Decaída;048;Gloopie;Água / Sombra;Solto;50;62;Dia e noite;265;Praia (50 a 54), Rochas (56 a 62)
+Terra Decaída;056B;Loupmoon Cryst;Gelo;Solto;63;65;Dia e noite;122;Gelo (63 a 65)
+Terra Decaída;057;Cawgnito;Sombra;Solto;56;57;Dia e noite;262;Planalto (56 a 57)
+Terra Decaída;064;Vanwyrm;Fogo / Sombra;Solto;57;63;Dia e noite;426;Planalto (57), Rochas (58 a 63)
+Terra Decaída;064B;Vanwyrm Cryst;Gelo / Sombra;Solto;65;67;Dia e noite;179;Gelo (65 a 67)
+Terra Decaída;065;Felbat;Sombra;Solto;63;66;Dia e noite;121;Gelo (63 a 66)
+Terra Decaída;075B;Surfent Terra;Terra;Solto;52;63;Dia e noite;149;Praia (52 a 55), Rochas (61 a 63)
+Terra Decaída;080;Helzephyr;Sombra;Solto;62;66;Dia e noite;525;Planalto (62 a 66)
+Terra Decaída;083B;Fenglope Lux;Eletricidade;Solto;57;59;Dia e noite;262;Planalto (57 a 59)
+Terra Decaída;085B;Bushi Noct;Fogo / Sombra;Solto;50;67;Dia e noite;1669;Gelo (63 a 66), Praia (50 a 55), Floresta (53 a 64), Lava (65 a 67), Planalto (56 a 66), Rochas (56 a 63)
+Terra Decaída;092B;Dazzi Noct;Sombra / Eletricidade;Solto;50;57;Dia e noite;111;Praia (50 a 55), Planalto (56 a 57)
+Terra Decaída;094;Relaxaurus;Dragão / Água;Solto;60;68;Dia e noite;7;Gelo (66 a 68), Planalto (60 a 66), Rochas (60 a 62)
+Terra Decaída;094B;Relaxaurus Lux;Dragão / Eletricidade;Solto;63;69;Dia e noite;7;Gelo (68 a 69), Planalto (63 a 68), Rochas (63 a 65)
+Terra Decaída;097;Ghangler;Sombra / Água;Solto;50;58;Dia e noite;60;Praia (50 a 54), Rochas (56 a 58)
+Terra Decaída;098;Rayhound;Eletricidade;Solto;52;58;Dia e noite;120;Floresta (52 a 58)
+Terra Decaída;104;Ragnahawk;Fogo;Solto;65;67;Dia e noite;21;Lava (65 a 67)
+Terra Decaída;111B;Kitsun Noct;Sombra;Solto;61;66;Dia e noite;354;Planalto (61 a 66)
+Terra Decaída;112;Blazehowl;Fogo;Solto;65;67;Dia e noite;33;Lava (65 a 67)
+Terra Decaída;112B;Blazehowl Noct;Fogo / Sombra;Solto;65;67;Dia e noite;137;Gelo (65 a 67)
+Terra Decaída;113B;Warsect Terra;Terra;Solto;53;64;Dia e noite;58;Floresta (53 a 64)
+Terra Decaída;118B;Shroomer Noct;Folha / Sombra;Solto;63;66;Dia e noite;160;Gelo (63 a 66)
+Terra Decaída;121B;Jormuntide Ignis;Dragão / Fogo;Solto;66;67;Dia e noite;33;Lava (66 a 67)
+Terra Decaída;129B;Reptyro Cryst;Gelo / Terra;Solto;66;67;Dia e noite;112;Gelo (66 a 67)
+Terra Decaída;130;Starryon;Sombra;Solto;53;67;Mais à noite;178;Floresta (53 a 64), Lava (65 a 67)
+Terra Decaída;132B;Cryolinx Terra;Terra;Solto;62;64;Dia e noite;156;Rochas (62 a 64)
+Terra Decaída;135;Sootseer;Sombra / Fogo;Solto;64;67;Só à noite;300;Gelo (64 a 67)
+Terra Decaída;143;Nyafia;Sombra;Solto;50;58;Dia e noite;263;Planalto (50 a 58)
+Terra Decaída;144;Mimog;Normal;Solto;50;67;Dia e noite;1669;Gelo (63 a 66), Praia (50 a 55), Floresta (50 a 65), Lava (65 a 67), Planalto (56 a 65), Rochas (56 a 65)
+Terra Decaída;147;Prunelia;Folha / Sombra;Solto;52;66;Dia e noite;652;Floresta (52 a 54), Planalto (61 a 66)
+Terra Decaída;148;Nitemary;Sombra;Solto;65;67;Dia e noite;137;Gelo (65 a 67)
+Terra Decaída;149;Smokie;Sombra;Solto;50;66;Dia e noite;1669;Gelo (62 a 63), Praia (50 a 53), Floresta (50 a 63), Lava (64 a 66), Planalto (55 a 63), Rochas (56 a 62)
+Terra Decaída;150;Omascul;Sombra;Solto;51;66;Dia e noite;1670;Gelo (64 a 66), Praia (51 a 55), Floresta (52 a 63), Lava (65 a 66), Planalto (57 a 64), Rochas (55 a 63)
+Terra Decaída;153;Splatterina;Sombra;Solto;56;66;Só à noite;787;Planalto (56 a 66)
+Terra Decaída;154;Gildane;Terra;Solto;53;66;Dia e noite;354;Floresta (53 a 64), Planalto (61 a 66)
+Terra Decaída;157;Celesdir;Normal;Solto;54;68;Dia e noite;1662;Gelo (65), Praia (54 a 55), Floresta (55 a 59), Lava (67 a 68), Planalto (58 a 65), Rochas (59 a 65)
+Terra Decaída;161;Azurmane;Eletricidade;Solto;63;66;Dia e noite;112;Gelo (63 a 66)
+Terra Decaída;188B;Faleris Aqua;Água;Solto;65;67;Dia e noite;121;Gelo (65 a 67)
+Terra Decaída;041B;Azurobe Cryst;Gelo / Dragão;Pesca;;;;;
+Terra Decaída;088B;Finsider Ignis;Água / Fogo;Pesca;;;;;
+Terra Decaída;097B;Ghangler Ignis;Fogo / Água;Pesca;;;;;
+Terra Decaída;043B;Kelpsea Ignis;Fogo;Pesca;;;;;
+Terra Decaída;086;Munchill;Gelo / Água;Pesca;;;;;
+Terra Decaída;072;Polapup;Gelo / Água;Pesca;;;;;
+Terra Decaída;151;Whalaska;Gelo / Água;Pesca;;;;;
+Terra Decaída;092B;Dazzi Noct;Sombra / Eletricidade;Chefe Alfa;60;60;;1;Chapada Incendiada
+Terra Decaída;083B;Fenglope Lux;Eletricidade;Chefe Alfa;60;60;;1;Caverna dos Pilares de Pedra
+Terra Decaída;148;Nitemary;Sombra;Reino Selado;60;60;;1;Caverna dos Pilares de Pedra
+Terra Decaída;143;Nyafia;Sombra;Chefe Alfa;60;60;;1;Terra das Cinzas Queimadas
+Terra Decaída;150;Omascul;Sombra;Chefe Alfa;60;60;;1;Terra das Cinzas Queimadas
+Terra Decaída;149;Smokie;Sombra;Reino Selado;60;60;;1;Planície da Terra Amarela
+Terra Decaída;142B;Tetroise Primo;Normal;Reino Selado;60;60;;1;Passagem Secreta para o Portão Circular
+Terra Decaída;132B;Cryolinx Terra;Terra;Chefe Alfa;62;62;;1;Planalto das Cinzas Enferrujadas
+Terra Decaída;160;Silvegis;Dragão;Chefe Alfa;62;62;;1;Caverna dos Pilares de Pedra
+Terra Decaída;154;Gildane;Terra;Chefe Alfa;63;63;;1;Planície da Terra Amarela
+Terra Decaída;147;Prunelia;Folha / Sombra;Reino Selado;63;63;;1;Planalto das Cinzas Enferrujadas
+Terra Decaída;130;Starryon;Sombra;Chefe Alfa;63;63;;1;Planalto de Lava Ardente
+Terra Decaída;113B;Warsect Terra;Terra;Chefe Alfa;64;64;;1;Passagem Secreta para o Portão Circular
+Terra Decaída;157;Celesdir;Normal;Chefe Alfa;65;65;;1;Grande Árvore Cristalizada
+Terra Decaída;111B;Kitsun Noct;Sombra;Chefe Alfa;65;65;;1;Planalto de Lava Ardente
+Terra Decaída;153;Splatterina;Sombra;Chefe Alfa;65;65;;1;Portão Circular em Frente à Torre
+Terra Decaída;161;Azurmane;Eletricidade;Chefe Alfa;66;66;;1;Colina do Coral Congelante
+Terra Decaída;188B;Faleris Aqua;Água;Chefe Alfa;66;66;;1;Colina do Coral Congelante
+Terra Decaída;056B;Loupmoon Cryst;Gelo;Chefe Alfa;66;66;;1;Portão Circular em Frente à Torre
+Ilhas do Céu;047;Amione;Água;Solto;64;65;Dia e noite;30;Campina (64 a 65), Montanha (64 a 65), Área especial (64 a 65)
+Ilhas do Céu;048B;Gloopie Primo;Água / Normal;Solto;65;66;Dia e noite;14;Campina (65 a 66), Área especial (65 a 66)
+Ilhas do Céu;059;Muffly;Gelo;Solto;64;65;Dia e noite;21;Campina (64 a 65)
+Ilhas do Céu;062;Puffolt;Eletricidade;Solto;64;65;Dia e noite;50;Campina (64 a 65)
+Ilhas do Céu;090;Leafan;Folha;Solto;67;68;Dia e noite;53;Montanha (67 a 68)
+Ilhas do Céu;092B;Dazzi Noct;Sombra / Eletricidade;Solto;65;66;Dia e noite;25;Terras altas (65 a 66)
+Ilhas do Céu;114;Frostplume;Gelo;Solto;65;68;Dia e noite;100;Campina (65 a 68)
+Ilhas do Céu;122B;Suzaku Aqua;Água;Solto;68;69;Dia e noite;50;Campina (68 a 69)
+Ilhas do Céu;124;Quivern;Dragão;Solto;70;70;Dia e noite;189;Campina (70), Terras altas (70), Montanha (70)
+Ilhas do Céu;128;Skutlass;Água;Solto;65;66;Dia e noite;18;Cristais (65 a 66)
+Ilhas do Céu;131B;Pierdon Cryst;Gelo;Solto;68;69;Dia e noite;50;Campina (68 a 69)
+Ilhas do Céu;144;Mimog;Normal;Solto;65;67;Dia e noite;226;Campina (65 a 67), Terras altas (65 a 66), Montanha (65 a 66), Floresta (65 a 66)
+Ilhas do Céu;162;Valentail;Normal;Solto;64;65;Dia e noite;32;Campina (64 a 65)
+Ilhas do Céu;163;Snock;Eletricidade;Solto;64;65;Dia e noite;33;Campina (64 a 65)
+Ilhas do Céu;164;Souffline;Folha;Solto;64;65;Dia e noite;53;Montanha (64 a 65)
+Ilhas do Céu;165;Lapiron;Terra;Solto;65;66;Dia e noite;37;Floresta (65 a 66)
+Ilhas do Céu;166;Hoodle;Sombra;Solto;65;66;Mais à noite;115;Terras altas (65 a 66), Montanha (65 a 66), Floresta (65 a 66)
+Ilhas do Céu;167;Slowatt;Eletricidade;Solto;65;66;Dia e noite;41;Floresta (65 a 66), Pântano (65 a 66)
+Ilhas do Céu;168;Bakemi;Sombra;Solto;65;66;Mais à noite;115;Terras altas (65 a 66), Montanha (65 a 66), Floresta (65 a 66)
+Ilhas do Céu;169;Solmora;Água;Solto;66;67;Dia e noite;18;Cristais (66 a 67)
+Ilhas do Céu;170;Lapure;Normal;Solto;65;66;Dia e noite;29;Campina (65 a 66)
+Ilhas do Céu;172;Dynamoff;Eletricidade;Solto;66;67;Dia e noite;26;Terras altas (66 a 67), Montanha (66)
+Ilhas do Céu;173;Tropicaw;Folha;Solto;66;67;Dia e noite;50;Campina (66 a 67)
+Ilhas do Céu;188B;Faleris Aqua;Água;Solto;67;69;Dia e noite;29;Campina (67 a 69)
+Ilhas do Céu;048B;Gloopie Primo;Água / Normal;Pesca;;;;;
+Ilhas do Céu;128;Skutlass;Água;Pesca;;;;;
+Ilhas do Céu;169;Solmora;Água;Pesca;;;;;
+Ilhas do Céu;169B;Solmora Lux;Água / Eletricidade;Pesca;;;;;
+Ilhas do Céu;163;Snock;Eletricidade;Chefe Alfa;65;65;;1;Pântano da Lama e das Nuvens
+Ilhas do Céu;167;Slowatt;Eletricidade;Chefe Alfa;66;66;;1;Sarça do Azul Profundo
+Ilhas do Céu;181;Wistella;Sombra;Reino Selado;66;66;;1;Sarça do Azul Profundo
+Ilhas do Céu;172;Dynamoff;Eletricidade;Chefe Alfa;67;67;;1;Terra Encantada Celeste
+Ilhas do Céu;174;Flaracle;Fogo;Chefe Alfa;68;68;;1;Terra Encantada Celeste
+Ilhas do Céu;171;Eidrolon;Dragão / Sombra;Chefe Alfa;69;69;;1;Arquipélago de Cristal
+Ilhas do Céu;175;Ophydia;Folha / Água;Chefe Alfa;69;69;;1;Ravina dos Nenúfares
+Ilhas do Céu;202;Jetragon;Dragão;Chefe Alfa;70;70;;1;Cimo da Cicatriz Dracônica
+Árvore Mundial;050;Wispaw;Sombra;Solto;71;73;Dia e noite;22;
+Árvore Mundial;054B;Univolt Cryst;Gelo;Solto;75;77;Dia e noite;69;
+Árvore Mundial;081B;Elgrove Cryst;Gelo;Solto;75;77;Dia e noite;69;
+Árvore Mundial;089B;Petallia Ignis;Folha / Fogo;Solto;71;73;Dia e noite;22;
+Árvore Mundial;096B;Beakon Cryst;Gelo;Solto;75;77;Dia e noite;69;
+Árvore Mundial;098B;Rayhound Cryst;Gelo;Solto;75;77;Dia e noite;69;
+Árvore Mundial;102B;Mossanda Lux;Eletricidade;Solto;70;72;Dia e noite;40;
+Árvore Mundial;115;Majex;Sombra / Fogo;Solto;75;77;Dia e noite;26;
+Árvore Mundial;116B;Sibelyx Primo;Normal;Solto;75;78;Dia e noite;82;
+Árvore Mundial;118;Shroomer;Folha;Solto;75;77;Dia e noite;1;
+Árvore Mundial;118B;Shroomer Noct;Folha / Sombra;Solto;75;77;Dia e noite;1;
+Árvore Mundial;130B;Starryon Primo;Normal;Solto;74;76;Dia e noite;63;
+Árvore Mundial;138;Dualith;Terra / Folha;Solto;73;75;Dia e noite;40;
+Árvore Mundial;138B;Dualith Noct;Terra / Sombra;Solto;75;77;Dia e noite;3;
+Árvore Mundial;142B;Tetroise Primo;Normal;Solto;76;78;Dia e noite;40;
+Árvore Mundial;144;Mimog;Normal;Solto;70;80;Dia e noite;382;
+Árvore Mundial;151B;Whalaska Ignis;Gelo / Fogo;Solto;71;73;Dia e noite;22;
+Árvore Mundial;159;Knocklem;Terra;Solto;71;73;Dia e noite;22;
+Árvore Mundial;159B;Knocklem Ignis;Fogo;Solto;71;73;Dia e noite;22;
+Árvore Mundial;163B;Snock Terra;Eletricidade / Terra;Solto;74;76;Dia e noite;33;
+Árvore Mundial;169B;Solmora Lux;Água / Eletricidade;Solto;76;78;Dia e noite;52;
+Árvore Mundial;171B;Eidrolon Ignis;Dragão / Fogo;Solto;75;77;Dia e noite;26;
+Árvore Mundial;174;Flaracle;Fogo;Solto;75;77;Dia e noite;26;
+Árvore Mundial;176;Dupin;Fogo;Solto;72;74;Dia e noite;63;
+Árvore Mundial;177;Roujay;Sombra;Solto;74;78;Dia e noite;80;
+Árvore Mundial;178;Venusa;Sombra;Solto;75;77;Dia e noite;26;
+Árvore Mundial;179;Mycora;Folha;Solto;75;77;Dia e noite;42;
+Árvore Mundial;180;Loomen;Sombra / Fogo;Solto;75;77;Dia e noite;42;
+Árvore Mundial;181;Wistella;Sombra;Solto;76;78;Dia e noite;40;
+Árvore Mundial;182;Solenne;Sombra / Normal;Solto;76;78;Dia e noite;47;
+Árvore Mundial;185;Grizzbolt;Eletricidade;Solto;70;72;Dia e noite;40;
+Árvore Mundial;186;Lyleen;Folha;Solto;75;77;Dia e noite;42;
+Árvore Mundial;186B;Lyleen Noct;Sombra;Solto;75;77;Dia e noite;42;
+Árvore Mundial;187;Orserk;Dragão / Eletricidade;Solto;74;76;Dia e noite;33;
+Árvore Mundial;188;Faleris;Fogo;Solto;76;78;Dia e noite;47;
+Árvore Mundial;188B;Faleris Aqua;Água;Solto;76;78;Dia e noite;47;
+Árvore Mundial;190;Selyne;Sombra / Normal;Solto;76;78;Dia e noite;40;
+Árvore Mundial;191;Bastigor;Gelo;Solto;75;77;Dia e noite;69;
+Árvore Mundial;192;Shaolong;Dragão / Água;Solto;76;78;Dia e noite;63;
+Árvore Mundial;048B;Gloopie Primo;Água / Normal;Pesca;;;;;
+Árvore Mundial;128B;Skutlass Ignis;Água / Fogo;Pesca;;;;;
+Árvore Mundial;169B;Solmora Lux;Água / Eletricidade;Pesca;;;;;
+Árvore Mundial;151B;Whalaska Ignis;Gelo / Fogo;Pesca;;;;;
+Árvore Mundial;151B;Whalaska Ignis;Gelo / Fogo;Chefe Alfa;74;74;;1;
+Árvore Mundial;138;Dualith;Terra / Folha;Chefe Alfa;75;75;;1;
+Árvore Mundial;105B;Moldron Cryst;Gelo / Terra;Chefe Alfa;78;78;;1;
+Árvore Mundial;179;Mycora;Folha;Chefe Alfa;78;78;;1;
+Árvore Mundial;183;Renjishi;Fogo;Chefe Alfa;78;78;;1;
+Árvore Mundial;184;Aegidron;Dragão / Terra;Chefe Alfa;79;79;;1;
+Árvore Mundial;157B;Celesdir Noct;Sombra;Chefe Alfa;79;79;;1;
+Árvore Mundial;021;Kingpaca;Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;032;Eikthyrdeer;Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;032B;Eikthyrdeer Terra;Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;041;Azurobe;Água / Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;041B;Azurobe Cryst;Gelo / Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;054;Univolt;Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;063;Elphidran;Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;063B;Elphidran Aqua;Dragão / Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;074;Gorirat;Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;074B;Gorirat Terra;Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;080;Helzephyr;Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;080B;Helzephyr Lux;Sombra / Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;081;Elgrove;Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;083;Fenglope;Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;083B;Fenglope Lux;Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;087;Mammorest;Folha / Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;087B;Mammorest Cryst;Gelo / Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;093;Pyrin;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;093B;Pyrin Noct;Fogo / Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;094;Relaxaurus;Dragão / Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;094B;Relaxaurus Lux;Dragão / Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;096;Beakon;Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;101;Reindrix;Gelo;Aura da Árvore;80;80;;21;
+Árvore Mundial;102;Mossanda;Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;102B;Mossanda Lux;Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;103;Chillet;Gelo / Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;103B;Chillet Ignis;Fogo / Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;104;Ragnahawk;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;105;Moldron;Fogo / Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;108;Broncherry;Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;108B;Broncherry Aqua;Folha / Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;110;Braloha;Folha / Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;112;Blazehowl;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;112B;Blazehowl Noct;Fogo / Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;113;Warsect;Terra / Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;120;Gildra;Sombra / Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;121;Jormuntide;Dragão / Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;121B;Jormuntide Ignis;Dragão / Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;122;Suzaku;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;122B;Suzaku Aqua;Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;124;Quivern;Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;124B;Quivern Botan;Dragão / Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;130;Starryon;Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;134;Wumpo;Gelo;Aura da Árvore;80;80;;21;
+Árvore Mundial;134B;Wumpo Botan;Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;137;Blazamut;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;138;Dualith;Terra / Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;139;Anubis;Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;140;Sekhmet;Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;142;Tetroise;Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;144;Mimog;Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;151;Whalaska;Gelo / Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;151B;Whalaska Ignis;Gelo / Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;153;Splatterina;Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;157;Celesdir;Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;158;Astegon;Dragão / Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;159;Knocklem;Terra;Aura da Árvore;80;80;;21;
+Árvore Mundial;160;Silvegis;Dragão;Aura da Árvore;80;80;;21;
+Árvore Mundial;161;Azurmane;Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;171;Eidrolon;Dragão / Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;174;Flaracle;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;175;Ophydia;Folha / Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;183;Renjishi;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;185;Grizzbolt;Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;186;Lyleen;Folha;Aura da Árvore;80;80;;21;
+Árvore Mundial;186B;Lyleen Noct;Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;187;Orserk;Dragão / Eletricidade;Aura da Árvore;80;80;;21;
+Árvore Mundial;188;Faleris;Fogo;Aura da Árvore;80;80;;21;
+Árvore Mundial;188B;Faleris Aqua;Água;Aura da Árvore;80;80;;21;
+Árvore Mundial;189;Shadowbeak;Sombra;Aura da Árvore;80;80;;21;
+Árvore Mundial;190;Selyne;Sombra / Normal;Aura da Árvore;80;80;;21;
+Árvore Mundial;191;Bastigor;Gelo;Aura da Árvore;80;80;;21;
+Árvore Mundial;193;Silvance;Folha;Chefe;78;78;;1;Shinespore Root
+Árvore Mundial;194;Dandilord;Folha / Sombra;Chefe;78;78;;1;Rotmist Root
+Ilhas Solitárias;010;Herbil;Folha / Normal;Solto;1;50;Dia e noite;20;Ilha Solitária Ensolarada (1 a 10), Ilha Solitária do Oásis (40 a 50), Ilha Solitária do Verão Eterno (32 a 38)
+Ilhas Solitárias;015B;Jolthog Cryst;Gelo;Solto;10;20;Dia e noite;6;Ilha Solitária Congelante (10 a 20)
+Ilhas Solitárias;017;Pengullet;Água / Gelo;Solto;10;20;Dia e noite;6;Ilha Solitária Congelante (10 a 20)
+Ilhas Solitárias;018;Penking;Água / Gelo;Solto;22;25;Dia e noite;6;Ilha Solitária Congelante (22 a 25)
+Ilhas Solitárias;037;Turtacle;Água;Solto;10;20;Dia e noite;10;Ilha Solitária do Tesouro Deteriorado (10 a 20)
+Ilhas Solitárias;039B;Woolipop Terra;Terra;Solto;55;60;Dia e noite;26;Ilha Solitária do Brasão Solar (55 a 60)
+Ilhas Solitárias;041B;Azurobe Cryst;Gelo / Dragão;Solto;50;60;Dia e noite;7;Ilha Solitária do Gelo Maciço (50 a 60)
+Ilhas Solitárias;045;Jelliette;Água;Solto;10;20;Dia e noite;6;Ilha Solitária Congelante (10 a 20)
+Ilhas Solitárias;046;Jellroy;Água / Sombra;Solto;30;40;Dia e noite;9;Ilha Solitária dos Fantasmas (30 a 40)
+Ilhas Solitárias;048;Gloopie;Água / Sombra;Solto;10;20;Dia e noite;10;Ilha Solitária do Tesouro Deteriorado (10 a 20)
+Ilhas Solitárias;072B;Polapup Terra;Gelo / Terra;Solto;55;60;Dia e noite;26;Ilha Solitária do Brasão Solar (55 a 60)
+Ilhas Solitárias;086;Munchill;Gelo / Água;Solto;10;20;Dia e noite;6;Ilha Solitária Congelante (10 a 20)
+Ilhas Solitárias;088;Finsider;Água;Solto;1;38;Dia e noite;13;Ilha Solitária Ensolarada (1 a 10), Ilha Solitária do Verão Eterno (32 a 38)
+Ilhas Solitárias;097;Ghangler;Sombra / Água;Solto;30;40;Dia e noite;9;Ilha Solitária dos Fantasmas (30 a 40)
+Ilhas Solitárias;100;Needoll;Folha;Solto;32;36;Dia e noite;13;Ilha Solitária da Erosão Eólica (32 a 36)
+Ilhas Solitárias;105;Moldron;Fogo / Terra;Solto;65;68;Dia e noite;36;Ilha Solitária dos Chifres Duplos (65 a 68)
+Ilhas Solitárias;106;Palumba;Folha;Solto;32;50;Dia e noite;14;Ilha Solitária do Oásis (40 a 50), Ilha Solitária do Verão Eterno (32 a 38)
+Ilhas Solitárias;107;Digtoise;Terra;Solto;35;40;Dia e noite;13;Ilha Solitária da Erosão Eólica (35 a 40)
+Ilhas Solitárias;110;Braloha;Folha / Terra;Solto;40;50;Dia e noite;7;Ilha Solitária do Oásis (40 a 50)
+Ilhas Solitárias;128B;Skutlass Ignis;Água / Fogo;Solto;40;44;Dia e noite;16;Ilha Solitária do Veio de Fogo (40 a 44)
+Ilhas Solitárias;131;Pierdon;Terra;Solto;42;46;Dia e noite;16;Ilha Solitária do Veio de Fogo (42 a 46)
+Ilhas Solitárias;137;Blazamut;Fogo;Solto;46;50;Dia e noite;16;Ilha Solitária do Veio de Fogo (46 a 50)
+Ilhas Solitárias;139;Anubis;Terra;Solto;68;72;Dia e noite;35;Ilha Solitária do Portão de Arenito (68 a 72)
+Ilhas Solitárias;140;Sekhmet;Terra;Solto;65;68;Dia e noite;35;Ilha Solitária do Portão de Arenito (65 a 68)
+Ilhas Solitárias;141B;Prixter Lux;Eletricidade / Terra;Solto;65;68;Dia e noite;35;Ilha Solitária do Portão de Arenito (65 a 68)
+Ilhas Solitárias;148B;Nitemary Botan;Folha;Solto;50;54;Dia e noite;13;Ilha Solitária da Ruína Circular (50 a 54)
+Ilhas Solitárias;149B;Smokie Cryst;Sombra / Gelo;Solto;62;64;Dia e noite;8;Ilha Solitária da Ruína Gelada (62 a 64)
+Ilhas Solitárias;151;Whalaska;Gelo / Água;Solto;50;60;Dia e noite;7;Ilha Solitária do Gelo Maciço (50 a 60)
+Ilhas Solitárias;159B;Knocklem Ignis;Fogo;Solto;65;68;Dia e noite;36;Ilha Solitária dos Chifres Duplos (65 a 68)
+Ilhas Solitárias;041;Azurobe;Água / Dragão;Pesca;;;;;
+Ilhas Solitárias;041B;Azurobe Cryst;Gelo / Dragão;Pesca;;;;;
+Ilhas Solitárias;007;Celaray;Água;Pesca;;;;;
+Ilhas Solitárias;007B;Celaray Lux;Água / Eletricidade;Pesca;;;;;
+Ilhas Solitárias;009;Croajiro;Água;Pesca;;;;;
+Ilhas Solitárias;109B;Dumud Gild;Terra / Água;Pesca;;;;;
+Ilhas Solitárias;088B;Finsider Ignis;Água / Fogo;Pesca;;;;;
+Ilhas Solitárias;005;Fuack;Água;Pesca;;;;;
+Ilhas Solitárias;005B;Fuack Ignis;Água / Fogo;Pesca;;;;;
+Ilhas Solitárias;097;Ghangler;Sombra / Água;Pesca;;;;;
+Ilhas Solitárias;097B;Ghangler Ignis;Fogo / Água;Pesca;;;;;
+Ilhas Solitárias;048;Gloopie;Água / Sombra;Pesca;;;;;
+Ilhas Solitárias;045;Jelliette;Água;Pesca;;;;;
+Ilhas Solitárias;046;Jellroy;Água / Sombra;Pesca;;;;;
+Ilhas Solitárias;043;Kelpsea;Água;Pesca;;;;;
+Ilhas Solitárias;043B;Kelpsea Ignis;Fogo;Pesca;;;;;
+Ilhas Solitárias;086;Munchill;Gelo / Água;Pesca;;;;;
+Ilhas Solitárias;017;Pengullet;Água / Gelo;Pesca;;;;;
+Ilhas Solitárias;017B;Pengullet Lux;Água / Eletricidade;Pesca;;;;;
+Ilhas Solitárias;018B;Penking Lux;Água / Eletricidade;Pesca;;;;;
+Ilhas Solitárias;072;Polapup;Gelo / Água;Pesca;;;;;
+Ilhas Solitárias;072B;Polapup Terra;Gelo / Terra;Pesca;;;;;
+Ilhas Solitárias;128B;Skutlass Ignis;Água / Fogo;Pesca;;;;;
+Ilhas Solitárias;075B;Surfent Terra;Terra;Pesca;;;;;
+Ilhas Solitárias;037;Turtacle;Água;Pesca;;;;;
+Ilhas Solitárias;037B;Turtacle Terra;Água / Terra;Pesca;;;;;
+Ilhas Solitárias;151;Whalaska;Gelo / Água;Pesca;;;;;
+Ilhas Solitárias;100;Needoll;Folha;Chefe Alfa;40;40;;1;Ilha Solitária da Erosão Eólica
+Ilhas Solitárias;131;Pierdon;Terra;Chefe Alfa;50;50;;1;Ilha Solitária do Veio de Fogo
+Ilhas Solitárias;138;Dualith;Terra / Folha;Chefe Alfa;55;55;;1;Ilha Solitária da Ruína Circular
+Ilhas Solitárias;151;Whalaska;Gelo / Água;Chefe Alfa;55;55;;1;Ilha Solitária do Gelo Maciço
+Ilhas Solitárias;201;Neptilius;Água;Reino Selado;60;60;;1;Ilha Solitária do Gelo Maciço
+Ilhas Solitárias;138B;Dualith Noct;Terra / Sombra;Chefe Alfa;70;70;;1;Ilha Solitária da Ruína Gelada
+Ilhas Solitárias;105;Moldron;Fogo / Terra;Chefe Alfa;70;70;;1;Ilha Solitária dos Chifres Duplos
+Ilhas Solitárias;141B;Prixter Lux;Eletricidade / Terra;Chefe Alfa;70;70;;1;Ilha Solitária do Portão de Arenito
+Zonas de Caça Proibida;018;Penking;Água / Gelo;Solto;20;23;Dia e noite;12;Zona de Caça Proibida I (20 a 23)
+Zonas de Caça Proibida;032B;Eikthyrdeer Terra;Terra;Solto;20;23;Dia e noite;12;Zona de Caça Proibida I (20 a 23)
+Zonas de Caça Proibida;063;Elphidran;Dragão;Solto;20;23;Dia e noite;12;Zona de Caça Proibida I (20 a 23)
+Zonas de Caça Proibida;066;Vaelet;Folha;Solto;20;23;Dia e noite;12;Zona de Caça Proibida I (20 a 23)
+Zonas de Caça Proibida;081;Elgrove;Folha;Solto;24;26;Dia e noite;12;Zona de Caça Proibida I (24 a 26)
+Zonas de Caça Proibida;082;Lunaris;Normal;Solto;25;28;Dia e noite;12;Zona de Caça Proibida I (25 a 28)
+Zonas de Caça Proibida;083;Fenglope;Normal;Solto;45;50;Dia e noite;11;Zona de Caça Proibida III (45 a 50)
+Zonas de Caça Proibida;085;Bushi;Fogo;Solto;50;55;Dia e noite;11;Zona de Caça Proibida III (50 a 55)
+Zonas de Caça Proibida;091B;Incineram Noct;Sombra;Solto;37;39;Dia e noite;10;Zona de Caça Proibida II (37 a 39)
+Zonas de Caça Proibida;093B;Pyrin Noct;Fogo / Sombra;Solto;35;38;Dia e noite;10;Zona de Caça Proibida II (35 a 38)
+Zonas de Caça Proibida;099B;Menasting Terra;Terra;Solto;48;52;Dia e noite;11;Zona de Caça Proibida III (48 a 52)
+Zonas de Caça Proibida;111;Kitsun;Fogo;Solto;35;38;Dia e noite;10;Zona de Caça Proibida II (35 a 38)
+Zonas de Caça Proibida;112B;Blazehowl Noct;Fogo / Sombra;Solto;40;44;Dia e noite;10;Zona de Caça Proibida II (40 a 44)
+Zonas de Caça Proibida;115;Majex;Sombra / Fogo;Solto;35;38;Dia e noite;10;Zona de Caça Proibida II (35 a 38)
+Zonas de Caça Proibida;135;Sootseer;Sombra / Fogo;Solto;45;48;Dia e noite;10;Zona de Caça Proibida II (45 a 48)
+Zonas de Caça Proibida;136;Carnibora;Folha;Solto;45;48;Dia e noite;11;Zona de Caça Proibida III (45 a 48)
+Zonas de Caça Proibida;159;Knocklem;Terra;Solto;55;60;Dia e noite;11;Zona de Caça Proibida III (55 a 60)
+Zonas de Caça Proibida;189;Shadowbeak;Sombra;Solto;50;55;Dia e noite;11;Zona de Caça Proibida III (50 a 55)
+Zonas de Caça Proibida;041;Azurobe;Água / Dragão;Pesca;;;;;
+Zonas de Caça Proibida;109B;Dumud Gild;Terra / Água;Pesca;;;;;
+Zonas de Caça Proibida;088B;Finsider Ignis;Água / Fogo;Pesca;;;;;
+Zonas de Caça Proibida;097B;Ghangler Ignis;Fogo / Água;Pesca;;;;;
+Zonas de Caça Proibida;048;Gloopie;Água / Sombra;Pesca;;;;;
+Zonas de Caça Proibida;018;Penking;Água / Gelo;Pesca;;;;;
+Zonas de Caça Proibida;018B;Penking Lux;Água / Eletricidade;Pesca;;;;;
+Zonas de Caça Proibida;037;Turtacle;Água;Pesca;;;;;
+Zonas de Caça Proibida;037B;Turtacle Terra;Água / Terra;Pesca;;;;;
+Zonas de Caça Proibida;185;Grizzbolt;Eletricidade;Chefe Alfa;30;30;;1;Zona de Caça Proibida I
+Zonas de Caça Proibida;158;Astegon;Dragão / Sombra;Chefe Alfa;55;55;;1;Zona de Caça Proibida II
+Zonas de Caça Proibida;200B;Frostallion Noct;Sombra;Chefe Alfa;65;65;;1;Zona de Caça Proibida III

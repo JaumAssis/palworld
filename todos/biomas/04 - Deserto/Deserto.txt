@@ -1,0 +1,66 @@
+DESERTO (Desert) - PALWORLD 1.1
+Dunas no nordeste do mapa e uma área menor no centro, o Deserto do Ocaso. Quase metade dos Pals é de Terra.
+
+Clima: Quente: tira vida sem roupa contra calor
+Nível dos Pals: 24 a 52
+Espécies soltas: 29
+Recursos (pontos aproximados): Carvão Mineral (312), Minério Metálico (259), Areia Estelar (49), Óleo cru (39)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Cidade no Deserto                           Duneshelter                           -         349, 353
+Deserto do Ocaso                            Twilight Dunes                        10 a 25   -124, -100
+Dunas da Garganta Seca                      Desiccated Dunes                      40 a 50   471, 377
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+007B  Celaray Lux         Água / Eletricidade     26 a 29   Dia e noite   130
+030B  Killamari Primo     Normal / Água           24 a 28   Dia e noite   130
+031   Fuddler             Terra                   28 a 38   Dia e noite   335
+053   Tocotoco            Normal                  25 a 36   Dia e noite   765
+057   Cawgnito            Sombra                  28 a 37   Só à noite    675
+069   Lovander            Sombra                  30 a 42   Só à noite    765
+073   Leezpunk            Sombra                  28 a 36   Só à noite    675
+074B  Gorirat Terra       Terra                   35 a 39   Dia e noite   67
+075   Surfent             Água                    24 a 28   Dia e noite   130
+075B  Surfent Terra       Terra                   31 a 35   Dia e noite   325
+076B  Robinquill Terra    Folha / Terra           32 a 38   Dia e noite   545
+084   Dinossom            Folha / Dragão          32 a 34   Dia e noite   28
+084B  Dinossom Lux        Eletricidade / Dragão   34 a 39   Dia e noite   573
+085   Bushi               Fogo                    30 a 42   Dia e noite   675
+092   Dazzi               Eletricidade            30 a 35   Dia e noite   140
+096   Beakon              Eletricidade            34 a 38   Dia e noite   434
+099   Menasting           Sombra / Terra          31 a 43   Dia e noite   545
+100   Needoll             Folha                   31 a 34   Dia e noite   353
+100B  Needoll Noct        Sombra / Folha          33 a 36   Só à noite    325
+106   Palumba             Folha                   34 a 38   Dia e noite   28
+107   Digtoise            Terra                   33 a 44   Dia e noite   644
+109   Dumud               Terra / Água            32 a 37   Dia e noite   90
+110   Braloha             Folha / Terra           34 a 38   Dia e noite   28
+120   Gildra              Sombra / Terra          39 a 44   Dia e noite   325
+123   Dazemu              Terra                   31 a 35   Dia e noite   325
+128   Skutlass            Água                    30 a 34   Dia e noite   20
+140   Sekhmet             Terra                   37 a 42   Dia e noite   325
+142   Tetroise            Terra                   48 a 52   Dia e noite   325
+144   Mimog               Normal                  25 a 36   Dia e noite   793
+
+PALS DA PESCA
+Dumud Gild, Finsider, Pengullet Lux, Surfent Terra, Turtacle Terra
+Só na pesca aqui: Dumud Gild, Finsider, Pengullet Lux, Turtacle Terra
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+44      Menasting           350, 537        Cidade no Deserto
+45      Suzaku              326, 483        Cidade no Deserto
+47      Dinossom Lux        315, 169        Cidade no Deserto
+55      Anubis              -134, -94       Deserto do Ocaso
+55      Tetroise            435, 380        Dunas da Garganta Seca
+60      Necromus            440, 679        Dunas da Garganta Seca
+60      Paladius            440, 679        Dunas da Garganta Seca
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

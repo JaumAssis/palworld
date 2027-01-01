@@ -1,0 +1,35 @@
+﻿RELÍQUIA DA CIVILIZAÇÃO ANTIGA DRONE DE DEFESA (Ancient Relic Patrol Drone) - PALWORLD 1.1
+Grupo: Máquinas
+
+COMO LUTA
+Patrulha as Zonas de Caça Proibida. Enxerga duas vezes mais longe que um humano, mas em um ângulo estreito (30 graus). Se vir o jogador, o nível de procurado sobe mesmo sem ninguém por perto.
+
+Campo de visão: alcance 50, ângulo de 30 graus
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA                      NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum   Armas da própria máquina  -      -     -       -       0,5x            1x               46x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO  ARMA                      VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum   Armas da própria máquina  100   50      100                   50      150x                   WildlifeSanctuaryDrone
+
+STATUS POR NÍVEL (versão comum, armas da própria máquina)
+NÍVEL  VIDA     ATAQUE  DEFESA
+1      83.250   104     54
+5      116.250  119     69
+10     157.500  138     88
+20     240.000  175     125
+30     322.500  212     162
+40     405.000  250     200
+50     487.500  288     238
+60     570.000  325     275
+70     652.500  362     312
+80     735.000  400     350
+
+ONDE APARECE
+Zonas de Caça Proibida. Nível 80, segundo o gamever.io.
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

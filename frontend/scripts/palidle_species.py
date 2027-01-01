@@ -3,9 +3,12 @@
 Uso: python -B scripts/palidle_species.py      (a partir de frontend/; precisa de pillow)
 
 Fontes: ../todos/status/status.json (atributos), todos.json, faltantes.json, bixos.json,
-desmaiados.json, lucky.json e predador.json (folhas). As regras de distribuição estão em biome(), pair() e SOURCES.
+desmaiados.json, lucky.json e predador.json (folhas). Quem vive onde: ../todos/biomas/pals_por_bioma.csv.
+As regras de distribuição estão em settle(), couples() e SOURCES.
 """
+import csv
 import json
+import unicodedata
 from pathlib import Path
 
 from PIL import Image
@@ -20,89 +23,90 @@ REALMS = 'penking arsox foxcicle foxparks_cryst caprity_noct bushi vaelet wixen 
 # Sem versão Lucky em todos/: não são selvagens. Ficam para a Chocadeira.
 EGG = 'pengullet_lux penking_lux kingpaca_ice finsider_ignis ghangler_ignis moldron_cryst celesdir_noct aegidron silvance dandilord astralym xenoguard'
 SOURCES = {i: name for name, ids in (('legendary', LEGENDARY), ('raid', RAID), ('realm', REALMS), ('egg', EGG)) for i in ids.split()}
-# Exceções à regra de biome(), para todo ambiente ter Pals comuns.
-FIXED = {i: b for b, ids in {
-    'meadow': 'lamball chikipi vixy', 'woods': 'cattiva direhowl', 'sakura': 'cinnamoth lullu beegarde souffline valentail flopie ribbuny_botan',
-    'desert': 'rushoar fuddler hangyu puffolt', 'sanctuary': 'chillet chillet_ignis lapure yakumo celaray nitewing fenglope_lux fenglope',
-    'swamp': 'solmora_lux jellroy gloopie croajiro_noct needoll gumoss', 'night': 'vanwyrm_ice',
-}.items() for i in ids.split()}
+# Biomas oficiais (../todos/biomas), do mais brando ao mais perigoso: nome na tabela, id e quantas áreas tem.
+BIOMES = {'Campos': ('meadow', 14), 'Bambuzal': ('bamboo', 8), 'Ilhas Solitárias': ('beach', 10), 'Floresta': ('woods', 13), 'Zonas de Caça Proibida': ('reserve', 8), 'Vulcão': ('volcano', 11), 'Deserto': ('desert', 10), 'Neve': ('snow', 11), 'Ilha das Cerejeiras': ('sakura', 11), 'Terra Decaída': ('fallen', 12), 'Ilhas do Céu': ('sky', 8), 'Árvore Mundial': ('worldtree', 10)}
+RANK = {name: n for n, name in enumerate(BIOMES)}
+# Quem não está na tabela oficial, por só aparecer em masmorra ou meteoro.
+ELSEWHERE = {'mau': 'Campos', 'mau_cryst': 'Neve', 'katress_ignis': 'Vulcão', 'xenovader': 'Terra Decaída'}
+# Quanto custa pôr um Pal em um bioma, conforme como ele aparece lá.
+PRESENCE = {'Solto': 0, 'Chefe Alfa': 1.5, 'Pesca': 3, 'Chefe': 3, 'Reino Selado': 3, 'Aura da Árvore': 4}
 
-
-def biome(i, els, r):
-    if i in FIXED:
-        return FIXED[i]
-    first = els[0]
-    if 'Dragão' in els and r >= 5 or first == 'Dragão':
-        return 'sanctuary'
-    if first == 'Normal':
-        return 'meadow' if r == 1 else 'woods' if r == 2 else 'hills' if r <= 5 else 'sakura'
-    if first == 'Folha':
-        return 'meadow' if r == 1 else 'woods' if r <= 4 else 'swamp' if r <= 6 else 'sakura'
-    if first == 'Água':
-        return 'beach' if r <= 5 else 'swamp' if r <= 8 else 'sanctuary'
-    if first in ('Terra', 'Eletricidade'):
-        return 'hills' if r <= 4 else 'desert'
-    if first in ('Gelo', 'Fogo'):
-        return 'snow' if first == 'Gelo' else 'volcano'
-    return 'night'  # Sombra: são os noturnos
-
-
-# Ambientes, do mais brando ao mais perigoso.
-BIOMES = ['meadow', 'woods', 'beach', 'hills', 'swamp', 'desert', 'snow', 'night', 'volcano', 'sakura', 'sanctuary']
-
-
-# Nomes das áreas de cada ambiente, da mais fraca à mais forte: português | inglês.
+# Nomes das áreas de cada bioma, da mais fraca à mais forte: português | inglês. Com um terceiro, usa outro mapa.
 NAMES = {
     'meadow': """Campina do Orvalho|Dewdrop Meadow
 Pasto das Brisas|Breezy Pasture
 Colina dos Primeiros Passos|First Steps Knoll
 Prado do Vento Livre|Free Wind Prairie
-Planalto do Trovão Distante|Distant Thunder Plateau""",
-    'woods': """Bosque dos Sussurros|Whispering Grove
-Trilha da Raiz Torta|Crooked Root Trail
-Mata do Galho Partido|Broken Bough Woods
-Selva dos Olhos Verdes|Green Eyes Jungle
-Coração da Mata Ancestral|Heart of the Ancient Woods""",
+Várzea dos Moinhos|Windmill Lowland
+Planalto do Trovão Distante|Distant Thunder Plateau
+Colinas do Outono|Autumn Hills|hills
+Encosta das Folhas Rubras|Red Leaf Slope|hills
+Ladeira da Faísca|Spark Hillside|hills
+Serra do Cascalho|Gravel Ridge|hills
+Mirante dos Raios|Lightning Overlook|hills
+Penhasco do Eco Bravo|Fierce Echo Cliff|hills
+Desfiladeiro dos Titãs|Titan Gorge|hills
+Pico do Rei Outonal|Autumn King's Peak|hills""",
+    'bamboo': """Trilha dos Brotos|Sprout Trail
+Bambuzal da Neblina|Misty Bamboo
+Riacho da Flauta|Flute Creek
+Clareira do Chá|Tea Glade
+Encosta dos Mil Colmos|Slope of a Thousand Canes
+Passo do Tigre|Tiger's Pass
+Mirante de Jade|Jade Overlook
+Confins do Verde Fundo|Deep Green Reaches""",
     'beach': """Enseada das Conchas|Seashell Cove
 Areal da Maré Mansa|Gentle Tide Sands
 Baía dos Coqueiros|Palm Bay
+Ilhota do Náufrago|Castaway Islet
 Recife do Sal Vivo|Living Salt Reef
 Costa da Correnteza|Riptide Coast
 Gruta da Maré Cheia|High Tide Grotto
 Baía da Tormenta|Tempest Bay
 Abismo das Ondas Negras|Black Wave Abyss
 Trono do Maremoto|Tidal Wave Throne""",
-    'hills': """Colinas do Outono|Autumn Hills
-Encosta das Folhas Rubras|Red Leaf Slope
-Ladeira da Faísca|Spark Hillside
-Serra do Cascalho|Gravel Ridge
-Mirante dos Raios|Lightning Overlook
-Penhasco do Eco Bravo|Fierce Echo Cliff
-Desfiladeiro dos Titãs|Titan Gorge
-Pico do Rei Outonal|Autumn King's Peak""",
-    'swamp': """Brejo da Névoa|Misty Bog
-Charco dos Cogumelos|Mushroom Mire
-Lodaçal das Sombras|Shadow Mudflats
-Mangue do Silêncio|Silent Mangrove
-Pântano dos Afogados|Marsh of the Drowned
-Raízes do Veneno|Venom Roots
-Lamaçal da Fera Antiga|Mire of the Elder Beast
-Ventre do Pântano Morto|Belly of the Dead Swamp""",
+    'woods': """Bosque dos Sussurros|Whispering Grove
+Trilha da Raiz Torta|Crooked Root Trail
+Mata do Galho Partido|Broken Bough Woods
+Selva dos Olhos Verdes|Green Eyes Jungle
+Clareira dos Vaga-lumes|Firefly Glade
+Coração da Mata Ancestral|Heart of the Ancient Woods
+Brejo da Névoa|Misty Bog|swamp
+Charco dos Cogumelos|Mushroom Mire|swamp
+Lodaçal das Sombras|Shadow Mudflats|swamp
+Mangue do Silêncio|Silent Mangrove|swamp
+Pântano dos Afogados|Marsh of the Drowned|swamp
+Raízes do Veneno|Venom Roots|swamp
+Ventre do Pântano Morto|Belly of the Dead Swamp|swamp""",
+    'reserve': """Portão da Reserva|Reserve Gate
+Campo Vigiado|Watched Field
+Bosque Cercado|Fenced Grove
+Lagoa Intocada|Untouched Lagoon
+Trilha dos Guardas|Rangers' Trail
+Vale Sem Armadilhas|Trapless Vale
+Refúgio dos Raros|Refuge of the Rare
+Coração Proibido|Forbidden Heart""",
+    'volcano': """Campo das Cinzas|Ashen Field
+Trilha da Brasa|Ember Trail
+Encosta Fumegante|Smoldering Slope
+Vale do Enxofre|Sulfur Vale
+Rio de Magma|Magma River
+Forja Rachada|Cracked Forge
+Planície Calcinada|Charred Plain
+Fenda Incandescente|Incandescent Rift
+Cratera da Fúria|Crater of Fury
+Inferno de Obsidiana|Obsidian Inferno
+Núcleo do Vulcão Imortal|Core of the Undying Volcano""",
     'desert': """Dunas da Miragem|Mirage Dunes
 Areias Escaldantes|Scorching Sands
 Vale dos Cactos|Cactus Valley
 Leito do Rio Seco|Dry Riverbed
 Cânion da Poeira|Dust Canyon
 Mar de Areia Rubra|Red Sand Sea
-Planície do Sol Cruel|Cruel Sun Plain
-Garganta dos Escorpiões|Scorpion Throat
 Ossário das Dunas|Boneyard Dunes
 Cidade Soterrada|Buried City
-Muralha da Tempestade de Areia|Sandstorm Wall
-Tumba dos Mil Relâmpagos|Tomb of a Thousand Bolts
 Fortaleza de Pedra Viva|Living Stone Fortress
-Olho do Deserto|Eye of the Desert
-Pirâmide do Juízo Final|Pyramid of Doomsday""",
+Olho do Deserto|Eye of the Desert""",
     'snow': """Clareira da Primeira Neve|First Snow Glade
 Trilha do Sopro Frio|Cold Breath Trail
 Lago de Vidro|Glass Lake
@@ -111,47 +115,9 @@ Vale do Vento Cortante|Cutting Wind Vale
 Encosta da Avalanche|Avalanche Slope
 Gruta dos Cristais Azuis|Blue Crystal Cavern
 Tundra dos Uivos|Howling Tundra
-Muralha do Inverno|Winter's Wall
 Geleira Partida|Shattered Glacier
-Cume da Nevasca Negra|Black Blizzard Summit
 Palácio do Gelo Eterno|Palace of Eternal Ice
 Coração do Zero Absoluto|Heart of Absolute Zero""",
-    'night': """Alameda do Crepúsculo|Twilight Lane
-Jardim das Lápides|Garden of Headstones
-Ruínas Esquecidas|Forgotten Ruins
-Vila dos Ausentes|Village of the Absent
-Bosque Sem Lua|Moonless Woods
-Capela Partida|Broken Chapel
-Travessa dos Lamentos|Wailing Passage
-Cemitério dos Corvos|Raven Graveyard
-Poço dos Murmúrios|Well of Murmurs
-Mansão do Último Suspiro|Last Breath Manor
-Catacumbas Geladas|Chilling Catacombs
-Salão das Velas Mortas|Hall of Dead Candles
-Labirinto dos Pesadelos|Nightmare Labyrinth
-Cripta do Sangue Frio|Cold Blood Crypt
-Ponte das Almas|Bridge of Souls
-Espelho da Meia-Noite|Midnight Mirror
-Torre do Eclipse|Eclipse Tower
-Biblioteca dos Segredos Mortais|Library of Deadly Secrets
-Santuário Profanado|Defiled Shrine
-Fosso dos Condenados|Pit of the Damned
-Corte da Noite Eterna|Court of Endless Night
-Portão do Submundo|Underworld Gate
-Trono das Trevas|Throne of Darkness""",
-    'volcano': """Campo das Cinzas|Ashen Field
-Trilha da Brasa|Ember Trail
-Encosta Fumegante|Smoldering Slope
-Vale do Enxofre|Sulfur Vale
-Rio de Magma|Magma River
-Forja Rachada|Cracked Forge
-Planície Calcinada|Charred Plain
-Fornalha dos Gigantes|Furnace of Giants
-Fenda Incandescente|Incandescent Rift
-Cratera da Fúria|Crater of Fury
-Caldeira do Dragão Rubro|Red Dragon Caldera
-Inferno de Obsidiana|Obsidian Inferno
-Núcleo do Vulcão Imortal|Core of the Undying Volcano""",
     'sakura': """Jardim das Pétalas|Petal Garden
 Caminho das Lanternas|Lantern Path
 Pomar da Primavera|Spring Orchard
@@ -161,20 +127,34 @@ Bosque dos Mil Botões|Grove of a Thousand Buds
 Pátio dos Guerreiros|Warriors' Courtyard
 Dojo da Lâmina Florida|Blooming Blade Dojo
 Vale das Raposas Sagradas|Vale of the Sacred Foxes
-Jardim Proibido|Forbidden Garden
 Castelo da Flor de Aço|Steel Blossom Castle
-Trono da Imperatriz|Empress's Throne
-Árvore da Eternidade|Tree of Eternity""",
-    'sanctuary': """Escadaria das Nuvens|Stairway of Clouds
+Trono da Imperatriz|Empress's Throne""",
+    'fallen': """Praia dos Destroços|Wreckage Shore
+Planície Partida|Sundered Plain
+Campo dos Espinhos|Field of Thorns
+Vale do Céu Rasgado|Torn Sky Vale
+Bosque de Ferro|Iron Grove
+Garganta do Meteoro|Meteor Gorge
+Jardim das Lápides|Garden of Headstones|night
+Ruínas Esquecidas|Forgotten Ruins|night
+Vila dos Ausentes|Village of the Absent|night
+Labirinto dos Pesadelos|Nightmare Labyrinth|night
+Portão do Submundo|Underworld Gate|night
+Trono das Trevas|Throne of Darkness|night""",
+    'sky': """Escadaria das Nuvens|Stairway of Clouds
 Jardim de Cristal|Crystal Garden
 Planalto dos Guardiões|Guardians' Plateau
 Ninho dos Dragões|Dragons' Nest
-Pilares do Firmamento|Pillars of the Firmament
-Vale das Escamas Douradas|Vale of Golden Scales
 Observatório das Estrelas|Star Observatory
 Mar de Cristal Suspenso|Floating Crystal Sea
 Arena dos Antigos|Arena of the Ancients
-Cidadela Celeste|Celestial Citadel
+Cidadela Celeste|Celestial Citadel""",
+    'worldtree': """Raízes do Mundo|Roots of the World
+Galeria da Seiva Dourada|Golden Sap Gallery
+Vale das Folhas Eternas|Vale of Eternal Leaves
+Tronco dos Mil Séculos|Trunk of a Thousand Ages
+Poço da Primeira Luz|Well of First Light
+Ninho do Zênite|Zenith Nest
 Portal dos Imortais|Gate of the Immortals
 Coroa dos Dragões Reais|Crown of the Royal Dragons
 Altar da Criação|Altar of Creation
@@ -182,35 +162,92 @@ Fim do Mundo|World's End""",
 }
 
 
-def pair(homes, rarity):
-    """Áreas de dois Pals: um da metade mais comum do ambiente e um da metade mais rara, os dois em ordem."""
-    out = []
-    for n, home in enumerate(BIOMES):
-        ids = sorted(homes[home], key=lambda i: rarity[i])  # empates ficam na ordem da Palpédia
-        if len(ids) % 2:  # sobrou um: o mais comum do ambiente aparece em duas áreas
-            ids.insert(0, ids[0])
-        half = len(ids) // 2
-        groups = [[ids[k], ids[half + k]] for k in range(half)]
-        for k, group in enumerate(groups):
-            power = sum(rarity[i] for i in group) / len(group) + n * 0.25 + k * 0.05
-            out.append((0 if 'lamball' in group else power, home, group))
-    return [(home, group) for _, home, group in sorted(out, key=lambda x: x[0])]
+def plain(text):
+    return ''.join(c for c in unicodedata.normalize('NFD', text.lower()) if c.isascii() and c.isalnum())
 
 
-def by_time(order):
-    """Dupla do dia e da noite de cada área. Os noturnos só aparecem à noite, em todas as áreas: nas Ruínas,
-    cada área tem os seus; nas outras, os das Ruínas, divididos por igual e na mesma ordem. De dia, as Ruínas recebem
-    o comum e o raro das duas áreas anteriores."""
-    dark = [n for n, (home, _) in enumerate(order) if home == 'night']
-    light = [n for n, (home, _) in enumerate(order) if home != 'night']
+def official(pals):
+    """{id: {bioma: custo}} e quem só aparece à noite, pela tabela oficial."""
+    ids = {plain(p['nome']): i for i, p in pals.items()}
+    lives, times = {i: {} for i in pals}, {i: set() for i in pals}
+    with open(ART / 'biomas/pals_por_bioma.csv', encoding='utf-8-sig', newline='') as file:
+        for row in csv.DictReader(file, delimiter=';'):
+            i = ids[plain(row['Pal'])] if plain(row['Pal']) in ids else None
+            if i is None:
+                continue
+            cost = PRESENCE[row['Tipo']]
+            lives[i][row['Bioma']] = min(cost, lives[i].get(row['Bioma'], 9))
+            if row['Tipo'] == 'Solto':
+                times[i].add(row['Horário'])
+    for i, name in ELSEWHERE.items():
+        lives[i] = {name: 0}
+    # Os de Sombra também são noturnos, como sempre foram aqui.
+    dark = {i for i, p in pals.items() if p['elementos'][:1] == ['Sombra'] or times[i] and times[i] <= {'Só à noite', 'Mais à noite'}}
+    return lives, dark
+
+
+def settle(ids, lives, rarity, room):
+    """Põe cada Pal em um dos biomas em que ele vive, de modo que os raros fiquem nos mais perigosos e nenhum bioma passe de room
+    lugares. É o casamento de menor custo, feito com caminhos aumentantes."""
+    def cost(i, name):
+        return lives[i][name] + 0.35 * abs(min(10, rarity[i]) - 1 - RANK[name] * 9 / (len(BIOMES) - 1))
+    home = {}
+    held = {name: [] for name in BIOMES}
+    for i in ids:
+        # Bellman-Ford entre biomas: tirar alguém de um para outro libera lugar.
+        best = {name: (cost(i, name), [(i, name)]) for name in lives[i]}
+        changed = True
+        while changed:
+            changed = False
+            for name, (total, path) in list(best.items()):
+                for other in held[name]:
+                    for to in lives[other]:
+                        if to == name or any(moved == other for moved, _ in path):
+                            continue
+                        new = total + cost(other, to) - cost(other, name)
+                        if new < best.get(to, (1e9,))[0] - 1e-9:
+                            best[to] = (new, [*path, (other, to)])
+                            changed = True
+        free = [(total, RANK[name], path) for name, (total, path) in best.items() if len(held[name]) < room[name]]
+        assert free, f'sem lugar para {i}'
+        for moved, name in min(free)[2]:
+            if moved in home:
+                held[home[moved]].remove(moved)
+            home[moved] = name
+            held[name].append(moved)
+    return home
+
+
+def couples(name, homes, size, ids, lives, rarity, short=None):
+    """Duplas [comum, raro] do bioma, da mais fraca à mais forte. Quem falta para completar vem de quem também vive nele."""
+    own = sorted((i for i in ids if homes[i] == name), key=lambda i: rarity[i])
+    size = short or size
+    level = 1 + RANK[name] * 9 / (len(BIOMES) - 1)
+    others = [i for i in ids if homes[i] != name]
+    others.sort(key=lambda i: (lives[i].get(name, 9), abs(rarity[i] - level)))
+    guests = others[:max(0, size * 2 - len(own))]
+    pals = sorted([*own, *guests], key=lambda i: rarity[i])
+    return [[pals[k], pals[size + k]] for k in range(size)]
+
+
+def areas_of(lives, dark, rarity):
+    """As áreas em ordem de força: (bioma, posição no bioma, dupla do dia, dupla da noite)."""
+    order = sorted(rarity, key=lambda i: (len(lives[i]), rarity[i]))
+    day, night = [i for i in order if i not in dark], [i for i in order if i in dark]
+    room = {name: 2 * size for name, (_, size) in BIOMES.items()}
+    homes = settle(day, lives, rarity, room)
+    homes.update(settle(night, lives, rarity, {name: 8 for name in BIOMES}))
     out = []
-    for n, (home, group) in enumerate(order):
-        if home == 'night':
-            a, b = [m for m in light if m < n][-2:]
-            out.append((home, [order[a][1][0], order[b][1][1]], group))
-        else:
-            out.append((home, group, order[dark[light.index(n) * len(dark) // len(light)]][1]))
-    return out
+    for name, (_, size) in BIOMES.items():
+        mine = sum(homes[i] == name for i in night)
+        pairs = max(3, (mine + 1) // 2)
+        dusk = couples(name, homes, size, night, lives, rarity, pairs)
+        for k, pair in enumerate(couples(name, homes, size, day, lives, rarity)):
+            power = sum(min(10, rarity[i]) for i in pair) / 2 + RANK[name] * 0.45 + k * 0.05
+            out.append([0 if 'lamball' in pair else power, name, k, pair, dusk[k * pairs // size]])
+    # A última área, sem teto de nível, é o fim da Árvore Mundial.
+    out.sort(key=lambda x: x[0] if x[1:3] != ['Árvore Mundial', BIOMES['Árvore Mundial'][1] - 1] else 99)
+    return homes, out
 
 
 # Tamanho no mapa: até quantos metros vai cada classe e quantos pixels o Pal ocupa. O jogador tem 71.
@@ -253,11 +290,12 @@ if __name__ == '__main__':
     down = listed(read('desmaiados/desmaiados.json'))
     lucky = listed(read('sprites_variantes/lucky/lucky.json'))
     predator = listed(read('sprites_variantes/predador/predador.json'))
-    lines, count, homes, rarity = [], {}, {b: [] for b in BIOMES}, {}
-    for p in read('status/status.json')['pals']:
-        i, s, r = p['id'], p['status'], p['raridade']['nivel']
-        if not (ART / f'{i}.png').exists():
-            continue
+    pals = {p['id']: p for p in read('status/status.json')['pals'] if (ART / f"{p['id']}.png").exists()}
+    lives, dark = official(pals)
+    homes, order = areas_of(lives, dark, {i: p['raridade']['nivel'] for i, p in pals.items() if i not in SOURCES})
+    lines, count = [], {}
+    for i, p in pals.items():
+        s, r = p['status'], p['raridade']['nivel']
         sheet = sheets.get(i, {'chao_y': 62, 'fps_andar': 10, 'fps_parado': 6})
         source = SOURCES.get(i, 'wild')
         data = {
@@ -268,26 +306,23 @@ if __name__ == '__main__':
             'floor': [sheet['chao_y'], down[i]['chao_y'], lucky.get(i, {}).get('chao_y', 0), predator.get(i, {}).get('chao_y', 0)],
             **size(i, sheet),
             'fps': [sheet['fps_andar'], sheet['fps_parado']],
-            'from': source, 'biome': biome(i, p['elementos'], r) if source == 'wild' else None,
+            'from': source, 'biome': BIOMES[homes[i]][0] if source == 'wild' else None,
         }
-        rarity[i] = r
-        if source == 'wild':
-            homes[data['biome']].append(i)
         count[source] = count.get(source, 0) + 1
         lines.append(f'  {i}: {json.dumps(data, ensure_ascii=False)},\n')
-    areas, order = [], {b: 0 for b in BIOMES}
-    for home, day, night in by_time(pair(homes, rarity)):
-        names = NAMES[home].split('\n')
-        pt, en = names[order[home]].split('|')
-        order[home] += 1
-        areas.append({'id': f'{home}_{order[home]}', 'biome': home, 'name': {'pt': pt, 'en': en}, 'day': day, 'night': night})
-    for home, used in order.items():
-        print(home, used, end=' ')
-    for home, used in order.items():
-        assert used == len(NAMES[home].split('\n')), f'{home}: {used} áreas'
+    areas = []
+    for n, (_, name, k, day, night) in enumerate(order):
+        home, size = BIOMES[name]
+        names = [line.split('|') for line in NAMES[home].split('\n')]
+        assert len(names) == size, f'{home}: {len(names)} nomes'
+        pt, en, *other = names[k]
+        areas.append({'id': f'area_{n + 1}', 'biome': home, 'map': (other or [home])[0], 'name': {'pt': pt, 'en': en}, 'day': day, 'night': night})
+    shown = {i for a in areas for i in a['day'] + a['night']}
+    assert shown == set(homes), set(homes) - shown
+    assert len(areas) == 126, len(areas)  # os progressos salvos contam com isto (OLD_AREAS, em balance.js)
     assert len({a['name'][lang] for a in areas for lang in ('pt', 'en')}) == 2 * len(areas), 'nome repetido'
     Path('src/idle/species.js').write_text(
         '// Gerado por scripts/palidle_species.py; não edite à mão.\nexport const SPECIES = {\n' + ''.join(lines) + '}\n'
-        '// Da mais fraca à mais forte. day e night são quem aparece em cada período: o comum da área e o raro.\nexport const AREAS = [\n'
+        '// Da mais fraca à mais forte. biome é o bioma oficial e map, o desenho; day e night são quem aparece em cada período: o comum e o raro.\nexport const AREAS = [\n'
         + ''.join(f'  {json.dumps(a, ensure_ascii=False)},\n' for a in areas) + ']\n', encoding='utf-8')
     print(len(lines), 'Pals,', len(areas), 'áreas', count)

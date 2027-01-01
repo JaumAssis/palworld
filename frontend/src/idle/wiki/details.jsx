@@ -186,13 +186,13 @@ export function MovePage({ id }) {
 
 export function AreaPage({ id }) {
   const { t } = useWikiText()
-  const { minLevel, biome, day, night } = HUNTS[id]
-  const [high, low] = PLACES[biome]
+  const { minLevel, biome, map, day, night } = HUNTS[id]
+  const [high, low] = PLACES[map]
   const scenery = Object.keys(MATERIALS).filter((one) => MATERIALS[one].found && (!MATERIALS[one].found[0] || MATERIALS[one].found[0].includes(biome)))
   const counters = (ids) => countersOf([...new Set(ids.flatMap((one) => SPECIES[one].el))])
   return (
     <>
-      <Facts items={[[t('wk_opens'), minLevel], [t('wk_wildLevels'), levelsText(id)], [t('environment'), t(biome)], [t('temperature'), `${low} ${t('wk_to')} ${high} °C`]]} />
+      <Facts items={[[t('wk_opens'), minLevel], [t('wk_wildLevels'), levelsText(id)], [t('environment'), map === biome ? t(biome) : `${t(biome)} (${t(map)})`], [t('temperature'), `${low} ${t('wk_to')} ${high} °C`]]} />
       {[['day', day, 'bringDay'], ['night', night, 'bringNight']].map(([time, ids, bring]) => (
         <Section key={time} title={t(time === 'day' ? 'day' : 'nightTime')}>
           <div className="ph-wiki-cards">{ids.map((one, n) => <PalCard key={one} id={one} note={n === 0 ? catchText(1 - rareShare(ids[1]), t) : `${t('wk_rareHere')}: ${catchText(rareShare(one), t)}`} />)}</div>

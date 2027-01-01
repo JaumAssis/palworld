@@ -10,7 +10,7 @@ import PotionIcon from './PotionIcon'
 import SkinArt from './SkinArt'
 import SphereIcon from './SphereIcon'
 
-const ICONS = { coins: 'coin', doge: 'doge', token: 'token', egg: 'egg', thief: 'thief', title: 'leaders' }
+const ICONS = { coins: 'coin', doge: 'doge', token: 'token', orb: 'orb', egg: 'egg', thief: 'thief', title: 'leaders' }
 
 // A figura de um item de presente ou de prêmio.
 export default function GiftArt({ item: { kind, id, species, lucky, icon, color } }) {

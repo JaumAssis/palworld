@@ -1,0 +1,27 @@
+﻿AMANTE EM SÉRIE SIREN (Serial Cheater Siren) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 16
+Arma: Besta
+Onde: -266, -394 (perto de Vale dos Bambuzais, Bambuzal)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 16
+Vida:             1.480
+Vida na prática:  6.167 (contando que ele recebe só 24% do dano)
+Ataque:           160
+Defesa:           62
+Dano que causa:   1x
+
+STATUS BASE
+Vida 20 | Ataque 50 | Corpo a corpo 20 | Defesa 10 | Multiplicador de vida 2x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  1           100%
+  Pão                               1 a 2       100%
+  Moeda de Ouro                     10 a 100    40%
+  Cogumelo                          2 a 4       100%
+
+Código no jogo: BOSS_Female_People02

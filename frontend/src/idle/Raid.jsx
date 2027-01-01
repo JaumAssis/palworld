@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { MATERIALS } from './gear/gear'
+import { isHuman } from './balance'
 import { powerOf, totalPower } from './duelRules'
-import { FORT, FORT_MAX, POSTS, RAID_DAILY, RAID_LEVEL, SHIELD_HOURS, STEAL, THIEF, TIERS, canUpgrade, fortCost, fortLevel, guardOf, postKind, raidSetup, tierOf, towerBonus, vaultSafe, wallBonus } from './raidRules'
+import { DEFENDER, DEFENDERS_MAX } from './peopleRules'
+import { FORT, FORT_MAX, POSTS, RAID_DAILY, RAID_LEVEL, SHIELD_HOURS, STEAL, THIEF, TIERS, canUpgrade, fortCost, fortLevel, guardOf, postKind, raidSetup, raidersOf, tierOf, towerBonus, vaultSafe, wallBonus } from './raidRules'
 import { duration } from './duration'
 import { invade, loadRaid } from './social'
 import { palName, useIdleText } from './strings'
@@ -57,13 +59,14 @@ function Defense({ engine, game }) {
   const [spot, setSpot] = useState(null)
   const guards = guardOf(game)
   const at = new Map(guards)
+  const humans = guards.filter(([post, pal]) => post !== spot && isHuman(pal.species)).length // sem contar quem sairia deste posto
   const used = Object.fromEntries(guards.map(([post, pal]) => [pal.id, postName(post, t)]))
   return (
     <>
       {game.unguarded && <p className="ph-card ph-warn" role="status"><Icon name="raid" size={36} />{t('raidUnguarded')}</p>}
       <DuelCanvas kind="raid" setup={raidSetup(null, game, 1)} mine={1} label={t('yourBase')} />
       <h3 className="ph-group">{t('guards')}<small>{t('combatPower')}: {num(totalPower(game, guards.map(([, pal]) => pal)))}</small></h3>
-      <p className="ph-note">{t('guardsNote')}</p>
+      <p className="ph-note">{t('guardsNote')} {t('guardsHumans').replace('{max}', DEFENDERS_MAX).replace('{n}', DEFENDER)}</p>
       <div className="ph-posts">
         {POSTS.map((post) => {
           const pal = at.get(post)
@@ -74,7 +77,7 @@ function Defense({ engine, game }) {
               {pal ? <PalSprite id={pal.species} kind={pal.kind} size={64} /> : <span className="ph-post-free"><Icon name="plus" size={24} /></span>}
               <span>{pal ? `${palName(pal)} ${t('level')} ${pal.level}` : t('freeCell')}</span>
               {pal && <Power value={powerOf(pal, game.caught[pal.species])} />}
-              <small>{t(`post_${postKind(post)}Text`)}</small>
+              <small>{t(`post_${postKind(post)}${pal && isHuman(pal.species) ? 'Human' : 'Text'}`)}</small>
             </button>
           )
         })}
@@ -83,6 +86,7 @@ function Defense({ engine, game }) {
       {spot && (
         <PalPicker
           key={spot} game={game} title={`${t('choosePal')}: ${postName(spot, t)}`} taken={at.get(spot)?.id} used={used}
+          only={(pal) => !isHuman(pal.species) || humans < DEFENDERS_MAX} note={humans < DEFENDERS_MAX ? undefined : t('humansFull').replace('{max}', DEFENDERS_MAX)}
           onPick={(id) => { engine.place('guard', spot, id); setSpot(null) }}
           onClear={() => { engine.place('guard', spot); setSpot(null) }}
           onClose={() => setSpot(null)}
@@ -96,18 +100,18 @@ function Defense({ engine, game }) {
 
 function Invade({ game, state: { data, error, busy, reload }, onInvade }) {
   const { t, num } = useIdleText()
-  const why = game.level < RAID_LEVEL ? 'raid_closed' : game.thiefLeft > 0 || data?.thief > 0 ? 'raid_thief' : data?.left === 0 ? 'raid_daily' : null
+  const why = game.level < RAID_LEVEL ? 'raid_closed' : data?.left === 0 ? 'raid_daily' : null
   return (
     <>
       <p className="ph-card">{t('invasionRules').replace('{steal}', percent(STEAL)).replace('{loss}', THIEF.loss).replace('{hours}', THIEF.hours)}</p>
       <dl className="ph-tiles">
-        <div title={t('raidTeamHint')}><dt>{t('teamPower')}</dt><dd>{num(totalPower(game, game.team))}</dd></div>
+        <div title={t('raidTeamHint')}><dt>{t('teamPower')}</dt><dd>{num(totalPower(game, raidersOf(game)))}</dd></div>
         <div><dt>{t('raidsLeft')}</dt><dd>{data ? `${data.left}/${RAID_DAILY}` : '…'}</dd></div>
         <div title={t('shieldHint').replace('{n}', SHIELD_HOURS)}><dt>{t('shield')}</dt><dd>{game.level < RAID_LEVEL ? `${t('until')} ${t('level')} ${RAID_LEVEL}` : data ? (data.shield > 0 ? minutes(data.shield) : t('noShield')) : '…'}</dd></div>
       </dl>
       <h3 className="ph-group">{t('bases')}<button className="ph-btn" disabled={busy} title={t('tipBases')} onClick={reload}>{t('otherBases')}</button></h3>
       {error && <p className="ph-chat-error" role="alert">{t(error)}</p>}
-      {why && <p className="ph-card" role="status">{t(why).replace('{time}', duration(Math.ceil(game.thiefLeft / 60)))}</p>}
+      {why && <p className="ph-card" role="status">{t(why)}</p>}
       {!data && !error && <p>{t('loading')}</p>}
       {data && !why && data.targets.length === 0 && <p className="ph-card">{t('noBases')}</p>}
       <div className="ph-rivals">
@@ -117,7 +121,7 @@ function Invade({ game, state: { data, error, busy, reload }, onInvade }) {
             {who.pals.length > 0 ? <PalRow pals={who.pals} /> : <p className="ph-pain">{t('noGuards')}</p>}
             <small>{t('fort_wall')} {who.wall} · {t('fort_tower')} {who.tower}</small>
             <small>{t('raidLoot').replace('{n}', num(who.loot))}</small>
-            <button className="ph-btn" disabled={busy || Boolean(why)} title={why ? t(why).replace('{time}', duration(Math.ceil(game.thiefLeft / 60))) : `${t('invade')}: ${who.nick}`} onClick={() => onInvade(who.nick)}><Icon name="raid" size={24} />{t('invade')}</button>
+            <button className="ph-btn" disabled={busy || Boolean(why)} title={why ? t(why) : `${t('invade')}: ${who.nick}`} onClick={() => onInvade(who.nick)}><Icon name="raid" size={24} />{t('invade')}</button>
           </article>
         ))}
       </div>
@@ -127,12 +131,12 @@ function Invade({ game, state: { data, error, busy, reload }, onInvade }) {
 }
 
 const RESULTS = { mine: ['raidLogLost', 'raidLogWon'], theirs: ['raidLogHeld', 'raidLogRobbed'] }
-function History({ game, state: { data, error, busy }, onInvade }) {
+function History({ state: { data, error, busy }, onInvade }) {
   const { t, num } = useIdleText()
   if (error) return <p className="ph-chat-error" role="alert">{t(error)}</p>
   if (!data) return <p>{t('loading')}</p>
   if (data.history.length === 0) return <p className="ph-card">{t('noRaids')}</p>
-  const blocked = busy || data.left === 0 || game.thiefLeft > 0
+  const blocked = busy || data.left === 0
   return (
     <ul className="ph-raids">
       {data.history.map(({ id, at, mine, won, nick, items, revenge }) => (
@@ -176,7 +180,7 @@ export default function Raid({ engine, game, startTab, onSync, onWatch }) {
       </div>
       {tab === 'invade' && <Invade game={game} state={state} onInvade={start} />}
       {tab === 'defense' && <Defense engine={engine} game={game} />}
-      {tab === 'raids' && <History game={game} state={state} onInvade={start} />}
+      {tab === 'raids' && <History state={state} onInvade={start} />}
     </>
   )
 }

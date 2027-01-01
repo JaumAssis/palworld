@@ -1,9 +1,11 @@
 import { memo, useState } from 'react'
 import { BIOMES, HUNTS, HUNT_IDS, LAST_HUNT, SPECIES, countersOf } from './balance'
+import { raidersOn } from './peopleRules'
 import { PAL_NAMES, useIdleText } from './strings'
 import Elements from './Elements'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
+import WorldMap from './WorldMap'
 
 // Dupla de um período. Quem o jogador nunca viu aparece só como sombra, igual à Palpédia.
 function Pair({ ids, time, seen }) {
@@ -18,9 +20,11 @@ function Pair({ ids, time, seen }) {
   )
 }
 
-const Area = memo(function Area({ id, here, going, open, seen, onGo }) {
+// raiders: os humanos que tomaram a área nesta noite, ou nada.
+const Area = memo(function Area({ id, here, going, open, seen, raiders, onGo }) {
   const { t } = useIdleText()
-  const { minLevel, levels: [lo, hi], day, night } = HUNTS[id]
+  const { minLevel, levels: [lo, hi], day } = HUNTS[id]
+  const night = raiders ? raiders.split(',') : HUNTS[id].night
   const counters = (ids) => countersOf([...new Set(ids.flatMap((s) => SPECIES[s].el))])
   const known = seen.split(',')
   return (
@@ -29,6 +33,7 @@ const Area = memo(function Area({ id, here, going, open, seen, onGo }) {
       <span>{here ? t('hunting') : going ? t('leaving') : open ? `${t('levelWord')} ${lo}${id === LAST_HUNT ? '+' : `–${hi}`}` : `${t('unlock')} ${minLevel}`}</span>
       <Pair ids={day} time="day" seen={known} />
       <Pair ids={night} time="night" seen={known} />
+      {raiders && <span className="ph-raided"><Icon name="camps" size={18} />{t('areaRaided')}</span>}
       <span className="ph-counters">{t('bringDay')} <Elements ids={counters(day)} /> {t('bringNight')} <Elements ids={counters(night)} /></span>
     </button>
   )
@@ -40,6 +45,7 @@ export default function MapWindow({ engine, game, onClose }) {
   const [go] = useState(() => (id) => { engine.setHunt(id); onClose() })
   const best = HUNT_IDS.findLast((id) => HUNTS[id].minLevel <= game.level)
   const next = HUNT_IDS.find((id) => HUNTS[id].minLevel > game.level)
+  const raidersOf = (id) => (game.raided.includes(id) ? raidersOn(id, game.gameNight) : null)
   const row = (id) => (
     <Area
       key={id}
@@ -47,7 +53,8 @@ export default function MapWindow({ engine, game, onClose }) {
       here={id === game.hunt && !game.base && !game.battle}
       going={game.leaving === id}
       open={game.level >= HUNTS[id].minLevel}
-      seen={[...HUNTS[id].day, ...HUNTS[id].night].filter((s) => game.seen[s]).join()}
+      raiders={raidersOf(id)?.join()}
+      seen={[...HUNTS[id].day, ...HUNTS[id].night, ...(raidersOf(id) ?? [])].filter((s) => game.seen[s]).join()}
       onGo={go}
     />
   )
@@ -59,6 +66,15 @@ export default function MapWindow({ engine, game, onClose }) {
       <h3 className="ph-group">{t('bestArea')}</h3>
       {row(best)}
       {next && <p className="ph-card">{t('nextArea')}: <strong>{t(next)}</strong>, {t('levelWord')} {HUNTS[next].minLevel}</p>}
+      {game.raided.length > 0 && (
+        <section className="ph-card ph-raided-list">
+          <strong>{t('raidedNow')}</strong>
+          <p>{t('raidedText')}</p>
+          <div>{game.raided.toReversed().map((id) => <button key={id} className="ph-btn" title={`${t('tipHunt')}: ${t(id)}`} onClick={() => go(id)}>{t(id)} ({HUNTS[id].minLevel})</button>)}</div>
+        </section>
+      )}
+      <h3 className="ph-group">{t('worldMap')}</h3>
+      <WorldMap biome={biome} here={game.base || game.battle ? null : HUNTS[game.hunt].biome} level={game.level} raided={[...new Set(game.raided.map((id) => HUNTS[id].biome))].join()} onPick={setBiome} />
       <label className="ph-select">{t('environment')}
         <select value={biome} title={t('environment')} onChange={(e) => setBiome(e.target.value)}>
           {BIOMES.map((id) => {

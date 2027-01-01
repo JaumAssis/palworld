@@ -16,6 +16,10 @@
 .pa-player[aria-pressed='true'] { border-color: var(--gold); }
 .pa-player span, .pa-page small, .pa-facts dt { color: var(--soft); font-size: 14px; }
 .pa-tag { justify-self: start; padding: 0 6px; color: #fff; background: #a3262c; font-size: 13px; font-style: normal; }
+.pa-tag.pa-on { color: #06210f; background: #7ee89a; }
+.pa-tag.pa-soon { color: var(--cream); background: var(--blue); }
+.pa-items .pa-tag { align-self: center; }
+.pa-page summary { cursor: pointer; }
 .pa-pages { display: flex; align-items: center; justify-content: space-between; }
 .pa-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; }
 .pa-facts div { padding: 6px 10px; background: var(--well); }

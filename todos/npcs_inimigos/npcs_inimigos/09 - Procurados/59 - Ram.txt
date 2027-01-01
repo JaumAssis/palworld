@@ -1,0 +1,26 @@
+﻿INVASOR ARMADO RAM (Uninvited Guest Ram) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 59
+Arma: Metralhadora giratória
+Onde: -1237, -1183 (perto de Planalto das Cinzas Enferrujadas, Terra Decaída)
+Acompanhado de: Omascul (Pal)
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 59
+Vida:             9.362
+Vida na prática:  46.812 (contando que ele recebe só 20% do dano)
+Ataque:           542
+Defesa:           271
+Dano que causa:   11x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 20 | Defesa 50 | Multiplicador de vida 2,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  5           100%
+  Moeda de Ouro                     500 a 1000  100%
+  Chave de Ouro                     1           100%
+
+Código no jogo: BOSS_DarkTrader

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { apiJson } from '../api'
 import { useAdminText } from './adminText'
+import AdminBonus from './AdminBonus'
 import AdminPlayer from './AdminPlayer'
 import AdminSuspects from './AdminSuspects'
 import AdminTickets from './AdminTickets'
@@ -102,6 +103,7 @@ function Panel({ onOut }) {
   const pages = list ? Math.ceil(list.total / list.pageSize) : 0
   return (
     <div className="pa-panel">
+      <AdminBonus api={api} onOut={onOut} />
       <AdminTickets api={api} onOpen={open} onOut={onOut} />
       <AdminSuspects api={api} onOpen={open} onOut={onOut} />
       <AdminTitles api={api} titles={titles} onTitles={setTitles} onOut={onOut} />

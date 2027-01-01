@@ -1,0 +1,27 @@
+﻿SEQUESTRADOR WHISK (Kidnapper Whisk) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 45
+Arma: Fuzil laser
+Onde: -9, 292 (perto de Sopé da Montanha Sagrada, Neve)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 45
+Vida:             4.462
+Vida na prática:  29.750 (contando que ele recebe só 15% do dano)
+Ataque:           438
+Defesa:           219
+Dano que causa:   2x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 100 | Defesa 50 | Multiplicador de vida 1,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  3           100%
+  Moeda de Ouro                     200 a 400   50%
+  Chave de Prata                    1           3%
+  Circuito Elétrico                 1           10%
+
+Código no jogo: BOSS_Scientist_LaserRifle

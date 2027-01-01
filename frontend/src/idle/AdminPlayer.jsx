@@ -9,8 +9,8 @@ import { giftText } from './giftText'
 import { SKIN_IDS } from './skins'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
-const KINDS = ['coins', 'doge', 'token', 'sphere', 'potion', 'boost', 'egg', 'skin', 'pal']
-const MAX = { coins: 1e9, doge: 1e9, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, skin: 1, pal: LEVEL_MAX } // iguais aos de backend/idle/admin.js
+const KINDS = ['coins', 'doge', 'orb', 'token', 'sphere', 'potion', 'boost', 'egg', 'skin', 'pal']
+const MAX = { coins: 1e9, doge: 1e9, orb: 1e6, token: 999, sphere: 1e4, potion: 1e4, boost: 600, egg: 100, skin: 1, pal: LEVEL_MAX } // iguais aos de backend/idle/admin.js
 const ITEMS_MAX = 10
 const BY_NAME = [...SPECIES_IDS].sort((a, b) => PAL_NAMES[a].localeCompare(PAL_NAMES[b]))
 
@@ -140,7 +140,7 @@ function Gift({ busy, onAct }) {
   function pickKind(next) {
     setKind(next)
     setId({ sphere: SPHERE_IDS[0], potion: Object.keys(POTION_COSTS)[0], boost: BOOST_EFFECTS[0], egg: EGG_KEYS[0], skin: SKIN_IDS[0], pal: BY_NAME[0] }[next] ?? '')
-    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', token: '1', egg: '1', skin: '1' }[next] ?? '10')
+    setAmount({ boost: '30', pal: '1', coins: '100', doge: '1', orb: '1', token: '1', egg: '1', skin: '1' }[next] ?? '10')
   }
 
   function add() {
@@ -191,7 +191,7 @@ export default function AdminPlayer({ player, titles = [], busy, onAct }) {
   const { t: game } = useIdleText()
   const facts = [
     ['nick', player.nick || '-'], ['level', player.level ?? '-'], ['since', date(player.since)], ['lastSaved', date(player.lastSaved)],
-    ['coins', player.coins ?? 0], ['doge', player.doge ?? 0], ['defeated', player.defeated ?? 0], ['tower', player.tower ?? 0], ['pals', `${player.team ?? 0} + ${player.box ?? 0}`],
+    ['coins', player.coins ?? 0], ['doge', player.doge ?? 0], ['orbs', player.orbs ?? 0], ['defeated', player.defeated ?? 0], ['tower', player.tower ?? 0], ['pals', `${player.team ?? 0} + ${player.box ?? 0}`],
   ]
   return (
     <>

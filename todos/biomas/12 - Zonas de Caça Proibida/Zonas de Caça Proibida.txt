@@ -1,0 +1,51 @@
+ZONAS DE CAÇA PROIBIDA (Wildlife Sanctuaries) - PALWORLD 1.1
+Três ilhas onde entrar é crime: a guarda (PIDF) ataca quem for visto. Em troca, concentram Pals raros.
+
+Clima: Sem informação nas fontes
+Nível dos Pals: 20 a 60
+Espécies soltas: 18
+Recursos (pontos aproximados): Minério Metálico (9), Enxofre (6), Carvão Mineral (5)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Zona de Caça Proibida I                     No. 1 Wildlife Sanctuary              20 a 25   43, -675
+Zona de Caça Proibida II                    No. 2 Wildlife Sanctuary              40 a 45   -652, -108
+Zona de Caça Proibida III                   No. 3 Wildlife Sanctuary              40 a 45   648, 625
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  ONDE
+018   Penking             Água / Gelo             20 a 23   Dia e noite   12      Zona de Caça Proibida I (20 a 23)
+032B  Eikthyrdeer Terra   Terra                   20 a 23   Dia e noite   12      Zona de Caça Proibida I (20 a 23)
+063   Elphidran           Dragão                  20 a 23   Dia e noite   12      Zona de Caça Proibida I (20 a 23)
+066   Vaelet              Folha                   20 a 23   Dia e noite   12      Zona de Caça Proibida I (20 a 23)
+081   Elgrove             Folha                   24 a 26   Dia e noite   12      Zona de Caça Proibida I (24 a 26)
+082   Lunaris             Normal                  25 a 28   Dia e noite   12      Zona de Caça Proibida I (25 a 28)
+083   Fenglope            Normal                  45 a 50   Dia e noite   11      Zona de Caça Proibida III (45 a 50)
+085   Bushi               Fogo                    50 a 55   Dia e noite   11      Zona de Caça Proibida III (50 a 55)
+091B  Incineram Noct      Sombra                  37 a 39   Dia e noite   10      Zona de Caça Proibida II (37 a 39)
+093B  Pyrin Noct          Fogo / Sombra           35 a 38   Dia e noite   10      Zona de Caça Proibida II (35 a 38)
+099B  Menasting Terra     Terra                   48 a 52   Dia e noite   11      Zona de Caça Proibida III (48 a 52)
+111   Kitsun              Fogo                    35 a 38   Dia e noite   10      Zona de Caça Proibida II (35 a 38)
+112B  Blazehowl Noct      Fogo / Sombra           40 a 44   Dia e noite   10      Zona de Caça Proibida II (40 a 44)
+115   Majex               Sombra / Fogo           35 a 38   Dia e noite   10      Zona de Caça Proibida II (35 a 38)
+135   Sootseer            Sombra / Fogo           45 a 48   Dia e noite   10      Zona de Caça Proibida II (45 a 48)
+136   Carnibora           Folha                   45 a 48   Dia e noite   11      Zona de Caça Proibida III (45 a 48)
+159   Knocklem            Terra                   55 a 60   Dia e noite   11      Zona de Caça Proibida III (55 a 60)
+189   Shadowbeak          Sombra                  50 a 55   Dia e noite   11      Zona de Caça Proibida III (50 a 55)
+
+PALS DA PESCA
+Azurobe, Dumud Gild, Finsider Ignis, Ghangler Ignis, Gloopie, Penking, Penking Lux, Turtacle, Turtacle Terra
+Só na pesca aqui: Azurobe, Dumud Gild, Finsider Ignis, Ghangler Ignis, Gloopie, Penking Lux, Turtacle, Turtacle Terra
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+30      Grizzbolt           56, -697        Zona de Caça Proibida I
+55      Astegon             -689, -110      Zona de Caça Proibida II
+65      Frostallion Noct    689, 648        Zona de Caça Proibida III
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

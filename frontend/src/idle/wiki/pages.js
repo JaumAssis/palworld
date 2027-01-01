@@ -3,10 +3,10 @@
 // [[página|texto]] um link e {nome} um número de facts.js. Páginas de uma coisa só: pal:, gear:, mat:, move: e area:, mais o id.
 export const GROUPS = [
   { id: 'start', pages: ['first', 'plan', 'screen', 'questions'] },
-  { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'special', 'temperature'] },
+  { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'humans', 'special', 'temperature'] },
   { id: 'pals', pages: ['pals', 'talents', 'team'] },
-  { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money'] },
-  { id: 'battles', pages: ['boss', 'tower', 'leaders', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
+  { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money', 'server'] },
+  { id: 'battles', pages: ['boss', 'tower', 'leaders', 'wanted', 'camps', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
   { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles', 'skins'] },
   { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'fair', 'account', 'soon'] },
 ]
@@ -85,17 +85,17 @@ The level that counts here is **your character's**, in the left panel.
   screen: {
     pt: ['Onde fica cada coisa', `
 ## Em cima
-- **Moedas, Dogecoins e fichas de chefe:** o que você tem. Veja [[money|Moedas e fichas]].
 - **Presente:** o [[missions|presente diário]]. O número avisa que o de hoje está pronto.
+- **Votar:** abre a votação do jogo, no site IdleHub, em outra aba. Cada voto dá um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
 - **Porta:** sai da conta.
 ## À esquerda: o seu personagem
-- O seu nível e o seu XP, e os **buffs ativos**, com o tempo que falta. O calor e o frio também aparecem ali.
+- O seu nível, o seu XP e o que você tem: **moedas, Dogecoins, Orbes de Dragão Valiosos e fichas de chefe**. Veja [[money|Moedas e fichas]].
 - **Guilda**, **Amigos** e a **armadura**, que abre o [[equipment|Equipamento]].
 - O cartão das [[missions|Missões]], a engrenagem das [[settings|Configurações]] e o termômetro da [[temperature|Temperatura]].
 - Embaixo, os **seus Pals**. Em cima está quem luta. Para trocar, arraste outro para cima ou use o botão Trocar. Clique em um para ver a ficha.
-- Por último, os atalhos do [[bless|Bless]] e da [[effigies|estátua de Anubis]].
+- Por último, os **efeitos ativos**, com o tempo que falta. O calor e o frio também aparecem ali. Passe o mouse em um para ver o que ele faz.
 ## No meio: o mapa
 - Ao lado do nome da área, os números da caçada: quantos o Pal em campo derruba e deve derrubar por segundo, a XP por segundo e quantos você já derrotou, capturou e viu ali. O − recolhe.
 - Os Pals derrotados aparecem em uma lista. Clique em um para jogar a esfera.
@@ -116,17 +116,17 @@ The level that counts here is **your character's**, in the left panel.
 - No teclado: **B** Base, **P** Palpédia, **M** Mapa, **I** Inventário, **L** Loja, **E** Equipamento, **Q** Missões, **H** esconde os painéis, **+** e **−** mudam o zoom, e de 1 a 5 troca quem luta. A mesma tecla fecha a janela.`],
     en: ['Where everything is', `
 ## At the top
-- **Coins, Dogecoins and Boss tokens:** what you have. See [[money|Coins and tokens]].
 - **Gift box:** the [[missions|daily gift]]. The number tells you that today's is ready.
+- **Vote:** opens the voting page of the game, on the IdleHub website, in another tab. Each vote gives one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
 - **Door:** logs you out.
 ## On the left: your character
-- Your level and XP, and the **active buffs** with the time left. Heat and cold also show there.
+- Your level, your XP and what you own: **coins, Dogecoins, Precious Dragon Orbs and Boss tokens**. See [[money|Coins and tokens]].
 - **Guild**, **Friends** and the **armor**, which opens [[equipment|Equipment]].
 - The [[missions|Missions]] card, the [[settings|Settings]] gear and the [[temperature|Temperature]] thermometer.
 - Below, **your Pals**. On top is the one fighting. To switch, drag another one up or use the Switch button. Click one to see its sheet.
-- Last, the shortcuts to the [[bless|Bless]] and the [[effigies|Anubis statue]].
+- Last, the **active effects** with the time left. Heat and cold also show there. Hover over one to see what it does.
 ## In the middle: the map
 - Next to the area name, the hunt numbers: how many the Pal in the field defeats and should defeat per second, the XP per second, and how many you have defeated, captured and seen there. The − folds it.
 - Defeated Pals show up in a list. Click one to throw a sphere.
@@ -302,7 +302,9 @@ The Boss legendaries and the Tower ones have a chance of their own, which the sp
   },
   areas: {
     pt: ['Áreas', `
-São {areas} áreas. Cada uma abre em um **nível do seu personagem** e tem quatro Pals: um comum e um raro de dia, e um comum e um raro à noite.
+São {areas} áreas, em {biomes} biomas. Cada uma abre em um **nível do seu personagem** e tem quatro Pals: um comum e um raro de dia, e um comum e um raro à noite.
+- No Mapa, clique em um bioma do mapa-múndi para ver as áreas dele. O número é o nível em que ele abre.
+- Em algumas noites, [[humans|humanos]] tomam uma área.
 - O nível dos selvagens acompanha o seu, até 2 acima, dentro da faixa da área.
 - Quanto mais alta a área, mais vida e força eles têm, e mais moedas e XP dão.
 - A última área não tem limite: ela segue o seu nível.
@@ -310,13 +312,111 @@ São {areas} áreas. Cada uma abre em um **nível do seu personagem** e tem quat
 Clique em uma área para ver tudo dela.
 @areas`],
     en: ['Areas', `
-There are {areas} areas. Each opens at a **level of your character** and has four Pals: a common and a rare one by day, and a common and a rare one at night.
+There are {areas} areas, in {biomes} biomes. Each opens at a **level of your character** and has four Pals: a common and a rare one by day, and a common and a rare one at night.
+- On the Map, click a biome on the world map to see its areas. The number is the level it opens at.
+- On some nights, [[humans|humans]] take over an area.
 - Wild levels follow yours, up to 2 above, within the range of the area.
 - The higher the area, the more health and strength they have, and the more coins and XP they give.
 - The last area has no limit: it follows your level.
 - Each area has its own equipment pieces and the materials of its environment.
 Click an area to see everything about it.
 @areas`],
+  },
+  humans: {
+    pt: ['Humanos', `
+Em algumas noites, caçadores clandestinos ou mercenários **tomam uma área**, e aparecem no lugar dos Pals dela até amanhecer.
+- Cada área tem {raidedOdds}% de chance de ser tomada em cada noite do jogo. É igual para todos.
+- O [[areas|Mapa]] mostra uma marca vermelha no bioma e a lista das áreas tomadas que você já abriu.
+- Os caçadores são os mais comuns. Quanto mais alta a área, mais fortes eles são. Os mercenários e domadores são raros.
+## Capturar
+Dá para capturar com esferas, mas é mais difícil: {humanCatch}% menos chance que um Pal da mesma raridade. Um humano vai sempre para a coleção, e tem nível, status e [[talents|talentos]], como um Pal.
+## Para que servem
+- **Não entram em campo**, nem no PvP, na Arena ou como invasores.
+- No time, ganham a [[levels|XP dividida]] e sobem de nível.
+- Todos têm a passiva **Defensor**: na defesa da sua base, na [[raid|Invasão]], somam {defender} pontos ao efeito do posto. Na muralha, por exemplo, {guardCut}% menos dano vira {wallHuman}%. Cabem até {defendersMax}.
+- Também podem ir nos esquadrões dos [[camps|Acampamentos]].
+- Não se vendem, não se trocam e não vão para o Sacrifício. Para abrir espaço, use "Dispensar" na ficha.
+@humans`],
+    en: ['Humans', `
+On some nights, poachers or mercenaries **take over an area**, and show up instead of its Pals until dawn.
+- Each area has a {raidedOdds}% chance of being taken over on each game night. It is the same for everyone.
+- The [[areas|Map]] shows a red mark on the biome and the list of taken areas you already opened.
+- Poachers are the most common. The higher the area, the stronger they are. Mercenaries and tamers are rare.
+## Capturing
+You can capture them with spheres, but it is harder: {humanCatch}% less chance than a Pal of the same rarity. A human always goes to the collection, and has a level, stats and [[talents|talents]], like a Pal.
+## What they are for
+- **They do not take the field**, nor fight in PvP, in the Arena or as raiders.
+- In the team, they get the [[levels|shared XP]] and level up.
+- All of them have the **Defender** passive: defending your base, in [[raid|Raid]], they add {defender} points to the effect of the post. On the wall, for example, {guardCut}% less damage becomes {wallHuman}%. Up to {defendersMax} fit.
+- They can also go in the squads for the [[camps|Camps]].
+- They cannot be sold, traded or sacrificed. To make room, use "Dismiss" on their sheet.
+@humans`],
+  },
+  wanted: {
+    pt: ['Procurados', `
+Criminosos **gigantes** com uma recompensa pela cabeça. Ficam no celular, em Batalhas, e abrem no nível {wantedLevel}. Não gastam ficha, e dá para chamar amigos.
+- **Procurado do dia:** muda às {claimHour}h de Brasília. A luta dura até {wantedDayTime} minutos.
+- **Chefão da semana:** muda no domingo, à meia-noite de Brasília. Tem bem mais vida, e a luta dura até {wantedWeekTime} minutos.
+- Você escolhe o nível da luta, entre os que já alcançou. Mais alto dá mais moedas e XP.
+- Cada um se vence uma vez. Se perder, dá para tentar de novo na hora.
+- Eles **não se capturam**.
+## Recompensa
+Vencer liga um efeito: {bountyCoins}% a mais de moedas e {bountyLoot}% a mais de itens deixados pelos Pals. O do dia vale {bountyDay} horas, e o da semana, {bountyWeek}. O tempo soma, até {bountyMax} horas. Além disso, há esferas, Dogecoins e, no da semana, uma Ficha de chefe.`],
+    en: ['Wanted', `
+**Giant** criminals with a price on their heads. They are on the phone, under Battles, and open at level {wantedLevel}. They cost no token, and you can call friends.
+- **Wanted of the day:** changes at {claimHour}:00 in Brasília. The fight lasts up to {wantedDayTime} minutes.
+- **Kingpin of the week:** changes on Sunday, at midnight in Brasília. They have much more health, and the fight lasts up to {wantedWeekTime} minutes.
+- You choose the level of the fight, among those you reached. A higher one gives more coins and XP.
+- Each one can be beaten once. If you lose, you can try again right away.
+- They **cannot be captured**.
+## Bounty
+Winning turns on an effect: {bountyCoins}% more coins and {bountyLoot}% more items left by Pals. The one of the day lasts {bountyDay} hours, and the one of the week, {bountyWeek}. The time adds up, to {bountyMax} hours. There are also spheres, Dogecoins and, for the one of the week, a Boss token.`],
+  },
+  server: {
+    pt: ['Bônus do servidor', `
+Em alguns momentos, **todos** os jogadores ganham mais ao mesmo tempo. Quem liga é o admin do jogo, sem hora fixa.
+- Uma faixa no alto da tela mostra o que está valendo e quanto falta. Ele também ocupa um quadrado em Efeitos ativos.
+- Um bônus marcado para depois aparece na faixa até um dia antes, com o tempo que falta para começar.
+- Pode ser de XP, de moedas, de itens e peças deixados pelos Pals, de chance de captura, de chance de Lucky ou de chance de ovo.
+- Ele entra por cima do que você já tem: com 100% de XP, você ganha o dobro do que ganharia. Veja [[levels|Níveis]] e [[special|Lucky e Predadores]].
+- Dois ao mesmo tempo somam. A chance de captura nunca passa de {catchMax}%.
+- Vale só com o jogo aberto, e não aumenta prêmios fixos, como os das [[missions|missões]].`],
+    en: ['Server bonus', `
+At times, **every** player earns more at once. The game admin turns it on, at no fixed hour.
+- A strip at the top of the screen shows what is on and how long is left. It also takes a square in Active effects.
+- A bonus set for later shows in the strip up to one day before, with the time left until it starts.
+- It can be for XP, coins, items and pieces left by Pals, capture chance, Lucky chance or egg chance.
+- It goes on top of what you already have: with 100% XP, you earn double what you would. See [[levels|Levels]] and [[special|Lucky and Predators]].
+- Two at the same time add up. The capture chance never goes above {catchMax}%.
+- It only counts with the game open, and does not raise fixed prizes, like those of the [[missions|missions]].`],
+  },
+  camps: {
+    pt: ['Acampamentos', `
+Sete facções de humanos têm um acampamento cada uma. Você manda um **esquadrão** invadir, e ele volta sozinho, mesmo com o jogo fechado. Fica no celular, em Batalhas.
+- Vão até {squad}, Pals ou [[humans|humanos]], da sua **coleção**. Eles ficam {campHours} horas fora.
+- Dá para ter até {campsOut} esquadrões fora ao mesmo tempo.
+- Quem está fora não pode ir para o time nem para a caixa, mas continua defendendo a base.
+- Ninguém se machuca nem se perde, e não dá XP.
+## Chance de vencer
+Com o mesmo poder do acampamento, a chance é de {campEven}%. Cada um com vantagem de [[elements|elemento]] soma {campEdge}%. A tela mostra a chance antes de mandar.
+## Prêmios
+- Vencer dá moedas e dois materiais, que mudam com a facção.
+- Cada vitória deixa o acampamento mais forte e o prêmio maior, até {campTop} vitórias.
+- Se perder, volta só {campLost}% das moedas.
+@camps`],
+    en: ['Camps', `
+Seven human factions have a camp each. You send a **squad** to raid it, and it comes back by itself, even with the game closed. It is on the phone, under Battles.
+- Up to {squad} go, Pals or [[humans|humans]], from your **collection**. They stay out for {campHours} hours.
+- You can have up to {campsOut} squads out at the same time.
+- Whoever is out cannot go to the team or the box, but still defends the base.
+- Nobody gets hurt or lost, and it gives no XP.
+## Chance to win
+With the same power as the camp, the chance is {campEven}%. Each one with an [[elements|element]] advantage adds {campEdge}%. The screen shows the chance before you send them.
+## Rewards
+- Winning gives coins and two materials, which change with the faction.
+- Each win makes the camp stronger and the reward bigger, up to {campTop} wins.
+- If you lose, only {campLost}% of the coins come back.
+@camps`],
   },
   clock: {
     pt: ['Dia e noite', `
@@ -371,7 +471,7 @@ Not every species has these versions. Each [[pals|Pal]] page shows the ones that
 Cada lugar tem a sua temperatura, que muda com a hora do jogo. Se o seu personagem sente frio ou calor, os seus Pals causam menos dano.
 - **Frio** ou **quente:** {lossSome}% menos dano.
 - **Congelante** ou **escaldante:** {lossBig}% menos dano.
-- O número fica **azul** no frio e **vermelho** no calor, e o aviso aparece nos buffs ativos.
+- O número fica **azul** no frio e **vermelho** no calor, e o aviso aparece nos efeitos ativos.
 ## Como se proteger
 Roupas de baixo, amuletos e algumas armaduras têm proteção de frio ou de calor. Cada nível de proteção vale até {guard} °C na direção do confortável. Acima de {mildLow} °C e até {mildHigh} °C não há perda de dano. Proteção demais não atrapalha.
 Procure em [[pieces|Todas as peças]], no tipo "Roupa de baixo".
@@ -381,7 +481,7 @@ Procure em [[pieces|Todas as peças]], no tipo "Roupa de baixo".
 Each place has its own temperature, which changes with the game hour. If your character feels cold or hot, your Pals deal less damage.
 - **Cold** or **hot:** {lossSome}% less damage.
 - **Freezing** or **scorching:** {lossBig}% less damage.
-- The number turns **blue** in the cold and **red** in the heat, and a warning shows in the active buffs.
+- The number turns **blue** in the cold and **red** in the heat, and a warning shows in the active effects.
 ## How to protect yourself
 Underwear, amulets and some armors protect from cold or heat. Each protection level is worth up to {guard} °C towards the comfortable range. Above {mildLow} °C and up to {mildHigh} °C there is no damage loss. Too much protection does no harm.
 Look in [[pieces|All pieces]], under the "Underwear" type.
@@ -487,8 +587,8 @@ How many wild Pals **of your own level** it takes to level up, without bonuses.
   missions: {
     pt: ['Missões', `
 O cartão das missões fica no painel do personagem.
-- **Diárias:** {dailyCount} por dia, tiradas das {dailyAll} abaixo. Mudam à meia-noite de Brasília.
-- **Semanais:** {weeklyCount}, sempre as mesmas. Recomeçam na segunda-feira.
+- **Diárias:** {dailyCount} por dia, tiradas das {dailyAll} abaixo. Mudam às {claimHour}h de Brasília.
+- **Semanais:** {weeklyCount}, sempre as mesmas. Recomeçam na segunda-feira, à meia-noite.
 - Clique em Resgatar para receber. Se esquecer, o jogo entrega o prêmio na virada.
 ## Fichas de chefe
 Todo dia **uma** das diárias dá também {dailyTokens} fichas, quase sempre a mais difícil. A semanal mais difícil dá {weeklyTokens}. Fora isso, só o presente diário dá fichas, então planeje onde gastar: em um [[boss|Boss]] ou nas [[dungeon|Masmorras]].
@@ -496,14 +596,14 @@ Todo dia **uma** das diárias dá também {dailyTokens} fichas, quase sempre a m
 O ovo vai para a [[incubator|Incubadora]], de um elemento sorteado. Lá você o põe para chocar.
 ## Presente diário
 O presente em cima da tela dá um prêmio por dia. São {giftDays} em sequência, e o último dá {giftTokens} fichas. Depois recomeça.
-- O próximo chega à meia-noite de Brasília.
+- O próximo chega às {claimHour}h de Brasília.
 - Se faltar um dia, você continua de onde parou.
 @gifts
 @missions`],
     en: ['Missions', `
 The missions card is in the character panel.
-- **Daily:** {dailyCount} a day, taken from the {dailyAll} below. They change at midnight in Brasília.
-- **Weekly:** {weeklyCount}, always the same. They restart on Monday.
+- **Daily:** {dailyCount} a day, taken from the {dailyAll} below. They change at {claimHour}:00 in Brasília.
+- **Weekly:** {weeklyCount}, always the same. They restart on Monday, at midnight.
 - Click Claim to get the prize. If you forget, the game delivers it when they renew.
 ## Boss tokens
 Every day **one** of the dailies also gives {dailyTokens} tokens, almost always the hardest one. The hardest weekly gives {weeklyTokens}. Other than that, only the daily gift gives tokens, so plan where to spend them: on a [[boss|Boss]] or in the [[dungeon|Dungeons]].
@@ -511,7 +611,7 @@ Every day **one** of the dailies also gives {dailyTokens} tokens, almost always 
 The egg goes to the [[incubator|Incubator]], with a random element. There you put it to hatch.
 ## Daily gift
 The gift box at the top of the screen gives a prize every day. There are {giftDays} in a row, and the last one gives {giftTokens} tokens. Then it starts again.
-- The next one arrives at midnight in Brasília.
+- The next one arrives at {claimHour}:00 in Brasília.
 - If you miss a day, you continue from where you stopped.
 @gifts
 @missions`],
@@ -563,7 +663,7 @@ There are {nests} slots, and the first is already open. You open the others with
 A **estátua de Jetragon**, no Inventário, dá uma bênção: um bônus para todos os seus Pals.
 - O sorteio decide duas coisas: **qual** é o bônus e **quantas estrelas** ele tem, de 1 a 5. Todos os bônus têm a mesma chance.
 - A bênção vale {blessHours} horas. O tempo passa mesmo com o jogo fechado.
-- O primeiro sorteio de cada dia é **grátis**. O dia vira à meia-noite de Brasília. Depois dele, cada sorteio custa {blessCost} [[money|Dogecoins]].
+- O primeiro sorteio de cada dia é **grátis**. Ele volta às {claimHour}h de Brasília. Depois dele, cada sorteio custa {blessCost} [[money|Dogecoins]].
 - Só uma bênção vale por vez. A nova troca a anterior, mesmo que seja pior.
 - O tempo **não soma**, nem se vier uma igual: reze de novo a cada dia.
 - Ela soma com o [[equipment|equipamento]] e com as [[effigies|efígies]].
@@ -572,7 +672,7 @@ A **estátua de Jetragon**, no Inventário, dá uma bênção: um bônus para to
 The **Jetragon statue**, in the Inventory, gives a blessing: a bonus for all your Pals.
 - The draw decides two things: **which** bonus it is and **how many stars** it has, from 1 to 5. Every bonus has the same chance.
 - A blessing lasts {blessHours} hours. Time runs even with the game closed.
-- The first draw of each day is **free**. The day changes at midnight in Brasília. After that, each draw costs {blessCost} [[money|Dogecoins]].
+- The first draw of each day is **free**. It comes back at {claimHour}:00 in Brasília. After that, each draw costs {blessCost} [[money|Dogecoins]].
 - Only one blessing counts at a time. The new one replaces the old, even if it is worse.
 - Time does **not** add up, even if the same one comes: pray again each day.
 - It adds up with your [[equipment|equipment]] and the [[effigies|effigies]].
@@ -590,7 +690,7 @@ Só entram Pals da **caixa**. Os da coleção, os do [[team|time]] e os [[specia
 - **Ato horripilante:** os seus Pals ficam espantados e causam {frightLoss}% menos dano por {frightTime} minutos.
 - **Açougueiro:** +{butcherAtk}% de ataque e +{butcherXp}% de XP por {butcherTime} minutos.
 - **Itens:** {headItems} de um [[materials|material]] por Pal. Sai um que a espécie deixa e que a [[crafting|bancada]] usa. Se ela não deixa nenhum assim, o material é sorteado.
-O tempo passa mesmo com o jogo fechado. Tirar o mesmo efeito de novo **soma o tempo**: duas vezes dão o dobro, até {butcherMax} horas. Isso vale para o bom e para o ruim. A Poção dos pecados, da [[shop|Loja]], pode tirar o ruim.
+O tempo passa mesmo com o jogo fechado. Tirar o mesmo efeito de novo **soma o tempo**: duas vezes dão o dobro, até {butcherMax} horas. Isso vale para o bom e para o ruim. No ruim, a **perda também soma**: a segunda vez dá o dobro da perda, até {frightMost}%. A Poção dos pecados, da [[shop|Loja]], pode tirar o ruim.
 ## As chances
 Cada Pal a mais melhora a roleta.
 @sacrifice`],
@@ -605,7 +705,7 @@ Only Pals from the **box** can go in. The ones in the collection, in the [[team|
 - **Horrifying act:** your Pals get scared and deal {frightLoss}% less damage for {frightTime} minutes.
 - **Butcher:** +{butcherAtk}% attack and +{butcherXp}% XP for {butcherTime} minutes.
 - **Items:** {headItems} of one [[materials|material]] per Pal. It is one that the species leaves and that the [[crafting|bench]] uses. If it leaves none like that, the material is random.
-Time runs even with the game closed. Getting the same effect again **adds up the time**: twice gives double, up to {butcherMax} hours. That goes for the good one and the bad one. The Potion of Sins, from the [[shop|Shop]], can remove the bad one.
+Time runs even with the game closed. Getting the same effect again **adds up the time**: twice gives double, up to {butcherMax} hours. That goes for the good one and the bad one. On the bad one, the **loss adds up too**: the second time doubles it, up to {frightMost}%. The Potion of Sins, from the [[shop|Shop]], can remove the bad one.
 ## The chances
 Each extra Pal makes the wheel better.
 @sacrifice`],
@@ -777,7 +877,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - Automations do not work with the tab closed.`],
   },
   money: {
-    pt: ['Moedas, fichas e Dogecoins', `
+    pt: ['Moedas, fichas, Dogecoins e Orbes', `
 ## Moedas
 - **Como ganhar:** cada Pal derrotado, missões, baús das Masmorras, e vendendo peças, materiais e Pals. O nível da [[guild|guilda]] aumenta as dos derrotados.
 - **Onde usar:** na [[shop|Loja]], na [[crafting|Criação]], no [[market|Mercado Clandestino]] e nas doações para a guilda.
@@ -786,8 +886,11 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Onde usar:** cada luta de [[boss|Boss]] custa 1. As [[dungeon|Masmorras]] custam de {costMin} a {costMax}, conforme até onde você quer descer.
 ## Dogecoins
 - **Como ganhar:** missões, baús das Masmorras, metas da guilda e a primeira vitória contra cada um dos [[leaders|Líderes]].
-- **Onde usar:** para abrir vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]]. É só um item do jogo, sem valor em dinheiro.`],
-    en: ['Coins, tokens and Dogecoins', `
+- **Onde usar:** para abrir vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]]. É só um item do jogo, sem valor em dinheiro.
+## Orbes de Dragão Valiosos
+- **Como ganhar:** votando no Palidle, no site IdleHub. O botão fica em cima da tela e abre a votação em outra aba. Cada voto dá 1, e o mesmo nickname ganha uma vez a cada 24 horas. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
+- **Onde usar:** por enquanto, só dá para juntar. Não dá para vender nem trocar com outros jogadores.`],
+    en: ['Coins, tokens, Dogecoins and Orbs', `
 ## Coins
 - **How to get:** every defeated Pal, missions, Dungeon chests, and selling pieces, materials and Pals. The [[guild|guild]] level raises the ones from defeated Pals.
 - **Where to use:** in the [[shop|Shop]], at [[crafting|Crafting]], at the [[market|Black Market]] and in donations to the guild.
@@ -796,7 +899,10 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Where to use:** each [[boss|Boss]] fight costs 1. The [[dungeon|Dungeons]] cost from {costMin} to {costMax}, depending on how deep you want to go.
 ## Dogecoins
 - **How to get:** missions, Dungeon chests, guild goals and the first win against each of the [[leaders|Leaders]].
-- **Where to use:** to open slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]]. It is only a game item, with no money value.`],
+- **Where to use:** to open slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]]. It is only a game item, with no money value.
+## Precious Dragon Orbs
+- **How to get:** by voting for Palidle on the IdleHub website. The button is at the top of the screen and opens the voting page in another tab. Each vote gives 1, and the same nickname earns it once every 24 hours. The Orb arrives by itself, with the game open or the next time you log in.
+- **Where to use:** for now, you can only collect them. They cannot be sold or traded with other players.`],
   },
   boss: {
     pt: ['Boss', `
@@ -991,6 +1097,7 @@ São {raidPosts} postos. Pode ser qualquer Pal do time ou da caixa, e ele contin
 - **Muralha:** dois Pals. Recebem {guardCut}% menos dano, e a vida e a defesa deles deixam o muro mais forte.
 - **Torre:** dois Pals. Acertam de longe. Bom para quem bate forte.
 - **Patrulha:** um Pal. Vai ao encontro dos invasores e os deixa {patrolSlow}% mais lentos enquanto está de pé.
+- **[[humans|Humanos]]:** até {defendersMax} podem ficar no lugar de Pals. Com a passiva Defensor, cada um soma {defender} pontos ao efeito do posto.
 Se a defesa aguentar {defenseTime} segundos, ela vence.
 ## Melhorias da base
 Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], até o nível {fortMax}.
@@ -1002,7 +1109,7 @@ Abrem no nível {raidLevel}. São pagas com moedas e [[materials|materiais]], at
 - Quem luta é o seu time de agora, com a vida cheia. São {raidDaily} invasões por dia, e não dá para repetir a mesma pessoa no dia.
 - Pode aparecer a base de qualquer pessoa do nível {raidLevel} em diante, mais forte ou mais fraca que você.
 - **Se vencer:** você leva {steal}% de cada material do [[base|armário]]. O cofre da pessoa diminui isso.
-- **Se perder:** você vira **Ladrão**: os Pals deixam {thiefLoss}% menos itens por {thiefHours} horas, e você não invade nesse tempo. A Poção dos pecados, da [[shop|Loja]], pode tirar isso antes.
+- **Se perder:** você vira **Ladrão**: os Pals deixam {thiefLoss}% menos itens por {thiefHours} horas. Perder de novo enquanto é Ladrão **soma a perda e o tempo**, até {thiefMost}% e {thiefLongest} horas. A Poção dos pecados, da [[shop|Loja]], pode tirar isso antes.
 - Moedas, Dogecoins, ovos, peças e Pals **nunca** são roubados.
 ## Depois de ser invadido
 - A base ganha um escudo de {shieldHours} horas. Com ele, ninguém invade você, mas você continua podendo invadir.
@@ -1017,6 +1124,7 @@ There are {raidPosts} posts. It can be any Pal from the team or the box, and it 
 - **Wall:** two Pals. They take {guardCut}% less damage, and their health and defense make the wall stronger.
 - **Tower:** two Pals. They hit from afar. Good for hard hitters.
 - **Patrol:** one Pal. It goes out to meet the raiders and makes them {patrolSlow}% slower while it stands.
+- **[[humans|Humans]]:** up to {defendersMax} can take the place of Pals. With the Defender passive, each one adds {defender} points to the effect of the post.
 If the defense holds for {defenseTime} seconds, it wins.
 ## Base upgrades
 They open at level {raidLevel}. Paid with coins and [[materials|materials]], up to level {fortMax}.
@@ -1028,7 +1136,7 @@ They open at level {raidLevel}. Paid with coins and [[materials|materials]], up 
 - Your current team fights, with full health. There are {raidDaily} raids a day, and you cannot repeat the same person on the same day.
 - The base of anyone from level {raidLevel} on can show up, stronger or weaker than you.
 - **If you win:** you take {steal}% of each material in the [[base|cabinet]]. Their vault lowers that.
-- **If you lose:** you become a **Thief**: Pals leave {thiefLoss}% fewer items for {thiefHours} hours, and you cannot raid during that time. The Potion of Sins, from the [[shop|Shop]], can remove it sooner.
+- **If you lose:** you become a **Thief**: Pals leave {thiefLoss}% fewer items for {thiefHours} hours. Losing again while you are a Thief **adds up the loss and the time**, up to {thiefMost}% and {thiefLongest} hours. The Potion of Sins, from the [[shop|Shop]], can remove it sooner.
 - Coins, Dogecoins, eggs, pieces and Pals are **never** stolen.
 ## After being raided
 - The base gets a {shieldHours}-hour shield. While it is on nobody raids you, but you can still raid.
@@ -1100,7 +1208,7 @@ Once beaten, the leader stands still waiting for **one** sphere. It is much hard
 - Poções não valem e ninguém se cura. A vida do time tem que durar até o fim.
 - Se todos desmaiam, ou se você desiste, fica com os baús que já ganhou.
 - Ali não se captura.
-- São três cenários, um por dia. O cenário e os chefes mudam à meia-noite de Brasília.
+- São três cenários, um por dia. O cenário e os chefes mudam às {claimHour}h de Brasília.
 - O [[titles|título]] vem do andar mais fundo que você já venceu, e o ranking recomeça na segunda-feira.
 ## Os baús
 Cada baú também dá as moedas de {chestKills} Pals daquele andar.
@@ -1118,7 +1226,7 @@ Cada baú também dá as moedas de {chestKills} Pals daquele andar.
 - Potions do not work and nobody heals. Your team's health has to last until the end.
 - If all of them faint, or if you give up, you keep the chests you already won.
 - You cannot capture in there.
-- There are three settings, one per day. The setting and the bosses change at midnight in Brasília.
+- There are three settings, one per day. The setting and the bosses change at {claimHour}:00 in Brasília.
 - Your [[titles|title]] comes from the deepest floor you ever cleared, and the ranking restarts on Monday.
 ## The chests
 Each chest also gives the coins of {chestKills} Pals from that floor.
@@ -1429,7 +1537,8 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 ## Progresso
 - Fica salvo na sua conta, a cada poucos segundos. Entre nela em qualquer navegador e continue.
 - Só uma aba joga por vez. Se abrir em outra, a primeira avisa e para.
-- O servidor confere cada avanço. O que não caberia no tempo jogado é recusado, e o jogo volta ao progresso salvo logo antes. Se acontecer sem motivo, confira a data e a hora do aparelho e fale com o Suporte.
+- O servidor confere cada avanço. O que não caberia no tempo jogado é recusado, e o jogo volta ao progresso salvo logo antes e continua sozinho. Se acontecer sem motivo, fale com o Suporte.
+- Quando o jogo é atualizado, a página aberta se recarrega sozinha, fora de lutas, e a caçada continua.
 ## Entrar com o Google ou o Discord
 - Já tem conta com usuário e senha? Em Configurações, na aba **Contas**, clique em Vincular. Depois disso, o botão do Google ou do Discord na tela de login abre a mesma conta, com o mesmo progresso.
 - Cada conta aceita um Google e um Discord. O usuário e a senha continuam valendo.
@@ -1442,6 +1551,7 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - Quantos avanços o servidor recusou, e o último motivo.
 - Contagens de sinais de robô por dia, apagadas em {signDays} dias, e quando você passou no teste. Veja [[fair|Jogo justo]].
 - O teste contra robôs é da **Cloudflare**, que recebe o seu endereço IP e dados do navegador para responder. Nós não mandamos o seu nome nem a sua conta.
+- Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Votar; nada mais vai junto.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
 - Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
 - Convites sem resposta somem depois de 180 dias.
@@ -1468,7 +1578,8 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 ## Progress
 - It is saved to your account every few seconds. Log in from any browser and carry on.
 - Only one tab plays at a time. If you open another, the first one warns you and stops.
-- The server checks every gain. What would not fit the time played is refused, and the game goes back to what was saved just before. If it happens for no reason, check the date and time on your device and contact Support.
+- The server checks every gain. What would not fit the time played is refused, and the game goes back to what was saved just before and continues by itself. If it happens for no reason, contact Support.
+- When the game is updated, an open page reloads by itself, outside of fights, and the hunt goes on.
 ## Logging in with Google or Discord
 - Already have an account with a username and password? In Settings, in the **Accounts** tab, click Link. After that, the Google or Discord button on the login screen opens the same account, with the same progress.
 - Each account takes one Google and one Discord. The username and password keep working.
@@ -1481,6 +1592,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - How many gains the server refused, and the last reason.
 - Counts of robot signs per day, deleted in {signDays} days, and when you passed the test. See [[fair|Fair play]].
 - The robot test is from **Cloudflare**, which receives your IP address and browser data to answer it. We do not send your name or your account.
+- The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote; nothing else goes with it.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
 - The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.
 - Unanswered invites disappear after 180 days.

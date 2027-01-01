@@ -1,0 +1,82 @@
+﻿NINJA INFERIOR DO BANDO DAS FLORES E DA LUA (Moonflower Genin) - PALWORLD 1.1
+Facção: Bando das Flores e da Lua (Moonflower Clan)
+
+COMO LUTA
+Corre rápido, persegue sem parar e avança com um corte largo de katana. Depois do golpe demora a se recompor: é a hora de bater.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 3 ou 5, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO           ARMA             NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum            Katana           40 a 50  2.700 a 3.250  400 a 475  350 a 425  1x              1x               1x
+Comum            Besta            40 a 42  2.700 a 2.810  400 a 415  350 a 365  1x              1x               1x
+Comum            Granadas de mão  42       2.810          415        365        1x              1x               1x
+Guarda de torre  Katana           -        -              -          -          8x              1x               1x
+Prisioneiro      Desarmado        30       2.150          325        275        1x              1x               1x
+Arma guardada    Katana           -        -              -          -          1x              1x               1x
+Missão           Katana           -        -              -          -          1x              1x               1x
+Base marítima    Katana           -        -              -          -          1x              1x               1x
+Base marítima    Besta            -        -              -          -          1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO           ARMA             VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum            Katana           100   100     100                   100     1x                     Male_Ninja01
+Comum            Besta            100   100     100                   100     1x                     Ninja_Bowgun
+Comum            Granadas de mão  100   100     100                   100     1x                     Ninja_Grenade
+Guarda de torre  Katana           100   100     100                   100     5x                     Ninja01_Tower
+Prisioneiro      Desarmado        100   100     100                   100     1x                     Ninja_Prisoner
+Arma guardada    Katana           100   100     100                   100     1x                     Ninja_NoEquip
+Missão           Katana           100   100     100                   100     1x                     Quest_Male_Ninja01
+Base marítima    Katana           100   100     100                   100     1x                     Male_Ninja01_Seabase
+Base marítima    Besta            100   100     100                   100     1x                     Ninja_Bowgun_Seabase
+
+STATUS POR NÍVEL (versão comum, katana)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      555    108     58
+5      775    138     88
+10     1.050  175     125
+20     1.600  250     200
+30     2.150  325     275
+40     2.700  400     350
+50     3.250  475     425
+60     3.800  550     500
+70     4.350  625     575
+80     4.900  700     650
+
+ONDE APARECE
+- Acampamentos inimigos: nível 30 a 45
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Ilha das Cerejeiras: 1x Croajiro nível 50 + 3x Ninja Inferior do Bando das Flores e da Lua nível 40
+- Ilha das Cerejeiras: 3x Agente da Unidade de Pesquisas Genéticas nível 50 + 3x Ninja Inferior do Bando das Flores e da Lua nível 50
+
+INVASÕES À BASE (região: Ilha das Cerejeiras)
+GRUPO                                                  FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Assassinos do Bando das Flores e da Lua                1 a 10   40                6
+Equipe de reconhecimento do Bando das Flores e da Lua  11 a 20  40                4
+Força de reação rápida do Bando das Flores e da Lua    21 a 40  40                3 a 5
+Tropa de elite do Bando das Flores e da Lua            41 a 60  42                2 a 4
+
+O QUE DERRUBA
+Comum (katana), Arma guardada (katana), Missão (katana), Base marítima (katana), Base marítima (besta):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%
+
+Comum (besta):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%
+  Flecha          1 a 2       100%
+
+Comum (granadas de mão):
+  ITEM                     QUANTIDADE  CHANCE
+  Moeda de Ouro            200 a 400   50%
+  Chave de Prata           1           2%
+  Granada de Fragmentação  1           100%
+
+Guarda de torre (katana), Prisioneiro (desarmado):
+  Nenhum item listado na fonte.

@@ -22,13 +22,20 @@ import { useSettings } from './preferences'
 import { listenGame, listenRequests } from './sounds'
 import { watchSigns } from './signs'
 import { useEngineClock } from './useEngineClock'
+import { useFreshPage } from './useFreshPage'
 import { usePageMeta } from './usePageMeta'
 import './palidle.css'
 
 const Admin = lazy(() => import('./Admin')) // só quem abre o painel baixa
 
-function Notice({ text, detail, action, onAction }) {
+// after: em quantos ms o aviso segue sozinho, para quem deixou a aba aberta não voltar e achar o jogo parado.
+function Notice({ text, detail, action, onAction, after }) {
   const { t } = useIdleText()
+  useEffect(() => {
+    if (!after) return undefined
+    const timer = setTimeout(onAction, after)
+    return () => clearTimeout(timer)
+  }, [after, onAction])
   return (
     <main className="pl-page pi-start">
       <section className="pl-panel pi-starter" role="status">
@@ -51,13 +58,16 @@ function Banned({ reason }) {
   return <Notice text="banned" detail={reason && `${t('banReason')}: ${reason}`} action="backHome" onAction={leave} />
 }
 
+const RETRY = 15 * 1000
+const reload = () => window.location.reload()
+
 function Outdated() {
-  return <Notice text="outdated" action="reload" onAction={() => window.location.reload()} />
+  return <Notice text="outdated" action="reload" onAction={reload} after={RETRY} />
 }
 
 function Play({ store }) {
   const { t } = useIdleText()
-  const [engine] = useState(() => createEngine({ storage: store }))
+  const [engine] = useState(() => createEngine({ storage: store, now: store.clock }))
   const [party] = useState(() => createParty(engine, socket))
   const [guilds] = useState(() => createGuild(engine, store, socket))
   const [market] = useState(() => createMarket(engine, store))
@@ -67,12 +77,15 @@ function Play({ store }) {
   })
   const [duels] = useState(() => createDuels(socket, beforeLeave))
   const [drafts] = useState(() => createDrafts(socket))
+  const [calm] = useState(() => () => !engine.getSnapshot().battle && !party.getSnapshot().room && [duels, drafts].every((one) => one.getSnapshot().phase === 'idle'))
   const game = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const status = useSyncExternalStore(store.subscribe, store.getStatus)
   const requests = useSyncExternalStore(store.subscribe, store.getRequests)
 
   const people = useSyncExternalStore(store.subscribe, store.getOnline)
   const guild = useSyncExternalStore(store.subscribe, store.getGuild)
+  const bonuses = useSyncExternalStore(store.subscribe, store.getBonuses)
+  const vote = useSyncExternalStore(store.subscribe, store.getVote)
   const answers = useSyncExternalStore(store.subscribe, store.getAnswers)
   const check = useSyncExternalStore(store.subscribe, store.getCheck)
   const { eco, ultra, duelScreen } = useSettings()
@@ -83,6 +96,7 @@ function Play({ store }) {
 
   // Sem o mapa, a tela não precisa mudar 20 vezes por segundo.
   useEngineClock(engine, resting ? 10000 : eco ? 250 : 50)
+  useFreshPage(store.isStale, calm, beforeLeave)
   useEffect(() => party.connect(), [party])
   useEffect(() => duels.connect(), [duels])
   useEffect(() => drafts.connect(), [drafts])
@@ -91,6 +105,8 @@ function Play({ store }) {
   const { id: guildId, level: guildLevel = 0 } = guild.guild ?? {}
   useEffect(() => { guilds.chat.refresh() }, [guilds, guildId])
   useEffect(() => engine.setGuild(guildLevel), [engine, guildLevel])
+  useEffect(() => engine.setEvents(bonuses), [engine, bonuses])
+  useEffect(() => engine.setVote(vote), [engine, vote])
   useEffect(() => listenGame(engine), [engine])
   useEffect(() => listenRequests(store), [store])
   useEffect(() => watchSigns(store.setCheck), [store])
@@ -124,8 +140,8 @@ function Opened({ store, onReopen }) {
   if (status === 'outdated') return <Outdated />
   if (status === 'banned') return <Banned reason={store.getBanReason()} />
   if (status === 'reset') return <Notice text="accountReset" action="playHere" onAction={onReopen} />
-  if (status === 'changed') return <Notice text="accountChanged" action="keepPlaying" onAction={onReopen} />
-  if (status === 'refused') return <Notice text="progressRefused" action="keepPlaying" onAction={onReopen} />
+  if (status === 'changed') return <Notice text="accountChanged" action="keepPlaying" onAction={onReopen} after={RETRY} />
+  if (status === 'refused') return <Notice text="progressRefused" action="keepPlaying" onAction={store.isStale() ? reload : onReopen} after={store.getPause()} />
   if (status === 'out') return <SessionEnded />
   return needsNick ? <NickGate onDone={store.setNick} /> : <Play store={store} />
 }
@@ -143,13 +159,14 @@ function Loader({ onReopen }) {
   if (error?.status === 401) return <SessionEnded />
   if (error?.code === 'outdated') return <Outdated />
   if (error?.code === 'banned') return <Banned reason={error.reason} />
-  if (error) return <Notice text="offline" action="tryAgain" onAction={onReopen} />
+  if (error) return <Notice text="offline" action="tryAgain" onAction={onReopen} after={RETRY} />
   return store ? <Opened store={store} onReopen={onReopen} /> : <Notice text="loading" />
 }
 
 function Game() {
   const [attempt, setAttempt] = useState(0)
-  return <Loader key={attempt} onReopen={() => setAttempt(attempt + 1)} />
+  const [reopen] = useState(() => () => setAttempt((n) => n + 1))
+  return <Loader key={attempt} onReopen={reopen} />
 }
 
 // Só joga quem tem conta. O servidor também recusa quem não entrou; aqui é só a navegação.

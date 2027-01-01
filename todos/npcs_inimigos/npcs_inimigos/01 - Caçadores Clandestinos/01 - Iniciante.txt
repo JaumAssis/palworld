@@ -1,0 +1,103 @@
+﻿INICIANTE DOS CAÇADORES CLANDESTINOS (Syndicate Thug) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+O mais fraco da facção. Usa bastão ou pistola. Costuma andar em grupo pequeno e é o primeiro humano hostil que o jogador encontra.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 3, ângulo de 90 ou 180 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA       NÍVEL    VIDA         ATAQUE     DEFESA    DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Pistola    3 a 35   590 a 1.550  107 a 179  61 a 181  1x              1x               1x
+Comum                          Bastão     10 a 20  800 a 1.100  108 a 115  88 a 125  1x              1x               0,75x
+Invasão (fora da lista atual)  Pistola    -        -            -          -         1x              1x               1x
+Invasão (fora da lista atual)  Bastão     -        -            -          -         1x              1x               0,75x
+Plataforma de Teste            Pistola    15       950          134        106       1x              1x               1,875x
+Prisioneiro                    Desarmado  30       1.400        122        162       1x              1x               0,75x
+Missão                         Pistola    -        -            -          -         1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA       VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Pistola    50    30      10                    50      1x                     Hunter_Handgun
+Comum                          Bastão     50    10      30                    50      1x                     Hunter_Bat
+Invasão (fora da lista atual)  Pistola    50    100     100                   50      1x                     Hunter_Handgun_Invader
+Invasão (fora da lista atual)  Bastão     50    100     100                   50      1x                     Hunter_Bat_Invader
+Plataforma de Teste            Pistola    50    30      10                    50      1x                     Hunter_Handgun_MiniOilrig
+Prisioneiro                    Desarmado  50    10      30                    50      1x                     Hunter_Prisoner
+Missão                         Pistola    50    30      10                    50      1x                     Hunter_Handgun_Quest_StrongOldMan
+
+STATUS POR NÍVEL (versão comum, pistola)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    102     54
+5      650    111     69
+10     800    122     88
+20     1.100  145     125
+30     1.400  168     162
+40     1.700  190     200
+50     2.000  212     238
+60     2.300  235     275
+70     2.600  258     312
+80     2.900  280     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 5 a 35
+- Plataforma de Teste (160, -280): 6 pontos, nível 15
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Campos, Campos (perto do Deserto), Floresta: 1x Mammorest nível 35 + 5x Iniciante dos Caçadores Clandestinos nível 10
+- Campos, Campos (perto do Deserto), Floresta, Floresta (perto da Neve): 1x Comerciante de Pals nível 10 + 3x Iniciante dos Caçadores Clandestinos nível 3
+- Campos, Floresta: 3x Fiel da Associação de Proteção aos Pals nível 10 + 3x Iniciante dos Caçadores Clandestinos nível 10
+- Floresta: 1x Robinquill nível 21 + 1x Bristla nível 21 + 3x Iniciante dos Caçadores Clandestinos nível 15 + 1x Agente dos Caçadores Clandestinos nível 20 + 1x Unidade atiradora dos Caçadores Clandestinos nível 20
+- Campos: 2x Caprity nível 8 + 5x Iniciante dos Caçadores Clandestinos nível 10
+- Campos: 4x Iniciante dos Caçadores Clandestinos nível 5
+- Campos (perto do Deserto): 2x Digtoise nível 22 + 3x Iniciante dos Caçadores Clandestinos nível 15 + 1x Agente dos Caçadores Clandestinos nível 20 + 1x Unidade atiradora dos Caçadores Clandestinos nível 20
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                          FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Patrulheiros dos Caçadores Clandestinos        1 a 10   10                6
+Tropa de Batedores dos Caçadores Clandestinos  11 a 20  20                2 a 3
+Tropa de Assalto dos Caçadores Clandestinos    21 a 40  32                2
+
+O QUE DERRUBA
+Comum (pistola), Missão (pistola):
+  ITEM              QUANTIDADE  CHANCE
+  Esfera de Pal     1 a 2       40%
+  Moeda de Ouro     30 a 150    40%
+  Chave de Bronze   1           1%
+  Munição Inferior  1 a 2       100%
+
+Comum (bastão):
+  ITEM             QUANTIDADE  CHANCE
+  Esfera de Pal    1 a 2       40%
+  Moeda de Ouro    10 a 100    40%
+  Chave de Bronze  1           1%
+
+Invasão (fora da lista atual) (pistola):
+  ITEM                  QUANTIDADE  CHANCE
+  Esfera de Pal         1 a 2       100%
+  Moeda de Ouro         30 a 150    100%
+  Chave de Bronze       1           1%
+  Munição Inferior      5           100%
+  Alma de Pal Pequena   1           30%
+  Livro de Prática (P)  1           100%
+
+Invasão (fora da lista atual) (bastão):
+  ITEM                  QUANTIDADE  CHANCE
+  Esfera de Pal         1 a 2       100%
+  Moeda de Ouro         10 a 100    100%
+  Chave de Bronze       1           1%
+  Pão                   1           100%
+  Alma de Pal Pequena   1           30%
+  Livro de Prática (P)  1           100%
+
+Plataforma de Teste (pistola):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 100    40%
+  Óleo cru         1           15%
+  Chave de Bronze  1           1%
+
+Prisioneiro (desarmado):
+  Nenhum item listado na fonte.

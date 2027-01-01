@@ -1,0 +1,56 @@
+﻿GUARDA DA MILÍCIA POPULAR (PIDF Guard) - PALWORLD 1.1
+Facção: Milícia Popular (PIDF)
+
+COMO LUTA
+Guarda das vilas, com pistola. Ignora o jogador até ver um crime.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 90 graus
+Reação: só ataca se vir um crime, exceto nas versões de invasão, tesouro e missão
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO          ARMA     NÍVEL  VIDA   ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum           Pistola  30     2.150  325     275     1x              1x               0,1x
+Invasão à base  Pistola  80     4.900  700     650     1x              1x               0,1x
+
+STATUS BASE
+VERSÃO          ARMA     VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum           Pistola  100   100     100                   100     1x                     Police_Handgun
+Invasão à base  Pistola  100   100     100                   100     1x                     Police_Invader_Handgun
+
+STATUS POR NÍVEL (versão comum, pistola)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      555    108     58
+5      775    138     88
+10     1.050  175     125
+20     1.600  250     200
+30     2.150  325     275
+40     2.700  400     350
+50     3.250  475     425
+60     3.800  550     500
+70     4.350  625     575
+80     4.900  700     650
+
+ONDE APARECE
+- Vilas, sem atacar
+- Perto do jogador procurado
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Deserto: 1x Robinquill Terra nível 36 + 5x Guarda da Milícia Popular nível 30
+
+INVASÕES À BASE (região: Qualquer uma)
+GRUPO                                       FAIXA   NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Investigadores de falsificação de dinheiro  1 a 80  80                2
+
+O QUE DERRUBA
+Comum (pistola):
+  ITEM             QUANTIDADE  CHANCE
+  Esfera de Pal    1 a 2       40%
+  Moeda de Ouro    30 a 150    40%
+  Bala de Pistola  1 a 2       100%
+
+Invasão à base (pistola):
+  ITEM             QUANTIDADE  CHANCE
+  Esfera Mega      1 a 2       40%
+  Moeda de Ouro    50 a 200    40%
+  Bala de Pistola  1           100%

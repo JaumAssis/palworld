@@ -1,0 +1,119 @@
+﻿MÁRTIR DOS AMIGOS DA CHAMA ETERNA (Brothers of the Eternal Pyre Martyr) - PALWORLD 1.1
+Facção: Amigos da Chama Eterna (Brothers of the Eternal Pyre)
+
+COMO LUTA
+Anda em patrulhas pequenas no Vulcão. O lança-chamas causa muito dano e deixa queimando; use roupa resistente ao calor. Nas invasões mais altas traz lança-granadas, mísseis e foguetes.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 3, ângulo de 90 ou 180 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA              NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Fuzil de assalto  26 a 50  1.280 a 2.000  295 a 475  148 a 238  1x              1x               1x
+Comum                          Lança-chamas      20 a 50  1.100 a 2.000  250 a 475  125 a 238  1x              1x               1x
+Comum                          Lança-granadas    32 a 50  1.460 a 2.000  340 a 475  170 a 238  1x              1x               1x
+Comum                          Lança-foguetes    50       2.000          475        238        1x              1x               1x
+Comum                          Lança-mísseis     42 a 50  1.760 a 2.000  415 a 475  208 a 238  1x              1x               1x
+Invasão (fora da lista atual)  Fuzil de assalto  -        -              -          -          1x              1x               1x
+Invasão (fora da lista atual)  Lança-chamas      -        -              -          -          1x              1x               1x
+Prisioneiro                    Desarmado         30       1.400          325        162        1x              1x               1x
+Descansando                    Fuzil de assalto  -        -              -          -          1x              1x               1x
+Descansando                    Lança-chamas      -        -              -          -          1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA              VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Fuzil de assalto  50    100     100                   50      1x                     FireCult_Rifle
+Comum                          Lança-chamas      50    100     100                   50      1x                     FireCult_FlameThrower
+Comum                          Lança-granadas    50    100     100                   50      1x                     FireCult_GrenadeLauncher
+Comum                          Lança-foguetes    50    100     100                   50      1x                     FireCult_RocketLauncher
+Comum                          Lança-mísseis     50    100     100                   50      1x                     FireCult_MissileLauncher
+Invasão (fora da lista atual)  Fuzil de assalto  50    100     100                   50      1x                     FireCult_Rifle_Invader
+Invasão (fora da lista atual)  Lança-chamas      50    100     100                   50      1x                     FireCult_FlameThrower_Invader
+Prisioneiro                    Desarmado         50    100     100                   50      1x                     FireCult_Prisoner
+Descansando                    Fuzil de assalto  50    100     100                   50      1x                     FireCult_Rifle_Relax
+Descansando                    Lança-chamas      50    100     100                   50      1x                     FireCult_FlameThrower_Relax
+
+STATUS POR NÍVEL (versão comum, fuzil de assalto)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    108     54
+5      650    138     69
+10     800    175     88
+20     1.100  250     125
+30     1.400  325     162
+40     1.700  400     200
+50     2.000  475     238
+60     2.300  550     275
+70     2.600  625     312
+80     2.900  700     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 30
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Vulcão: 1x Reptyro nível 37 + 5x Mártir dos Amigos da Chama Eterna nível 30
+- Vulcão: 3x Mártir dos Amigos da Chama Eterna nível 35 + 3x Agente dos Caçadores Clandestinos nível 35
+
+INVASÕES À BASE (região: Vulcão)
+GRUPO                                     FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Missionários dos Amigos da Chama Eterna   1 a 10   20                6
+Extremista dos Amigos da Chama Eterna     11 a 20  26                2 a 4
+Escatologista dos Amigos da Chama Eterna  21 a 40  32                2 a 4
+Inquisidores dos Amigos da Chama Eterna   41 a 60  42                2 a 4
+Condenadores dos Amigos da Chama Eterna   61 a 80  50                2 a 6
+
+O QUE DERRUBA
+Comum (fuzil de assalto), Descansando (fuzil de assalto):
+  ITEM                      QUANTIDADE  CHANCE
+  Órgão de Ignição          1           100%
+  Moeda de Ouro             100 a 150   40%
+  Bala de Fuzil de Assalto  1 a 2       100%
+  Polímero                  1           20%
+
+Comum (lança-chamas), Descansando (lança-chamas):
+  ITEM              QUANTIDADE  CHANCE
+  Órgão de Ignição  1 a 2       100%
+  Moeda de Ouro     100 a 150   40%
+  Polímero          1           20%
+
+Comum (lança-granadas):
+  ITEM              QUANTIDADE  CHANCE
+  Órgão de Ignição  1           100%
+  Moeda de Ouro     100 a 150   40%
+  Granada           1           100%
+  Polímero          1           20%
+
+Comum (lança-foguetes):
+  ITEM              QUANTIDADE  CHANCE
+  Órgão de Ignição  1           100%
+  Moeda de Ouro     100 a 150   40%
+  Foguete           1           100%
+  Polímero          1           20%
+
+Comum (lança-mísseis):
+  ITEM              QUANTIDADE  CHANCE
+  Órgão de Ignição  1           100%
+  Moeda de Ouro     100 a 150   40%
+  Míssil            1           100%
+  Polímero          1           20%
+
+Invasão (fora da lista atual) (fuzil de assalto):
+  ITEM                      QUANTIDADE  CHANCE
+  Órgão de Ignição          1 a 2       100%
+  Moeda de Ouro             100 a 150   100%
+  Bala de Fuzil de Assalto  5           100%
+  Polímero                  1           20%
+  Alma de Pal Média         1           30%
+  Livro de Prática (G)      1           30%
+
+Invasão (fora da lista atual) (lança-chamas):
+  ITEM                  QUANTIDADE  CHANCE
+  Órgão de Ignição      2 a 3       100%
+  Moeda de Ouro         100 a 150   100%
+  Polímero              1           20%
+  Alma de Pal Média     1           30%
+  Livro de Prática (G)  1           30%
+
+Prisioneiro (desarmado):
+  Nenhum item listado na fonte.

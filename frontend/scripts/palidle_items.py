@@ -213,7 +213,7 @@ MATERIALS_EN = {
 ANY = {'Núcleo de Predador': 'predator', 'Peça da Civilização Antiga': 'boss', 'Núcleo da Civilização Antiga': 'bossRare'}  # caem de qualquer Predador ou de qualquer chefe
 # No Palworld saem do cenário, e não dos Pals: aqui, de qualquer selvagem dos ambientes dados. ambientes, chance (antes de MATERIAL_RATE), de, até.
 FOUND = {
-    'Madeira': [None, 1, 1, 3], 'Pedra': [None, 1, 1, 3], 'Paloxita': [['sanctuary'], 0.5, 1, 2], 'Barra Consagrada': [['night'], 0.5, 1, 3],
+    'Madeira': [None, 1, 1, 3], 'Pedra': [None, 1, 1, 3], 'Paloxita': [['sky', 'worldtree'], 0.5, 1, 2], 'Barra Consagrada': [['fallen'], 0.5, 1, 3],
     'Casca de Árvore Antiga': [['woods'], 0.25, 1, 1], 'Osso de Criatura Antiga': [['desert'], 0.25, 1, 1], 'Rocha de Lava Antiga': [['volcano'], 0.25, 1, 1],
 }
 UNKNOWN = {'Mel', 'Cogumelo de Caverna', 'Água Benta da Árvore Mundial', 'Moeda de Ouro'}  # sem desenho em todos/itens, ou dinheiro: ficam fora das receitas

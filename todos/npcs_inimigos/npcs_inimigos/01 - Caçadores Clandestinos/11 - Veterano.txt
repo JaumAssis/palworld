@@ -1,0 +1,53 @@
+﻿VETERANO DOS CAÇADORES CLANDESTINOS (Syndicate Veteran) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Usa lança-granadas. Aparece só em áreas de nível alto e nas plataformas.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 40, ângulo de 90 ou 180 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                        ARMA            NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                         Lança-granadas  42 a 50  1.760 a 2.000  415 a 475  208 a 238  1x              1x               1,5x
+Plataforma da Ilha Pantanosa  Lança-granadas  55       7.050          512        256        1x              1x               1,5x
+Plataforma de Feybreak        Lança-granadas  56       10.740         520        260        1x              1x               1,875x
+
+STATUS BASE
+VERSÃO                        ARMA            VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                         Lança-granadas  50    100     100                   50      1x                     Hunter_GrenadeLauncher
+Plataforma da Ilha Pantanosa  Lança-granadas  100   100     100                   50      2x                     Hunter_GrenadeLauncher_Oilrig
+Plataforma de Feybreak        Lança-granadas  100   100     100                   50      3x                     Hunter_GrenadeLauncher_LargeOilrig
+
+STATUS POR NÍVEL (versão comum, lança-granadas)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    108     54
+5      650    138     69
+10     800    175     88
+20     1.100  250     125
+30     1.400  325     162
+40     1.700  400     200
+50     2.000  475     238
+60     2.300  550     275
+70     2.600  625     312
+80     2.900  700     350
+
+ONDE APARECE
+- Plataforma da Ilha Pantanosa (580, -430): 10 pontos, nível 55
+- Plataforma de Feybreak (-1730, -1450): 5 pontos, nível 56
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                      FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Elite dos Caçadores Clandestinos  41 a 60  42                2
+Tropa Lendária dos Caçadores Clandestinos  61 a 80  50                2
+
+O QUE DERRUBA
+Comum (lança-granadas):
+  Nenhum item listado na fonte.
+
+Plataforma da Ilha Pantanosa (lança-granadas), Plataforma de Feybreak (lança-granadas):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 150    40%
+  Óleo cru         1           30%
+  Chave de Bronze  1           1%

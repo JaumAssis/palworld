@@ -1,4 +1,4 @@
-import { MOVE_DIVISOR, SPECIES, SPECIES_IDS, defenseOf, hitEvery, maxHpOf, moveWait, movesOf, palStats, typeMult } from './balance.js'
+import { MOVE_DIVISOR, SPECIES, defenseOf, hitEvery, maxHpOf, moveWait, movesOf, palStats, typeMult } from './balance.js'
 import { MOVES } from './moves.js'
 
 // A luta entre jogadores, do PvP e da Invasão. O servidor roda esta conta e decide quem venceu (backend/idle/arena.js); a tela roda a
@@ -132,7 +132,7 @@ export function runDuel(setup) {
 
 // Os Pals de uma formação { lugar: id do Pal }: [[lugar, pal]]. O que já não está com a pessoa, ou se repete, fica de fora.
 export function placed(save, places, formation) {
-  const all = new Map([...(save.team ?? []), ...(save.box ?? [])].filter((pal) => SPECIES_IDS.includes(pal.species)).map((pal) => [pal.id, pal]))
+  const all = new Map([...(save.team ?? []), ...(save.box ?? [])].filter((pal) => Object.hasOwn(SPECIES, pal.species)).map((pal) => [pal.id, pal]))
   const used = new Set()
   return places.map((place) => [place, all.get(formation?.[place])]).filter(([, pal]) => pal && !used.has(pal.id) && used.add(pal.id))
 }

@@ -1,0 +1,26 @@
+﻿APODERADOR DE EMPRÉSTIMOS PINCH (Serial Borrower Pinch) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 57
+Arma: Pistola
+Onde: -1173, -1226 (perto de Passagem Secreta para o Portão Circular, Terra Decaída)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 57
+Vida:             5.452
+Vida na prática:  27.262 (contando que ele recebe só 20% do dano)
+Ataque:           528
+Defesa:           478
+Dano que causa:   40x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 20 | Defesa 100 | Multiplicador de vida 1,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  4           100%
+  Esfera de Pal                     1 a 2       40%
+  Moeda de Ouro                     10 a 100    40%
+
+Código no jogo: BOSS_Police_old

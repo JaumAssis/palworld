@@ -35,6 +35,14 @@ function prepareSchema(db) {
       delivered_at TEXT
     );
     CREATE INDEX IF NOT EXISTS idx_idle_gifts_player ON idle_gifts(player_id, delivered_at);
+    -- Votos do IdleHub já pagos (idlehub.js): o mesmo aviso pode chegar de novo. Ao reiniciar a conta, a linha fica, mas sem a pessoa.
+    CREATE TABLE IF NOT EXISTS idle_votes (
+      event TEXT PRIMARY KEY,
+      player_id INTEGER,
+      next_at INTEGER NOT NULL DEFAULT 0, -- quando o próximo voto dela dá prêmio
+      at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_votes_player ON idle_votes(player_id, next_at);
     CREATE TABLE IF NOT EXISTS idle_admin_log (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       admin TEXT NOT NULL,
@@ -81,6 +89,7 @@ function prepareSchema(db) {
       wins INTEGER NOT NULL DEFAULT 0,
       losses INTEGER NOT NULL DEFAULT 0,
       thief INTEGER NOT NULL DEFAULT 0,   -- até quando está com o debuff Ladrão
+      thief_times INTEGER NOT NULL DEFAULT 0, -- quantas vezes ele somou
       shield INTEGER NOT NULL DEFAULT 0,  -- até quando a base não pode ser invadida
       seen INTEGER NOT NULL               -- última vez que jogou, com folga de minutos
     );
@@ -197,6 +206,17 @@ function prepareSchema(db) {
       PRIMARY KEY (title_id, player_id)
     );
     CREATE INDEX IF NOT EXISTS idx_idle_title_people ON idle_title_people(player_id);
+    -- Bônus do servidor, para todos (bonuses.js). Horas em ms.
+    CREATE TABLE IF NOT EXISTS idle_bonuses (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      pt TEXT NOT NULL,
+      en TEXT NOT NULL,
+      bonus TEXT NOT NULL,        -- { xp: 100, coins: 50, ... }, em %
+      starts_at INTEGER NOT NULL,
+      ends_at INTEGER NOT NULL,
+      admin TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_bonuses ON idle_bonuses(ends_at);
     -- O que cada conta ainda pode ganhar (guard.js) e quantas gravações foram recusadas. Some quando a conta é reiniciada.
     CREATE TABLE IF NOT EXISTS idle_guard (
       player_id INTEGER PRIMARY KEY,
@@ -251,12 +271,15 @@ function prepareSchema(db) {
       ALTER TABLE idle_arena ADD COLUMN losses INTEGER NOT NULL DEFAULT 0;
       ALTER TABLE idle_arena DROP COLUMN arena; ALTER TABLE idle_arena DROP COLUMN fights; ALTER TABLE idle_arena DROP COLUMN week;`);
   }
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_arena') WHERE name = 'thief_times'").get()) db.exec('ALTER TABLE idle_arena ADD COLUMN thief_times INTEGER NOT NULL DEFAULT 0');
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_titles') WHERE name = 'icon'").get()) db.exec("ALTER TABLE idle_titles ADD COLUMN icon TEXT NOT NULL DEFAULT ''");
   // De onde veio cada item da fila: '' é presente do admin; os outros, da Invasão (arena.js), do Mercado (market.js) e da guilda (guilds.js).
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_gifts') WHERE name = 'source'").get()) db.exec("ALTER TABLE idle_gifts ADD COLUMN source TEXT NOT NULL DEFAULT ''");
   db.prepare("DELETE FROM idle_gifts WHERE source <> '' AND delivered_at < datetime('now', ?)").run(`-${RAID_DAYS} days`);
   for (const table of ['idle_raids', 'idle_duels']) db.prepare(`DELETE FROM ${table} WHERE at < ?`).run(Date.now() - RAID_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
+  db.prepare('DELETE FROM idle_votes WHERE at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
+  db.prepare('DELETE FROM idle_bonuses WHERE ends_at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_friends WHERE accepted = 0 AND created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_tickets WHERE answered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_gifts WHERE delivered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);

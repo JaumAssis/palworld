@@ -1,3 +1,4 @@
+import { isHuman } from './balance.js'
 import { fighterOf, placed } from './duelRules.js'
 
 // PvP: 5 Pals em um tabuleiro de 3 fileiras, sempre valendo pontos. A luta em si está em duelRules.js, e a fila, em backend/idle/queue.js.
@@ -10,7 +11,7 @@ export const ROW_BONUS = { front: { taken: 0.85 }, middle: {}, back: { cast: 1.1
 export const rowOf = (cell) => ROWS[Math.floor(CELLS.indexOf(cell) / COLUMNS)]
 export const AUTO_CELLS = ['c1', 'c3', 'c2', 'c11', 'c13'] // onde "preencher" põe os 5 mais fortes, em ordem
 
-export const boardOf = (save) => placed(save, CELLS, save.arena).slice(0, ARENA_TEAM)
+export const boardOf = (save) => placed(save, CELLS, save.arena).filter(([, pal]) => !isHuman(pal.species)).slice(0, ARENA_TEAM)
 
 // O tabuleiro de quem desafia fica embaixo; o do outro, em cima e espelhado.
 export function arenaSetup(mine, theirs, seed) {

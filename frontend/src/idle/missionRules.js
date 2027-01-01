@@ -3,13 +3,17 @@ import { coinsOf } from './balance.js'
 // Missões diárias e semanais: só as regras. Quem conta o progresso e entrega o prêmio é engine.js.
 // As fichas de chefe (token), que pagam o Boss e as Masmorras, vêm da semanal mais difícil e de uma das diárias.
 const DAY = 24 * 60 * 60 * 1000
-const BRASILIA = 3 * 60 * 60 * 1000 // a virada é à meia-noite de Brasília, igual para todos
+const BRASILIA = 3 * 60 * 60 * 1000 // tudo segue a hora de Brasília, igual para todos
+// O dia do calendário, que vira à meia-noite: é dele que saem as semanas.
 export const dayOf = (now) => Math.floor((now - BRASILIA) / DAY)
+// O que é do dia (missões, Masmorras, procurado, presente e sorteio grátis do Bless) vira antes, às CLAIM_HOUR: daí em diante já vale o dia seguinte.
+export const CLAIM_HOUR = 18
+const EARLY = (24 - CLAIM_HOUR) * 60 * 60 * 1000
+export const claimDayOf = (now) => dayOf(now + EARLY)
 export const weekOf = (day) => Math.floor((day + 3) / 7) // vira na segunda-feira
 export function timeLeft(now) {
-  const day = dayOf(now)
-  const until = (next) => Math.ceil((next * DAY + BRASILIA - now) / 60000) // minutos
-  return { daily: until(day + 1), weekly: until((weekOf(day) + 1) * 7 - 3) }
+  const until = (next, early = 0) => Math.ceil((next * DAY + BRASILIA - early - now) / 60000) // minutos
+  return { daily: until(claimDayOf(now) + 1, EARLY), weekly: until((weekOf(dayOf(now)) + 1) * 7 - 3) }
 }
 
 // A semana dos eventos, como a Arena: vira no domingo, à 00:00 de Brasília. eventLeft é quanto falta, em minutos.
@@ -53,7 +57,7 @@ export const missionsOn = (day) => [...dailyOn(day), ...WEEKLY]
 export const MISSION_IDS = [...DAILY, ...WEEKLY].map(({ id }) => id)
 
 // Presente diário: um por dia, em sequência; depois do último, recomeça. Quem falta continua de onde parou.
-// O progresso guarda { day, step }: o dia do último presente e quantos já foram desta volta.
+// O progresso guarda { day, step }: o dia (claimDayOf) do último presente e quantos já foram desta volta.
 export const GIFT_DAYS = [
   { kills: 300, items: [] },
   { kills: 0, items: [{ kind: 'sphere', id: 'ultra', amount: 5 }] },

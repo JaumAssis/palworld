@@ -8,8 +8,8 @@ import { feetOf, palSize } from './palSize'
 
 // Um trecho bonito e aberto de cada mapa: [x, y] do centro.
 const VIEW = {
-  meadow: [1270, 645], woods: [1390, 555], beach: [1990, 870], hills: [1330, 240], swamp: [430, 420], desert: [1570, 1140],
-  night: [1810, 960], snow: [1570, 1140], volcano: [370, 960], sakura: [1090, 600], sanctuary: [970, 1320],
+  meadow: [1270, 645], bamboo: [1180, 760], woods: [1390, 555], beach: [1990, 870], reserve: [1180, 760], desert: [1570, 1140],
+  snow: [1570, 1140], volcano: [370, 960], sakura: [1090, 600], fallen: [1180, 760], sky: [970, 1320], worldtree: [1180, 760],
 }
 const SHOWN = 3
 const family = (id) => id.split('_')[0]

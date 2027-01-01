@@ -93,7 +93,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
   });
   router.param('provider', (req, res, next, name) => (ready.includes(name) ? next() : res.status(404).json({ error: 'not_found' })));
 
-  // Quem ainda não entrou não precisa de uma sessão de 7 dias guardada só por ter clicado no botão.
+  // Quem ainda não entrou não precisa de uma sessão longa guardada só por ter clicado no botão.
   const brief = (req) => {
     if (!req.session.userId && !req.session.idleAdmin) req.session.cookie.maxAge = WAIT_MS;
   };

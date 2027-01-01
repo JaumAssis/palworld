@@ -1,4 +1,4 @@
-import { dayOf } from './missionRules.js'
+import { claimDayOf } from './missionRules.js'
 
 // Bless: a estátua de Jetragon sorteia um bônus (stat) e quantas estrelas ele tem (tier, de 1 a 5). Um por vez.
 // Quanto vale cada bônus, em %, de 1 a 5 estrelas. Os nomes são os de totalOf, em gearRules.js.
@@ -23,14 +23,14 @@ export function drawBless(random) {
   const tier = 1 + Math.max(0, TIER_ODDS.findIndex((odds) => (left -= odds) < 0))
   return { stat: STATS[Math.floor(random() * STATS.length)], tier }
 }
-export const costNow = (bless, now) => (bless.day === dayOf(now) ? BLESS_COST : 0)
+export const costNow = (bless, now) => (bless.day === claimDayOf(now) ? BLESS_COST : 0)
 // O bônus que está valendo, no formato das peças: { atk: 10 }.
 export const blessBonus = ({ stat, tier, until }, now) => (until > now ? { [stat]: BLESSINGS[stat][tier - 1] } : {})
 
-// Progresso salvo. day: o dia do último sorteio grátis; until: quando acaba, em ms.
+// Progresso salvo. day: o dia (claimDayOf) do último sorteio grátis; until: quando acaba, em ms.
 export const newBless = () => ({ day: 0, stat: '', tier: 0, until: 0 })
 export function loadBless(raw, now) {
-  const day = Number.isFinite(raw?.day) ? Math.min(dayOf(now), Math.max(0, Math.floor(raw.day))) : 0
+  const day = Number.isFinite(raw?.day) ? Math.min(claimDayOf(now), Math.max(0, Math.floor(raw.day))) : 0
   const good = STATS.includes(raw?.stat) && Number.isInteger(raw.tier) && raw.tier >= 1 && raw.tier <= TIER_MAX && raw.until > now
   // Nunca além do máximo, para o relógio adiantado do aparelho não a esticar.
   return good ? { day, stat: raw.stat, tier: raw.tier, until: Math.min(raw.until, now + BLESS_MS) } : { ...newBless(), day }

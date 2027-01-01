@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BLESSINGS, BLESS_COST, BLESS_HOURS, TIER_MAX, TIER_ODDS } from './blessRules'
+import { CLAIM_HOUR } from './missionRules'
 import { statLine } from './gearText'
 import { span } from './clock'
 import { useIdleText } from './strings'
@@ -73,6 +74,7 @@ export default function Bless({ engine, game }) {
               </div>
             </>
           ) : <button className="ph-btn" title={t(poor ? 'nestPoor' : 'tipBless')} disabled={poor} onClick={tier > 0 ? () => ask(true) : draw}>{t('blessDraw')}: {price}</button>}
+          {!spin && cost > 0 && <small>{t('blessNext')} {span(game.quests.left.daily)}</small>}
         </div>
       </div>
       <div ref={table} className={`ph-card ph-wiki-table${spin ? ' ph-spinning' : ''}`}>
@@ -81,7 +83,7 @@ export default function Bless({ engine, game }) {
           <tbody>{Object.entries(BLESSINGS).map(([id, values]) => <tr key={id}><th scope="row">{t(`buff_${id}`)}</th>{values.map((value, n) => <td key={n} className={lit.stat === id && lit.tier === n + 1 ? 'ph-blessed' : undefined}>+{value}%</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p className="ph-card">{t('blessNote').replace('{hours}', BLESS_HOURS).replace('{cost}', BLESS_COST)}</p>
+      <p className="ph-card">{t('blessNote').replace('{hours}', BLESS_HOURS).replace('{cost}', BLESS_COST).replace('{hour}', CLAIM_HOUR)}</p>
     </div>
   )
 }

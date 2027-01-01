@@ -1,13 +1,15 @@
 import { BOSSES, FLOORS } from './balance.js'
 import { LEADER_FOES } from './leaderRules.js'
+import { periodOf, wantedFoe } from './wantedRules.js'
 
 // Lutas em grupo: até 4 pessoas contra o mesmo chefe. Cada um roda a sua luta, e o que todos fizeram é somado (engine.js).
 export const PARTY_MAX = 4
 
-// O inimigo de uma sala. which: boss, tower, leaders ou dungeon; n: a posição na lista ou, nas Masmorras, o andar escolhido; grade: a
-// dificuldade do líder. As Masmorras não têm um inimigo só: undefined.
-export function foeOf({ which, n, grade = 0 }) {
+// O inimigo de uma sala. which: boss, tower, leaders, wanted ou dungeon; n: a posição na lista ou, nas Masmorras, o andar escolhido; grade: a
+// dificuldade do líder ou, nos Procurados, 0 para o do dia e 1 para o da semana. As Masmorras não têm um inimigo só: undefined.
+export function foeOf({ which, n, grade = 0 }, now = Date.now()) {
   if (which === 'leaders') return LEADER_FOES[n]?.[grade]
+  if (which === 'wanted') return wantedFoe(n, grade, periodOf(now, grade))
   return { boss: BOSSES, tower: FLOORS }[which]?.[n]
 }
 

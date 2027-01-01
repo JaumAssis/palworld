@@ -1,0 +1,83 @@
+﻿UNIDADE LIMPADORA DOS CAÇADORES CLANDESTINOS (Syndicate Cleaner) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+O lança-chamas alcança bem longe e deixa queimando. Roupa resistente ao calor ajuda muito.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 40, ângulo de 90 ou 180 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA          NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Lança-chamas  20 a 50  2.720 a 5.525  175 a 288  200 a 425  1x              1x               1x
+Invasão (fora da lista atual)  Lança-chamas  -        -              -          -          1x              1x               1x
+As duas plataformas maiores    Lança-chamas  55 a 57  7.050 a 7.270  203 a 207  462 a 478  20x             1x               1x
+Plataforma de Teste            Lança-chamas  19       2.626          171        192        1x              1x               3,125x
+Plataforma de Feybreak         Lança-chamas  57       7.270          207        478        10x             1x               1,875x
+Missão                         Lança-chamas  40       4.590          250        350        1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA          VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Lança-chamas  100   50      30                    100     1,7x                   Hunter_FlameThrower
+Invasão (fora da lista atual)  Lança-chamas  100   100     100                   100     1,7x                   Hunter_FlameThrower_Invader
+As duas plataformas maiores    Lança-chamas  100   25      100                   100     2x                     Hunter_FlameThrower_Oilrig
+Plataforma de Teste            Lança-chamas  100   50      30                    100     1,7x                   Hunter_FlameThrower_MiiniOilrig
+Plataforma de Feybreak         Lança-chamas  100   25      100                   100     2x                     Hunter_FlameThrower_LargeOilrig
+Missão                         Lança-chamas  100   50      30                    100     1,7x                   Quest_Hunter_FlameThrower
+
+STATUS POR NÍVEL (versão comum, lança-chamas)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      944    104     58
+5      1.318  119     88
+10     1.785  138     125
+20     2.720  175     200
+30     3.655  212     275
+40     4.590  250     350
+50     5.525  288     425
+60     6.460  325     500
+70     7.395  362     575
+80     8.330  400     650
+
+ONDE APARECE
+- Acampamentos inimigos: nível 20 a 35
+- Plataforma de Teste (160, -280): 2 pontos, nível 19
+- Plataforma da Ilha Pantanosa (580, -430): 9 pontos, nível 55
+- Plataforma de Feybreak (-1730, -1450): 10 pontos, nível 57
+- Missão: -477, -539 (perto de Vulcão Obsidiano, Vulcão), nível 40
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                        FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Assalto dos Caçadores Clandestinos  21 a 40  32                2
+Tropa de Elite dos Caçadores Clandestinos    41 a 60  42                2
+Tropa Lendária dos Caçadores Clandestinos    61 a 80  50                2
+
+O QUE DERRUBA
+Comum (lança-chamas), Missão (lança-chamas):
+  ITEM              QUANTIDADE  CHANCE
+  Esfera Mega       1 a 2       40%
+  Moeda de Ouro     50 a 200    40%
+  Chave de Bronze   1           1%
+  Órgão de Ignição  1           50%
+
+Invasão (fora da lista atual) (lança-chamas):
+  ITEM                  QUANTIDADE  CHANCE
+  Esfera Mega           1 a 2       100%
+  Moeda de Ouro         50 a 200    100%
+  Chave de Bronze       1           1%
+  Órgão de Ignição      1           100%
+  Alma de Pal Média     1           30%
+  Livro de Prática (M)  1           50%
+
+As duas plataformas maiores (lança-chamas), Plataforma de Feybreak (lança-chamas):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   100 a 300   40%
+  Óleo cru        1           30%
+  Chave de Prata  1           1%
+
+Plataforma de Teste (lança-chamas):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   100 a 200   40%
+  Óleo cru        1           15%
+  Chave de Prata  1           1%

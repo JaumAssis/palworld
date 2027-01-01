@@ -1,0 +1,42 @@
+﻿ANCIÃO (Elder) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Chefe da missão do Harold. É a versão chefe do Esmagador: grande, com metralhadora giratória, e recebe só 24% do dano.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 180 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA                    NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Missão  Metralhadora giratória  -      -     -       -       1x              0,24x            1,5x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO  ARMA                    VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Missão  Metralhadora giratória  100   50      20                    50      1,7x                   BOSS_Hunter_Fat_GatlingGun_Quest_StrongOldMan
+
+STATUS POR NÍVEL (versão missão, metralhadora giratória)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      944    104     54
+5      1.318  119     69
+10     1.785  138     88
+20     2.720  175     125
+30     3.655  212     162
+40     4.590  250     200
+50     5.525  288     238
+60     6.460  325     275
+70     7.395  362     312
+80     8.330  400     350
+
+ONDE APARECE
+Em missão, com Iniciantes, Agentes e Elites. Não achei o local.
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  2           100%
+  Esfera Giga                       1 a 2       40%
+  Moeda de Ouro                     100 a 300   40%
+  Chave de Bronze                   1           1%
+  Munição Inferior                  2 a 3       100%

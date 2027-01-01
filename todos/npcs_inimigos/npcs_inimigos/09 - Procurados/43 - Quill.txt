@@ -1,0 +1,27 @@
+﻿MÉDICO NÃO LICENCIADO BEM-INTENCIONADO QUILL (Well-Meaning Quack Quill) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 43
+Arma: Besta
+Onde: -195, 481 (perto de Montanha Sagrada da Prata Alva, Neve)
+Acompanhado de: Sibelyx (Pal)
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 43
+Vida:             4.580
+Vida na prática:  45.800 (contando que ele recebe só 10% do dano)
+Ataque:           261
+Defesa:           82
+Dano que causa:   10x
+
+STATUS BASE
+Vida 20 | Ataque 50 | Corpo a corpo 20 | Defesa 10 | Multiplicador de vida 4x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  3           100%
+  Pão                               1 a 2       100%
+  Moeda de Ouro                     10 a 100    40%
+  Remédio                           1           50%
+
+Código no jogo: BOSS_Male_People02

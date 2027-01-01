@@ -1,0 +1,37 @@
+﻿FIA (Fia) - PALWORLD 1.1
+Grupo: Mercenários e domadores
+
+COMO LUTA
+A Fia é uma personagem de missão. Esta é a versão hostil dela, com fuzil laser: 4 vezes a vida e o dano normais, e recebe só 25% do dano.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA         NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum   Fuzil laser  -      -     -       -       4x              0,25x            0,1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO  ARMA         VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum   Fuzil laser  20    50      20                    40      4x                     Female_SurveyGirl04
+
+STATUS POR NÍVEL (versão comum, fuzil laser)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      2.060  104     53
+5      2.300  119     65
+10     2.600  138     80
+20     3.200  175     110
+30     3.800  212     140
+40     4.400  250     170
+50     5.000  288     200
+60     5.600  325     230
+70     6.200  362     260
+80     6.800  400     290
+
+ONDE APARECE
+Em missão. Não achei o local.
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

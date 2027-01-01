@@ -1,0 +1,15 @@
+﻿DOMADORES DE EVENTO - PALWORLD 1.1
+Grupo: Mercenários e domadores
+
+COMO FUNCIONAM
+Aparecem nos eventos aleatórios do mapa. Cada um vem com um Pal do mesmo nível.
+O gamever.io diz que dá para capturar o Pal depois de derrotar o domador.
+As fontes não confirmam se eles atacam primeiro ou se esperam o jogador, e não dão os status deles nesses eventos.
+
+DOMADOR               NOME EM INGLÊS           NÍVEL E PAL
+Domador Inexperiente  Newbie Pal Tamer         9 com Bristla, 10 com Gobfin, 11 com Ribbuny
+Domadora em Ascensão  Up-and-Coming Pal Tamer  16 com Jolthog Cryst, 17 com Univolt, 18 com Surfent Terra
+Domador Insensível    Cruel Pal Tamer          26 com Hangyu Cryst ou Helzephyr, 27 com Maraith
+Domadora Veterana     Veteran Pal Tamer        35 com Digtoise ou Woolipop, 36 com Cryolinx
+Domador Aguerrido     Vigorous Pal Tamer       40 com Elphidran Aqua, 43 com Kitsun, 44 com Ragnahawk
+Domadora Proficiente  Master Pal Tamer         48 com Relaxaurus Lux, 49 com Felbat, 50 com Lyleen Noct

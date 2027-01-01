@@ -1,0 +1,27 @@
+﻿INCENDIÁRIA FLARE (Pyromaniac Flare) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 38
+Arma: Lança-chamas
+Onde: -520, -755 (perto de Vila de Pescadores no Ermo, Vulcão)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 38
+Vida:             3.210
+Vida na prática:  13.375 (contando que ele recebe só 24% do dano)
+Ataque:           242
+Defesa:           78
+Dano que causa:   2x
+
+STATUS BASE
+Vida 20 | Ataque 50 | Corpo a corpo 20 | Defesa 10 | Multiplicador de vida 3x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  2           100%
+  Pão                               1 a 2       100%
+  Moeda de Ouro                     10 a 100    40%
+  Órgão de Ignição                  1 a 2       100%
+
+Código no jogo: BOSS_Female_People

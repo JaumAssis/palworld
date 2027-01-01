@@ -1,0 +1,27 @@
+﻿PROFISSIONAL DAS FUGAS PHANTOM (Escape Artist Phantom) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 36
+Arma: Pistola
+Onde: 533, 133 (perto de Devastações da Guerra, Campos)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 36
+Vida:             3.160
+Vida na prática:  13.167 (contando que ele recebe só 24% do dano)
+Ataque:           235
+Defesa:           185
+Dano que causa:   3x
+
+STATUS BASE
+Vida 50 | Ataque 50 | Corpo a corpo 20 | Defesa 50 | Multiplicador de vida 2x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  2           100%
+  Pão                               1 a 2       40%
+  Moeda de Ouro                     10 a 100    40%
+  Chave de Ouro                     1           10%
+
+Código no jogo: BOSS_Male_DesertPeople

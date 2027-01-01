@@ -1,0 +1,35 @@
+﻿ARMA SECRETA DOS CAÇADORES CLANDESTINOS HELICÓPTERO ARMADO (Syndicate Secret Weapon Attack Chopper) - PALWORLD 1.1
+Grupo: Máquinas
+
+COMO LUTA
+Chefe da plataforma de Feybreak. Surge quando o jogador tenta abrir o baú grande, e o baú só abre depois da vitória. Lança-mísseis teleguiado acerta com facilidade; o lança-foguetes causa mais dano, mas erra mais.
+
+Campo de visão: alcance 25, ângulo de 90 graus
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA                      NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum   Armas da própria máquina  -      -     -       -       0,5x            1x               46x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO  ARMA                      VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum   Armas da própria máquina  100   50      100                   50      100x                   SecurityDrone
+
+STATUS POR NÍVEL (versão comum, armas da própria máquina)
+NÍVEL  VIDA     ATAQUE  DEFESA
+1      55.500   104     54
+5      77.500   119     69
+10     105.000  138     88
+20     160.000  175     125
+30     215.000  212     162
+40     270.000  250     200
+50     325.000  288     238
+60     380.000  325     275
+70     435.000  362     312
+80     490.000  400     350
+
+ONDE APARECE
+Plataforma de Feybreak (-1730, -1450), guardando o baú grande. Nível não informado nas fontes.
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

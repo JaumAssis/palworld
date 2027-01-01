@@ -67,6 +67,13 @@ app.use('/api', apiLimiter);
 // Outro site aberto no navegador da pessoa não pode agir em nome dela.
 app.use((req, res, next) => (fromHere(req) ? next() : res.status(403).json({ error: 'wrong_origin' })));
 // O progresso do Palidle é grande, então só é lido mais abaixo, depois de saber que há alguém na conta.
+// Nem o aviso de voto do IdleHub, que é conferido byte a byte (backend/idle/idlehub.js).
+try {
+  app.use('/api/idlehub', require('./idle/idlehub').createVoteRouter(require('./idle/db')));
+} catch (err) {
+  console.error('[idlehub] rota desativada:', err.message);
+  app.use('/api/idlehub', (_req, res) => res.sendStatus(503)); // o IdleHub tenta de novo mais tarde
+}
 const readJson = express.json();
 app.use((req, res, next) => (req.path === '/api/idle/save' ? next() : readJson(req, res, next)));
 
@@ -96,13 +103,14 @@ const sessionMiddleware = session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
+  rolling: true, // cada uso do site renova o prazo: quem deixa o jogo aberto não é desconectado
   proxy: true, // idem trust proxy acima — precisa dos dois pra express-session confiar no X-Forwarded-Proto
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
     // 'auto': no HTTPS o cookie só viaja por HTTPS; no computador de quem desenvolve, sem HTTPS, continua funcionando.
     secure: process.env.COOKIE_SECURE === 'true' ? true : 'auto',
-    maxAge: 1000 * 60 * 60 * 24 * 7 // 7 dias
+    maxAge: SqliteSessionStore.MAX_AGE_MS // sem usar o site por este tempo, entra de novo
   }
 });
 app.use(sessionMiddleware);
@@ -3792,7 +3800,7 @@ const adminLoginLimiter = rateLimit({
   message: { error: 'too_many_attempts' }
 });
 
-// O acesso de admin acaba antes da sessão de jogador, que dura 7 dias.
+// O acesso de admin acaba antes da sessão de jogador, que se renova com o uso.
 const ADMIN_SESSION_MS = 8 * 60 * 60 * 1000;
 const isAdminNow = (req) => Boolean(req.session.isAdmin) && req.session.adminUntil > Date.now();
 

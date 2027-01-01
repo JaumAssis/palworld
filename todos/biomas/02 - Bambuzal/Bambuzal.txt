@@ -1,0 +1,66 @@
+BAMBUZAL (Bamboo Groves) - PALWORLD 1.1
+Encostas cobertas de bambu entre os campos e o vulcão. À noite fica cheio de Loupmoon e Cawgnito.
+
+Clima: Ameno
+Nível dos Pals: 2 a 43
+Espécies soltas: 31
+Recursos (pontos aproximados): Minério Metálico (160), Carvão Mineral (44), Enxofre (41)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Confins do Bambuzal                         Deep Bamboo Thicket                   -         -319, -115
+Vale dos Bambuzais                          Bamboo Groves                         10 a 20   -229, -312
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+005   Fuack               Água                    10 a 14   Dia e noite   4
+007   Celaray             Água                    2 a 12    Dia e noite   32
+010   Herbil              Folha / Normal          10 a 15   Dia e noite   158
+015B  Jolthog Cryst       Gelo                    20 a 24   Dia e noite   63
+016   Depresso            Sombra                  13 a 24   Só à noite    165
+019   Hoocrates           Sombra                  18 a 22   Só à noite    140
+033   Direhowl            Normal                  11 a 14   Dia e noite   158
+035   Swee                Gelo                    18 a 22   Dia e noite   55
+036   Sweepa              Gelo                    25 a 28   Dia e noite   55
+038   Hangyu              Terra                   18 a 22   Dia e noite   132
+041   Azurobe             Água / Dragão           35 a 38   Dia e noite   13
+043   Kelpsea             Água                    10 a 14   Dia e noite   28
+044   Ribbuny             Normal                  10 a 22   Dia e noite   47
+044B  Ribbuny Botan       Folha                   18 a 24   Dia e noite   86
+049   Galeclaw            Normal                  11 a 15   Dia e noite   158
+051   Nitewing            Normal                  12 a 16   Dia e noite   33
+054   Univolt             Eletricidade            20 a 24   Dia e noite   54
+055   Gobfin              Água                    14 a 17   Dia e noite   24
+056   Loupmoon            Sombra                  14 a 35   Só à noite    432
+057   Cawgnito            Sombra                  14 a 35   Só à noite    432
+062   Puffolt             Eletricidade            18 a 21   Dia e noite   63
+064   Vanwyrm             Fogo / Sombra           20 a 35   Dia e noite   33
+064B  Vanwyrm Cryst       Gelo / Sombra           23 a 37   Só à noite    33
+071   Tarantriss          Sombra                  30 a 33   Dia e noite   1
+075   Surfent             Água                    12 a 16   Dia e noite   6
+081   Elgrove             Folha                   24 a 26   Dia e noite   63
+087   Mammorest           Folha / Terra           26 a 38   Dia e noite   97
+094   Relaxaurus          Dragão / Água           30 a 43   Dia e noite   13
+108   Broncherry          Folha                   35 a 38   Dia e noite   86
+109   Dumud               Terra / Água            22 a 25   Dia e noite   63
+144   Mimog               Normal                  10 a 36   Dia e noite   408
+
+PALS DA PESCA
+Celaray, Croajiro, Fuack, Jelliette, Jellroy, Kelpsea, Pengullet, Turtacle
+Só na pesca aqui: Croajiro, Jelliette, Jellroy, Pengullet, Turtacle
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+18      Nitewing            -276, -70       Confins do Bambuzal
+25      Bushi               -203, -346      Vale dos Bambuzais (Reino Selado)
+25      Fenglope            -258, -458      Vale dos Bambuzais
+30      Blazehowl           -256, -131      Confins do Bambuzal (Reino Selado)
+35      Tarantriss          -343, -252      Vale dos Bambuzais
+40      Azurobe             -176, -266      Vale dos Bambuzais
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

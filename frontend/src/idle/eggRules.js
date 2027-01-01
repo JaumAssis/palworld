@@ -37,7 +37,8 @@ const pick = (list, random) => list[Math.floor(random() * list.length)]
 export const drawEgg = (rare, random) => keyOf(pick(EGG_TYPES, random), rare)
 export const WILD_EGG = 1 / 10000 // por derrotado nas áreas: um a cada 8 ou 9 horas de caçada, mais ou menos
 export const WILD_RARE = 1 / 10 // destes, quantos são raros
-export const wildEgg = (species, random) => (random() < WILD_EGG ? keyOf(pick(SPECIES[species].el, random), random() < WILD_RARE) : null)
+// more: o bônus do servidor, em %.
+export const wildEgg = (species, random, more = 0) => (random() < WILD_EGG * (1 + more / 100) ? keyOf(pick(SPECIES[species].el, random), random() < WILD_RARE) : null)
 
 // A incubadora: quanto demora, em tempo real, mesmo com o jogo fechado, e quantos Dogecoins custa abrir cada vaga.
 const HOUR = 60 * 60 * 1000

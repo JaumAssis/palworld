@@ -74,4 +74,4 @@ function createTitles(db) {
   };
 }
 
-module.exports = { createTitles, cleanTitle, SPECIAL };
+module.exports = { createTitles, cleanTitle, cleanName, SPECIAL };

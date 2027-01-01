@@ -1,0 +1,61 @@
+﻿ELITE DO POVO DECAÍDO (Feybreak Berserker) - PALWORLD 1.1
+Facção: Povo Decaído (Feybreak Warriors)
+
+COMO LUTA
+A elite da ilha, com lança-mísseis ou lança-foguetes e 80% a mais de vida.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 180 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA            NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Lança-mísseis   50 a 60  5.850 a 6.840  475 a 550  425 a 500  1x              1x               1x
+Comum                          Lança-foguetes  60       6.840          550        500        1x              1x               1x
+Guarda de torre                Lança-mísseis   -        -              -          -          10x             1x               1x
+Invasão (fora da lista atual)  Lança-mísseis   -        -              -          -          1,5x            1x               1,5x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA            VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Lança-mísseis   100   100     100                   100     1,8x                   Viking_Elite
+Comum                          Lança-foguetes  100   100     100                   100     1,8x                   Viking_RocketLauncher
+Guarda de torre                Lança-mísseis   100   100     100                   100     12x                    VikingElite_Tower
+Invasão (fora da lista atual)  Lança-mísseis   100   100     100                   100     1,8x                   Viking_Elite_Invader
+
+STATUS POR NÍVEL (versão comum, lança-mísseis)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      999    108     58
+5      1.395  138     88
+10     1.890  175     125
+20     2.880  250     200
+30     3.870  325     275
+40     4.860  400     350
+50     5.850  475     425
+60     6.840  550     500
+70     7.830  625     575
+80     8.820  700     650
+
+ONDE APARECE
+- Acampamentos inimigos: nível 58
+
+INVASÕES À BASE (região: Terra Decaída)
+GRUPO                                  FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Salteadores do Povo Decaído            21 a 40  50                2
+Malfeitores do Povo Decaído            41 a 60  56                3
+Guerreiros alucinados do Povo Decaído  61 a 80  60                2 a 3
+
+O QUE DERRUBA
+Comum (lança-mísseis):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%
+
+Comum (lança-foguetes):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%
+  Míssil          1           100%
+
+Guarda de torre (lança-mísseis), Invasão (fora da lista atual) (lança-mísseis):
+  Nenhum item listado na fonte.

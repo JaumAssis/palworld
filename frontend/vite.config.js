@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { SPECIES } from './src/idle/species.js'
+import { HUMANS } from './src/idle/humans.js'
 import { PAGE, SITE } from './src/idle/page.js'
 
 // Os sprites do Palidle ficam em todos/. Este plugin publica em /__palidle/ só os que o jogo usa
@@ -16,6 +17,12 @@ function palidleSprites() {
       [`${id}_ko`, `desmaiados/${id}.png`],
       ...(floor[2] ? [[`${id}_lucky`, `sprites_variantes/lucky/${id}.png`]] : []),
       ...(floor[3] ? [[`${id}_predator`, `sprites_variantes/predador/${id}.png`]] : []),
+    ]),
+    // Os humanos: a folha vem de todos/; a do desmaio e a da aura foram geradas por scripts/palidle_people.py.
+    ...Object.entries(HUMANS).flatMap(([id, { file, floor }]) => [
+      [id, `npcs_inimigos/npcs_inimigos_pixel/${file}`],
+      ...(floor[1] ? [[`${id}_ko`, `../frontend/src/idle/people/${id}_ko.png`]] : []),
+      ...(floor[3] ? [[`${id}_predator`, `../frontend/src/idle/people/${id}_predator.png`]] : []),
     ]),
     ...['jogador', 'jogadora'].map((id) => [id, `Player/${id}.png`]),
     ...spheres.map((id) => [`${id}_sphere`, `spheres/${id}_sphere.png`]),
@@ -62,6 +69,7 @@ export function idleHtml(html) {
   const data = { '@context': 'https://schema.org', '@type': 'VideoGame', name: 'Palidle', url, image, description, gamePlatform: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } }
   return [
     [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+    [/<link rel="icon"[^\n]*/, `<link rel="icon" type="image/png" href="${PAGE.icon}" />\n    <link rel="apple-touch-icon" href="${PAGE.appIcon}" />`],
     [/<meta name="description"[^>]*>/, `<meta name="description" content="${description}" />`],
     [/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`],
     [/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`],

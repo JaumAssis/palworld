@@ -1,0 +1,26 @@
+﻿DEVORADOR DE GENTE GNAW (Cannibal Gnaw) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 57
+Arma: Fuzil de assalto
+Onde: -740, -1003 (perto de Terra das Cinzas Queimadas, Terra Decaída)
+Acompanhado de: Guerreiros do Povo Decaído
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 57
+Vida:             5.452
+Vida na prática:  27.262 (contando que ele recebe só 20% do dano)
+Ataque:           528
+Defesa:           478
+Dano que causa:   10x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 100 | Defesa 100 | Multiplicador de vida 1,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  4           100%
+  Moeda de Ouro                     200 a 400   50%
+  Chave de Prata                    1           2%
+
+Código no jogo: BOSS_Viking

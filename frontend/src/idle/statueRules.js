@@ -30,17 +30,18 @@ export const MIMOG_AT = MEDALS[0].at
 
 // Onde cada uma cai. A de Lifmunk cai em todos os ambientes, porque o máximo dela pede 100.
 export const FOUND = {
-  meadow: ['lamball', 'cattiva'],
-  woods: ['tanzee', 'depresso'],
+  meadow: ['lamball', 'cattiva', 'rooby'],
+  bamboo: ['tanzee', 'lamball'],
   beach: ['pengullet', 'cattiva', 'relaxaurus'],
-  hills: ['rooby', 'lamball'],
-  swamp: ['depresso', 'munchill'],
-  desert: ['herbil', 'rooby', 'lunaris'],
-  night: ['depresso', 'cattiva', 'yakumo'],
-  snow: ['pengullet', 'munchill', 'lunaris'],
+  woods: ['tanzee', 'depresso', 'munchill'],
+  reserve: ['depresso', 'herbil'],
   volcano: ['rooby', 'herbil'],
+  desert: ['herbil', 'rooby', 'lunaris'],
+  snow: ['pengullet', 'munchill', 'lunaris'],
   sakura: ['tanzee', 'munchill', 'relaxaurus'],
-  sanctuary: ['lamball', 'tanzee', 'herbil', 'yakumo'],
+  fallen: ['depresso', 'cattiva', 'yakumo'],
+  sky: ['pengullet', 'herbil', 'yakumo'],
+  worldtree: ['lamball', 'tanzee', 'cattiva'],
 }
 export const biomesOf = (id) => Object.keys(FOUND).filter((biome) => id === 'lifmunk' || FOUND[biome].includes(id))
 export const EFFIGY_CHANCE = 1 / 1000 // por derrotado nas áreas: 0,1%

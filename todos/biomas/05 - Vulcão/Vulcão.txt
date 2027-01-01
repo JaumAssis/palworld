@@ -1,0 +1,61 @@
+VULCÃO (Volcano) - PALWORLD 1.1
+Montanha com lava no sudoeste da ilha principal. A maioria dos Pals é de Fogo. Pisar na lava queima.
+
+Clima: Quente: tira vida sem roupa contra calor
+Nível dos Pals: 18 a 54
+Espécies soltas: 27
+Recursos (pontos aproximados): Minério Metálico (158), Enxofre (155), Carvão Mineral (56), Óleo cru (33)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Areias Áridas                               Dry Sandy Beach                       -         -606, -667
+Destroços da Cidade Fortificada             Ruined Fortress City                  -         -601, -214
+Sopé do Vulcão                              Foot of the Volcano                   -         -364, -377
+Vila de Pescadores no Ermo                  Fisherman's Point                     -         -474, -750
+Vulcão Obsidiano                            Mount Obsidian                        30 a 40   -587, -484
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+005B  Fuack Ignis         Água / Fogo             32 a 36   Dia e noite   34
+025   Flambelle           Fogo                    18 a 33   Dia e noite   132
+037   Turtacle            Água                    34 a 39   Dia e noite   32
+037B  Turtacle Terra      Água / Terra            40 a 45   Dia e noite   32
+043B  Kelpsea Ignis       Fogo                    20 a 22   Dia e noite   35
+055   Gobfin              Água                    22 a 26   Dia e noite   14
+055B  Gobfin Ignis        Fogo                    34 a 39   Dia e noite   74
+058   Arsox               Fogo                    20 a 27   Dia e noite   78
+064   Vanwyrm             Fogo / Sombra           30 a 32   Dia e noite   72
+073   Leezpunk            Sombra                  21 a 32   Dia e noite   158
+073B  Leezpunk Ignis      Fogo                    28 a 36   Dia e noite   50
+078   Wixen               Fogo                    23 a 34   Dia e noite   26
+082   Lunaris             Normal                  25 a 29   Dia e noite   6
+085   Bushi               Fogo                    25 a 43   Dia e noite   384
+091   Incineram           Fogo / Sombra           30 a 40   Dia e noite   105
+093   Pyrin               Fogo                    30 a 38   Dia e noite   76
+093B  Pyrin Noct          Fogo / Sombra           34 a 42   Só à noite    384
+094   Relaxaurus          Dragão / Água           40 a 43   Dia e noite   2
+097   Ghangler            Sombra / Água           50 a 54   Dia e noite   13
+104   Ragnahawk           Fogo                    32 a 38   Dia e noite   129
+105   Moldron             Fogo / Terra            32 a 38   Dia e noite   65
+109   Dumud               Terra / Água            20 a 39   Dia e noite   101
+109B  Dumud Gild          Terra / Água            25 a 45   Dia e noite   101
+112   Blazehowl           Fogo                    35 a 38   Dia e noite   35
+112B  Blazehowl Noct      Fogo / Sombra           35 a 48   Só à noite    384
+129   Reptyro             Fogo / Terra            46 a 48   Dia e noite   5
+144   Mimog               Normal                  20 a 39   Dia e noite   384
+
+PALS DA PESCA
+Dumud, Fuack Ignis, Gloopie, Kelpsea Ignis, Killamari Primo
+Só na pesca aqui: Gloopie, Killamari Primo
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+50      Reptyro             -548, -433      Vulcão Obsidiano
+52      Blazamut            -737, -332      Destroços da Cidade Fortificada
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

@@ -1,4 +1,4 @@
-"""Gera a capa do Palidle, a imagem que aparece quando alguém manda o link da /idle.
+"""Gera a capa do Palidle: a que aparece quando alguém manda o link da /idle e a deitada, 16:9, para divulgar em outros sites.
 
 Uso: python scripts/palidle_cover.py public      (de frontend/; precisa de pillow)
 
@@ -13,7 +13,9 @@ from PIL import Image, ImageDraw
 
 SRC = Path('src/idle')
 SPRITES = Path('../todos')
-W, H = 1200, 630
+W, H = 1200, 630  # a do link; main troca pela deitada na segunda volta
+WIDE = 1280, 720
+SHOW = Path('../divulgacao')
 DOT = 3
 INK = '#0d0d1b'
 GROUND = 572  # onde todos pisam
@@ -53,7 +55,7 @@ def title(draw, dot, top):
         draw.rectangle(box(cx, cy), fill=colors[cy])
 
 
-def phrase(draw, words, dot, top, middle=W // 2):
+def phrase(draw, words, dot, top):
     """Uma linha com o alfabeto do jogo. *palavra* sai em amarelo."""
     text = (SRC / 'PixelText.jsx').read_text('utf-8')
     font = dict(re.findall(r"'?([A-Z\d.,!?])'?: '([#. ]+)'", text))
@@ -72,26 +74,36 @@ def phrase(draw, words, dot, top, middle=W // 2):
             cells += [(x + i, y + 3, color) for y, row in enumerate(rows) for i, d in enumerate(row) if d == '#']
             x += wide + 1
         x += 3
-    left = middle - (x - 4) * dot // 2
+    left = W // 2 - (x - 4) * dot // 2
     for cx, cy, _ in cells:
         draw.rectangle((left + (cx - 1) * dot, top + (cy - 1) * dot, left + (cx + 2) * dot - 1, top + (cy + 2) * dot - 1), fill=INK)
     for cx, cy, color in cells:
         draw.rectangle((left + cx * dot, top + cy * dot, left + (cx + 1) * dot - 1, top + (cy + 1) * dot - 1), fill=color)
 
 
-def main(out):
+def cover(path):
     field = Image.open(SRC / 'raid/field.png').convert('RGBA')
     field = field.resize((field.width * DOT, field.height * DOT), Image.NEAREST)
     left, top = (field.width - W) // 2, field.height - H - 60
-    cover = field.crop((left, top, left + W, top + H))
-    draw = ImageDraw.Draw(cover)
+    img = field.crop((left, top, left + W, top + H))
+    draw = ImageDraw.Draw(img)
+    ground = GROUND + H - 630
     for name, x in CAST:
-        one = sprite(name)
-        draw.ellipse((x - one.width // 3, GROUND - 12, x + one.width // 3, GROUND + 9), fill='#7a4c30')
-        cover.alpha_composite(one, (x - one.width // 2, GROUND - one.height))
-    title(draw, 15, 34)
-    phrase(draw, 'Seu Pal *vai* *à* *luta.* Você relaxa.', 5, 178)
-    cover.convert('RGB').quantize(255, dither=Image.Dither.NONE).save(Path(out) / 'palidle-capa.png', optimize=True)
+        one, x = sprite(name), x + (W - 1200) // 2
+        draw.ellipse((x - one.width // 3, ground - 12, x + one.width // 3, ground + 9), fill='#7a4c30')
+        img.alpha_composite(one, (x - one.width // 2, ground - one.height))
+    extra = (H - 630) // 3
+    title(draw, 15, 34 + extra)
+    phrase(draw, 'Seu Pal *vai* *à* *luta.* Você relaxa.', 5, 178 + extra)
+    img.convert('RGB').quantize(255, dither=Image.Dither.NONE).save(path, optimize=True)
+
+
+def main(out):
+    global W, H
+    cover(Path(out) / 'palidle-capa.png')
+    W, H = WIDE
+    SHOW.mkdir(exist_ok=True)
+    cover(SHOW / 'palidle-capa-16x9.png')
 
 
 if __name__ == '__main__':

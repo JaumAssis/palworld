@@ -1,4 +1,5 @@
 import { LEADERS } from './leaderRules'
+import { BOUNTY } from './wantedRules'
 import { giftText } from './giftText'
 import { PAL_NAMES, useIdleText } from './strings'
 import { stopwatch } from './clock'
@@ -23,7 +24,7 @@ export default function VictoryWindow({ victory, onClose }) {
       <h2 className="ph-title"><PixelText>{t('winTitle')}</PixelText></h2>
       <div className="ph-scroll">
         <div className={`ph-win-foe${fate === 'winEscaped' ? ' ph-win-fled' : ''}`}>
-          <PalSprite id={species} size={128} />
+          <PalSprite id={species} kind={foe.group === 'wanted' ? 'predator' : undefined} size={128} />
         </div>
         <p className="ph-win-name"><strong>{name}</strong> {t('level')} {num(level)}<br /><small>{t('winTime')} {stopwatch(seconds)}</small></p>
         {fate && <p className={`ph-win-fate ph-win-${caught ? 'good' : 'bad'}`}>{t(fate).replaceAll('{name}', leader?.name)}</p>}
@@ -33,6 +34,7 @@ export default function VictoryWindow({ victory, onClose }) {
         </ul>
         {first && <p className="ph-win-first">{t('winFirst')}</p>}
         {friends.length > 0 && <p className="ph-note">{t('winWith')} {friends.join(', ')}</p>}
+        {foe.group === 'wanted' && <p className="ph-win-first"><Icon name="wanted" size={24} /> {t('bountyWon').replace('{n}', BOUNTY.hours[foe.wanted])}</p>}
         <h3>{t('winLoot')}</h3>
         {loot.length > 0
           ? <ul className="ph-win-loot">{loot.map((item, n) => <li key={n} className="ph-card" style={{ '--n': n }}><GiftArt item={item} /> <strong>{giftText(item, t)}</strong></li>)}</ul>

@@ -1,0 +1,28 @@
+﻿FÃ ARDENTE BRICK (Hostile Defender Brick) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 30
+Arma: Porrete gigante
+Onde: 76, 96 (perto de Montanha Congelante, Floresta)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 30
+Vida:             4.300
+Vida na prática:  17.917 (contando que ele recebe só 24% do dano)
+Ataque:           325
+Defesa:           162
+Dano que causa:   3x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 100 | Defesa 50 | Multiplicador de vida 2x | Experiência 1,5x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  2           100%
+  Moeda de Ouro                     100 a 150   40%
+  Chave de Bronze                   1           1%
+  Remédio                           1           5%
+  Lamball grelhado com ervas        1           2%
+
+Código no jogo: BOSS_Believer_Fat_GiantClub

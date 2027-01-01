@@ -2,7 +2,7 @@ import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NEST_MAX } from './eggRules'
 import { POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
-import { SPECIES } from './balance'
+import { SPECIES, isHuman } from './balance'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import { HEADS_MIN, canOffer } from './sacrificeRules'
 import { offersOf } from './statueRules'
@@ -83,7 +83,7 @@ function Items({ engine, game, spheres, potions, stocked }) {
 
 // Com onMove, tem a seta que passa o Pal da caixa para a coleção, ou de volta. Com onTeam, o botão que coloca no time.
 // from: de onde ele sai quando é arrastado; sem isso, não dá para arrastar.
-function PalSlot({ pal, caught, by, from, teamFull, onInfo, onMove, onTeam, children }) {
+function PalSlot({ pal, away, caught, by, from, teamFull, onInfo, onMove, onTeam, children }) {
   const { t } = useIdleText()
   const move = t(pal.kept ? 'tipToBox' : 'tipToCollection')
   const join = t(teamFull ? 'teamFull' : 'toTeam')
@@ -95,13 +95,14 @@ function PalSlot({ pal, caught, by, from, teamFull, onInfo, onMove, onTeam, chil
         <span className="ph-slot-name">{palName(pal)}</span>
         <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>
         <CardStats pal={pal} caught={caught} by={by} />
+        {away && <small className="ph-slot-at">{t('atCamp')}</small>}
       </button>
-      {onTeam && (
+      {onTeam && !away && (
         <button className="ph-btn ph-slot-move ph-slot-join" disabled={teamFull} title={join} aria-label={`${join}: ${palName(pal)}`} onClick={() => onTeam(pal.id)}>
           <Icon name="plus" size={16} />
         </button>
       )}
-      {onMove && (
+      {onMove && !away && !isHuman(pal.species) && (
         <button className={`ph-btn ph-slot-move${pal.kept ? ' ph-slot-back' : ''}`} title={move} aria-label={`${move}: ${palName(pal)}`} onClick={() => onMove(pal.id, !pal.kept)}>
           <Icon name="arrow" size={16} />
         </button>
@@ -114,19 +115,20 @@ function PalSlot({ pal, caught, by, from, teamFull, onInfo, onMove, onTeam, chil
 // Os Pals guardados: os da caixa ou, com kept, os da coleção.
 // memo: o jogo redesenha 20 vezes por segundo, e aqui pode haver centenas de Pals parados.
 // caught vem como texto porque o objeto é outro a cada desenho.
-const Stored = memo(function Stored({ box, kept, find, sort, caught, teamFull, onInfo, onMove, onTeam }) {
+const Stored = memo(function Stored({ box, away, kept, find, sort, caught, teamFull, onInfo, onMove, onTeam }) {
   const { t } = useIdleText()
   const pals = box.filter((pal) => Boolean(pal.kept) === kept)
   if (pals.length === 0) return <p className="ph-card">{t(kept ? 'emptyCollection' : 'emptyBox')}</p>
   const found = filterPals(pals, find)
   if (found.length === 0) return <p className="ph-note" role="status">{t('noneFound')}</p>
   const counts = JSON.parse(caught)
+  const gone = new Set(away.split(',').map(Number))
   return (
     <Paged key={`${kept} ${find.query} ${find.el} ${sort?.by} ${sort?.turned}`} list={sortPals(found, sort, counts, t)}>
       {(part) => (
         <div className="ph-slots">
           {part.map((pal) => (
-            <PalSlot key={pal.id} pal={pal} caught={counts} by={sort?.by} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
+            <PalSlot key={pal.id} pal={pal} away={gone.has(pal.id)} caught={counts} by={sort?.by} from={onTeam && 'box'} teamFull={teamFull} onInfo={onInfo} onMove={onMove} onTeam={onTeam} />
           ))}
         </div>
       )}
@@ -212,7 +214,7 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
         </div>
       )}
       <div className="ph-stored" data-drop={locked ? undefined : 'box'} data-over={(over === 'box' && drag.from === 'team') || undefined}>
-        <Stored box={box} kept={shelf === 'collection'} find={find} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
+        <Stored box={box} away={Object.values(game.camps).flatMap(({ pals }) => pals).join()} kept={shelf === 'collection'} find={find} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
       </div>
       {/* Fora da janela, que tem transform: dentro dela, a posição fixa sairia do lugar do mouse. */}
       {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}

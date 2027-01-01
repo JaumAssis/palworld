@@ -1,0 +1,187 @@
+NOVAS MUDANÇAS DO PALIDLE
+Biomas oficiais, humanos, Procurados e Acampamentos
+31/12/2026
+
+Onde está escrito (número meu), fui eu que escolhi o valor. Você pode trocar qualquer um.
+Nada foi enviado nem publicado. Está tudo só na sua pasta.
+
+
+======================================================================
+1. BIOMAS
+======================================================================
+
+O jogo agora usa os 12 biomas do mapa oficial que você colocou em todos/biomas.
+
+  Bioma                     Áreas    Abre no nível    Última área
+  Campos                      14           1               46
+  Bambuzal                     8          11               50
+  Floresta                    13          25              144
+  Ilhas Solitárias            10          27              164
+  Vulcão                      11          48              282
+  Deserto                     10          65              272
+  Zonas de Caça Proibida       8          74              315
+  Neve                        11          82              362
+  Ilhas do Céu                 8         148              412
+  Ilha das Cerejeiras         11         185              399
+  Terra Decaída               12         222              458
+  Árvore Mundial              10         350              500
+
+O que ficou igual
+  - Vários lugares no mesmo bioma, cada um com nome próprio.
+  - Dois Pals por lugar: um comum e um raro. À noite, outros dois.
+  - A última área continua no nível 500 e segue o nível da pessoa.
+
+O que mudou
+  - São 126 áreas, e os 247 Pals selvagens aparecem em pelo menos uma.
+  - Há cinco cenários novos: Bambuzal, Zonas de Caça Proibida, Terra
+    Decaída, Ilhas do Céu e Árvore Mundial.
+  - O Santuário antigo saiu. Colinas, Pântano e Ruínas não são biomas
+    oficiais, então viraram cenários dentro de outros: Colinas nos Campos,
+    Pântano na Floresta e Ruínas na Terra Decaída.
+  - A janela Mapa ganhou o mapa-múndi. É só clicar em um bioma para ver as
+    áreas dele. O número no botão é o nível em que o bioma abre.
+
+Quem já jogava não perde nada: ao entrar, vai para a área mais parecida com
+aquela em que estava.
+
+O ritmo de subir de nível ficou perto do que era. Simulei 2 horas de jogo com
+as regras velhas e as novas, e a diferença ficou dentro do que já varia de
+uma simulação para outra.
+
+
+======================================================================
+2. HUMANOS À NOITE (caçadores, mercenários e domadores)
+======================================================================
+
+Como aparecem
+  - Em cada noite do jogo, cada área tem 8% de chance de ser tomada por
+    humanos (número meu). São umas 10 áreas por noite no mapa todo.
+  - Na área tomada, eles aparecem no lugar dos Pals até amanhecer.
+  - É igual para todos os jogadores.
+  - 3 em cada 4 vezes são caçadores clandestinos. A outra é de mercenários
+    e domadores (número meu).
+  - Quanto mais alta a área, mais fortes os caçadores.
+  - O Mapa mostra um ponto vermelho no bioma e a lista das áreas tomadas,
+    com botão para ir. O celular também avisa quando a pessoa encontra um.
+
+Captura
+  - São 19 humanos para capturar.
+  - A chance é metade da de um Pal da mesma raridade (número meu). Com a
+    esfera comum vai de 4%, no mais comum, a 0,3%, na mais rara, a Fia.
+  - Eles têm vida, ataque, defesa, nível e talentos, como os Pals.
+  - Vão sempre para a coleção, nunca para a caixa.
+
+Passiva Defensor
+  - Todos os humanos capturados têm.
+  - Na defesa da Invasão, ela soma 10 pontos ao efeito do posto:
+      Muralha:   de 10% para 20% menos dano recebido
+      Torre:     mais 10% de dano, além do bônus da torre
+      Patrulha:  invasores de 30% para 40% mais lentos
+  - Cabem no máximo 2 humanos. Os outros 3 lugares são de Pals.
+
+No time
+  - Ganham a XP dividida e sobem de nível.
+  - Não entram em campo de jeito nenhum: nem na caçada, nem nas lutas.
+  - Também não entram no PvP, na Arena nem no ataque de uma Invasão.
+
+Outras regras que escolhi
+  - Humano não se vende, não vai ao Mercado e não serve no Sacrifício. Para
+    abrir espaço, a ficha dele tem o botão "Dispensar".
+  - A Palpédia tem um grupo Humanos, que não conta no total de Pals.
+
+
+======================================================================
+3. PROCURADOS (raid de humanos, com aura e gigantes)
+======================================================================
+
+Fica no celular, em Batalhas.
+
+  - Um Procurado do dia, que muda às 18h de Brasília.
+  - Um Chefão da semana, que muda no domingo, à meia-noite de Brasília.
+  - São 32 criminosos, que vão se revezando. É igual para todos.
+  - Quando a luta começa, ele cresce até ficar gigante, com a aura vermelha
+    dos Pals predadores. Fiz a aura em cima do desenho de cada um.
+  - A pessoa escolhe o nível da luta, entre os que já alcançou, do 10 ao
+    5.000 (números meus).
+  - Dá para chamar amigos. Não gasta ficha. Se perder, tenta de novo na hora.
+  - Cada um se vence uma vez: um por dia e um por semana.
+  - Não se capturam.
+
+Prêmios (todos números meus)
+  Procurado do dia:   5 Ultra Spheres, 1 Dogecoin e 2 horas de Recompensa
+  Chefão da semana:   5 Legendary Spheres, 3 Dogecoins, 1 Ficha de chefe
+                      e 6 horas de Recompensa
+  Os dois dão também moedas e XP, conforme o nível da luta.
+
+O bônus se chama Recompensa: 20% a mais de moedas e 20% a mais de itens
+deixados pelos Pals. O tempo soma até 24 horas, e aparece nos Efeitos ativos.
+
+
+======================================================================
+4. ACAMPAMENTOS (minha ideia para os outros humanos)
+======================================================================
+
+Você não sabia o que fazer com os demais e não queria um evento parecido.
+Então aqui ninguém aparece no mapa: é uma missão que roda sozinha.
+
+Fica no celular, em Batalhas. Cada facção tem um acampamento:
+
+  Facção                              Abre no nível    Usa
+  Associação de Proteção aos Pals          15          Folha
+  Amigos da Chama Eterna                   35          Fogo
+  Milícia Popular                          60          Eletricidade
+  Unidade de Pesquisas Genéticas          100          Água
+  Bando das Flores e da Lua               150          Gelo
+  Povo Decaído                            220          Sombra
+  Aliança Celeste                         300          Dragão
+
+Como funciona (todos os números são meus)
+  - A pessoa manda até 3 da coleção, Pals ou humanos.
+  - Eles ficam 4 horas fora e voltam mesmo com o jogo fechado.
+  - Cabem 3 esquadrões fora ao mesmo tempo.
+  - A tela mostra a chance de vencer antes de mandar. Com o mesmo poder do
+    acampamento é 60%, e cada vantagem de elemento soma 5%.
+  - Vencer dá moedas e dois tipos de material. Perder devolve só 20% das
+    moedas. Ninguém se machuca.
+  - Cada vitória deixa o acampamento mais forte e o prêmio maior, até 20.
+  - Não dá XP, para não deixar o jogo mais fácil de subir.
+
+
+======================================================================
+5. O QUE FICOU DE FORA
+======================================================================
+
+  - Mercador furtivo: o jogo já tem o comerciante do Mercado Clandestino.
+  - Máquinas (dois helicópteros e o drone): não são pessoas.
+  - Ex-Delegado e Pinch: não têm a imagem de corpo inteiro. Se você colocar,
+    eles entram nos Procurados.
+
+Os status vieram dos seus arquivos, passados para a escala do jogo. Os dos
+domadores e das gêmeas não estavam lá, então escolhi: 150 de vida, 125 de
+ataque e 85 de defesa.
+
+
+======================================================================
+6. SEGURANÇA E DADOS PESSOAIS (LGPD)
+======================================================================
+
+  - Nenhum dado pessoal novo é pedido ou guardado. Só progresso de jogo.
+  - O servidor confere tudo a cada gravação: se havia mesmo humanos naquela
+    área e noite, se o Procurado já foi vencido, se as 4 horas passaram e se
+    os prêmios batem. Quem tentar trapacear tem o progresso recusado.
+
+
+======================================================================
+7. O QUE FALTA VOCÊ OLHAR
+======================================================================
+
+Testei as regras, o servidor e as telas com testes automáticos, em português
+e em inglês. Não abri no navegador. Vale conferir com os olhos:
+
+  1. O mapa-múndi na janela Mapa: se os botões estão em cima dos biomas.
+  2. Os cinco cenários novos.
+  3. Um Procurado: a aura e ele crescendo no começo da luta.
+  4. Uma área tomada por humanos, à noite.
+  5. A ficha de um humano e a defesa da Invasão com dois deles.
+
+A wiki e as novidades do jogo já explicam tudo isso, nos dois idiomas.

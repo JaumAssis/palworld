@@ -1,0 +1,97 @@
+﻿FIEL DA ASSOCIAÇÃO DE PROTEÇÃO AOS PALS (Free Pal Alliance Believer) - PALWORLD 1.1
+Facção: Associação de Proteção aos Pals (Free Pal Alliance)
+
+COMO LUTA
+Usa bastão ou besta com flecha elétrica, que dá choque. Alterna entre se afastar e partir para cima. Melhor causar o máximo de dano antes que se afaste.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 3, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA       NÍVEL    VIDA         ATAQUE     DEFESA    DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Bastão     15 a 50  950 a 2.000  184 a 381  61 a 88   1x              1x               1x
+Comum                          Besta      10 a 50  800 a 2.000  138 a 288  88 a 238  1x              1x               1x
+Invasão (fora da lista atual)  Bastão     -        -            -          -         1x              1x               1x
+Invasão (fora da lista atual)  Besta      -        -            -          -         1x              1x               1x
+Guarda de torre                Besta      -        -            -          -         15x             1x               1x
+Prisioneiro                    Desarmado  -        -            -          -         1x              1x               1x
+Acampamento 2                  Bastão     -        -            -          -         10x             1x               1x
+Acampamento 2                  Besta      -        -            -          -         3x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA       VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Bastão     50    75      75                    10      1x                     Believer_Bat
+Comum                          Besta      50    50      50                    50      1x                     Believer_CrossBow
+Invasão (fora da lista atual)  Bastão     50    100     100                   10      1x                     Believer_Bat_Invader
+Invasão (fora da lista atual)  Besta      50    100     100                   50      1x                     Believer_CrossBow_Invader
+Guarda de torre                Besta      50    50      50                    50      15x                    Believer_CrossBow_Tower
+Prisioneiro                    Desarmado  50    75      75                    10      1x                     Believer_Prisoner
+Acampamento 2                  Bastão     50    75      75                    10      1x                     Believer_Bat_Camp02
+Acampamento 2                  Besta      50    50      50                    50      1x                     Believer_CrossBow_Camp02
+
+STATUS POR NÍVEL (versão comum, bastão)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    106     51
+5      650    128     54
+10     800    156     58
+20     1.100  212     65
+30     1.400  269     72
+40     1.700  325     80
+50     2.000  381     88
+60     2.300  438     95
+70     2.600  494     102
+80     2.900  550     110
+
+ONDE APARECE
+- Acampamentos inimigos: nível 15 a 30
+- Masmorra Caverna do Riacho: nível 20 a 25
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Campos, Floresta: 3x Fiel da Associação de Proteção aos Pals nível 10 + 3x Iniciante dos Caçadores Clandestinos nível 10
+
+INVASÕES À BASE (região: Floresta)
+GRUPO                                                    FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Facção radical da Associação de Proteção aos Pals        1 a 10   15                6
+Linha Dura da Associação de Proteção aos Pals            11 a 20  20                3 a 4
+Extremista da Associação de Proteção aos Pals            21 a 40  32                2 a 4
+Ecoterrorista da Associação de Proteção aos Pals         41 a 60  42                3 a 5
+Unidade de operações da Associação de Proteção aos Pals  61 a 80  50                3 a 4
+
+O QUE DERRUBA
+Comum (bastão), Acampamento 2 (bastão):
+  ITEM              QUANTIDADE  CHANCE
+  Moeda de Ouro     100 a 150   40%
+  Chave de Bronze   1           1%
+  Remédio           1           5%
+  Sautê de Chikipi  1           2%
+
+Comum (besta), Acampamento 2 (besta):
+  ITEM                        QUANTIDADE  CHANCE
+  Moeda de Ouro               100 a 150   40%
+  Chave de Bronze             1           1%
+  Remédio                     1           5%
+  Flecha                      1 a 2       100%
+  Lamball grelhado com ervas  1           2%
+
+Invasão (fora da lista atual) (bastão):
+  ITEM                  QUANTIDADE  CHANCE
+  Moeda de Ouro         100 a 150   100%
+  Chave de Bronze       1           1%
+  Remédio               1           30%
+  Sautê de Chikipi      1           2%
+  Alma de Pal Média     1           30%
+  Livro de Prática (M)  1           50%
+
+Invasão (fora da lista atual) (besta):
+  ITEM                        QUANTIDADE  CHANCE
+  Moeda de Ouro               100 a 150   100%
+  Chave de Bronze             1           1%
+  Remédio                     1           30%
+  Lamball grelhado com ervas  1           2%
+  Alma de Pal Média           1           30%
+  Livro de Prática (M)        1           50%
+
+Guarda de torre (besta), Prisioneiro (desarmado):
+  Nenhum item listado na fonte.

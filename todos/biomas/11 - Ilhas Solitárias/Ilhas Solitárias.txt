@@ -1,0 +1,78 @@
+ILHAS SOLITÁRIAS (Small isles) - PALWORLD 1.1
+Catorze ilhas pequenas espalhadas pelo mar. Cada uma tem seu próprio clima e poucos Pals.
+
+Clima: Muda de ilha para ilha
+Nível dos Pals: 1 a 72
+Espécies soltas: 29
+Recursos (pontos aproximados): Quartzo Puro (14), Óleo cru (12)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Ilha Solitária Congelante                   Frostbitten Isle                      10 a 20   -77, -968
+Ilha Solitária Ensolarada                   Sunlit Isle                           1 a 10    401, -464
+Ilha Solitária da Erosão Eólica             Scouring Islet                        -         422, -717
+Ilha Solitária da Ruína Circular            Islet of Circular Ruins               -         914, -96
+Ilha Solitária da Ruína Gelada              Glacial Memento Islet                 -         -1702, -945
+Ilha Solitária do Brasão Solar              Suncrest Islet                        -         -890, 116
+Ilha Solitária do Gelo Maciço               Isle of the Glacial Core              50 a 60   133, 658
+Ilha Solitária do Oásis                     Oasis Isle                            40 a 50   900, 196
+Ilha Solitária do Portão de Arenito         Sandstone Gate Islet                  -         -1286, -610
+Ilha Solitária do Tesouro Deteriorado       Isle of Decayed Treasures             10 a 20   624, -169
+Ilha Solitária do Veio de Fogo              Flamepulse Islet                      -         782, 442
+Ilha Solitária do Verão Eterno              Isle of Eternal Summer                30 a 45   -428, -821
+Ilha Solitária dos Chifres Duplos           Bicornis Islet                        -         -1144, -1947
+Ilha Solitária dos Fantasmas                Phantom Isle                          30 a 40   -903, -196
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  ONDE
+010   Herbil              Folha / Normal          1 a 50    Dia e noite   20      Ilha Solitária Ensolarada (1 a 10), Ilha Solitária do Oásis (40 a 50), Ilha Solitária do Verão Eterno (32 a 38)
+015B  Jolthog Cryst       Gelo                    10 a 20   Dia e noite   6       Ilha Solitária Congelante (10 a 20)
+017   Pengullet           Água / Gelo             10 a 20   Dia e noite   6       Ilha Solitária Congelante (10 a 20)
+018   Penking             Água / Gelo             22 a 25   Dia e noite   6       Ilha Solitária Congelante (22 a 25)
+037   Turtacle            Água                    10 a 20   Dia e noite   10      Ilha Solitária do Tesouro Deteriorado (10 a 20)
+039B  Woolipop Terra      Terra                   55 a 60   Dia e noite   26      Ilha Solitária do Brasão Solar (55 a 60)
+041B  Azurobe Cryst       Gelo / Dragão           50 a 60   Dia e noite   7       Ilha Solitária do Gelo Maciço (50 a 60)
+045   Jelliette           Água                    10 a 20   Dia e noite   6       Ilha Solitária Congelante (10 a 20)
+046   Jellroy             Água / Sombra           30 a 40   Dia e noite   9       Ilha Solitária dos Fantasmas (30 a 40)
+048   Gloopie             Água / Sombra           10 a 20   Dia e noite   10      Ilha Solitária do Tesouro Deteriorado (10 a 20)
+072B  Polapup Terra       Gelo / Terra            55 a 60   Dia e noite   26      Ilha Solitária do Brasão Solar (55 a 60)
+086   Munchill            Gelo / Água             10 a 20   Dia e noite   6       Ilha Solitária Congelante (10 a 20)
+088   Finsider            Água                    1 a 38    Dia e noite   13      Ilha Solitária Ensolarada (1 a 10), Ilha Solitária do Verão Eterno (32 a 38)
+097   Ghangler            Sombra / Água           30 a 40   Dia e noite   9       Ilha Solitária dos Fantasmas (30 a 40)
+100   Needoll             Folha                   32 a 36   Dia e noite   13      Ilha Solitária da Erosão Eólica (32 a 36)
+105   Moldron             Fogo / Terra            65 a 68   Dia e noite   36      Ilha Solitária dos Chifres Duplos (65 a 68)
+106   Palumba             Folha                   32 a 50   Dia e noite   14      Ilha Solitária do Oásis (40 a 50), Ilha Solitária do Verão Eterno (32 a 38)
+107   Digtoise            Terra                   35 a 40   Dia e noite   13      Ilha Solitária da Erosão Eólica (35 a 40)
+110   Braloha             Folha / Terra           40 a 50   Dia e noite   7       Ilha Solitária do Oásis (40 a 50)
+128B  Skutlass Ignis      Água / Fogo             40 a 44   Dia e noite   16      Ilha Solitária do Veio de Fogo (40 a 44)
+131   Pierdon             Terra                   42 a 46   Dia e noite   16      Ilha Solitária do Veio de Fogo (42 a 46)
+137   Blazamut            Fogo                    46 a 50   Dia e noite   16      Ilha Solitária do Veio de Fogo (46 a 50)
+139   Anubis              Terra                   68 a 72   Dia e noite   35      Ilha Solitária do Portão de Arenito (68 a 72)
+140   Sekhmet             Terra                   65 a 68   Dia e noite   35      Ilha Solitária do Portão de Arenito (65 a 68)
+141B  Prixter Lux         Eletricidade / Terra    65 a 68   Dia e noite   35      Ilha Solitária do Portão de Arenito (65 a 68)
+148B  Nitemary Botan      Folha                   50 a 54   Dia e noite   13      Ilha Solitária da Ruína Circular (50 a 54)
+149B  Smokie Cryst        Sombra / Gelo           62 a 64   Dia e noite   8       Ilha Solitária da Ruína Gelada (62 a 64)
+151   Whalaska            Gelo / Água             50 a 60   Dia e noite   7       Ilha Solitária do Gelo Maciço (50 a 60)
+159B  Knocklem Ignis      Fogo                    65 a 68   Dia e noite   36      Ilha Solitária dos Chifres Duplos (65 a 68)
+
+PALS DA PESCA
+Azurobe, Azurobe Cryst, Celaray, Celaray Lux, Croajiro, Dumud Gild, Finsider Ignis, Fuack, Fuack Ignis, Ghangler, Ghangler Ignis, Gloopie, Jelliette, Jellroy, Kelpsea, Kelpsea Ignis, Munchill, Pengullet, Pengullet Lux, Penking Lux, Polapup, Polapup Terra, Skutlass Ignis, Surfent Terra, Turtacle, Turtacle Terra, Whalaska
+Só na pesca aqui: Azurobe, Celaray, Celaray Lux, Croajiro, Dumud Gild, Finsider Ignis, Fuack, Fuack Ignis, Ghangler Ignis, Kelpsea, Kelpsea Ignis, Pengullet Lux, Penking Lux, Polapup, Surfent Terra, Turtacle Terra
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+40      Needoll             433, -711       Ilha Solitária da Erosão Eólica
+50      Pierdon             819, 467        Ilha Solitária do Veio de Fogo
+55      Dualith             910, -99        Ilha Solitária da Ruína Circular
+55      Whalaska            -179, 842       Ilha Solitária do Gelo Maciço
+60      Neptilius           139, 651        Ilha Solitária do Gelo Maciço (Reino Selado)
+70      Dualith Noct        -1694, -948     Ilha Solitária da Ruína Gelada
+70      Moldron             -1126, -1981    Ilha Solitária dos Chifres Duplos
+70      Prixter Lux         -1314, -612     Ilha Solitária do Portão de Arenito
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

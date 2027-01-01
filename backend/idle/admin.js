@@ -6,6 +6,7 @@ const { prepareSchema, RESET_SESSION, CHANGED_SESSION } = require('./schema');
 const { createLeave } = require('./guilds');
 const { cleanText, TEXT_MAX } = require('./support');
 const { createTitles, cleanTitle } = require('./titles');
+const { createBonuses, cleanBonus } = require('./bonuses');
 const { createSuspects } = require('./suspects');
 const { createHuman } = require('../auth/human');
 
@@ -28,6 +29,7 @@ function cleanItem(raw) {
   if (!isObject(raw)) return null;
   const { kind, id, amount, species, level } = raw;
   if (kind === 'coins' || kind === 'doge') return whole(amount, 1e9) ? { kind, amount } : null;
+  if (kind === 'orb') return whole(amount, 1e6) ? { kind, amount } : null; // Orbe de Dragão Valioso, a moeda que será paga
   if (kind === 'token') return whole(amount, 999) ? { kind, amount } : null; // ficha de entrada do Boss
   if (kind === 'sphere' || kind === 'potion') return isId(id) && whole(amount, 1e4) ? { kind, id, amount } : null;
   if (kind === 'skin') return isId(id) ? { kind, id } : null;
@@ -51,7 +53,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
     FROM idle_saves s WHERE s.player_id = ?
   `);
   const details = db.prepare(`
-    SELECT json_extract(data, '$.coins') AS coins, json_extract(data, '$.doge') AS doge, json_extract(data, '$.defeated') AS defeated,
+    SELECT json_extract(data, '$.coins') AS coins, json_extract(data, '$.doge') AS doge, json_extract(data, '$.orbs') AS orbs, json_extract(data, '$.defeated') AS defeated,
       json_extract(data, '$.tower') AS tower, json_extract(data, '$.hunt') AS hunt,
       json_array_length(data, '$.team') AS team, json_array_length(data, '$.box') AS box
     FROM idle_saves WHERE player_id = ?
@@ -69,6 +71,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const clearNick = db.prepare('DELETE FROM idle_nicks WHERE player_id = ?');
   const clearFriends = db.prepare('DELETE FROM idle_friends WHERE from_id = @id OR to_id = @id');
   const clearGifts = db.prepare('DELETE FROM idle_gifts WHERE player_id = ?');
+  const clearVotes = db.prepare('UPDATE idle_votes SET player_id = NULL, next_at = 0 WHERE player_id = ?'); // o aviso continua pago
   const clearTickets = db.prepare('DELETE FROM idle_tickets WHERE player_id = ?');
   const clearMember = db.prepare('DELETE FROM idle_guild_people WHERE player_id = ?');
 
@@ -85,6 +88,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const clearGuard = db.prepare('DELETE FROM idle_guard WHERE player_id = ?');
 
   const titles = createTitles(db);
+  const bonuses = createBonuses(db);
 
   const router = express.Router();
   router.use((req, res, next) => {
@@ -194,6 +198,22 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
     everyTitle(res);
   });
 
+  // Bônus do servidor, para todos. Quem está jogando recebe na próxima gravação, em poucos segundos.
+  router.get('/bonuses', (_req, res) => res.json(bonuses.all()));
+  router.post('/bonuses', (req, res) => {
+    const bonus = cleanBonus(req.body, Date.now());
+    if (!bonus) return res.status(400).json({ error: 'invalid_bonus' });
+    if (bonuses.full()) return res.status(409).json({ error: 'bonuses_full' });
+    bonuses.add(bonus, req.admin);
+    res.json(bonuses.all());
+  });
+  router.post('/bonuses/:bonus/end', (req, res) => {
+    if (!isObject(req.body)) return res.status(400).json({ error: 'invalid_request' });
+    const id = /^\d{1,9}$/.test(req.params.bonus) ? Number(req.params.bonus) : 0;
+    if (!bonuses.end(id)) return res.status(404).json({ error: 'bonus_not_found' });
+    res.json(bonuses.all());
+  });
+
   // Toda ação é sobre uma conta que existe e já abriu o /idle.
   router.param('id', (req, res, next, raw) => {
     const id = /^\d{1,15}$/.test(raw) ? Number(raw) : 0;
@@ -297,6 +317,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
       clearSave.run(RESET_SESSION, req.target.id);
       clearGifts.run(req.target.id);
       clearTickets.run(req.target.id);
+      clearVotes.run(req.target.id);
       clearArena.run(req.target.id);
       clearGuard.run(req.target.id);
       suspects.drop(req.target.id);

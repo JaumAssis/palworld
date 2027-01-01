@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { LEVEL_OVER, LISTINGS_MAX, LISTING_DAYS, PRICE_MAX, bornOf, priceOk, qualityOf, valueOf } from './marketRules'
+import { LEVEL_OVER, LISTINGS_MAX, LISTING_DAYS, PRICE_MAX, bornOf, canTrade, priceOk, qualityOf, valueOf } from './marketRules'
 import { palName, talentText, useIdleText } from './strings'
 import { useServer } from './useServer'
 import PalSprite from './PalSprite'
@@ -83,7 +83,7 @@ function Mine({ game, listings, busy, onAnnounce, onCancel }) {
   const own = listings.filter((pal) => pal.mine)
   const full = own.length >= LISTINGS_MAX
   const { box } = game
-  const pals = useMemo(() => [...box].sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box])
+  const pals = useMemo(() => box.filter(canTrade).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box])
   const chosen = useMemo(() => (picked === null ? [] : [picked]), [picked])
   const pal = pals.find(({ id }) => id === picked)
   const [coins, doge] = [Number(price.coins), Number(price.doge)]

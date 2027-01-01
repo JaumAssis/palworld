@@ -7,9 +7,9 @@ const FILES = import.meta.glob('./map/*.png', { eager: true, import: 'default' }
 
 export const mapImage = (id) => FILES[`./map/${id}.png`]
 
-// hunt é o ambiente, a masmorra ou 'base'. Devolve { ground, sheet, props }; cada objeto já vem com o recorte e a posição na tela.
+// hunt é o mapa da área, a masmorra ou 'base'. Devolve { ground, sheet, props }; cada objeto já vem com o recorte e a posição na tela.
 export async function loadMap(hunt) {
-  if (!data[hunt]) throw new Error(`Sem mapa para ${hunt}: use o ambiente (meadow), e não a área (meadow_1)`)
+  if (!data[hunt]) throw new Error(`Sem mapa para ${hunt}: use o mapa (meadow), e não a área (area_1)`)
   const [ground, sheet] = await Promise.all([FILES[`./map/${hunt}.png`], FILES[`./map/${hunt}_props.png`]].map(loadImage))
   const frames = data[hunt].frames.map(([x, y, w, h, footX, footY]) => ({ x, y, w, h, footX, footY }))
   const props = data[hunt].props.map(([index, x, y]) => {

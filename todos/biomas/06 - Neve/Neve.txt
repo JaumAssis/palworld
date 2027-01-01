@@ -1,0 +1,64 @@
+NEVE (Snow) - PALWORLD 1.1
+As montanhas geladas do norte. Tem quase todo o Quartzo Puro do mapa.
+
+Clima: Frio: tira vida sem roupa contra frio
+Nível dos Pals: 30 a 59
+Espécies soltas: 32
+Recursos (pontos aproximados): Quartzo Puro (475), Minério Metálico (255)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Montanha Sagrada da Prata Alva              Astral Mountains                      35 a 50   -186, 396
+Ruínas Abandonadas                          Abandoned Ruins                       -         -152, 295
+Sopé da Montanha Sagrada                    Foot of the Astral Mountains          30 a 40   -96, 197
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+017   Pengullet           Água / Gelo             34 a 35   Dia e noite   115
+018   Penking             Água / Gelo             39 a 44   Dia e noite   115
+029B  Foxparks Cryst      Gelo                    30 a 34   Dia e noite   43
+030   Killamari           Sombra / Água           34 a 38   Só à noite    16
+035   Swee                Gelo                    30 a 34   Dia e noite   43
+036   Sweepa              Gelo                    37 a 40   Dia e noite   43
+037   Turtacle            Água                    30 a 34   Dia e noite   16
+038B  Hangyu Cryst        Gelo                    32 a 40   Só à noite    332
+056B  Loupmoon Cryst      Gelo                    40 a 59   Só à noite    339
+064B  Vanwyrm Cryst       Gelo / Sombra           36 a 46   Dia e noite   65
+072   Polapup             Gelo / Água             33 a 38   Dia e noite   26
+079   Katress             Sombra                  32 a 46   Dia e noite   45
+082   Lunaris             Normal                  36 a 49   Dia e noite   45
+085   Bushi               Fogo                    30 a 56   Dia e noite   398
+086   Munchill            Gelo / Água             32 a 35   Dia e noite   6
+087   Mammorest           Folha / Terra           36 a 39   Dia e noite   122
+087B  Mammorest Cryst     Gelo / Terra            36 a 42   Dia e noite   83
+095   Foxcicle            Gelo                    34 a 37   Dia e noite   166
+098   Rayhound            Eletricidade            31 a 35   Dia e noite   115
+098B  Rayhound Cryst      Gelo                    35 a 38   Dia e noite   76
+101   Reindrix            Gelo                    36 a 39   Dia e noite   41
+103   Chillet             Gelo / Dragão           32 a 36   Dia e noite   115
+116   Sibelyx             Gelo                    36 a 39   Dia e noite   47
+117   Maraith             Sombra                  40 a 59   Só à noite    355
+119   Icelyn              Gelo                    45 a 48   Dia e noite   38
+124   Quivern             Dragão                  40 a 59   Dia e noite   234
+124B  Quivern Botan       Dragão / Folha          45 a 48   Dia e noite   10
+129B  Reptyro Cryst       Gelo / Terra            48 a 53   Dia e noite   21
+132   Cryolinx            Gelo                    44 a 49   Dia e noite   38
+134   Wumpo               Gelo                    45 a 52   Dia e noite   52
+138   Dualith             Terra / Folha           46 a 50   Dia e noite   35
+144   Mimog               Normal                  32 a 49   Dia e noite   398
+
+PALS DA PESCA
+Azurobe, Celaray Lux, Killamari, Penking, Surfent, Turtacle
+Só na pesca aqui: Azurobe, Celaray Lux, Surfent
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+46      Kingpaca Cryst      -385, 356       Montanha Sagrada da Prata Alva
+60      Frostallion         -357, 509       Montanha Sagrada da Prata Alva
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

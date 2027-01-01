@@ -1,0 +1,57 @@
+﻿ESPADACHIM DOS CAÇADORES CLANDESTINOS (Syndicate Swordsman) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Luta de perto, com katana.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 40, ângulo de 90 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                  ARMA    NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                   Katana  35 a 50  2.075 a 2.750  231 a 288  181 a 238  1x              1x               1x
+Plataforma de Feybreak  Katana  56 a 58  7.160 a 7.380  310 a 318  260 a 268  3x              1x               1,5x
+Missão                  Katana  35       1.550          126        181        1x              1x               0,75x
+
+STATUS BASE
+VERSÃO                  ARMA    VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                   Katana  80    50      10                    50      1x                     Hunter_Katana
+Plataforma de Feybreak  Katana  100   50      100                   50      2x                     Hunter_Katana_Oilrig
+Missão                  Katana  50    10      30                    50      1x                     Quest_Hunter_Katana01
+
+STATUS POR NÍVEL (versão comum, katana)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      545    104     54
+5      725    119     69
+10     950    138     88
+20     1.400  175     125
+30     1.850  212     162
+40     2.300  250     200
+50     2.750  288     238
+60     3.200  325     275
+70     3.650  362     312
+80     4.100  400     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 35
+- Plataforma de Feybreak (-1730, -1450): 14 pontos, nível 56 a 58
+- Missão: 294, 211 (perto de Cidade no Deserto, Deserto), nível 35
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                      FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Elite dos Caçadores Clandestinos  41 a 60  42                2
+Tropa Lendária dos Caçadores Clandestinos  61 a 80  50                2 a 3
+
+O QUE DERRUBA
+Comum (katana), Missão (katana):
+  ITEM             QUANTIDADE  CHANCE
+  Esfera Mega      1 a 2       40%
+  Moeda de Ouro    50 a 200    40%
+  Chave de Bronze  1           1%
+
+Plataforma de Feybreak (katana):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 200    40%
+  Óleo cru         1           30%
+  Chave de Bronze  1           1%

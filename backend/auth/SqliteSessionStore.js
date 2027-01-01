@@ -1,6 +1,6 @@
 const session = require('express-session');
 
-const DEFAULT_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7; // 7 dias
+const DEFAULT_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 30; // 30 dias desde o último uso
 
 // Store próprio em cima do better-sqlite3 já usado no resto do projeto — evita depender do
 // pacote better-sqlite3-session-store (GPL-3.0 e pouco mantido) só pra um get/set/destroy simples.
@@ -70,5 +70,7 @@ class SqliteSessionStore extends session.Store {
     }
   }
 }
+
+SqliteSessionStore.MAX_AGE_MS = DEFAULT_MAX_AGE_MS;
 
 module.exports = SqliteSessionStore;

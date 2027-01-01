@@ -1,0 +1,80 @@
+﻿UNIDADE GRANADEIRA DOS CAÇADORES CLANDESTINOS (Syndicate Grenadier) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Joga granadas que explodem ao cair no chão. Não tem ataque de perto: chegar nele e bater é a melhor resposta.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 40, ângulo de 90 ou 180 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA             NÍVEL    VIDA         ATAQUE     DEFESA    DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Granadas de mão  10 a 50  800 a 2.000  138 a 288  88 a 238  1x              1x               1x
+Invasão (fora da lista atual)  Granadas de mão  -        -            -          -         1x              1x               1x
+Plataforma da Ilha Pantanosa   Granadas de mão  55       3.525        306        256       18x             1x               1x
+Plataforma de Teste            Granadas de mão  17       1.010        164        114       1x              1x               2,5x
+Plataforma de Feybreak         Granadas de mão  56       7.160        310        260       10x             1x               1,5x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA             VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Granadas de mão  50    50      30                    50      1x                     Hunter_Grenade
+Invasão (fora da lista atual)  Granadas de mão  50    100     100                   50      1x                     Hunter_Grenade_Invader
+Plataforma da Ilha Pantanosa   Granadas de mão  100   50      30                    50      1x                     Hunter_Grenade_Oilrig
+Plataforma de Teste            Granadas de mão  50    50      30                    50      1x                     Hunter_Grenade_MiniOilrig
+Plataforma de Feybreak         Granadas de mão  100   50      30                    50      2x                     Hunter_Grenade_LargeOilrig
+
+STATUS POR NÍVEL (versão comum, granadas de mão)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    104     54
+5      650    119     69
+10     800    138     88
+20     1.100  175     125
+30     1.400  212     162
+40     1.700  250     200
+50     2.000  288     238
+60     2.300  325     275
+70     2.600  362     312
+80     2.900  400     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 10 a 35
+- Plataforma de Teste (160, -280): 3 pontos, nível 17
+- Plataforma da Ilha Pantanosa (580, -430): 7 pontos, nível 55
+- Plataforma de Feybreak (-1730, -1450): 4 pontos, nível 56
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                          FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Batedores dos Caçadores Clandestinos  11 a 20  20                1
+Tropa de Assalto dos Caçadores Clandestinos    21 a 40  32                2
+Tropa Lendária dos Caçadores Clandestinos      61 a 80  50                2
+
+O QUE DERRUBA
+Comum (granadas de mão):
+  ITEM                     QUANTIDADE  CHANCE
+  Esfera de Pal            1 a 2       40%
+  Moeda de Ouro            50 a 150    40%
+  Chave de Bronze          1           1%
+  Granada de Fragmentação  1           10%
+
+Invasão (fora da lista atual) (granadas de mão):
+  ITEM                     QUANTIDADE  CHANCE
+  Esfera de Pal            1 a 2       100%
+  Moeda de Ouro            50 a 150    100%
+  Chave de Bronze          1           1%
+  Granada de Fragmentação  1           100%
+  Alma de Pal Pequena      1           30%
+  Livro de Prática (M)     1           50%
+
+Plataforma da Ilha Pantanosa (granadas de mão), Plataforma de Feybreak (granadas de mão):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 200    40%
+  Óleo cru         1           30%
+  Chave de Bronze  1           1%
+
+Plataforma de Teste (granadas de mão):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 150    40%
+  Óleo cru         1           15%
+  Chave de Bronze  1           1%

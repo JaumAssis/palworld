@@ -1,0 +1,36 @@
+﻿EX-DELEGADO DETIDO (Jailed Ex-Chief) - PALWORLD 1.1
+Facção: Milícia Popular (PIDF)
+
+COMO LUTA
+Ex-delegado preso no acampamento da milícia, junto com prisioneiros das outras facções. Está desarmado.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 3, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO       ARMA       NÍVEL  VIDA   ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Prisioneiro  Desarmado  30     2.150  325     275     1x              1x               1x
+
+STATUS BASE
+VERSÃO       ARMA       VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Prisioneiro  Desarmado  100   100     20                    100     1x                     Police_old_Prisoner
+
+STATUS POR NÍVEL (versão prisioneiro, desarmado)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      555    108     58
+5      775    138     88
+10     1.050  175     125
+20     1.600  250     200
+30     2.150  325     275
+40     2.700  400     350
+50     3.250  475     425
+60     3.800  550     500
+70     4.350  625     575
+80     4.900  700     650
+
+ONDE APARECE
+- Acampamentos inimigos: nível 30
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

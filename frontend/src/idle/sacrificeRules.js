@@ -1,3 +1,4 @@
+import { isHuman } from './balance.js'
 import { MATERIALS } from './gear/gear.js'
 import { MADE, RECIPES } from './gear/recipes.js'
 import { materialsOf } from './gearRules.js'
@@ -9,7 +10,7 @@ export const ITEMS_EACH = 3 // itens por cabeça
 export const SPIN_MS = 6000 // quanto a roleta gira
 export const PAUSE_MS = 800 // parada, antes de o resultado aparecer e o efeito começar
 // O que cada resultado faz. O tempo é real e passa com o jogo fechado, como o do Bless.
-export const FRIGHT = { minutes: 60, loss: 5 } // Pals espantados: % de dano a menos
+export const FRIGHT = { minutes: 60, loss: 5, max: 10 } // Pals espantados: % de dano a menos por vez, e quantas vezes somam
 export const BUTCHER = { minutes: 30, atk: 10, xp: 20 } // Açougueiro: % a mais
 export const RITUAL_HOURS = 10 // o tempo dos dois soma, até aqui, como nos reforços da Loja
 const LASTS = { fright: FRIGHT.minutes * 60000, butcher: BUTCHER.minutes * 60000 }
@@ -25,7 +26,7 @@ export function oddsOf(heads) {
 }
 
 // Só os da caixa: quem está na coleção, no time ou é Lucky nunca entra.
-export const canOffer = (pal) => !pal.kept && !pal.kind
+export const canOffer = (pal) => !pal.kept && !pal.kind && !isHuman(pal.species)
 
 const used = new Set([...Object.values(RECIPES).flatMap((byRarity) => Object.values(byRarity)), ...Object.values(MADE).map(({ needs }) => needs)].flatMap((needs) => Object.keys(needs)))
 // Para as espécies que não deixam nada que a bancada use: qualquer um que ela use e que saia de selvagens ou do cenário.
@@ -51,15 +52,26 @@ export function spinWheel(species, heads, random) {
 }
 
 // Progresso salvo: até quando vale cada efeito, em ms.
-export const newRitual = () => ({ fright: 0, butcher: 0 })
+// scares: quantas vezes o susto pegou sem ter passado.
+export const newRitual = () => ({ fright: 0, butcher: 0, scares: 0 })
 // Quando acaba um efeito que saiu agora; wait: quanto falta para a roleta parar. Sair de novo soma o tempo, até o máximo.
 export const endOf = (ritual, outcome, now, wait) => {
   const start = now + wait
   return Math.min(start + LONGEST, Math.max(start, ritual[outcome]) + LASTS[outcome])
 }
+// O ritual depois de sair um efeito. O susto soma também a perda.
+export const struck = (ritual, outcome, now, wait) => ({
+  ...ritual,
+  [outcome]: endOf(ritual, outcome, now, wait),
+  ...(outcome === 'fright' && { scares: ritual.fright > now + wait ? Math.min(FRIGHT.max, Math.max(1, ritual.scares) + 1) : 1 })
+})
 export function ritualLeft(ritual, id, now) {
   return Math.max(0, ritual[id] - now)
 }
 export const ritualBonus = (ritual, now) => (ritualLeft(ritual, 'butcher', now) > 0 ? { atk: BUTCHER.atk, xp: BUTCHER.xp } : {})
-export const frightLoss = (ritual, now) => (ritualLeft(ritual, 'fright', now) > 0 ? FRIGHT.loss : 0)
-export const loadRitual = (raw, now) => Object.fromEntries(Object.keys(LASTS).map((id) => [id, Number.isFinite(raw?.[id]) && raw[id] > now ? Math.min(Math.floor(raw[id]), now + LONGEST) : 0]))
+export const frightLoss = (ritual, now) => (ritualLeft(ritual, 'fright', now) > 0 ? FRIGHT.loss * Math.max(1, ritual.scares) : 0)
+export function loadRitual(raw, now) {
+  const ends = Object.fromEntries(Object.keys(LASTS).map((id) => [id, Number.isFinite(raw?.[id]) && raw[id] > now ? Math.min(Math.floor(raw[id]), now + LONGEST) : 0]))
+  const scares = Number.isFinite(raw?.scares) ? Math.floor(raw.scares) : 1
+  return { ...ends, scares: ends.fright > 0 ? Math.min(FRIGHT.max, Math.max(1, scares)) : 0 }
+}

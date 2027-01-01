@@ -1,0 +1,88 @@
+﻿AGENTE DOS CAÇADORES CLANDESTINOS (Syndicate Hunter) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Usa escopeta, muito forte de perto. Costuma liderar Iniciantes em campo aberto. Mantenha distância.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 35, ângulo de 90 ou 180 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA      NÍVEL    VIDA         ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Escopeta  15 a 50  950 a 2.000  156 a 288  106 a 238  1x              1x               1x
+Invasão (fora da lista atual)  Escopeta  -        -            -          -          1x              1x               1x
+Plataforma da Ilha Pantanosa   Escopeta  55       3.525        306        256        28x             1x               1x
+Plataforma de Teste            Escopeta  16       1.568        160        110        1x              1x               2,5x
+Plataforma de Feybreak         Escopeta  56       7.160        310        260        10x             1x               1,5x
+Missão                         Escopeta  -        -            -          -          1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA      VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Escopeta  50    50      20                    50      1x                     Hunter_Shotgun
+Invasão (fora da lista atual)  Escopeta  50    100     100                   50      1x                     Hunter_Shotgun_Invader
+Plataforma da Ilha Pantanosa   Escopeta  100   50      100                   50      1x                     Hunter_Shotgun_Oilrig
+Plataforma de Teste            Escopeta  50    50      20                    50      1,6x                   Hunter_Shotgun_MiniOilrig
+Plataforma de Feybreak         Escopeta  100   50      100                   50      2x                     Hunter_Shotgun_LargeOilrig
+Missão                         Escopeta  50    50      20                    50      1x                     Hunter_Shotgun_Quest_StrongOldMan
+
+STATUS POR NÍVEL (versão comum, escopeta)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    104     54
+5      650    119     69
+10     800    138     88
+20     1.100  175     125
+30     1.400  212     162
+40     1.700  250     200
+50     2.000  288     238
+60     2.300  325     275
+70     2.600  362     312
+80     2.900  400     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 15 a 35
+- Plataforma de Teste (160, -280): 13 pontos, nível 16
+- Plataforma da Ilha Pantanosa (580, -430): 13 pontos, nível 55
+- Plataforma de Feybreak (-1730, -1450): 25 pontos, nível 56
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Floresta: 1x Robinquill nível 21 + 1x Bristla nível 21 + 3x Iniciante dos Caçadores Clandestinos nível 15 + 1x Agente dos Caçadores Clandestinos nível 20 + 1x Unidade atiradora dos Caçadores Clandestinos nível 20
+- Neve: 3x Agente da Unidade de Pesquisas Genéticas nível 45 + 1x Unidade esmagadora dos Caçadores Clandestinos nível 45 + 1x Agente dos Caçadores Clandestinos nível 45 + 1x Unidade atiradora dos Caçadores Clandestinos nível 45
+- Vulcão: 3x Mártir dos Amigos da Chama Eterna nível 35 + 3x Agente dos Caçadores Clandestinos nível 35
+- Campos (perto do Deserto): 2x Digtoise nível 22 + 3x Iniciante dos Caçadores Clandestinos nível 15 + 1x Agente dos Caçadores Clandestinos nível 20 + 1x Unidade atiradora dos Caçadores Clandestinos nível 20
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                        FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Assalto dos Caçadores Clandestinos  21 a 40  32                2 a 3
+Tropa de Elite dos Caçadores Clandestinos    41 a 60  42                2
+Tropa Lendária dos Caçadores Clandestinos    61 a 80  50                1
+
+O QUE DERRUBA
+Comum (escopeta), Missão (escopeta):
+  ITEM                    QUANTIDADE  CHANCE
+  Esfera Giga             1 a 2       40%
+  Moeda de Ouro           50 a 200    40%
+  Chave de Bronze         1           1%
+  Cartucho de Espingarda  1           100%
+
+Invasão (fora da lista atual) (escopeta):
+  ITEM                    QUANTIDADE  CHANCE
+  Esfera Giga             1 a 2       100%
+  Moeda de Ouro           50 a 200    100%
+  Chave de Bronze         1           1%
+  Cartucho de Espingarda  3           100%
+  Alma de Pal Pequena     1           30%
+  Livro de Prática (P)    1           100%
+
+Plataforma da Ilha Pantanosa (escopeta), Plataforma de Feybreak (escopeta):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    30 a 150    40%
+  Óleo cru         1           30%
+  Chave de Bronze  1           1%
+
+Plataforma de Teste (escopeta):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 150    40%
+  Óleo cru         1           15%
+  Chave de Bronze  1           1%

@@ -1,0 +1,65 @@
+ILHA DAS CEREJEIRAS (Sakurajima) - PALWORLD 1.1
+Ilha a noroeste, com cerejeiras, pântano de cogumelos e praias de areia branca.
+
+Clima: Sem informação nas fontes
+Nível dos Pals: 46 a 65
+Espécies soltas: 30
+Recursos (pontos aproximados): Óleo cru (22), Carvão Mineral (20), Enxofre (19)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Ilha das Cerejeiras: Areais do Sul          Sakurajima - Southern Sandbar         40 a 55   -721, 115
+Ilha das Cerejeiras: Pantanal de Cogumelos  Sakurajima - Mushroom Wetlands        -         -416, 163
+Ilha das Cerejeiras: Rochas do Norte        Sakurajima - Northern Rock Field      -         -571, 332
+Santuário da Chuva de Cerejeiras            Dancing Sakura Shrine                 50 a 55   -636, 253
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+009   Croajiro            Água                    47 a 49   Dia e noite   59
+037B  Turtacle Terra      Água / Terra            46 a 48   Dia e noite   70
+053   Tocotoco            Normal                  46 a 47   Dia e noite   150
+057   Cawgnito            Sombra                  54 a 57   Dia e noite   6
+063B  Elphidran Aqua      Dragão / Água           53 a 55   Dia e noite   34
+066   Vaelet              Folha                   55 a 57   Só à noite    20
+070   Grintale            Normal                  46 a 48   Dia e noite   59
+078B  Wixen Noct          Fogo / Sombra           46 a 55   Só à noite    184
+080B  Helzephyr Lux       Sombra / Eletricidade   47 a 48   Dia e noite   80
+085   Bushi               Fogo                    47 a 59   Dia e noite   370
+085B  Bushi Noct          Fogo / Sombra           47 a 59   Só à noite    370
+089   Petallia            Folha                   55 a 57   Dia e noite   20
+094   Relaxaurus          Dragão / Água           47 a 63   Dia e noite   2
+094B  Relaxaurus Lux      Dragão / Eletricidade   48 a 65   Dia e noite   2
+103B  Chillet Ignis       Fogo / Dragão           53 a 56   Dia e noite   52
+109B  Dumud Gild          Terra / Água            48 a 49   Dia e noite   80
+118   Shroomer            Folha                   47 a 49   Dia e noite   59
+118B  Shroomer Noct       Folha / Sombra          47 a 49   Dia e noite   59
+123   Dazemu              Terra                   47 a 48   Dia e noite   80
+124B  Quivern Botan       Dragão / Folha          53 a 55   Dia e noite   49
+125   Lullu               Folha                   55 a 57   Dia e noite   20
+126   Kikit               Terra                   46 a 48   Dia e noite   70
+127   Yakumo              Normal                  53 a 56   Dia e noite   52
+134B  Wumpo Botan         Folha                   53 a 55   Dia e noite   83
+135   Sootseer            Sombra / Fogo           46 a 59   Só à noite    370
+141   Prixter             Sombra / Terra          48 a 49   Dia e noite   70
+144   Mimog               Normal                  46 a 59   Dia e noite   370
+152   Verdash             Folha                   52 a 53   Dia e noite   83
+155   Dogen               Normal                  53 a 56   Dia e noite   52
+156   Bulldosu            Terra                   53 a 56   Dia e noite   52
+
+PALS DA PESCA
+Croajiro Noct, Ghangler, Gloopie, Penking Lux
+Só na pesca aqui: Croajiro Noct, Ghangler, Gloopie, Penking Lux
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+55      Knocklem            -585, -250      Ilha das Cerejeiras: Areais do Sul
+55      Menasting Terra     -582, 317       Ilha das Cerejeiras: Rochas do Norte
+58      Lyleen              -632, 302       Santuário da Chuva de Cerejeiras
+58      Lyleen Noct         -628, 304       Santuário da Chuva de Cerejeiras
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

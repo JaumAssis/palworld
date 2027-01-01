@@ -1,0 +1,66 @@
+ILHAS DO CÉU (Sunreach) - PALWORLD 1.1
+Sete ilhas flutuantes perto da Terra Decaída. A entrada é por um portal no alto da torre da Terra Decaída. Só aqui tem Soralite.
+
+Clima: Sem informação nas fontes
+Nível dos Pals: 64 a 70
+Espécies soltas: 24
+Recursos (pontos aproximados): Soralite (201)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Arquipélago de Cristal                      Crystalline Archipelago               -         -474, -1506
+Cimo da Cicatriz Dracônica                  Dragonmark Peak                       -         -551, -1304
+Fissura do Cerúleo Remoto                   The Azure Tapestry                    -         -446, -1326
+Pântano da Lama e das Nuvens                Farcry Marsh                          -         -446, -1368
+Ravina dos Nenúfares                        Waterlily Gorge                       -         -554, -1504
+Sarça do Azul Profundo                      Azure Woodland                        -         -325, -1332
+Terra Encantada Celeste                     Enchanted Firmament                   -         -358, -1511
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  ONDE
+047   Amione              Água                    64 a 65   Dia e noite   30      Campina (64 a 65), Montanha (64 a 65), Área especial (64 a 65)
+048B  Gloopie Primo       Água / Normal           65 a 66   Dia e noite   14      Campina (65 a 66), Área especial (65 a 66)
+059   Muffly              Gelo                    64 a 65   Dia e noite   21      Campina (64 a 65)
+062   Puffolt             Eletricidade            64 a 65   Dia e noite   50      Campina (64 a 65)
+090   Leafan              Folha                   67 a 68   Dia e noite   53      Montanha (67 a 68)
+092B  Dazzi Noct          Sombra / Eletricidade   65 a 66   Dia e noite   25      Terras altas (65 a 66)
+114   Frostplume          Gelo                    65 a 68   Dia e noite   100     Campina (65 a 68)
+122B  Suzaku Aqua         Água                    68 a 69   Dia e noite   50      Campina (68 a 69)
+124   Quivern             Dragão                  70        Dia e noite   189     Campina (70), Terras altas (70), Montanha (70)
+128   Skutlass            Água                    65 a 66   Dia e noite   18      Cristais (65 a 66)
+131B  Pierdon Cryst       Gelo                    68 a 69   Dia e noite   50      Campina (68 a 69)
+144   Mimog               Normal                  65 a 67   Dia e noite   226     Campina (65 a 67), Terras altas (65 a 66), Montanha (65 a 66), Floresta (65 a 66)
+162   Valentail           Normal                  64 a 65   Dia e noite   32      Campina (64 a 65)
+163   Snock               Eletricidade            64 a 65   Dia e noite   33      Campina (64 a 65)
+164   Souffline           Folha                   64 a 65   Dia e noite   53      Montanha (64 a 65)
+165   Lapiron             Terra                   65 a 66   Dia e noite   37      Floresta (65 a 66)
+166   Hoodle              Sombra                  65 a 66   Mais à noite  115     Terras altas (65 a 66), Montanha (65 a 66), Floresta (65 a 66)
+167   Slowatt             Eletricidade            65 a 66   Dia e noite   41      Floresta (65 a 66), Pântano (65 a 66)
+168   Bakemi              Sombra                  65 a 66   Mais à noite  115     Terras altas (65 a 66), Montanha (65 a 66), Floresta (65 a 66)
+169   Solmora             Água                    66 a 67   Dia e noite   18      Cristais (66 a 67)
+170   Lapure              Normal                  65 a 66   Dia e noite   29      Campina (65 a 66)
+172   Dynamoff            Eletricidade            66 a 67   Dia e noite   26      Terras altas (66 a 67), Montanha (66)
+173   Tropicaw            Folha                   66 a 67   Dia e noite   50      Campina (66 a 67)
+188B  Faleris Aqua        Água                    67 a 69   Dia e noite   29      Campina (67 a 69)
+
+PALS DA PESCA
+Gloopie Primo, Skutlass, Solmora, Solmora Lux
+Só na pesca aqui: Solmora Lux
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+65      Snock               -369, -1414     Pântano da Lama e das Nuvens
+66      Slowatt             -367, -1357     Sarça do Azul Profundo
+66      Wistella            -232, -1415     Sarça do Azul Profundo (Reino Selado)
+67      Dynamoff            -308, -1523     Terra Encantada Celeste
+68      Flaracle            -244, -1520     Terra Encantada Celeste
+69      Eidrolon            -489, -1521     Arquipélago de Cristal
+69      Ophydia             -590, -1478     Ravina dos Nenúfares
+70      Jetragon            -553, -1332     Cimo da Cicatriz Dracônica
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

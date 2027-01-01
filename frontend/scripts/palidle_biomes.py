@@ -1,5 +1,5 @@
 """Gera a arte dos ambientes além dos três primeiros: praia, pântano, deserto, gelo, ruínas, vulcão,
-cerejeiras e santuário. Mesmo estilo e mesmas funções de palidle_map.py; aqui só há cores e objetos novos.
+cerejeiras, ilhas do céu, bambuzal, terra decaída, reserva e árvore mundial. Mesmo estilo e mesmas funções de palidle_map.py; aqui só há cores e objetos novos.
 
 Uso: python -B scripts/palidle_biomes.py src/idle/map [área ...]      (precisa de pillow e numpy)
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 import palidle_map as base
-from palidle_map import BARK, STONE, canvas, crop, leaves, outline, put, ramp, trunk
+from palidle_map import BARK, CUT, STONE, canvas, crop, leaves, outline, put, ramp, trunk
 
 SAND_STONE = ramp('#6a4438', '#946450', '#bc8a68', '#dcb48c', '#f4d8b0')
 LAVA_STONE = ramp('#1c1622', '#30262e', '#463840', '#5e4c52', '#7c686a')
@@ -64,13 +64,39 @@ base.THEMES.update({
         pine=ramp('#1c4a48', '#2c6a54', '#48905c', '#78b068', '#b0d484'), stone=PALE_STONE,
         flowers=[('#f8acbc', '#fffbf0'), ('#ffdce0', '#e07c9c'), ('#fffbf0', '#f6b052')], tall=8, beds=60,
         mix=dict(round=8, bush=3, rock=3, lantern=2), border=('round',), foot=['bush', 'rock'], inner=160, paths=5),
-    'sanctuary': dict(
+    'sky': dict(
         seed=277, grass=ramp('#2c6c74', '#3c8884', '#50a090', '#7cc4a4'), dirt=ramp('#7c6c94', '#a898b4', '#ccc0cc', '#ece4e0'),
         leaf=[ramp('#4c3820', '#8c6428', '#c89434', '#ecc454', '#fcec98'), ramp('#1c4c60', '#2c7078', '#4c9c90', '#84c8a8', '#c8f0c8')],
         pine=ramp('#1c3454', '#28546c', '#408080', '#6cac94', '#b0dcb0'), stone=PALE_STONE,
         crystal=ramp('#4c2c8c', '#7c4cc4', '#ac7cec', '#d8b4fc', '#fcf0ff'),
         flowers=[('#d8b4fc', '#fffbf0'), ('#fcec98', '#fffbf0')], tall=8, beds=30,
         mix=dict(round=4, pine=3, crystal=4, pillar=4, rock=2, bush=2), border=('pine', 'round'), foot=['bush', 'crystal'], inner=170, paths=6),
+    'bamboo': dict(
+        seed=307, grass=ramp('#4e8a48', '#64a04e', '#7ab458', '#a4d06c'), dirt=ramp('#6c5a48', '#94805c', '#b49c6c', '#d0bc88'),
+        leaf=[ramp('#1e5040', '#2e7044', '#4c9448', '#84bc50', '#c4e06c'), ramp('#285a3c', '#40803c', '#68a444', '#a0c854', '#dcec84')],
+        pine=ramp('#1c5038', '#34783c', '#5ca044', '#98c858', '#d4ec8c'), stone=STONE,
+        flowers=[('#fffbf0', '#f6b052'), ('#dcec84', '#fffbf0')], tufts=8000, tall=20, beds=10,
+        mix=dict(bamboo=10, bush=3, rock=3, stump=1, lantern=1), border=('bamboo',), foot=['bush', 'rock', 'bamboo'], inner=200, paths=4),
+    'reserve': dict(
+        seed=331, grass=ramp('#2c7468', '#3c8c74', '#50a480', '#80c89c'), dirt=ramp('#74605c', '#9c8470', '#bca484', '#dcc8a4'),
+        leaf=[ramp('#14404c', '#1c6058', '#308464', '#58ac74', '#a0d890'), ramp('#1c4c48', '#2c7058', '#4c9860', '#88c06c', '#c8e490')],
+        pine=ramp('#123848', '#1c5458', '#30785c', '#54a06c', '#98cc88'), stone=STONE,
+        flowers=[('#fffbf0', '#f6b052'), ('#f8acbc', '#fffbf0'), ('#a9a4ec', '#fffbf0')], tall=30, beds=44,
+        mix=dict(round=5, pine=3, bush=4, rock=2, fence=4, sign=2, log=1), border=('round', 'pine'), foot=['bush', 'fence'], inner=170, paths=5),
+    'fallen': dict(
+        seed=359, grass=ramp('#4c3c60', '#5e4c74', '#705c86', '#9480a4'), dirt=ramp('#5c3c3c', '#845450', '#a87064', '#c89480'),
+        leaf=[ramp('#402038', '#6c2c4c', '#9c4460', '#cc6c70', '#f0a48c'), ramp('#2c2c54', '#444880', '#6470a4', '#8ca0c8', '#c0d4e8')],
+        pine=ramp('#241c3c', '#3a2e58', '#584878', '#806c9c', '#b09cc4'), stone=LAVA_STONE, moss=False,
+        crystal=ramp('#1c6080', '#2c94ac', '#58c8cc', '#a4ecdc', '#f0fff4'), veins=ramp('#3c2448', '#8c3c8c', '#e07cc0'),
+        flowers=[('#e07cc0', '#ffe08a')], tufts=3500, tall=10, beds=10,
+        mix=dict(round=4, pine=3, dead=3, crystal=3, rock=6, wreck=2, bush=2), border=('pine', 'dead', 'round'), foot=['rock', 'bush'], inner=170, paths=5),
+    'worldtree': dict(
+        seed=383, grass=ramp('#6c9468', '#84ac74', '#a0c488', '#d0e4ac'), dirt=ramp('#7c6c54', '#a89470', '#ccb88c', '#ece0b8'),
+        leaf=[ramp('#5c5c28', '#8c8c34', '#bcb848', '#e4dc74', '#fffcc8'), ramp('#2c6458', '#44907c', '#70b89c', '#acdcbc', '#ecfce4')],
+        pine=ramp('#2c5c54', '#448068', '#6ca880', '#a4d0a0', '#e0f4cc'), stone=PALE_STONE,
+        crystal=ramp('#a87420', '#d8a434', '#f4d05c', '#fcf0a4', '#fffff0'),
+        flowers=[('#fffbf0', '#f6d052'), ('#acdcbc', '#fffbf0')], tall=16, beds=40,
+        mix=dict(round=6, root=5, crystal=3, pillar=1, bush=3, rock=2, shroom=1), border=('round',), foot=['bush', 'root'], inner=170, paths=5),
 })
 
 
@@ -273,9 +299,93 @@ def vent(rng, theme):
     return crop(outline(img), 52)
 
 
+def bamboo(rng, theme):
+    """Moita de bambu: colmos com nós e folhas finas no alto."""
+    img = canvas(100, 150)
+    c = theme['pine']
+    stems = sorted(((int(rng.integers(26, 75)), int(rng.integers(12, 46)), int(rng.integers(126, 139))) for _ in range(6)), key=lambda s: s[2])
+    for cx, top, floor in stems:
+        part = canvas(100, 150)
+        lean = (rng.random() - 0.5) * 12
+        joint = int(rng.integers(11, 16))
+        for y in range(top, floor + 1):
+            x0 = cx + round(lean * ((floor - y) / 120) ** 2)
+            ring = (floor - y) % joint
+            for k, tone in zip(range(-2, 4), (3, 4, 3, 2, 1, 1)):
+                part[y, x0 + k] = (*c[0 if ring == 0 else 4 if ring == 1 and k < 2 else tone], 255)
+        for y in range(top, top + 62, 9):  # folhas aos pares
+            for side in (-1, 1):
+                x0 = cx + round(lean * ((floor - y) / 120) ** 2)
+                size, drop = int(rng.integers(9, 17)), rng.random() * 0.5 + 0.15
+                for k in range(size):
+                    half = 2 if 2 < k < size - 5 else 1
+                    for w in range(-half, half):
+                        px, py = x0 + side * (k + 2), int(y + k * drop + w)
+                        if 0 <= px < 100 and 0 <= py < 150:
+                            part[py, px] = (*theme['leaf'][1][3 if w < 0 else 2 if side < 0 else 1], 255)
+        outline(part)
+        solid = part[..., 3] > 0
+        img[solid] = part[solid]
+    return crop(img, 134)
+
+
+def fence(rng, theme):
+    """Cerca de madeira da reserva."""
+    img = canvas(90, 52)
+    for y in (18, 30):
+        slab(img, 6, 84, y, y + 5, BARK, rng)
+    for x in (10, 40, 72):
+        slab(img, x, x + 8, 9, 45, BARK, rng)
+        img[9, x:x + 8, :3] = CUT[1]
+    return crop(outline(img), 43)
+
+
+def sign(rng, theme):
+    """Placa com uma pata: aqui não se caça."""
+    img = canvas(56, 60)
+    slab(img, 24, 31, 28, 54, BARK, rng)
+    slab(img, 8, 47, 8, 33, ramp('#7c5438', '#a87848', '#d0a060', '#ecc888'), rng)
+    for x, y, r in ((27, 24, 5), (19, 17, 3), (25, 13, 3), (31, 13, 3), (36, 18, 3)):
+        yy, xx = np.mgrid[0:60, 0:56]
+        put(img, np.hypot(xx - x, yy - y) < r, np.array([96, 40, 44], np.uint8))
+    return crop(outline(img), 52)
+
+
+def wreck(rng, theme):
+    """Pedaço de casco enterrado, com a luz ainda acesa."""
+    img = canvas(100, 74)
+    c = ramp('#2c3448', '#48546c', '#707c90', '#a0acb8', '#d4dce0')
+    yy, xx = np.mgrid[0:74, 0:100]
+    u, v = (xx - 50) / 42, (yy - 60) / 48
+    hull = (u * u + v * v < 1) & (yy < 60) & (xx + yy * 0.7 > 34 + (yy // 6 % 2) * 5)
+    tone = np.clip(np.round(2.2 - u * 1.2 - v * 1.1 - ((xx - yy // 3) % 17 == 0) - (yy % 13 == 0)), 0, 4).astype(int)
+    put(img, hull, c[tone])
+    put(img, hull & (yy > 50), c[0])
+    put(img, hull & (np.abs(yy - 38) < 3) & (xx % 17 < 9), np.array([240, 124, 192], np.uint8))
+    return crop(outline(img), 58)
+
+
+def root(rng, theme):
+    """Raiz gigante da Árvore Mundial, que sai do chão em arco."""
+    img = canvas(130, 96)
+    c = ramp('#5c4434', '#846448', '#b08c60', '#d8b880', '#f4e0b0')
+    yy, xx = np.mgrid[0:96, 0:130]
+    a = np.arctan2((82 - yy) / 1.05, xx - 65)
+    d = np.hypot(xx - 65, (82 - yy) / 1.05)
+    thick = 9 + 6 * np.abs(np.cos(a)) + 1.5 * np.sin(a * 9 + rng.random() * 6)
+    ring = np.abs(d - 44) < thick
+    side = (d - 44) / thick
+    tone = np.clip(np.round(1.9 + side * 1.3 - np.cos(a) * 0.6 - ((a * 22 + side * 4).astype(int) % 5 == 0)), 0, 4).astype(int)
+    put(img, ring & (yy <= 84), c[tone])
+    leaves(img, rng, [(38, 46, 9), (60, 32, 10), (84, 40, 8)], theme['leaf'][rng.integers(2)], leaf=4)
+    return crop(outline(img), 82)
+
+
+base.MAKERS.update(bamboo=(bamboo, 6), fence=(fence, 1), sign=(sign, 1), wreck=(wreck, 2), root=(root, 3))
+base.SHADOW.update(bamboo=(30, 9), fence=(38, 5), sign=(16, 5), wreck=(40, 8), root=(56, 8))
 base.MAKERS.update(palm=(palm, 5), cactus=(cactus, 5), dead=(dead, 4), crystal=(crystal, 4), tomb=(tomb, 4), pillar=(pillar, 4), lantern=(lantern, 1), vent=(vent, 2))
 base.SHADOW.update(palm=(22, 7), cactus=(17, 6), dead=(20, 7), crystal=(26, 7), tomb=(18, 5), pillar=(20, 6), lantern=(15, 5), vent=(34, 8))
-NAMES = ['beach', 'swamp', 'desert', 'snow', 'night', 'volcano', 'sakura', 'sanctuary']
+NAMES = ['beach', 'swamp', 'desert', 'snow', 'night', 'volcano', 'sakura', 'sky', 'bamboo', 'reserve', 'fallen', 'worldtree']
 
 
 def job(args):

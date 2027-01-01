@@ -1,0 +1,26 @@
+﻿CARENTE DE APROVAÇÃO DAZZLE (Attention-Seeking Monster Dazzle) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 56
+Arma: Lança-granadas
+Onde: -845, -1281 (perto de Planalto de Lava Ardente, Terra Decaída)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 56
+Vida:             5.370
+Vida na prática:  26.850 (contando que ele recebe só 20% do dano)
+Ataque:           520
+Defesa:           470
+Dano que causa:   4x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 20 | Defesa 100 | Multiplicador de vida 1,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  4           100%
+  Esfera de Pal                     1 a 2       40%
+  Moeda de Ouro                     10 a 100    40%
+
+Código no jogo: BOSS_Female_Soldier02

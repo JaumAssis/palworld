@@ -1,0 +1,81 @@
+ÁRVORE MUNDIAL (The World Tree) - PALWORLD 1.1
+A área mais difícil, com mapa próprio. Tem formas raras e Pals que em outros lugares só aparecem como chefes.
+
+Clima: Sem informação nas fontes
+Nível dos Pals: 70 a 80
+Espécies soltas: 39
+Recursos (pontos aproximados): Paloxita (80)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Base da Árvore Mundial                      Foot of the World Tree                -         -812, 673
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+050   Wispaw              Sombra                  71 a 73   Dia e noite   22
+054B  Univolt Cryst       Gelo                    75 a 77   Dia e noite   69
+081B  Elgrove Cryst       Gelo                    75 a 77   Dia e noite   69
+089B  Petallia Ignis      Folha / Fogo            71 a 73   Dia e noite   22
+096B  Beakon Cryst        Gelo                    75 a 77   Dia e noite   69
+098B  Rayhound Cryst      Gelo                    75 a 77   Dia e noite   69
+102B  Mossanda Lux        Eletricidade            70 a 72   Dia e noite   40
+115   Majex               Sombra / Fogo           75 a 77   Dia e noite   26
+116B  Sibelyx Primo       Normal                  75 a 78   Dia e noite   82
+118   Shroomer            Folha                   75 a 77   Dia e noite   1
+118B  Shroomer Noct       Folha / Sombra          75 a 77   Dia e noite   1
+130B  Starryon Primo      Normal                  74 a 76   Dia e noite   63
+138   Dualith             Terra / Folha           73 a 75   Dia e noite   40
+138B  Dualith Noct        Terra / Sombra          75 a 77   Dia e noite   3
+142B  Tetroise Primo      Normal                  76 a 78   Dia e noite   40
+144   Mimog               Normal                  70 a 80   Dia e noite   382
+151B  Whalaska Ignis      Gelo / Fogo             71 a 73   Dia e noite   22
+159   Knocklem            Terra                   71 a 73   Dia e noite   22
+159B  Knocklem Ignis      Fogo                    71 a 73   Dia e noite   22
+163B  Snock Terra         Eletricidade / Terra    74 a 76   Dia e noite   33
+169B  Solmora Lux         Água / Eletricidade     76 a 78   Dia e noite   52
+171B  Eidrolon Ignis      Dragão / Fogo           75 a 77   Dia e noite   26
+174   Flaracle            Fogo                    75 a 77   Dia e noite   26
+176   Dupin               Fogo                    72 a 74   Dia e noite   63
+177   Roujay              Sombra                  74 a 78   Dia e noite   80
+178   Venusa              Sombra                  75 a 77   Dia e noite   26
+179   Mycora              Folha                   75 a 77   Dia e noite   42
+180   Loomen              Sombra / Fogo           75 a 77   Dia e noite   42
+181   Wistella            Sombra                  76 a 78   Dia e noite   40
+182   Solenne             Sombra / Normal         76 a 78   Dia e noite   47
+185   Grizzbolt           Eletricidade            70 a 72   Dia e noite   40
+186   Lyleen              Folha                   75 a 77   Dia e noite   42
+186B  Lyleen Noct         Sombra                  75 a 77   Dia e noite   42
+187   Orserk              Dragão / Eletricidade   74 a 76   Dia e noite   33
+188   Faleris             Fogo                    76 a 78   Dia e noite   47
+188B  Faleris Aqua        Água                    76 a 78   Dia e noite   47
+190   Selyne              Sombra / Normal         76 a 78   Dia e noite   40
+191   Bastigor            Gelo                    75 a 77   Dia e noite   69
+192   Shaolong            Dragão / Água           76 a 78   Dia e noite   63
+
+PALS DA PESCA
+Gloopie Primo, Skutlass Ignis, Solmora Lux, Whalaska Ignis
+Só na pesca aqui: Gloopie Primo, Skutlass Ignis
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+74      Whalaska Ignis      -               Árvore Mundial
+75      Dualith             -               Árvore Mundial
+78      Moldron Cryst       -               Árvore Mundial
+78      Mycora              -               Árvore Mundial
+78      Renjishi            -               Árvore Mundial
+79      Aegidron            -               Árvore Mundial
+79      Celesdir Noct       -               Árvore Mundial
+
+OUTROS CHEFES (nível 78)
+Silvance: Shinespore Root
+Dandilord: Rotmist Root
+
+PALS COM AURA DA ÁRVORE (nível 80, aparecem em 21 pontos)
+Kingpaca, Eikthyrdeer, Eikthyrdeer Terra, Azurobe, Azurobe Cryst, Univolt, Elphidran, Elphidran Aqua, Gorirat, Gorirat Terra, Helzephyr, Helzephyr Lux, Elgrove, Fenglope, Fenglope Lux, Mammorest, Mammorest Cryst, Pyrin, Pyrin Noct, Relaxaurus, Relaxaurus Lux, Beakon, Reindrix, Mossanda, Mossanda Lux, Chillet, Chillet Ignis, Ragnahawk, Moldron, Broncherry, Broncherry Aqua, Braloha, Blazehowl, Blazehowl Noct, Warsect, Gildra, Jormuntide, Jormuntide Ignis, Suzaku, Suzaku Aqua, Quivern, Quivern Botan, Starryon, Wumpo, Wumpo Botan, Blazamut, Dualith, Anubis, Sekhmet, Tetroise, Mimog, Whalaska, Whalaska Ignis, Splatterina, Celesdir, Astegon, Knocklem, Silvegis, Azurmane, Eidrolon, Flaracle, Ophydia, Renjishi, Grizzbolt, Lyleen, Lyleen Noct, Orserk, Faleris, Faleris Aqua, Shadowbeak, Selyne, Bastigor
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

@@ -1,0 +1,91 @@
+﻿UNIDADE ATIRADORA DOS CAÇADORES CLANDESTINOS (Syndicate Gunner) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+Um degrau acima do Iniciante: dispara rajadas de fuzil. Melhor atacar de longe e usar cobertura.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 40, ângulo de 90 ou 180 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA              NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Fuzil de assalto  5 a 50   725 a 2.750    119 a 288  69 a 238   1x              1x               1x
+Invasão (fora da lista atual)  Fuzil de assalto  -        -              -          -          1x              1x               1x
+As duas plataformas maiores    Fuzil de assalto  55 a 56  3.525 a 3.580  306 a 310  256 a 260  21x             1x               1x
+Guarda de torre                Fuzil de assalto  -        -              -          -          15x             1x               1x
+Plataforma de Teste            Fuzil de assalto  16       1.220          160        110        1x              1x               2,5x
+Plataforma de Feybreak         Fuzil de assalto  56       7.160          310        260        6x              1x               1,5x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA              VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Fuzil de assalto  80    50      10                    50      1x                     Hunter_Rifle
+Invasão (fora da lista atual)  Fuzil de assalto  80    100     100                   50      1x                     Hunter_Rifle_Invader
+As duas plataformas maiores    Fuzil de assalto  100   50      100                   50      1x                     Hunter_Rifle_Oilrig
+Guarda de torre                Fuzil de assalto  80    50      10                    50      10x                    Hunter_Rifle_Tower
+Plataforma de Teste            Fuzil de assalto  80    50      10                    50      1x                     Hunter_Rifle_MiniOilrig
+Plataforma de Feybreak         Fuzil de assalto  100   50      100                   50      2x                     Hunter_Rifle_LargeOilrig
+
+STATUS POR NÍVEL (versão comum, fuzil de assalto)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      545    104     54
+5      725    119     69
+10     950    138     88
+20     1.400  175     125
+30     1.850  212     162
+40     2.300  250     200
+50     2.750  288     238
+60     3.200  325     275
+70     3.650  362     312
+80     4.100  400     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 5 a 35
+- Plataforma de Teste (160, -280): 16 pontos, nível 16
+- Plataforma da Ilha Pantanosa (580, -430): 20 pontos, nível 55
+- Plataforma de Feybreak (-1730, -1450): 34 pontos, nível 56
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Deserto: 3x Unidade atiradora dos Caçadores Clandestinos nível 40
+- Floresta: 1x Robinquill nível 21 + 1x Bristla nível 21 + 3x Iniciante dos Caçadores Clandestinos nível 15 + 1x Agente dos Caçadores Clandestinos nível 20 + 1x Unidade atiradora dos Caçadores Clandestinos nível 20
+- Neve: 3x Agente da Unidade de Pesquisas Genéticas nível 45 + 1x Unidade esmagadora dos Caçadores Clandestinos nível 45 + 1x Agente dos Caçadores Clandestinos nível 45 + 1x Unidade atiradora dos Caçadores Clandestinos nível 45
+- Campos (perto do Deserto): 2x Digtoise nível 22 + 3x Iniciante dos Caçadores Clandestinos nível 15 + 1x Agente dos Caçadores Clandestinos nível 20 + 1x Unidade atiradora dos Caçadores Clandestinos nível 20
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                        FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Assalto dos Caçadores Clandestinos  21 a 40  32                3
+Tropa de Elite dos Caçadores Clandestinos    41 a 60  42                2
+Tropa Lendária dos Caçadores Clandestinos    61 a 80  50                1
+
+O QUE DERRUBA
+Comum (fuzil de assalto):
+  ITEM                      QUANTIDADE  CHANCE
+  Esfera Mega               1 a 2       40%
+  Moeda de Ouro             50 a 200    40%
+  Chave de Bronze           1           1%
+  Bala de Fuzil de Assalto  1           100%
+
+Invasão (fora da lista atual) (fuzil de assalto):
+  ITEM                      QUANTIDADE  CHANCE
+  Esfera Mega               1 a 2       100%
+  Moeda de Ouro             50 a 200    100%
+  Chave de Bronze           1           1%
+  Bala de Fuzil de Assalto  3           100%
+  Alma de Pal Pequena       1           30%
+  Livro de Prática (P)      1           100%
+
+As duas plataformas maiores (fuzil de assalto), Plataforma de Feybreak (fuzil de assalto):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 200    40%
+  Óleo cru         1           30%
+  Chave de Bronze  1           1%
+
+Guarda de torre (fuzil de assalto):
+  Nenhum item listado na fonte.
+
+Plataforma de Teste (fuzil de assalto):
+  ITEM             QUANTIDADE  CHANCE
+  Moeda de Ouro    50 a 150    40%
+  Óleo cru         1           15%
+  Chave de Bronze  1           1%

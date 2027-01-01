@@ -1,0 +1,73 @@
+﻿NINJA SUPERIOR DO BANDO DAS FLORES E DA LUA (Moonflower Jonin) - PALWORLD 1.1
+Facção: Bando das Flores e da Lua (Moonflower Clan)
+
+COMO LUTA
+O chefe das patrulhas ninja. Mesmo avanço de katana do Ninja Inferior, com 50% a mais de vida e de dano.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 5, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA             NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Katana           32 a 50  3.390 a 4.875  340 a 475  290 a 425  1,5x            1x               1x
+Comum                          Besta            42 a 50  4.215 a 4.875  415 a 475  365 a 425  1,5x            1x               1x
+Comum                          Granadas de mão  50       4.875          475        425        1,5x            1x               1x
+Guarda de torre                Katana           -        -              -          -          12x             1x               1x
+Invasão (fora da lista atual)  Katana           -        -              -          -          1,5x            1x               1,5x
+Arma guardada                  Katana           -        -              -          -          1,5x            1x               1x
+Missão                         Katana           -        -              -          -          1,5x            1x               1x
+Base marítima                  Katana           -        -              -          -          1,5x            1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA             VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Katana           100   100     100                   100     1,5x                   Male_NinjaElite01
+Comum                          Besta            100   100     100                   100     1,5x                   NinjaElite_Bowgun
+Comum                          Granadas de mão  100   100     100                   100     1,5x                   NinjaElite_Grenade
+Guarda de torre                Katana           100   100     100                   100     7x                     NinjaElite01_Tower
+Invasão (fora da lista atual)  Katana           100   100     100                   100     1,7x                   Male_NinjaElite01_Invader
+Arma guardada                  Katana           100   100     100                   100     1,5x                   NinjaElite_NoEquip
+Missão                         Katana           100   100     100                   100     1,5x                   Quest_Male_NinjaElite01
+Base marítima                  Katana           100   100     100                   100     1,5x                   Male_NinjaElite01_Seabase
+
+STATUS POR NÍVEL (versão comum, katana)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      832    108     58
+5      1.162  138     88
+10     1.575  175     125
+20     2.400  250     200
+30     3.225  325     275
+40     4.050  400     350
+50     4.875  475     425
+60     5.700  550     500
+70     6.525  625     575
+80     7.350  700     650
+
+INVASÕES À BASE (região: Ilha das Cerejeiras)
+GRUPO                                                  FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Equipe de reconhecimento do Bando das Flores e da Lua  11 a 20  40                2
+Força de reação rápida do Bando das Flores e da Lua    21 a 40  32                2
+Tropa de elite do Bando das Flores e da Lua            41 a 60  42                2 a 4
+Equipe destacada do Bando das Flores e da Lua          61 a 80  50                4 a 6
+
+O QUE DERRUBA
+Comum (katana), Arma guardada (katana), Missão (katana), Base marítima (katana):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%
+
+Comum (besta):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%
+  Flecha          1 a 2       100%
+
+Comum (granadas de mão):
+  ITEM                     QUANTIDADE  CHANCE
+  Moeda de Ouro            200 a 400   50%
+  Chave de Prata           1           2%
+  Granada de Fragmentação  1           100%
+
+Guarda de torre (katana), Invasão (fora da lista atual) (katana):
+  Nenhum item listado na fonte.

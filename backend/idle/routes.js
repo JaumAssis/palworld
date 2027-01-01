@@ -15,6 +15,9 @@ const { createGuilds } = require('./guilds');
 const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
 const { createTitles } = require('./titles');
+const { createBonuses } = require('./bonuses');
+const { BUILD } = require('./build');
+const { createVotes } = require('./idlehub');
 const { createSuspects } = require('./suspects');
 const { createHuman } = require('../auth/human');
 const { cleanNick, nickKey } = require('./nicks');
@@ -73,6 +76,7 @@ function cleanSave(raw) {
     xp: int(raw.xp, 0, XP_MAX),
     coins: int(raw.coins, 0, 1e12),
     doge: int(raw.doge, 0, 1e12),
+    orbs: int(raw.orbs, 0, 1e9), // Orbes de Dragão Valiosos; guard.js decide quantos são
     boosts: map(raw.boosts, (n) => int(n, 0, 1e12)), // segundos que restam, sem limite
     defeated: int(raw.defeated, 0, 1e9),
     auto: raw.auto === true,
@@ -124,7 +128,9 @@ function cleanSave(raw) {
     effigies: map(raw.effigies, (n) => int(n, 0, 999), EFFIGY_KINDS), // efígies ainda não entregues
     statue: map(raw.statue, (n) => int(n, 0, 99), EFFIGY_KINDS), // nível de cada uma na estátua de Anubis
     ...(isObject(raw.bless) && { bless: { day: int(raw.bless.day, 0, 1e6), stat: id(raw.bless.stat) ?? '', tier: int(raw.bless.tier, 0, 5), until: int(raw.bless.until, 0, 1e14) } }),
-    ...(isObject(raw.ritual) && { ritual: { fright: int(raw.ritual.fright, 0, 1e14), butcher: int(raw.ritual.butcher, 0, 1e14) } }), // até quando valem os efeitos do Sacrifício
+    ...(isObject(raw.ritual) && { ritual: { fright: int(raw.ritual.fright, 0, 1e14), butcher: int(raw.ritual.butcher, 0, 1e14), scares: int(raw.ritual.scares, 0, 100) } }), // até quando valem os efeitos do Sacrifício, e quantas vezes o susto somou
+    ...(isObject(raw.wanted) && { wanted: { until: int(raw.wanted.until, 0, 1e14), day: int(raw.wanted.day, 0, 1e6), week: int(raw.wanted.week, 0, 1e6), dayRank: int(raw.wanted.dayRank, 0, 30), weekRank: int(raw.wanted.weekRank, 0, 30), wins: int(raw.wanted.wins, 0, 1e6) } }), // Procurados; guard.js confere
+    camps: map(raw.camps, (one) => ({ wins: int(one?.wins, 0, 1e6), until: int(one?.until, 0, 1e14), won: int(one?.won, 0, 1), pals: (Array.isArray(one?.pals) ? one.pals : []).slice(0, 3).map((n) => int(n, 0, 1e9)) }), 7), // Acampamentos
     leaders: map(raw.leaders, (n) => int(n, 0, 3), 9), // quantas dificuldades de cada líder já venceu
     guests: map(raw.guests, (n) => int(n, 0, 1), 9), // líderes capturados, que passeiam na base
     arena: map(raw.arena, (n) => int(n, 0, 1e9), CELLS), // PvP: casa do tabuleiro -> id do Pal
@@ -132,6 +138,7 @@ function cleanSave(raw) {
     fort: map(raw.fort, (n) => int(n, 0, 10), 3), // nível do muro, da torre e do cofre
     space: map(raw.space, (n) => int(n, 0, 20), 2), // nível do depósito e do armário
     thief: int(raw.thief, 0, 1e14), // até quando vale o debuff Ladrão
+    thiefTimes: int(raw.thiefTimes, 0, 100),
     title: id(raw.title) ?? '',
     giftId: int(raw.giftId, 0, 1e12), // último presente que o jogo já entregou
     team: pals(raw.team, TEAM_MAX),
@@ -218,6 +225,8 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
     return ONLINE_EXTRA + lastSeen.size;
   }
   const titles = createTitles(db);
+  const bonuses = createBonuses(db);
+  const votes = createVotes(db);
   const guilds = createGuilds(db, banOf, isOnline, titles.tagOf);
   const friends = createFriendsRouter(db, isOnline, guilds.badge, titles.show);
 
@@ -246,7 +255,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
     const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), save: save && { ...save, nick } });
+    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: bonuses.shown(), vote: votes.nextFor(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -305,21 +314,29 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
   router.use('/market', createMarket(db));
 
   router.put('/save', (req, res) => {
-    const { version, session, save, box } = req.body || {};
+    const { version, build, session, save, box } = req.body || {};
     if (version !== SAVE_VERSION) return res.status(409).json({ error: 'outdated' });
     if (typeof session !== 'string' || !isObject(save)) return res.status(400).json({ error: 'invalid_save' });
     const clean = { ...cleanSave(save), nick: nickOf.get(req.playerId) ?? '' };
     const { error, save: saved, before } = saveAndConfirm(req.playerId, session, clean, isObject(box) ? box : null);
+    // Página aberta antes de uma atualização: as regras dela são outras, e ela só precisa recarregar.
+    // Mesmo assim entra na conta das recusas: build vem do navegador, e quem trapaceia pode inventar qualquer um.
     if (error === 'refused') suspects.consider(req.playerId);
+    if (error === 'refused' && build !== BUILD) return res.status(409).json({ error: 'outdated' });
     if (error) return res.status(409).json({ error });
     lastSeen.set(req.playerId, Date.now());
     arena.note(req.playerId, saved, before);
     res.json({
       saved: true,
+      now: Date.now(), // o jogo segue este relógio
+      build: BUILD, // mudou: a página se recarrega (useFreshPage.js)
       parts: true, // aceita só as mudanças do depósito (mergeBox); um servidor antigo não diz isto, e o jogo manda tudo
       online: onlineCount(),
-      gifts: giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
+      // Uma página antiga perderia o que ela ainda não conhece: os presentes esperam ela se recarregar.
+      gifts: build === BUILD ? giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })) : [],
       titles: titles.wearable(req.playerId), // os especiais, dados pelo admin
+      bonuses: bonuses.shown(), // os do servidor, para todos
+      vote: votes.nextFor(req.playerId), // quando o voto no IdleHub volta a dar prêmio
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
       check: suspects.needs(req.playerId), // falta provar que há uma pessoa aqui
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta

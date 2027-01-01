@@ -8,14 +8,15 @@
 // Isto não prova que a pessoa jogou: um robô no ritmo máximo passa. Só impede o que ninguém conseguiria.
 const { prepareSchema } = require('./schema');
 const { createTitles } = require('./titles');
+const { createBonuses } = require('./bonuses');
 
-const RULES = ['balance', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'engine', 'gear/gear', 'gear/recipes'];
+const RULES = ['balance', 'serverBonus', 'peopleRules', 'wantedRules', 'campRules', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const LONG_MS = 15 * 1000; // gravações mais espaçadas que isto (sem internet, aba em segundo plano) podem ter passado por várias áreas
-const MAX_MS = DAY; // o que uma gravação só pode cobrir
+const MAX_MS = 7 * DAY; // o que uma gravação só pode cobrir: a internet pode passar dias fora, com o jogo aberto
 const SKEW_MS = 26 * HOUR; // relógio errado no aparelho
 const GROUP_MS = 7 * HOUR; // depois de uma sala começar, os amigos podem carregar a pessoa
 const LEVELS_AT_ONCE = 3000;
@@ -26,9 +27,13 @@ const LUMPS = 1.12; // Lucky e Predadores, que valem muitos selvagens
 const DONE = 0.8; // parte da meta de uma missão que o servidor precisa ter visto
 const OVER = 4; // até quantas vezes o nível do melhor Pal um inimigo pode ter, sem ajuda de amigos
 
-// Quanto cada saldo guarda no máximo e com quanto começa.
-const CAPS = { kills: [30, 30], dive: [30, 30], xp: [200, 60], pal: [200, 60], coin: [200, 60], caught: [15, 15], sale: [20, 8], lucky: [4, 2], one90: [14, 8], two90: [6, 3], three90: [2, 1], egg: [3, 1], egg_rare: [2, 1], effigy: [5, 3], effigy_rare: [3, 1], bless4: [4, 2], bless5: [2, 1] };
-const GEAR_CAPS = [[20, 12], [14, 8], [10, 5], [6, 3], [3, 2]];
+// Quanto cada saldo guarda no máximo e com quanto começa. Dois cuidados, para nunca recusar quem só deixou a aba aberta:
+// kills, dive e FLOORS cobrem o que o motor recupera de uma vez quando a aba acorda (MAX_CATCHUP de engine.js, 90 s), que pode chegar logo depois de outra gravação;
+// os da sorte (ovos, efígies, Lucky, peças) são folgados, porque achar vários raros seguidos acontece. Com 5 ou menos, um dia de caçada já podia ser recusado.
+const FLOORS = 160;
+const CAPS = { kills: [60, 60], dive: [160, 160], xp: [200, 60], pal: [200, 60], coin: [200, 60], caught: [40, 40], sale: [20, 8], lucky: [9, 6], one90: [20, 14], two90: [10, 7], three90: [4, 3], egg: [9, 6], egg_rare: [7, 5], effigy: [14, 8], effigy_rare: [9, 6], bless4: [8, 5], bless5: [6, 4] };
+const GEAR_CAPS = [[24, 14], [18, 11], [14, 9], [11, 7], [9, 6]];
+const LUCKY_ONES = [...['one90', 'two90', 'three90', 'lucky', 'egg', 'egg_rare', 'effigy', 'effigy_rare', 'bless4', 'bless5'].map((name) => [name, CAPS[name][1]]), ...GEAR_CAPS.map(([, start], rarity) => [`g${rarity}`, start])];
 const SOLD_TALENT = 85; // daí para cima a qualidade é Perfeita, que a Auto Venda não vende
 const DROPS = 12; // quantas vezes um material pode cair em seguida
 
@@ -43,6 +48,7 @@ const refuse = (reason, detail = '') => { throw Object.assign(new Refused(reason
 function createGuard(db) {
   prepareSchema(db);
   const titles = createTitles(db);
+  const bonuses = createBonuses(db);
   const rowOf = db.prepare('SELECT at, ledger FROM idle_guard WHERE player_id = ?');
   const setRow = db.prepare('INSERT INTO idle_guard (player_id, at, ledger) VALUES (@id, @at, @ledger) ON CONFLICT(player_id) DO UPDATE SET at = excluded.at, ledger = excluded.ledger');
   const addRefused = db.prepare(`INSERT INTO idle_guard (player_id, at, ledger, refused, reason, refused_at) VALUES (@id, @at, '{}', 1, @reason, @now)
@@ -57,7 +63,6 @@ function createGuard(db) {
   });
   ready.catch((err) => console.error('[idle] progresso não pode ser gravado, regras não carregaram:', err.message));
 
-  const grouped = new Map(); // conta -> quando começou a última luta em grupo
 
   // ---- Tabelas montadas uma vez, a partir das regras.
   let hunts; // por área: o que cada derrotado dela pode deixar, em média
@@ -121,7 +126,7 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
+  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
@@ -130,9 +135,10 @@ function createGuard(db) {
     save.missions = { day: 0, week: 0, count: {}, done: {}, ...save.missions };
     save.gift = { ...r.newGift(), ...save.gift };
     save.bless = { day: 0, stat: '', tier: 0, until: 0, ...save.bless };
-    save.ritual = { fright: 0, butcher: 0, ...save.ritual };
+    save.ritual = { fright: 0, butcher: 0, scares: 0, ...save.ritual };
+    save.wanted = { ...r.newWanted(), ...save.wanted };
     if (save.nests.length === 0) save.nests = [null];
-    if (!Object.hasOwn(r.HUNTS, save.hunt ?? '')) save.hunt = r.HUNT_IDS[0];
+    save.hunt = r.huntOf(save.hunt) ?? r.HUNT_IDS[0];
     return save;
   }
 
@@ -151,6 +157,9 @@ function createGuard(db) {
     save.bossAt = only(save.bossAt, (key) => foes.has(key));
     save.statue = r.loadStatue(save.statue);
     save.leaders = r.loadLeaders(save.leaders);
+    save.camps = only(save.camps, (id) => r.campOf(id));
+    const isPal = ({ species }) => !r.isHuman(species);
+    if (save.active !== null && !save.team.some((pal) => pal.id === save.active && isPal(pal))) save.active = save.team.find(isPal)?.id ?? null; // humano nunca fica em campo
     save.guests = r.loadGuests(save.guests, save.leaders);
     const worn = {};
     for (const slot of r.SLOTS) if (save.worn[slot] && r.canWear({ ...save, worn }, slot, save.worn[slot])) worn[slot] = save.worn[slot];
@@ -173,7 +182,15 @@ function createGuard(db) {
     const out = { ...save, team: pals(save.team), box: pals(save.box) };
     out.active = ids.get(save.active) ?? null;
     for (const kind of ['arena', 'guard']) if (save[kind]) out[kind] = Object.fromEntries(Object.entries(save[kind]).filter(([, id]) => ids.has(id)).map(([place, id]) => [place, ids.get(id)]));
+    if (save.camps) out.camps = Object.fromEntries(Object.entries(save.camps).map(([id, camp]) => [id, { ...camp, pals: (camp.pals ?? []).filter((pal) => ids.has(pal)).map((pal) => ids.get(pal)) }]));
     return out;
+  }
+
+  // Os humanos que podem ter tomado a área entre duas gravações. O relógio do aparelho pode estar errado, então as noites em volta também valem.
+  function raidersNear(hunt, from, now) {
+    const found = new Set();
+    for (let night = r.nightOf(from - SKEW_MS / 2); night <= r.nightOf(now + SKEW_MS / 2); night++) r.raidersOn(hunt, night)?.forEach((id) => found.add(id));
+    return [...found];
   }
 
   // ---- A conferência. prev e next são progressos completos; devolve o saldo novo ou lança Refused.
@@ -183,7 +200,11 @@ function createGuard(db) {
     const long = span > LONG_MS;
     const ledger = structuredClone(old);
     const left = (ledger.left ??= {});
-    const group = now - (grouped.get(id) ?? 0) < GROUP_MS;
+    if (!ledger.roomy) { // saldos da época dos limites apertados: sobem uma vez para o começo novo
+      for (const [name, start] of LUCKY_ONES) if (left[name] < start) left[name] = start;
+      ledger.roomy = true;
+    }
+    const group = now - (ledger.group ?? 0) < GROUP_MS;
 
     // Um saldo: enche com gain, gasta use. Só o que sobra é limitado, para uma gravação longa valer inteira.
     function take(name, gain, use, reason, [cap, start] = CAPS[name]) {
@@ -193,9 +214,10 @@ function createGuard(db) {
       left[name] = Math.round(rest * 1e4) / 1e4;
     }
 
-    const today = r.dayOf(now);
-    const lastDay = today + 1; // o relógio do aparelho pode estar um dia adiantado
-    const grant = { champion: 0, skins: [], coins: 0, doge: 0, tokens: 0, wealth: 0, xp: 0, mats: {}, any: [], gear: {}, pieces: [], eggs: [0, 0], pals: [], traded: [], caught: 0 };
+    // O relógio do aparelho pode estar um dia adiantado. O que é do dia vira às 18h; as semanas, à meia-noite.
+    const lastClaim = r.claimDayOf(now) + 1;
+    const lastWeek = r.weekOf(r.dayOf(now) + 1);
+    const grant = { champion: 0, skins: [], coins: 0, doge: 0, orbs: 0, tokens: 0, wealth: 0, xp: 0, mats: {}, any: [], gear: {}, pieces: [], eggs: [0, 0], pals: [], traded: [], caught: 0 };
     // champion não se compra: tem conta própria, logo depois dos presentes.
     const boostWorth = (key) => (key === 'champion' ? 0 : key === 'capture' ? r.BOOSTS.capture.cost : r.BOOSTS.bothXp.cost / 2) / r.BOOST_SECONDS;
 
@@ -204,6 +226,7 @@ function createGuard(db) {
         const { kind, id: key, amount = 1, rare, species, level: at, lucky } = item;
         if (kind === 'coins') grant.wealth += amount;
         else if (kind === 'doge') grant.doge += amount;
+        else if (kind === 'orb') grant.orbs += amount;
         else if (kind === 'token') grant.tokens += amount;
         else if (kind === 'sphere') grant.wealth += (r.SPHERES[key]?.cost ?? 0) * amount;
         else if (kind === 'potion') grant.wealth += (r.POTION_COSTS[key] ?? 0) * amount;
@@ -238,7 +261,7 @@ function createGuard(db) {
     const was = prev.dungeon.run;
     const entered = next.dungeon.day !== prev.dungeon.day;
     if (entered) {
-      if (next.dungeon.day > lastDay || next.dungeon.day <= (ledger.dive ?? prev.dungeon.day)) refuse('dungeon');
+      if (next.dungeon.day > lastClaim || next.dungeon.day <= (ledger.dive ?? prev.dungeon.day)) refuse('dungeon');
       ledger.dive = next.dungeon.day;
       delete left.dive;
       delete left.floors;
@@ -259,17 +282,22 @@ function createGuard(db) {
     // As áreas por onde a pessoa pode ter passado desde a última gravação.
     const open = openAt(next.level);
     const seen = (long ? open : [prev.hunt, next.hunt]).filter((one, n, all) => all.indexOf(one) === n && r.HUNTS[one].minLevel <= next.level);
-    const places = (seen.length > 0 ? seen : [open.at(-1)]).map((one) => hunts[one]);
+    const places = (seen.length > 0 ? seen : [open.at(-1)]).map((one) => {
+      const people = raidersNear(one, from, now);
+      const place = hunts[one];
+      return people.length === 0 ? place : { ...place, species: [...place.species, ...people], worth: Math.max(place.worth, r.HUNTS[one].tier * Math.max(...people.map(r.rarityBonus))) };
+    });
 
+    const server = r.sumOf(bonuses.between(from, now)); // o que o admin ligou para todos
     const bonus = (() => {
-      const of = (save, at) => r.totalOf(save.worn, [...r.statueBonuses(save.statue), r.blessBonus(save.bless.tier > 0 ? save.bless : r.newBless(), at), r.ritualBonus(save.ritual, at)]);
+      const of = (save, at) => r.totalOf(save.worn, [...r.statueBonuses(save.statue), r.blessBonus(save.bless.tier > 0 ? save.bless : r.newBless(), at), r.ritualBonus(save.ritual, at), r.bountyBonus(save.wanted, at)]);
       const both = [of(prev, from), of(next, now)];
       return { xp: Math.max(...both.map(({ xp }) => xp)), coins: Math.max(...both.map(({ coins }) => coins)), loot: Math.max(...both.map(({ loot }) => loot)) };
     })();
     const boosted = (key) => 1 + (long || count(prev.boosts, key) > 0 || count(next.boosts, key) > 0 ? r.XP_BOOST : 0) + (champion ? r.CHAMPION.xp : 0);
-    const more = 1 + bonus.xp / 100;
+    const more = (1 + bonus.xp / 100) * (1 + server.xp / 100);
     const guild = guildPoints.get(id);
-    const richer = 1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100;
+    const richer = (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100) * (1 + server.coins / 100);
     // O melhor derrotado comum, para quem está em um nível.
     const bestXp = (level) => Math.max(...places.filter(({ id: hunt }) => r.HUNTS[hunt].minLevel <= level || !long).map(({ id: hunt, worth }) => r.xpOf(topOf(hunt, level)) * worth)) * more + 1;
     const bestCoins = Math.max(...places.map(({ id: hunt, worth }) => r.coinsOf(topOf(hunt, next.level)) * worth)) * richer + 1;
@@ -326,6 +354,53 @@ function createGuard(db) {
       delete ledger.rivals[leader];
     }
 
+    // ---- Procurados: um por dia e um por semana, de um nível que a pessoa já tem. Sem internet na virada, dois ou mais podem chegar juntos.
+    const { wanted } = next;
+    let bountyHours = 0;
+    let wantedWins = 0;
+    [['day', 'dayRank'], ['week', 'weekRank']].forEach(([key, rank], grade) => {
+      if (wanted[key] === prev.wanted[key]) return;
+      const last = Math.max(ledger[`wanted_${key}`] ?? 0, prev.wanted[key]);
+      const foe = r.wantedFoe(wanted[rank], grade, wanted[key]);
+      if (wanted[key] <= last || wanted[key] > r.periodOf(now + DAY, grade) || !foe || next.level < foe.level || tooStrong(foe.level)) refuse('wanted');
+      const times = Math.min(wanted[key] - last, Math.max(1, wanted[key] - r.periodOf(from, grade) + 1));
+      ledger[`wanted_${key}`] = wanted[key];
+      const worth = foe.reward * r.rarityBonus(foe.species) * times;
+      extra.xp += r.xpOf(foe.level) * worth * more + 1;
+      grant.wealth += r.coinsOf(foe.level) * worth * richer + 1;
+      for (let n = 0; n < times; n++) reward(foe.prizes, next.level);
+      bountyHours += r.BOUNTY.hours[grade] * times;
+      wantedWins += times;
+    });
+    wanted.wins = prev.wanted.wins + wantedWins;
+    if (wanted.until > prev.wanted.until + 60 * 1000 && (bountyHours === 0 || wanted.until > Math.max(prev.wanted.until, now + SKEW_MS) + bountyHours * HOUR)) refuse('wanted');
+    if (wanted.until > now + r.BOUNTY.max * HOUR + SKEW_MS) refuse('wanted');
+
+    // ---- Acampamentos: cada esquadrão só volta depois do tempo dele, e uma viagem paga uma vez. A sorte não se vê daqui: conta como vitória.
+    ledger.camps ??= {};
+    const NOBODY = { wins: 0, until: 0 };
+    if (Object.values(next.camps).filter(({ until }) => until > 0).length > r.CAMPS_AT_ONCE) refuse('camp');
+    for (const { id: camp, open: opens } of r.CAMPS) {
+      const [a, b] = [prev.camps[camp] ?? NOBODY, next.camps[camp] ?? NOBODY];
+      if (a.until === b.until && a.wins === b.wins) continue;
+      if (next.level < opens) refuse('camp');
+      const away = a.until > 0 && b.until > 0 && b.until <= a.until; // ainda é a mesma viagem
+      let trips = 0;
+      if (!away) {
+        const since = ledger.camps[camp];
+        if (a.until > 0) {
+          if (since ? now - since < r.CAMP_MS - 2 * 60 * 1000 : a.until > now + HOUR) refuse('camp');
+          trips += 1;
+        }
+        trips += Math.floor(span / r.CAMP_MS);
+        if (b.until > now + r.CAMP_MS + SKEW_MS) refuse('camp');
+        if (b.until > 0) ledger.camps[camp] = from;
+        else delete ledger.camps[camp];
+      }
+      if (b.wins > a.wins + trips) refuse('camp');
+      for (let n = 0; n < trips; n++) reward(r.campPrize(camp, a.wins + n, 1), next.level);
+    }
+
     // ---- Masmorras: até que andar o tempo deixa chegar, e o que há até lá.
     // A descida pode ter começado e acabado sem o servidor ver: até onde ela ia, dizem as fichas gastas.
     const unseen = entered && !run ? r.GOALS.findLast((goal) => r.costOf(goal) <= Math.max(1, prev.tokens - next.tokens)) : 0;
@@ -338,15 +413,15 @@ function createGuard(db) {
     if (was) legs.push({ start: was, run: entered ? null : run, goal: was.goal, day: was.day });
     if (entered) legs.push({ start: { floor: 1, kills: 0 }, run, goal: run?.goal ?? unseen, day: run?.day ?? next.dungeon.day });
     for (const { start, run, goal, day } of legs) {
-      if (!r.GOALS.includes(goal) || day > lastDay || day < 1) refuse('dungeon');
+      if (!r.GOALS.includes(goal) || day > lastClaim || day < 1) refuse('dungeon');
       let reached = 0;
       const needOf = (floor) => r.needOn(day, floor);
       const at = (one) => sum(Array.from({ length: Math.min(goal, one.floor) - 1 }, (_, n) => needOf(n + 1))) + Math.min(needOf(Math.min(goal, one.floor)), one.kills);
-      const have = Math.min(30, left.floors ?? 30) + seconds * DUNGEON_RATE;
+      const have = Math.min(FLOORS, left.floors ?? FLOORS) + seconds * DUNGEON_RATE;
       if (run) {
         const moved = Math.max(0, at(run) - at(start));
         if (run.floor > goal || moved > have) refuse('dungeon');
-        left.floors = Math.min(30, have - moved);
+        left.floors = Math.min(FLOORS, have - moved);
         reached = run.floor - 1;
       } else {
         // Acabou neste intervalo: não se vê onde, mas não passou do que o tempo deixa.
@@ -388,9 +463,9 @@ function createGuard(db) {
     grant.wealth += inDive * hunted.coins;
     if (next.dungeon.record > Math.max(prev.dungeon.record, cleared)) refuse('dungeon');
     const newWeek = next.dungeon.week !== prev.dungeon.week;
-    if (next.dungeon.week > r.weekOf(lastDay) || next.dungeon.best > Math.max(newWeek ? 0 : prev.dungeon.best, cleared)) refuse('dungeon');
+    if (next.dungeon.week > lastWeek || next.dungeon.best > Math.max(newWeek ? 0 : prev.dungeon.best, cleared)) refuse('dungeon');
     if (next.dungeon.best > 0 && (newWeek || next.dungeon.best !== prev.dungeon.best || next.dungeon.time !== prev.dungeon.time)) {
-      const least = 0.35 * sum(Array.from({ length: next.dungeon.best }, (_, n) => r.needOn(next.dungeon.day || today, n + 1)));
+      const least = 0.35 * sum(Array.from({ length: next.dungeon.best }, (_, n) => r.needOn(next.dungeon.day || lastClaim - 1, n + 1)));
       if (next.dungeon.time < least) refuse('dungeon');
     }
 
@@ -400,7 +475,7 @@ function createGuard(db) {
     const HUNTED = ['defeat', 'night', 'day', 'rare', 'best', 'throw'];
     const tally = (ledger.tally ??= { day: prev.missions.day, week: prev.missions.week, d: seenOf('d', HUNTED), w: seenOf('w', HUNTED), tower: seenOf('w', ['tower']), daily: seenOf('w', ['daily']) });
     const paid = (ledger.paid ??= {});
-    if (missions.day > lastDay || missions.week > r.weekOf(lastDay)) refuse('mission');
+    if (missions.day > lastClaim || missions.week > lastWeek) refuse('mission');
     const doneOnce = (mission, period) => {
       const daily = mission.group === 'daily';
       if ((paid[mission.id] ?? -1) >= period) return false;
@@ -416,21 +491,26 @@ function createGuard(db) {
     tally.d += beaten;
     tally.w += beaten;
     tally.tower += wins.filter(({ floor }) => floor).length;
-    const turned = missions.day !== prev.missions.day;
-    if (turned) {
+    const turned = { daily: missions.day !== prev.missions.day, weekly: missions.week !== prev.missions.week }; // cada grupo vira na sua hora
+    if (turned.daily || turned.weekly) {
       // Na virada, o que ficou completo é entregue sozinho.
-      const over = r.missionsOn(prev.missions.day).filter(({ group: kind }) => kind === 'daily' || missions.week !== prev.missions.week);
+      const over = r.missionsOn(prev.missions.day).filter(({ group: kind }) => turned[kind]);
       for (const mission of prev.missions.day > 0 ? over : []) {
         const period = mission.group === 'daily' ? prev.missions.day : prev.missions.week;
         const near = long || count(prev.missions.count, mission.id) >= mission.goal * DONE;
         if (!count(prev.missions.done, mission.id) && near && doneOnce(mission, period)) pay(mission, period);
       }
-      tally.d = beaten;
-      if (missions.week !== prev.missions.week) Object.assign(tally, { w: beaten, tower: 0, daily: 0 });
+      // Dias inteiros sem internet no meio: as missões de cada um também foram entregues pelo jogo.
+      for (let day = Math.max(prev.missions.day + 1, missions.day - MAX_MS / DAY); long && prev.missions.day > 0 && day < missions.day; day++) {
+        tally.d = beaten;
+        for (const mission of r.missionsOn(day)) if (mission.group === 'daily' && doneOnce(mission, day)) pay(mission, day);
+      }
+      if (turned.daily) tally.d = beaten;
+      if (turned.weekly) Object.assign(tally, { w: beaten, tower: 0, daily: 0 });
       Object.assign(tally, { day: missions.day, week: missions.week });
     }
     for (const mission of r.missionsOn(missions.day).sort((a, b) => (a.group === b.group ? 0 : a.group === 'daily' ? -1 : 1))) {
-      const before = turned && (mission.group === 'daily' || missions.week !== prev.missions.week) ? 0 : count(prev.missions.done, mission.id);
+      const before = turned[mission.group] ? 0 : count(prev.missions.done, mission.id);
       if (before || !count(missions.done, mission.id)) continue;
       const period = mission.group === 'daily' ? missions.day : missions.week;
       if (!doneOnce(mission, period)) refuse('mission');
@@ -443,7 +523,7 @@ function createGuard(db) {
       const size = r.GIFT_DAYS.length;
       const last = Math.max(ledger.gift ?? 0, prev.gift.day);
       const took = (gift.step - prev.gift.step + size) % size || size;
-      if (gift.step < 1 || gift.day <= last || gift.day > lastDay || took > Math.min(gift.day - last, Math.max(1, gift.day - r.dayOf(from) + 1))) refuse('daily');
+      if (gift.step < 1 || gift.day <= last || gift.day > lastClaim || took > Math.min(gift.day - last, Math.max(1, gift.day - r.claimDayOf(from) + 1))) refuse('daily');
       ledger.gift = gift.day;
       for (let n = 0; n < took; n++) reward(r.rewardOf(r.GIFT_DAYS[(prev.gift.step + n) % size], next.level), next.level);
     }
@@ -471,7 +551,7 @@ function createGuard(db) {
     let spentDoge = 0;
     const { bless } = next;
     if (bless.tier > 0 && (bless.until > prev.bless.until + 60 * 1000 || bless.tier !== prev.bless.tier || bless.stat !== prev.bless.stat)) {
-      if (bless.until > now + r.BLESS_MS + SKEW_MS || bless.day > lastDay) refuse('bless');
+      if (bless.until > now + r.BLESS_MS + SKEW_MS || bless.day > lastClaim) refuse('bless');
       if (bless.day > (ledger.bless ?? prev.bless.day)) ledger.bless = bless.day;
       else spentDoge += r.BLESS_COST;
       take('bless4', 0.16, bless.tier >= 4 ? 1 : 0, 'bless');
@@ -498,7 +578,7 @@ function createGuard(db) {
       ledger.nests[n] = nest ? from : null; // pode ter sido logo depois da gravação anterior
     });
     const [eggsWere, eggsAre] = [eggsIn(prev), eggsIn(next)];
-    ['egg', 'egg_rare'].forEach((name, rare) => take(name, fielded * r.WILD_EGG * LUCK * (rare ? r.WILD_RARE : 1), eggsAre[rare] - eggsWere[rare] + hatched[rare] - grant.eggs[rare], 'egg'));
+    ['egg', 'egg_rare'].forEach((name, rare) => take(name, fielded * r.WILD_EGG * (1 + server.egg / 100) * LUCK * (rare ? r.WILD_RARE : 1), eggsAre[rare] - eggsWere[rare] + hatched[rare] - grant.eggs[rare], 'egg'));
 
     // ---- Efígies.
     const spentOn = (statue, key) => sum(r.EFFIGIES[key].costs.slice(0, count(statue, key)));
@@ -515,9 +595,9 @@ function createGuard(db) {
 
     // ---- Materiais e peças. O que a bancada, a base e as vendas gastaram conta como material achado a mais.
     const drops = merge([...places, ...(diveDrops ? [diveDrops] : [])]);
-    const loot = 1 + bonus.loot / 100;
+    const loot = (1 + bonus.loot / 100) * (1 + server.loot / 100);
     let spentCoins = 0;
-    if (prev.thief > now + 60 * 1000 && next.thief < prev.thief - 60 * 1000) spentCoins += r.POTION_COSTS[r.SIN_POTION]; // deixou de ser Ladrão antes da hora
+    if (prev.thief > now + 60 * 1000 && (next.thief < prev.thief - 60 * 1000 || next.thiefTimes < prev.thiefTimes)) spentCoins += r.POTION_COSTS[r.SIN_POTION]; // deixou de ser Ladrão, ou perde menos, antes da hora
     let base = {};
     for (const part of r.FORT) {
       for (let level = count(prev.fort, part); level < count(next.fort, part); level++) {
@@ -639,6 +719,9 @@ function createGuard(db) {
 
     // ---- Dogecoins e fichas.
     if (next.doge > prev.doge + grant.doge - spentDoge) refuse('doge');
+    // Orbes de Dragão Valiosos serão vendidos: só entram por presente do servidor, e nada no jogo os gasta ainda. Vale sempre a conta daqui.
+    if (next.orbs > prev.orbs + grant.orbs) refuse('orbs');
+    next.orbs = prev.orbs + grant.orbs;
     // A ficha do Boss sai no começo da luta, muitas vezes em uma gravação antes da vitória.
     const usedTokens = prev.tokens + grant.tokens - spentTokens - next.tokens;
     if (usedTokens < 0) refuse('tokens');
@@ -711,6 +794,7 @@ function createGuard(db) {
       }
       if (!(count(caught, pal.species) > 0)) refuse('pals', `${pal.species} sem captura`);
       const lucky = pal.kind === 'lucky';
+      if (lucky && r.isHuman(pal.species)) refuse('pals', `${pal.species} lucky`);
       const sources = grant.pals.filter((one) => one.fits(pal.species) && (!lucky || one.lucky || one.wild));
       if (wild.has(pal.species)) sources.push({ level: wild.get(pal.species), wild: true });
       if (sources.length === 0) refuse('pals', `${pal.species} sem origem`);
@@ -737,7 +821,7 @@ function createGuard(db) {
       grant.caught += 1;
     }
     take('caught', fielded * r.CATCH_MAX * 1.1, sum(Object.values(caught)) - grant.caught, 'pals');
-    take('lucky', fielded * r.LUCKY.chance * LUCK, luckies, 'lucky');
+    take('lucky', fielded * r.LUCKY.chance * (1 + server.lucky / 100) * LUCK, luckies, 'lucky');
     take('pal', fielded * LUMPS + extra.xp / bestXp(next.level), gained / (bestXp(next.level) * boosted('palXp') * (1 + r.SHARED_XP * reserves)), 'palLevel');
 
     // ---- Auto Venda: só de quem foi capturado agora numa área e não ficou, e pelo preço do mercador. Os que ela nunca vende: keepRules.js.
@@ -746,7 +830,7 @@ function createGuard(db) {
     if (sold > 0 || paidFor > 0) {
       const gone = Object.entries(caught).filter(([species]) => wild.has(species)).flatMap(([species, n]) => Array(Math.min(sold, Math.max(0, n - count(newOnes, species)))).fill(species));
       const worthOf = (iv) => sum(gone.map((species) => r.valueOf({ species, level: wild.get(species), born: wild.get(species), iv: [iv, iv, iv] }) + 1).sort((one, two) => two - one).slice(0, sold));
-      if (gone.length < sold || paidFor > worthOf(SOLD_TALENT)) refuse('sale');
+      if (gone.length < sold || paidFor > worthOf(SOLD_TALENT)) refuse('sale', `${sold} por ${paidFor}, de ${gone.length}: ${JSON.stringify(caught)} novos ${JSON.stringify(newOnes)} em ${[...wild.keys()]}, até ${worthOf(SOLD_TALENT)}`);
       // Cada venda pode ter tido sorte nos talentos; muitas seguidas, não.
       take('sale', sold * 1.15, (sold * paidFor) / worthOf(40), 'sale');
       grant.wealth += paidFor;
@@ -764,10 +848,11 @@ function createGuard(db) {
     take('coin', fielded * LUMPS, Math.max(0, earned) / bestCoins, 'coins');
 
     // Talentos altos são raros: 90 ou mais sai em 3% dos sorteios (um pouco mais no Lucky, no ovo e com a estátua).
-    // Os que a Auto Venda vendeu também foram sorteados: ela só deixa os bons, e sem eles na conta a pessoa pareceria ter sorte demais.
-    if (fresh.length + sold > 0) {
+    // Conta todo Pal capturado, e não só os que ficaram: a Auto Venda vende os comuns e, com o depósito cheio, eles são soltos. Sobrando só os
+    // bons, a pessoa pareceria ter sorte demais.
+    const rolls = Math.max(fresh.length + sold, sum(Object.values(caught)));
+    if (rolls > 0) {
       const high = fresh.map((pal) => talents(pal.iv ?? []));
-      const rolls = fresh.length + sold;
       take('one90', rolls * 0.3, sum(high), 'talents');
       take('two90', rolls * 0.025, high.filter((n) => n >= 2).length, 'talents');
       take('three90', rolls * 0.001, high.filter((n) => n >= 3).length, 'talents');
@@ -815,7 +900,11 @@ function createGuard(db) {
     renumber,
     // O tempo com o jogo fechado não rende nada.
     opened: (id, now = Date.now()) => setRow.run({ id, at: now, ledger: rowOf.get(id)?.ledger ?? '{}' }),
-    group: (id, now = Date.now()) => grouped.set(id, now)
+    // Começou uma luta em grupo. Fica gravado, para valer também depois que o servidor reinicia.
+    group(id, now = Date.now()) {
+      const row = rowOf.get(id);
+      setRow.run({ id, at: row?.at ?? now, ledger: JSON.stringify({ ...JSON.parse(row?.ledger ?? '{}'), group: now }) });
+    }
   };
 }
 

@@ -3,7 +3,8 @@ import { movesOf } from './balance'
 import { MOVES } from './moves'
 import { useIdleText } from './strings'
 import { useLanguage } from '../i18n/LanguageContext'
-import { Moves, Stats } from './PalInfo'
+import { Moves } from './PalInfo'
+import { Stats } from './PalSheet'
 import info from './palInfo.json'
 
 const NOTHING = { caught: {}, bonus: { hp: 0, atk: 0, def: 0 } } // na Arena não contam medalhas nem equipamento

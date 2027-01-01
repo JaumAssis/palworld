@@ -1,0 +1,37 @@
+﻿DOMADOR EFERVESCENTE (Fiery Pal Tamer) - PALWORLD 1.1
+Grupo: Mercenários e domadores
+
+COMO LUTA
+Domador com lança-chamas que atacava a base sozinho. A ficha dele continua no jogo, mas ele não está na lista atual de invasões.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA          NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Invasão (fora da lista atual)  Lança-chamas  -      -     -       -       1,5x            1x               1,5x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA          VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Invasão (fora da lista atual)  Lança-chamas  100   100     100                   100     1,5x                   Male_Soldier02_Invader
+
+STATUS POR NÍVEL (versão invasão (fora da lista atual), lança-chamas)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      832    108     58
+5      1.162  138     88
+10     1.575  175     125
+20     2.400  250     200
+30     3.225  325     275
+40     4.050  400     350
+50     4.875  475     425
+60     5.700  550     500
+70     6.525  625     575
+80     7.350  700     650
+
+ONDE APARECE
+Não está em nenhum lugar da versão atual, segundo as fontes.
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

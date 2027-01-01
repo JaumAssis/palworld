@@ -1,0 +1,26 @@
+﻿FALSIFICADOR DE DINHEIRO MIMIC (Counterfeiter Mimic) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 57
+Arma: Fuzil laser
+Onde: -1193, -1707 (perto de Colina do Coral Congelante, Terra Decaída)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 57
+Vida:             5.525
+Vida na prática:  36.833 (contando que ele recebe só 15% do dano)
+Ataque:           314
+Defesa:           264
+Dano que causa:   16x
+
+STATUS BASE
+Vida 50 | Ataque 50 | Corpo a corpo 20 | Defesa 50 | Multiplicador de vida 2,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  4           100%
+  Pão                               1 a 2       40%
+  Moeda de Ouro                     500 a 750   40%
+
+Código no jogo: BOSS_Male_Trader02

@@ -1,0 +1,26 @@
+﻿VIGARISTA JADE (Scam Artist Jade) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 19
+Arma: Escopeta
+Onde: -323, -117 (perto de Confins do Bambuzal, Bambuzal)
+Acompanhado de: 2 Mercenários Vigorosos
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 19
+Vida:             1.545
+Vida na prática:  7.725 (contando que ele recebe só 20% do dano)
+Ataque:           242
+Defesa:           192
+Dano que causa:   1,5x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 20 | Defesa 100 | Multiplicador de vida 1x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  1           100%
+  Esfera de Pal                     1 a 2       40%
+  Moeda de Ouro                     100 a 200   40%
+
+Código no jogo: BOSS_Female_Soldier

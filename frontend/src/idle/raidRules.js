@@ -1,11 +1,21 @@
+import { isHuman } from './balance.js'
 import { fighterOf, placed, vigor } from './duelRules.js'
+import { DEFENDER, DEFENDERS_MAX } from './peopleRules.js'
 
 // Invasão: o time de alguém contra a base de outra pessoa. A luta em si está em duelRules.js.
 export const RAID_LEVEL = 50 // até lá ninguém invade nem é invadido
 export const RAID_DAILY = 3
 export const RAID_TIME = 120
 export const STEAL = 0.2 // parte de cada material que o invasor leva
-export const THIEF = { hours: 2, loss: 10 } // quem perde a invasão: % a menos de itens
+export const THIEF = { hours: 2, loss: 10, max: 5 } // quem perde a invasão: % a menos de itens por vez, e quantas vezes somam
+const THIEF_MS = THIEF.hours * 3600000
+export const thiefEnd = (now) => now + THIEF.max * THIEF_MS // o mais longe que pode ir
+const thiefTimes = (times) => Math.min(THIEF.max, Math.max(1, Math.floor(times) || 1))
+// Perder outra invasão ainda sendo Ladrão soma o tempo e a perda.
+export const thiefAgain = ({ until, times }, now) => (until > now
+  ? { until: Math.min(thiefEnd(now), until + THIEF_MS), times: thiefTimes(thiefTimes(times) + 1) }
+  : { until: now + THIEF_MS, times: 1 })
+export const thiefLoss = ({ until, times }, now = 0) => (until > now ? THIEF.loss * thiefTimes(times) : 0)
 export const SHIELD_HOURS = 8 // depois de roubada, a base descansa
 export const REVENGE_DAYS = 3
 export const HISTORY_DAYS = 30
@@ -43,7 +53,13 @@ export function canUpgrade(save, id) {
   return Boolean(cost) && save.coins >= cost.coins && Object.entries(cost.needs).every(([material, n]) => (save.mats[material] ?? 0) >= n)
 }
 
-export const guardOf = (save) => placed(save, POSTS, save.guard)
+// Quem defende: no máximo DEFENDERS_MAX humanos; os que passarem disso não contam.
+export function guardOf(save) {
+  let humans = 0
+  return placed(save, POSTS, save.guard).filter(([, pal]) => !isHuman(pal.species) || (humans += 1) <= DEFENDERS_MAX)
+}
+// O time que invade: humano não ataca.
+export const raidersOf = (save) => (save?.team ?? []).filter((pal) => !isHuman(pal.species))
 export const needsGuard = (save) => save.level >= RAID_LEVEL && guardOf(save).length === 0
 
 // A vida do muro cresce com o nível do dono, com o do muro e com quem está nele.
@@ -58,18 +74,21 @@ export const WALL_AT = 4.6
 export function raidSetup(raider, owner, seed) {
   const wall = fortLevel(owner, 'wall')
   const guards = guardOf(owner)
-  const patrol = guards.some(([post]) => post === 'patrol')
+  const patrol = guards.find(([post]) => post === 'patrol')?.[1]
+  // O Defensor soma DEFENDER pontos ao efeito do posto.
+  const more = (pal) => (isHuman(pal.species) ? DEFENDER / 100 : 0)
+  const cents = (n) => Math.round(n * 100) / 100
   const extra = {
-    wall: { still: true, taken: GUARD_TAKEN },
-    tower: { still: true, far: true, dealt: towerBonus(fortLevel(owner, 'tower')) },
-    patrol: {},
+    wall: (pal) => ({ still: true, taken: cents(GUARD_TAKEN - more(pal)) }),
+    tower: (pal) => ({ still: true, far: true, dealt: cents(towerBonus(fortLevel(owner, 'tower')) + more(pal)) }),
+    patrol: () => ({}),
   }
   return {
     seed, limit: RAID_TIME, holds: 1, tower: tierOf(fortLevel(owner, 'tower')), wall: tierOf(wall),
     units: [
-      ...(raider?.team ?? []).map((pal, n) => ({ ...fighterOf(pal, raider.caught?.[pal.species]), side: 0, taken: RAIDER_TAKEN, x: 16.5 + (n % 2) * 1.4 + n * 0.3, y: [0, -0.8, 0.8, -0.4, 0.4][n], ...(patrol && { pace: PATROL_SLOW }) })),
+      ...raidersOf(raider).map((pal, n) => ({ ...fighterOf(pal, raider.caught?.[pal.species]), side: 0, taken: RAIDER_TAKEN, x: 16.5 + (n % 2) * 1.4 + n * 0.3, y: [0, -0.8, 0.8, -0.4, 0.4][n], ...(patrol && { pace: cents(PATROL_SLOW - more(patrol)) }) })),
       { wall: true, side: 1, x: WALL_AT, y: 0, hp: wallHp(owner), atk: 0, def: 1, moves: [], weak: WALL_WEAK[tierOf(wall)] },
-      ...guards.map(([post, pal]) => ({ ...fighterOf(pal, owner.caught?.[pal.species]), ...extra[postKind(post)], post, side: 1, x: SPOTS[post][0], y: SPOTS[post][1] })),
+      ...guards.map(([post, pal]) => ({ ...fighterOf(pal, owner.caught?.[pal.species]), ...extra[postKind(post)](pal), post, side: 1, x: SPOTS[post][0], y: SPOTS[post][1] })),
     ],
   }
 }

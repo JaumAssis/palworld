@@ -1,0 +1,59 @@
+﻿JUIZ DA ASSOCIAÇÃO DE PROTEÇÃO AOS PALS (Free Pal Alliance Judicator) - PALWORLD 1.1
+Facção: Associação de Proteção aos Pals (Free Pal Alliance)
+
+COMO LUTA
+O grandalhão da facção. Bate com um porrete gigante e causa 2,5 vezes o dano normal na versão comum.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 10 ou 25, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO           ARMA                    NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum            Metralhadora giratória  -        -              -          -          1x              1x               1,5x
+Comum            Porrete gigante         29 a 50  3.562 a 5.525  318 a 475  159 a 238  2,5x            1x               1,5x
+Guarda de torre  Porrete gigante         -        -              -          -          15x             1x               1,5x
+Prisioneiro      Porrete gigante         45       5.058          438        219        2,5x            1x               1,5x
+Missão           Porrete gigante         -        -              -          -          1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO           ARMA                    VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum            Metralhadora giratória  100   50      20                    50      1,7x                   Believer_Fat_GatlingGun
+Comum            Porrete gigante         100   100     100                   50      1,7x                   Believer_Fat_Cane
+Guarda de torre  Porrete gigante         100   100     100                   50      25x                    Believer_Fat_Cane_Tower
+Prisioneiro      Porrete gigante         100   100     100                   50      1,7x                   Believer_Fat_Prisoner
+Missão           Porrete gigante         100   100     100                   50      6x                     Believer_Fat_Cane_Quest
+
+STATUS POR NÍVEL (versão comum, metralhadora giratória)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      944    104     54
+5      1.318  119     69
+10     1.785  138     88
+20     2.720  175     125
+30     3.655  212     162
+40     4.590  250     200
+50     5.525  288     238
+60     6.460  325     275
+70     7.395  362     312
+80     8.330  400     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 29 a 45
+
+INVASÕES À BASE (região: Floresta)
+GRUPO                                                    FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Extremista da Associação de Proteção aos Pals            21 a 40  32                1
+Ecoterrorista da Associação de Proteção aos Pals         41 a 60  42                1 a 2
+Unidade de operações da Associação de Proteção aos Pals  61 a 80  50                1 a 4
+
+O QUE DERRUBA
+Comum (metralhadora giratória), Guarda de torre (porrete gigante), Prisioneiro (porrete gigante), Missão (porrete gigante):
+  Nenhum item listado na fonte.
+
+Comum (porrete gigante):
+  ITEM              QUANTIDADE  CHANCE
+  Moeda de Ouro     100 a 300   40%
+  Chave de Bronze   1           1%
+  Remédio           1           5%
+  Sautê de Chikipi  1           2%

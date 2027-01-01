@@ -1,0 +1,27 @@
+﻿LADRÃO DE GADO LASSO (Cattle Rustler Lasso) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 21
+Arma: Escopeta
+Onde: -67, -203 (perto de Beira-Lago da Lua Ausente, Floresta)
+Acompanhado de: Mozzarina (Pal)
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 21
+Vida:             1.655
+Vida na prática:  6.896 (contando que ele recebe só 24% do dano)
+Ataque:           258
+Defesa:           208
+Dano que causa:   1,5x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 20 | Defesa 100 | Multiplicador de vida 1x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  1           100%
+  Esfera de Pal                     1 a 2       40%
+  Moeda de Ouro                     10 a 100    40%
+  Leite                             1           100%
+
+Código no jogo: BOSS_Male_Soldier04

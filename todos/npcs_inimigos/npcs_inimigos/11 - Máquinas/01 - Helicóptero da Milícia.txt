@@ -1,0 +1,35 @@
+﻿HELICÓPTERO DA MILÍCIA POPULAR (PIDF Drone) - PALWORLD 1.1
+Grupo: Máquinas
+
+COMO LUTA
+Helicóptero que a milícia manda atrás de jogadores com nível de procurado alto (um ou dois). Enxerga muito longe e se teleporta atrás do jogador, então voar alto pode não bastar para fugir.
+
+Campo de visão: alcance 25, ângulo de 90 graus
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA                      NÍVEL  VIDA  ATAQUE  DEFESA  DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum   Armas da própria máquina  -      -     -       -       1x              1x               46x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO  ARMA                      VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum   Armas da própria máquina  100   50      100                   50      300x                   SecurityDrone_Field
+
+STATUS POR NÍVEL (versão comum, armas da própria máquina)
+NÍVEL  VIDA       ATAQUE  DEFESA
+1      166.500    104     54
+5      232.500    119     69
+10     315.000    138     88
+20     480.000    175     125
+30     645.000    212     162
+40     810.000    250     200
+50     975.000    288     238
+60     1.140.000  325     275
+70     1.305.000  362     312
+80     1.470.000  400     350
+
+ONDE APARECE
+Surge perto do jogador com nível de procurado alto.
+
+O QUE DERRUBA
+  Nenhum item listado na fonte.

@@ -46,7 +46,7 @@ export const useSettings = () => useSyncExternalStore(subscribe, getSettings)
 
 // Tamanho da interface no automático, em %: diminui até os painéis caberem na tela e cresce nos monitores
 // muito grandes. Na tela estreita a página rola (hud.css, 1100px), então fica em 100.
-const NEED = { w: 1250, h: 810 } // o que os painéis ocupam em 100%, já no formato compacto (hud.css, 930px)
+const NEED = { w: 1250, h: 896 } // o que os painéis ocupam em 100%, já no formato compacto (hud.css, 930px)
 const ROOMY = { w: 1900, h: 1000 }
 export function autoSize(w, h) {
   if (w <= 1100) return 100

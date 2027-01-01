@@ -1,0 +1,111 @@
+CAMPOS (Grassland) - PALWORLD 1.1
+Onde o jogo começa. Colinas verdes, praias e as ilhas pequenas em volta. É o bioma com mais espécies diferentes.
+
+Clima: Ameno
+Nível dos Pals: 1 a 53
+Espécies soltas: 51
+Recursos (pontos aproximados): Minério Metálico (330), Enxofre (15)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Arquipélago da Brisa Marítima               Sea Breeze Archipelago                1 a 10    -188, -638
+Arquipélago da Brisa Marítima: Igreja       Sea Breeze Archipelago Church         -         -62, -534
+Colinas Douradas                            Golden Hills                          -         36, -476
+Devastações da Guerra                       Scars of War                          10 a 20   381, -18
+Igreja Desolada                             Desolate Church                       -         65, -412
+Ilha Desolada Oriental                      Eastern Wild Island                   1 a 10    481, -159
+Ilha Murmurante                             Isle of Murmurs                       1 a 10    -303, 12
+Ilha Pantanosa                              Marsh Island                          1 a 10    349, -306
+Ilha Pantanosa: Ruínas da Igreja            Marsh Island Church Ruins             -         399, -272
+Ilha da Quietude                            Isle of Silence                       1 a 10    -487, -17
+Ilha da Quietude: Ruínas da Igreja          Isle of Silence Church Ruins          -         -456, -13
+Ilha do Vento Alçante                       Windswept Island                      1 a 15    114, -487
+Orla dos Peixes Voadores                    Flying Fish Coast                     -         154, -541
+Pequena Colônia                             Small Settlement                      -         75, -480
+Restos da Fortaleza                         Fort Ruins                            -         194, -353
+Rochas das Folhas Outonais                  Autumn Rocks                          -         98, -318
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+001   Lamball             Normal                  1 a 5     Dia e noite   350
+002   Cattiva             Normal                  1 a 5     Dia e noite   366
+003   Chikipi             Normal                  1 a 5     Dia e noite   273
+004   Lifmunk             Folha                   1 a 14    Dia e noite   211
+005   Fuack               Água                    10 a 12   Dia e noite   52
+006   Vixy                Normal                  1 a 7     Dia e noite   67
+007   Celaray             Água                    2 a 14    Dia e noite   133
+008   Cremis              Normal                  1 a 3     Dia e noite   199
+009   Croajiro            Água                    4 a 12    Dia e noite   93
+010   Herbil              Folha / Normal          5 a 7     Dia e noite   30
+011   Teafant             Água                    2 a 4     Dia e noite   168
+012   Gumoss              Folha / Terra           2 a 7     Dia e noite   112
+013   Pupperai            Terra                   2 a 4     Dia e noite   23
+014   Clovee              Folha / Normal          3 a 5     Dia e noite   60
+015   Jolthog             Eletricidade            4 a 8     Dia e noite   24
+016   Depresso            Sombra                  4 a 14    Só à noite    240
+017   Pengullet           Água / Gelo             2 a 10    Dia e noite   304
+019   Hoocrates           Sombra                  4 a 8     Só à noite    123
+020   Melpaca             Normal                  5 a 17    Dia e noite   270
+022   Daedream            Sombra                  4 a 16    Só à noite    163
+023   Tanzee              Folha                   4 a 12    Dia e noite   71
+023B  Tanzee Ignis        Fogo                    10 a 12   Dia e noite   27
+024   Nox                 Sombra                  4 a 8     Só à noite    152
+025   Flambelle           Fogo                    4 a 14    Dia e noite   83
+026   Rooby               Fogo                    4 a 14    Dia e noite   134
+028   Rushoar             Terra                   5 a 13    Dia e noite   147
+029   Foxparks            Fogo                    5 a 7     Dia e noite   93
+032   Eikthyrdeer         Normal                  9 a 13    Dia e noite   226
+033   Direhowl            Normal                  10 a 14   Dia e noite   298
+034   Caprity             Folha                   14 a 28   Dia e noite   276
+035   Swee                Gelo                    7 a 9     Dia e noite   1
+038   Hangyu              Terra                   9 a 10    Dia e noite   9
+039   Woolipop            Normal                  9 a 10    Dia e noite   88
+040   Mozzarina           Normal                  9 a 11    Dia e noite   111
+042   Sparkit             Eletricidade            10 a 12   Dia e noite   45
+043   Kelpsea             Água                    9 a 14    Dia e noite   101
+044   Ribbuny             Normal                  1 a 3     Dia e noite   265
+047   Amione              Água                    9 a 10    Dia e noite   36
+050   Wispaw              Sombra                  11 a 12   Só à noite    159
+051   Nitewing            Normal                  12 a 13   Dia e noite   193
+052   Tombat              Sombra                  12 a 15   Só à noite    159
+056   Loupmoon            Sombra                  14 a 16   Só à noite    88
+057   Cawgnito            Sombra                  14 a 20   Só à noite    88
+078   Wixen               Fogo                    32 a 36   Dia e noite   11
+084   Dinossom            Folha / Dragão          25 a 28   Dia e noite   233
+087   Mammorest           Folha / Terra           30 a 35   Dia e noite   263
+094   Relaxaurus          Dragão / Água           40 a 43   Dia e noite   1
+094B  Relaxaurus Lux      Dragão / Eletricidade   48 a 53   Dia e noite   7
+108   Broncherry          Folha                   33 a 35   Dia e noite   122
+110   Braloha             Folha / Terra           33 a 35   Dia e noite   212
+144   Mimog               Normal                  10 a 15   Dia e noite   88
+
+PALS DA PESCA
+Celaray, Croajiro, Fuack, Jelliette, Jellroy, Kelpsea, Pengullet, Turtacle
+Só na pesca aqui: Jelliette, Jellroy, Turtacle
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+11      Chillet             172, -418       Restos da Fortaleza
+11      Gumoss              -113, -628      Arquipélago da Brisa Marítima
+11      Sweepa              -227, -593      Arquipélago da Brisa Marítima
+14      Dumud               -310, 4         Ilha Murmurante
+15      Arsox               -116, -491      Colinas Douradas (Reino Selado)
+15      Foxcicle            242, -332       Restos da Fortaleza (Reino Selado)
+15      Foxparks Cryst      -411, -55       Ilha da Quietude (Reino Selado)
+15      Penking             114, -352       Rochas das Folhas Outonais (Reino Selado)
+17      Grintale            356, -246       Ilha Pantanosa: Ruínas da Igreja
+23      Broncherry          -222, -669      Arquipélago da Brisa Marítima
+23      Caprity Noct        -147, -659      Arquipélago da Brisa Marítima (Reino Selado)
+23      Kingpaca            50, -460        Colinas Douradas
+31      Mossanda Lux        448, -181       Ilha Desolada Oriental
+31      Univolt             -117, -543      Arquipélago da Brisa Marítima: Igreja
+38      Mammorest           189, -478       Orla dos Peixes Voadores
+38      Wumpo Botan         449, -51        Devastações da Guerra
+55      Jormuntide          350, -85        Devastações da Guerra
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

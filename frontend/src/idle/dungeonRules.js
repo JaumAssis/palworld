@@ -1,5 +1,5 @@
 import { strength } from './balance.js'
-import { dayOf } from './missionRules.js'
+import { claimDayOf } from './missionRules.js'
 
 // Masmorras: só as regras. Quem conduz a descida é engine.js. As espécies vêm de todos/masmorras.md.
 // Em cada andar é preciso derrotar todos os Pals, e o nível deles sobe até o do chefe, no 10º andar de cada dezena.
@@ -42,7 +42,7 @@ export const DUNGEONS = {
   ],
 }
 export const DUNGEON_IDS = Object.keys(DUNGEONS)
-// Uma por dia, igual para todo mundo; muda junto com as missões, à meia-noite de Brasília.
+// Uma por dia, igual para todo mundo; muda junto com as missões (claimDayOf).
 export const dungeonOn = (day) => DUNGEON_IDS[day % DUNGEON_IDS.length]
 const partOf = (day, floor) => DUNGEONS[dungeonOn(day)].find(({ to }) => floor <= to)
 
@@ -116,7 +116,7 @@ export const titlesOf = (record) => TITLES.filter(({ at }) => record >= at)
 export const newDungeon = () => ({ day: 0, week: 0, best: 0, time: 0, record: 0, run: null })
 export function loadDungeon(raw, now) {
   const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo)
-  const today = dayOf(now)
+  const today = claimDayOf(now)
   const run = raw?.run
   return {
     day: int(raw?.day, 0, today), // se o relógio do aparelho estava adiantado, a entrada não fica presa

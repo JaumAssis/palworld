@@ -1,0 +1,111 @@
+﻿AGENTE DA UNIDADE DE PESQUISAS GENÉTICAS (PAL Genetic Research Unit Executioner) - PALWORLD 1.1
+Facção: Unidade de Pesquisas Genéticas (PAL Genetic Research Unit)
+
+COMO LUTA
+Patrulha as montanhas geladas com fuzil laser, de dano alto e longo alcance. Também há versões com lança-chamas. Não briga com os Pals selvagens em volta.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 3, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA            NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Fuzil laser     20 a 50  1.600 a 3.250  250 a 475  125 a 238  1x              1x               1x
+Comum                          Lança-chamas    39 a 50  4.761 a 5.850  392 a 475  342 a 425  1x              1x               1x
+Comum                          Lança-granadas  40 a 50  2.700 a 3.250  400 a 475  200 a 238  1x              1x               1x
+Comum                          Lança-mísseis   42 a 50  2.810 a 3.250  415 a 475  208 a 238  1x              1x               1x
+Invasão (fora da lista atual)  Fuzil laser     -        -              -          -          1x              1x               1x
+Invasão (fora da lista atual)  Lança-chamas    -        -              -          -          1x              1x               1x
+Prisioneiro                    Desarmado       -        -              -          -          1x              1x               1x
+Missão                         Fuzil laser     -        -              -          -          1x              1x               1x
+Missão                         Lança-chamas    -        -              -          -          1x              1x               1x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA            VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Fuzil laser     100   100     100                   50      1x                     Male_Scientist01_LaserRifle
+Comum                          Lança-chamas    100   100     100                   100     1,8x                   Scientist_FlameThrower
+Comum                          Lança-granadas  100   100     100                   50      1x                     Scientist_GrenadeLauncher
+Comum                          Lança-mísseis   100   100     100                   50      1x                     Scientist_MissileLauncher
+Invasão (fora da lista atual)  Fuzil laser     100   100     100                   50      1x                     Male_Scientist01_LaserRifle_Invader
+Invasão (fora da lista atual)  Lança-chamas    100   100     100                   100     1,8x                   Scientist_FlameThrower_Invader
+Prisioneiro                    Desarmado       100   100     100                   50      1x                     Scientist_Prisoner
+Missão                         Fuzil laser     100   100     100                   50      1x                     Quest_Male_Scientist01_LaserRifle
+Missão                         Lança-chamas    100   100     100                   100     1,8x                   Quest_Scientist_FlameThrower
+
+STATUS POR NÍVEL (versão comum, fuzil laser)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      555    108     54
+5      775    138     69
+10     1.050  175     88
+20     1.600  250     125
+30     2.150  325     162
+40     2.700  400     200
+50     3.250  475     238
+60     3.800  550     275
+70     4.350  625     312
+80     4.900  700     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 45
+
+ENCONTROS NO MAPA (eventos aleatórios)
+- Ilha das Cerejeiras: 3x Agente da Unidade de Pesquisas Genéticas nível 50 + 3x Ninja Inferior do Bando das Flores e da Lua nível 50
+- Neve: 1x Sibelyx nível 40 + 5x Agente da Unidade de Pesquisas Genéticas nível 20
+- Neve: 3x Agente da Unidade de Pesquisas Genéticas nível 45 + 1x Unidade esmagadora dos Caçadores Clandestinos nível 45 + 1x Agente dos Caçadores Clandestinos nível 45 + 1x Unidade atiradora dos Caçadores Clandestinos nível 45
+
+INVASÕES À BASE (região: Neve)
+GRUPO                                                  FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Grupo de exploração da Unidade de Pesquisas Genéticas  1 a 10   38                6
+Analistas da Unidade de Pesquisas Genéticas            11 a 20  39                2 a 4
+Processadores da Unidade de Pesquisas Genéticas        21 a 40  40                2 a 5
+Elite da Unidade de Pesquisas Genéticas                41 a 60  42                2 a 6
+Destacamento da Unidade de Pesquisas Genéticas         61 a 80  42 a 50           2 a 8
+
+O QUE DERRUBA
+Comum (fuzil laser), Missão (fuzil laser):
+  ITEM               QUANTIDADE  CHANCE
+  Moeda de Ouro      200 a 400   50%
+  Chave de Prata     1           3%
+  Circuito Elétrico  1           10%
+
+Comum (lança-chamas), Missão (lança-chamas):
+  ITEM               QUANTIDADE  CHANCE
+  Moeda de Ouro      200 a 400   50%
+  Chave de Prata     1           2%
+  Circuito Elétrico  1           10%
+
+Comum (lança-granadas):
+  ITEM               QUANTIDADE  CHANCE
+  Moeda de Ouro      200 a 400   50%
+  Chave de Prata     1           3%
+  Circuito Elétrico  1           10%
+  Granada            1 a 2       100%
+
+Comum (lança-mísseis):
+  ITEM               QUANTIDADE  CHANCE
+  Moeda de Ouro      200 a 400   50%
+  Chave de Prata     1           3%
+  Circuito Elétrico  1           10%
+  Míssil             1           100%
+
+Invasão (fora da lista atual) (fuzil laser):
+  ITEM                   QUANTIDADE  CHANCE
+  Moeda de Ouro          200 a 400   100%
+  Chave de Prata         1           3%
+  Remédio Superior       1           10%
+  Circuito Elétrico      1           10%
+  Alma de Pal Grande     1           30%
+  Livro de Prática (GG)  1           20%
+
+Invasão (fora da lista atual) (lança-chamas):
+  ITEM                   QUANTIDADE  CHANCE
+  Moeda de Ouro          200 a 400   100%
+  Chave de Prata         1           2%
+  Remédio Superior       1           10%
+  Circuito Elétrico      1           10%
+  Alma de Pal Grande     1           30%
+  Livro de Prática (GG)  1           20%
+
+Prisioneiro (desarmado):
+  Nenhum item listado na fonte.

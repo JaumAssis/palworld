@@ -1,5 +1,5 @@
 import { SPECIES, STARTERS } from './balance'
-import { dayOf } from './missionRules'
+import { claimDayOf } from './missionRules'
 import { playSound } from './sounds'
 import { known } from './social'
 
@@ -122,7 +122,7 @@ export function createParty(engine, socket) {
       apply(room)
       sent = { note: null, totals: {} }
       const others = state.room.members.map(({ nick: name, trainer, look, live: { species, kind, level } }) => ({ nick: name, trainer, look, species, kind, level }))
-      if (engine.fight(room.foe, { day: dayOf(at), others })) return
+      if (engine.fight(room.foe, { day: claimDayOf(at), others })) return
       ask('leave')
       forget(engine.whyNot(room.foe))
     },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { SPECIES } from './balance'
+import { SPECIES, isHuman } from './balance'
 import { byPower } from './duelRules'
 import { palName, useIdleText } from './strings'
 import { NO_FILTER, filterPals, sortPals, usePalSort } from './usePalSort'
@@ -11,6 +11,7 @@ import PalFilter from './PalFilter'
 import PalSprite from './PalSprite'
 
 const PAGE = 24
+const NO_PEOPLE = (pal) => !isHuman(pal.species)
 
 export function Power({ value }) {
   const { t, num } = useIdleText()
@@ -19,11 +20,12 @@ export function Power({ value }) {
 
 // Escolha de um Pal para uma casa do PvP ou um posto da base, do mais forte ao mais fraco ou na ordem que a pessoa escolher.
 // used: { id do Pal: onde ele já está }. draggable: dá para arrastar da lista (quem usa cuida disso, com usePalDrag).
-export default function PalPicker({ game, title, note, taken, used, full, draggable, onPick, onClear, onClose }) {
+// only: quem entra na lista; sem isso, todos menos os humanos.
+export default function PalPicker({ game, title, note, taken, used, full, only = NO_PEOPLE, draggable, onPick, onClear, onClose }) {
   const { t } = useIdleText()
   // O poder e as medalhas quase não mudam enquanto a lista está aberta.
   const [{ pals, powers, caught }] = useState(() => {
-    const list = byPower(game)
+    const list = byPower(game).filter(({ pal }) => only(pal))
     return { pals: list.map(({ pal }) => pal), powers: new Map(list.map(({ pal, power }) => [pal.id, power])), caught: game.caught }
   })
   const [find, setFind] = useState(NO_FILTER)

@@ -1,6 +1,7 @@
-import { HUNTS, HUNT_IDS, LAST_HUNT, MOVE_DIVISOR, SPECIES, coinsOf, defenseOf, hitEvery, moveWait, movesOf, rareShare, rarityBonus, typeMult, wildAttack, wildHp, xpOf } from './balance.js'
+import { HUNTS, HUNT_IDS, huntOf, LAST_HUNT, MOVE_DIVISOR, SPECIES, coinsOf, defenseOf, hitEvery, moveWait, movesOf, rareShare, rarityBonus, typeMult, wildAttack, wildHp, xpOf } from './balance.js'
 import { climateOf } from './climate.js'
 import { MOVES } from './moves.js'
+import { pairAt } from './peopleRules.js'
 
 // Previsão da caçada: quantos selvagens por segundo o Pal em campo derruba em cada área, e quanta XP isso dá. É o que o
 // painel do mapa mostra e o que a Caçada automática usa para escolher. A luta de verdade está em engine.js, com os mesmos números.
@@ -64,13 +65,14 @@ function fightTime(hp, basic, every, moves) {
 
 const best = (by, elements) => Math.max(0, ...elements.map((el) => by[el] ?? 0))
 
-// fighter: { pal, power, life }, com power já somando medalhas e bônus, mas sem o clima; level é o do jogador; bonus, o total dele em %.
+// fighter: { pal, power, life }, com power já somando medalhas e bônus, mas sem o clima; level é o do jogador; now, a hora, que diz quem está na área; bonus, o total dele em %.
 // potion: { heal, cost } da que a automação está usando, ou null. Devolve, por segundo, kills e xp; endure, quantas lutas seguidas o Pal
 // aguenta sem poção; e safe, se dá para ficar lá sem o time cair.
-export function forecast({ pal, power, life }, hunt, { level, minutes, night, bonus, potion = null }) {
-  const { tier, biome, [night ? 'night' : 'day']: pair } = HUNTS[hunt]
+export function forecast({ pal, power, life }, hunt, { level, minutes, now, bonus, potion = null }) {
+  const { tier, map } = HUNTS[hunt]
+  const pair = pairAt(hunt, now)
   const [lo, top] = wildLevels(hunt, level)
-  const attack = power * (1 - climateOf(biome, minutes, bonus).loss / 100)
+  const attack = power * (1 - climateOf(map, minutes, bonus).loss / 100)
   const every = Math.max(TICK, hitEvery(pal))
   const own = SPECIES[pal.species].el
   const rare = rareShare(pair[1])
@@ -117,8 +119,9 @@ export function nextHunt(ranked, here) {
 export const TALLIES = ['defeated', 'captured', 'seen']
 export function loadAreas(raw) {
   const areas = {}
+  const known = Object.fromEntries(Object.entries(raw ?? {}).map(([id, tally]) => [huntOf(id), tally]))
   for (const id of HUNT_IDS) {
-    const tally = Object.fromEntries(TALLIES.map((key) => [key, Number.isInteger(raw?.[id]?.[key]) ? Math.min(1e9, Math.max(0, raw[id][key])) : 0]))
+    const tally = Object.fromEntries(TALLIES.map((key) => [key, Number.isInteger(known[id]?.[key]) ? Math.min(1e9, Math.max(0, known[id][key])) : 0]))
     if (TALLIES.some((key) => tally[key] > 0)) areas[id] = tally
   }
   return areas

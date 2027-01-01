@@ -1,0 +1,27 @@
+﻿AMANTE DE MAGIA NEGRA SHADOW (Black Magic Fanatic Shadow) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 41
+Arma: Lança-chamas
+Onde: -432, -453 (perto de Sopé do Vulcão, Vulcão)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 41
+Vida:             3.460
+Vida na prática:  14.417 (contando que ele recebe só 24% do dano)
+Ataque:           408
+Defesa:           204
+Dano que causa:   2x
+
+STATUS BASE
+Vida 50 | Ataque 100 | Corpo a corpo 100 | Defesa 50 | Multiplicador de vida 2x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  2           100%
+  Órgão de Ignição                  1 a 2       100%
+  Moeda de Ouro                     100 a 150   40%
+  Polímero                          1           20%
+
+Código no jogo: BOSS_FireCult_FlameThrower

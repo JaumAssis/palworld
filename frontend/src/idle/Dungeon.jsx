@@ -80,7 +80,7 @@ export default function Dungeon({ engine, game, onRoom }) {
         <small>{t(run ? 'dungeonNow' : 'dungeonToday')}</small>
         <strong>{t(`dungeon_${id}`)}</strong>
         <span>{t(`dungeon_${id}Text`)}</span>
-        <small>{t('changesIn')} {span(left)} · {t('tomorrow')}: {t(`dungeon_${dungeonOn(today + 1)}`)}</small>
+        <small>{t('changesIn')} {span(left)} · {t('dungeonNext')}: {t(`dungeon_${dungeonOn(today + 1)}`)}</small>
       </div>
       <section>
         <h3 className="ph-group">{t('dungeonBosses')}</h3>

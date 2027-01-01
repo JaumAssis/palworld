@@ -1,0 +1,27 @@
+﻿DÉSPOTA INCORRIGÍVEL WHIP (Workplace Tyrant Whip) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 40
+Arma: Fuzil de assalto
+Onde: 320, 370 (perto de Cidade no Deserto, Deserto)
+Acompanhado de: Robinquill Terra (Pal)
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 40
+Vida:             4.050
+Vida na prática:  16.875 (contando que ele recebe só 24% do dano)
+Ataque:           400
+Defesa:           350
+Dano que causa:   2x
+
+STATUS BASE
+Vida 100 | Ataque 100 | Corpo a corpo 100 | Defesa 100 | Multiplicador de vida 1,5x | Experiência 0,1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  2           100%
+  Esfera Mega                       1 a 2       40%
+  Moeda de Ouro                     50 a 200    40%
+  Bala de Fuzil de Assalto          1           100%
+
+Código no jogo: BOSS_Police_Rifle

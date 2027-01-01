@@ -11,7 +11,7 @@ import PixelText from './PixelText'
 import { clock } from './clock'
 import { eventValue } from './gearText'
 
-const COMBAT = ['luckySeen', 'predatorSeen', 'predatorWon', 'bossWon', 'bossLost', 'bossTime', 'floorCleared', 'gearFound']
+const COMBAT = ['luckySeen', 'predatorSeen', 'predatorWon', 'bossWon', 'bossLost', 'bossTime', 'floorCleared', 'gearFound', 'raidersHere']
 const LOG_TABS = {
   all: () => true,
   captures: (m) => CAPTURE_EVENTS.includes(m.key),
@@ -66,7 +66,7 @@ function AppIcon({ id, unread, label, onClick }) {
 }
 
 function Battles({ game, onOpen }) {
-  return <div className="ph-folder">{appsIn('battles').map((id) => <AppIcon key={id} id={id} unread={id === 'raid' && game.unguarded ? 1 : 0} label="raidUnguarded" onClick={() => onOpen(id)} />)}</div>
+  return <div className="ph-folder">{appsIn('battles').map((id) => <AppIcon key={id} id={id} unread={id === 'raid' && game.unguarded ? 1 : id === 'camps' ? game.campsReady : 0} label={id === 'camps' ? 'campsReady' : 'raidUnguarded'} onClick={() => onOpen(id)} />)}</div>
 }
 
 // Um app novo no celular é só uma linha aqui. Sem Content, ele abre uma janela por cima do mapa.
@@ -79,6 +79,8 @@ const APPS = {
   boss: { icon: 'boss', size: 54, parent: 'battles' },
   tower: { icon: 'tower', size: 54, parent: 'battles' },
   leaders: { icon: 'leaders', size: 56, parent: 'battles' },
+  wanted: { icon: 'wanted', size: 54, parent: 'battles' },
+  camps: { icon: 'camps', size: 54, parent: 'battles' },
   dungeon: { icon: 'cave', size: 54, parent: 'battles' },
   pvp: { icon: 'pvp', size: 54, parent: 'battles' },
   colosseum: { icon: 'colosseum', size: 56, parent: 'battles' },
@@ -99,7 +101,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews 
     captures: muted ? 0 : game.notices.captures - seen.notices.captures,
     combat: muted ? 0 : game.notices.combat - seen.notices.combat,
   }
-  const appUnread = { journal: unread.captures + unread.combat, battles: game.unguarded ? 1 : 0 }
+  const appUnread = { journal: unread.captures + unread.combat, battles: (game.unguarded ? 1 : 0) + game.campsReady }
 
   const event = muted ? undefined : game.log.findLast((m) => m.key !== 'defeated')
   const eventTab = event && (LOG_TABS.captures(event) ? 'captures' : 'combat')
@@ -161,7 +163,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews 
         </div>
       ) : (
         <div className="ph-home">
-          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} label={id === 'battles' ? 'raidUnguarded' : undefined} onClick={() => openApp(id)} />)}
+          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} label={id === 'battles' ? (game.campsReady > 0 ? 'campsReady' : 'raidUnguarded') : undefined} onClick={() => openApp(id)} />)}
           {event && (
             <button className="ph-news" title={t('tipNews')} onClick={() => openApp('journal', eventTab)}>
               <small>{t(eventTab)} · {clock(event.at)}</small>

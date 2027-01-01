@@ -47,7 +47,7 @@ function createArena(db, banOf) {
     db.prepare('UPDATE idle_arena SET shield = 0 WHERE shield > @now AND NOT EXISTS (SELECT 1 FROM idle_raids r WHERE r.to_id = idle_arena.player_id AND r.won = 1 AND r.at > @since)').run({ now, since: now - rules.SHIELD_HOURS * HOUR });
   }, () => {});
   const useRaid = db.prepare('UPDATE idle_arena SET day = @day, raids = CASE WHEN day = @day THEN raids ELSE 0 END + 1 WHERE player_id = @me');
-  const setThief = db.prepare('UPDATE idle_arena SET thief = ? WHERE player_id = ?');
+  const setThief = db.prepare('UPDATE idle_arena SET thief = ?, thief_times = ? WHERE player_id = ?');
   const setShield = db.prepare('UPDATE idle_arena SET shield = ? WHERE player_id = ?');
   const ranking = db.prepare(`SELECT a.player_id AS id, n.nick, a.rating, a.wins, a.losses FROM idle_arena a JOIN idle_nicks n ON n.player_id = a.player_id
     WHERE a.wins + a.losses > 0 AND NOT EXISTS (SELECT 1 FROM idle_bans b WHERE b.player_id = a.player_id) ORDER BY a.rating DESC, a.wins DESC, a.player_id`);
@@ -66,14 +66,14 @@ function createArena(db, banOf) {
   const personOf = (id, save) => ({ nick: nickOf.get(id), level: save.level, trainer: save.trainer ?? null, look: save.look ?? null, worn: save.worn ?? null });
 
   // Guarda os poderes de quem acabou de gravar, para achar oponentes sem abrir todos os progressos.
-  // before: o progresso anterior. Quem tomou a Poção dos pecados deixa de ser Ladrão aqui também, e já pode invadir.
+  // before: o progresso anterior. Quem tomou a Poção dos pecados deixa de ser Ladrão aqui também.
   function note(id, save, before) {
     if (!rules || !save.active) return;
     const now = Date.now();
     const row = rowOf.get(id);
-    if (row?.thief > now && before?.thief > now && before.thief >= row.thief - 60000 && !save.thief) setThief.run(0, id);
-    const { guardOf, totalPower, RAID_LEVEL } = rules;
-    const team = save.team.filter((pal) => pal.species && Object.hasOwn(rules.SPECIES, pal.species));
+    if (row?.thief > now && before?.thief > now && before.thief >= row.thief - 60000 && !save.thief) setThief.run(0, 0, id);
+    const { guardOf, raidersOf, totalPower, RAID_LEVEL } = rules;
+    const team = raidersOf({ team: save.team.filter((pal) => pal.species && Object.hasOwn(rules.SPECIES, pal.species)) });
     const power = (list) => totalPower(save, list.map(([, pal]) => pal));
     const next = { id, now, level: save.level, team: totalPower(save, team), guard: power(guardOf(save)), shield: row?.shield ?? 0 };
     if (!row) addRow.run(next);
@@ -129,7 +129,6 @@ function createArena(db, banOf) {
     return {
       open,
       left: Math.max(0, rules.RAID_DAILY - usedToday(row, 'raids')),
-      thief: Math.max(0, (row?.thief ?? 0) - now),
       shield: Math.max(0, (row?.shield ?? 0) - now),
       targets: !open ? [] : targets.all({ me, now, open: rules.RAID_LEVEL, since: now - ACTIVE_DAYS * DAY, day: dayNow() }).map(({ id }) => targetOf(id)),
       history: history.all({ me }).map((raid) => ({
@@ -146,19 +145,18 @@ function createArena(db, banOf) {
     const target = rowOf.get(other);
     const back = canAvenge(me, other);
     if (row.level < rules.RAID_LEVEL) fail(409, 'raid_closed');
-    if (row.thief > now) fail(409, 'raid_thief');
     if (usedToday(row, 'raids') >= rules.RAID_DAILY) fail(409, 'raid_daily');
     if (raidedToday.get({ me, other, day })) fail(409, 'raid_again');
     // Do nível das invasões em diante, qualquer um pode invadir qualquer um. O escudo é só para não ser invadido: quem está com ele invade.
     if (target.level < rules.RAID_LEVEL || target.shield > now) fail(409, 'raid_shield');
     const [a, b] = [full(me), full(other)];
-    a.team = a.team.filter((pal) => Object.hasOwn(rules.SPECIES, pal.species ?? ''));
+    a.team = rules.raidersOf({ team: a.team.filter((pal) => Object.hasOwn(rules.SPECIES, pal.species ?? '')) });
     if (a.team.length === 0) fail(409, 'arena_empty');
     const setup = rules.raidSetup(a, b, crypto.randomInt(2 ** 32));
     const won = rules.runDuel(setup).winner === 0;
     const loot = won ? lootFrom(other, b) : {};
     const items = (kind) => JSON.stringify(Object.entries(loot).map(([id, amount]) => ({ kind, id, amount })));
-    const until = now + rules.THIEF.hours * HOUR;
+    const { until, times } = rules.thiefAgain({ until: row.thief, times: row.thief_times }, now);
     db.transaction(() => {
       useRaid.run({ me, day });
       if (back) avenge.run({ me, other });
@@ -168,8 +166,8 @@ function createArena(db, banOf) {
         addGift.run(me, items('material'), nickOf.get(other), 'raidWon');
         addGift.run(other, items('stolen'), nickOf.get(me), 'robbed');
       } else {
-        setThief.run(until, me);
-        addGift.run(me, JSON.stringify([{ kind: 'thief', until }]), nickOf.get(other), 'raidLost');
+        setThief.run(until, times, me);
+        addGift.run(me, JSON.stringify([{ kind: 'thief', until, times }]), nickOf.get(other), 'raidLost');
         addGift.run(other, '[]', nickOf.get(me), 'raidHeld');
       }
     })();

@@ -1,0 +1,89 @@
+﻿ELITE DOS CAÇADORES CLANDESTINOS (Syndicate Elite) - PALWORLD 1.1
+Facção: Caçadores Clandestinos (Rayne Syndicate)
+
+COMO LUTA
+O lança-foguetes trava a mira no jogador. Pode atordoar ou nocautear o Pal montado e derrubar quem está voando.
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25 ou 50, ângulo de 90 ou 180 ou 225 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO                         ARMA            NÍVEL    VIDA             ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum                          Lança-foguetes  35 a 50  1.550 a 2.000    362 a 475  181 a 238  1x              1x               1,5x
+Invasão (fora da lista atual)  Lança-foguetes  -        -                -          -          1x              1x               1,5x
+Plataforma da Ilha Pantanosa   Lança-foguetes  55       7.050            112        256        5x              1x               1,5x
+Plataforma de Teste            Lança-foguetes  18       1.040            235        118        0,2x            1x               3,125x
+Plataforma da Ilha Pantanosa   Lança-foguetes  -        -                -          -          3x              1x               1,5x
+Plataforma de Feybreak         Lança-foguetes  55 a 57  10.575 a 10.905  112 a 113  256 a 264  2x              1x               1,875x
+Missão                         Lança-foguetes  35       1.550            362        181        1x              1x               1,5x
+Missão                         Lança-foguetes  -        -                -          -          1x              1x               1,5x
+Traço (-): as fontes não dizem o nível desta versão. Para calcular, use os status base e a fórmula do inimigos.md.
+
+STATUS BASE
+VERSÃO                         ARMA            VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum                          Lança-foguetes  50    100     100                   50      1x                     Hunter_RocketLauncher
+Invasão (fora da lista atual)  Lança-foguetes  50    100     100                   50      1x                     Hunter_RocketLauncher_Invader
+Plataforma da Ilha Pantanosa   Lança-foguetes  100   3       100                   50      2x                     Hunter_RocketLauncher_Oilrig
+Plataforma de Teste            Lança-foguetes  50    100     100                   50      1x                     Hunter_RocketLauncher_MiniOilrig
+Plataforma da Ilha Pantanosa   Lança-foguetes  100   3       100                   50      2x                     Hunter_RocketLauncher_Oilrig_LD
+Plataforma de Feybreak         Lança-foguetes  100   3       100                   50      3x                     Hunter_RocketLauncher_LargeOilrig
+Missão                         Lança-foguetes  50    100     100                   50      1x                     Quest_Hunter_RocketLauncher01
+Missão                         Lança-foguetes  50    100     100                   50      1x                     Hunter_RocketLauncher_Quest_StrongOldMan
+
+STATUS POR NÍVEL (versão comum, lança-foguetes)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      530    108     54
+5      650    138     69
+10     800    175     88
+20     1.100  250     125
+30     1.400  325     162
+40     1.700  400     200
+50     2.000  475     238
+60     2.300  550     275
+70     2.600  625     312
+80     2.900  700     350
+
+ONDE APARECE
+- Acampamentos inimigos: nível 35
+- Plataforma de Teste (160, -280): 1 ponto, nível 18
+- Plataforma da Ilha Pantanosa (580, -430): 4 pontos, nível 55
+- Plataforma de Feybreak (-1730, -1450): 8 pontos, nível 55 a 57
+- Missão: 300, 213 (perto de Cidade no Deserto, Deserto), nível 35
+
+INVASÕES À BASE (região: Campos e Deserto)
+GRUPO                                      FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Tropa de Elite dos Caçadores Clandestinos  41 a 60  42                1
+Tropa Lendária dos Caçadores Clandestinos  61 a 80  50                1
+
+O QUE DERRUBA
+Comum (lança-foguetes), Missão (lança-foguetes):
+  ITEM             QUANTIDADE  CHANCE
+  Esfera Giga      1 a 2       40%
+  Moeda de Ouro    100 a 300   40%
+  Chave de Bronze  1           1%
+  Foguete          1           50%
+
+Invasão (fora da lista atual) (lança-foguetes):
+  ITEM                  QUANTIDADE  CHANCE
+  Esfera Giga           1 a 2       100%
+  Moeda de Ouro         100 a 300   100%
+  Chave de Bronze       1           1%
+  Foguete               1           100%
+  Alma de Pal Média     1           30%
+  Livro de Prática (G)  1           30%
+
+Plataforma da Ilha Pantanosa (lança-foguetes), Plataforma de Feybreak (lança-foguetes):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   10 a 100    40%
+  Óleo cru        1           30%
+  Chave de Prata  1           1%
+
+Plataforma de Teste (lança-foguetes):
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   100 a 200   40%
+  Óleo cru        1           15%
+  Chave de Prata  1           1%
+
+Plataforma da Ilha Pantanosa (lança-foguetes):
+  Nenhum item listado na fonte.

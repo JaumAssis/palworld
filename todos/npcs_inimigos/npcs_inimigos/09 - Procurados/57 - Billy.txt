@@ -1,0 +1,26 @@
+﻿LADRÃO DE CAVALOS BILLY (Horse Rustler Billy) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 57
+Arma: Fuzil de assalto
+Onde: -1080, -904 (perto de Chapada Incendiada, Terra Decaída)
+Acompanhado de: Pyrin (Pal)
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 57
+Vida:             5.525
+Vida na prática:  36.833 (contando que ele recebe só 15% do dano)
+Ataque:           314
+Defesa:           264
+Dano que causa:   12x
+
+STATUS BASE
+Vida 50 | Ataque 50 | Corpo a corpo 20 | Defesa 50 | Multiplicador de vida 2,5x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  4           100%
+  Pão                               1 a 2       40%
+  Moeda de Ouro                     400 a 600   40%
+
+Código no jogo: BOSS_Male_Trader03

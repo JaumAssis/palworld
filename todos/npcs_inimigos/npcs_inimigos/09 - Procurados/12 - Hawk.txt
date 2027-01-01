@@ -1,0 +1,28 @@
+﻿CAÇADOR DE INICIANTES HAWK (Amateur Hunter Hawk) - PALWORLD 1.1
+Procurado: chefe humano que ataca assim que vê o jogador.
+
+Nível: 12
+Arma: Fuzil de assalto
+Onde: 52, -513 (perto de Pequena Colônia, Campos)
+Acompanhado de: Ninguém listado
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+
+STATUS NO NÍVEL 12
+Vida:             1.040
+Vida na prática:  4.333 (contando que ele recebe só 24% do dano)
+Ataque:           145
+Defesa:           95
+Dano que causa:   1x
+
+STATUS BASE
+Vida 80 | Ataque 50 | Corpo a corpo 10 | Defesa 50 | Multiplicador de vida 1x | Experiência 1x
+
+O QUE DERRUBA
+  ITEM                              QUANTIDADE  CHANCE
+  Prova de Conquista de Recompensa  1           100%
+  Esfera Mega                       1 a 2       40%
+  Moeda de Ouro                     50 a 200    40%
+  Chave de Bronze                   1           1%
+  Bala de Fuzil de Assalto          1           100%
+
+Código no jogo: BOSS_Hunter_Rifle

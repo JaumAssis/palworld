@@ -1,0 +1,47 @@
+﻿EXECUTOR DA ALIANÇA CELESTE (Azure Covenant Enforcer) - PALWORLD 1.1
+Facção: Aliança Celeste (Azure Covenant)
+
+COMO LUTA
+Guerreira kunoichi com fuzil. É o único tipo de inimigo humano das Ilhas do Céu e dá pouca experiência (10% do normal).
+
+Fraqueza: golpes de Sombra (humanos contam como elemento Normal)
+Campo de visão: alcance 25, ângulo de 90 graus
+Reação: ataca assim que vê o jogador
+
+STATUS NOS NÍVEIS EM QUE APARECE
+VERSÃO  ARMA              NÍVEL    VIDA           ATAQUE     DEFESA     DANO QUE CAUSA  DANO QUE RECEBE  EXPERIÊNCIA
+Comum   Fuzil de assalto  60 a 70  3.800 a 4.350  550 a 625  500 a 575  1x              1x               0,1x
+
+STATUS BASE
+VERSÃO  ARMA              VIDA  ATAQUE  ATAQUE CORPO A CORPO  DEFESA  MULTIPLICADOR DE VIDA  CÓDIGO NO JOGO
+Comum   Fuzil de assalto  100   100     100                   100     1x                     Female_Kunoichi01
+
+STATUS POR NÍVEL (versão comum, fuzil de assalto)
+NÍVEL  VIDA   ATAQUE  DEFESA
+1      555    108     58
+5      775    138     88
+10     1.050  175     125
+20     1.600  250     200
+30     2.150  325     275
+40     2.700  400     350
+50     3.250  475     425
+60     3.800  550     500
+70     4.350  625     575
+80     4.900  700     650
+
+ONDE APARECE
+- Masmorra Espaço Aéreo do Esplendor Celeste: nível 65 a 69
+- Acampamentos das Ilhas do Céu: nível não informado
+
+INVASÕES À BASE (região: Ilhas do Céu)
+GRUPO                        FAIXA    NÍVEL DO INIMIGO  QUANTOS POR GRUPO
+Prova da Aliança: Prelúdio   1 a 10   60                6
+Prova da Aliança: Quebra     11 a 20  60                4 a 6
+Prova da Aliança: Crise      21 a 40  60                5 a 9
+Prova da Aliança: Desespero  41 a 60  65                6 a 10
+Prova da Aliança: Ascensão   61 a 80  70                8 a 12
+
+O QUE DERRUBA
+  ITEM            QUANTIDADE  CHANCE
+  Moeda de Ouro   200 a 400   50%
+  Chave de Prata  1           2%

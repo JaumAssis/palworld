@@ -1,5 +1,5 @@
 import {
-  BEATS, BIOMES, BOSSES, CATCH_MAX, CATCH_RATE, ELEMENTS, FLOORS, HUNTS, HUNT_IDS, SPECIES, SPECIES_IDS, TALENT_ODDS, coinsOf, countersOf, rarityBonus, rarityOf, talentBonus, typeMult, xpOf, xpToNext,
+  BEATS, BIOMES, BOSSES, CATCH_MAX, CATCH_RATE, ELEMENTS, FLOORS, HUNTS, HUNT_IDS, SPECIES, SPECIES_IDS, TALENT_ODDS, catchRate, coinsOf, countersOf, rarityBonus, rarityOf, talentBonus, typeMult, xpOf, xpToNext,
 } from '../balance'
 import { COZY, PLACES, feelOf } from '../climate'
 import { EGG_KEYS, NEST_COSTS, hatchesOf } from '../eggRules'
@@ -21,13 +21,16 @@ import { RANKS, lossPoints, winPoints } from '../arenaRules'
 import { FORT, FORT_MAX, fortCost } from '../raidRules'
 import { SPACE, SPACES, spaceCost } from '../storageRules'
 import { giftText } from '../giftText'
-import { SPHERE_NAMES } from '../strings'
+import { CAMPS } from '../campRules'
+import { CATCHABLE } from '../peopleRules'
+import { PAL_NAMES, SPHERE_NAMES } from '../strings'
 import EffigyIcon from '../EffigyIcon'
 import EggIcon from '../EggIcon'
 import Elements from '../Elements'
 import GiftArt from '../GiftArt'
 import Icon from '../Icon'
 import ItemIcon from '../ItemIcon'
+import PalSprite from '../PalSprite'
 import PotionIcon from '../PotionIcon'
 import SkinArt from '../SkinArt'
 import { SKIN_IDS } from '../skins'
@@ -399,4 +402,21 @@ export function TitleTable() {
 export function SkinTable() {
   const { t } = useWikiText()
   return <Table head={[t('skinOne'), t('wk_how')]} rows={SKIN_IDS.map((id) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><SkinArt id={id} size={96} />{t(`skin_${id}`)}</span>, t(`skinFrom_${id}`)] }))} />
+}
+
+export function HumanTable() {
+  const { t } = useWikiText()
+  const rows = CATCHABLE.map((id) => ({
+    key: id,
+    cells: [<span key="a" className="ph-wiki-who"><PalSprite id={id} size={48} label="" />{PAL_NAMES[id]}</span>, <i key="b" className={`ph-el ph-rarity-${rarityOf(id)}`}>{t(`rarity_${rarityOf(id)}`)}</i>, SPECIES[id].hp, SPECIES[id].atk, SPECIES[id].def, catchText(catchRate(id), t)],
+  }))
+  return <Table head={[t('group_human'), t('wk_rarity'), t('card_hp'), t('talent_attack'), t('talent_defense'), t('catchChance')]} rows={rows} />
+}
+
+export function CampTable() {
+  const { t } = useWikiText()
+  const rows = CAMPS.map(({ id, open, el, gives }) => ({
+    key: id, cells: [t(`camp_${id}`), open, <Elements key="a" ids={[el]} />, <Elements key="b" ids={countersOf([el])} />, <span key="c" className="ph-wiki-list">{gives.map((one) => <span key={one}>{t(`item_${one}`)}</span>)}</span>],
+  }))
+  return <Table head={[t('camps'), t('wk_opens'), t('campUses'), t('wk_toBeat'), t('wk_material')]} rows={rows} />
 }

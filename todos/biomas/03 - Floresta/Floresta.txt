@@ -1,0 +1,78 @@
+FLORESTA (Forest) - PALWORLD 1.1
+A parte central da ilha principal, com mata fechada, rios e ruínas. Muitos Pals de Folha de dia e de Sombra à noite.
+
+Clima: Ameno
+Nível dos Pals: 15 a 55
+Espécies soltas: 38
+Recursos (pontos aproximados): Minério Metálico (306), Carvão Mineral (108), Quartzo Puro (40), Enxofre (37)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Antigo Local de Culto                       Ancient Ritual Site                   -         -17, -265
+Beira-Lago da Lua Ausente                   Crescent Moon Shore                   15 a 25   -6, -208
+Montanha Congelante                         Frostbound Mountains                  -         199, 57
+Riacho Verdejante                           Verdant Stream                        20 a 30   208, -13
+Território do Pequeno Tubarão               Gobfin's Turf                         -         153, -173
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  
+034   Caprity             Folha                   20 a 26   Dia e noite   114
+044   Ribbuny             Normal                  22 a 24   Dia e noite   86
+044B  Ribbuny Botan       Folha                   28 a 30   Dia e noite   86
+049   Galeclaw            Normal                  16 a 18   Dia e noite   261
+053   Tocotoco            Normal                  20 a 22   Dia e noite   3
+055   Gobfin              Água                    20 a 22   Dia e noite   28
+056   Loupmoon            Sombra                  23 a 38   Só à noite    588
+058   Arsox               Fogo                    20 a 25   Dia e noite   28
+059   Muffly              Gelo                    15 a 16   Dia e noite   249
+060   Bristla             Folha                   16 a 18   Dia e noite   249
+061   Cinnamoth           Folha                   16 a 18   Dia e noite   261
+063   Elphidran           Dragão                  25 a 28   Dia e noite   249
+063B  Elphidran Aqua      Dragão / Água           33 a 37   Dia e noite   21
+064B  Vanwyrm Cryst       Gelo / Sombra           30 a 44   Dia e noite   20
+067   Beegarde            Folha                   28 a 34   Dia e noite   44
+068   Elizabee            Folha                   34 a 38   Dia e noite   42
+070   Grintale            Normal                  25 a 35   Só à noite    560
+071   Tarantriss          Sombra                  32 a 36   Dia e noite   42
+074   Gorirat             Normal                  30 a 34   Dia e noite   67
+075   Surfent             Água                    20 a 35   Mais à noite  42
+076   Robinquill          Folha                   30 a 34   Dia e noite   52
+077   Flopie              Folha                   22 a 24   Dia e noite   86
+079   Katress             Sombra                  25 a 35   Só à noite    560
+080   Helzephyr           Sombra                  24 a 38   Só à noite    588
+089   Petallia            Folha                   28 a 30   Dia e noite   86
+090   Leafan              Folha                   28 a 30   Dia e noite   52
+094   Relaxaurus          Dragão / Água           30 a 43   Dia e noite   12
+095   Foxcicle            Gelo                    30 a 34   Dia e noite   21
+096   Beakon              Eletricidade            30 a 34   Dia e noite   67
+101   Reindrix            Gelo                    32 a 36   Dia e noite   21
+102   Mossanda            Folha                   32 a 36   Dia e noite   52
+108   Broncherry          Folha                   34 a 54   Dia e noite   274
+108B  Broncherry Aqua     Folha / Água            51 a 55   Dia e noite   7
+109   Dumud               Terra / Água            20 a 25   Dia e noite   28
+111   Kitsun              Fogo                    34 a 38   Só à noite    21
+113   Warsect             Terra / Folha           34 a 38   Dia e noite   10
+133   Snugloo             Gelo                    32 a 34   Dia e noite   21
+144   Mimog               Normal                  18 a 36   Dia e noite   609
+
+PALS DA PESCA
+Azurobe, Azurobe Cryst, Celaray, Celaray Lux, Croajiro, Fuack, Jelliette, Jellroy, Kelpsea, Killamari, Munchill, Pengullet, Penking, Polapup, Surfent, Turtacle
+Só na pesca aqui: Azurobe, Azurobe Cryst, Celaray, Celaray Lux, Croajiro, Fuack, Jelliette, Jellroy, Kelpsea, Killamari, Munchill, Pengullet, Penking, Polapup, Turtacle
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+27      Vaelet              -19, -265       Antigo Local de Culto (Reino Selado)
+28      Wixen               161, -223       Território do Pequeno Tubarão (Reino Selado)
+30      Elphidran           44, -284        Antigo Local de Culto
+35      Lunaris             129, -50        Riacho Verdejante (Reino Selado)
+35      Verdash             285, 10         Riacho Verdejante (Reino Selado)
+37      Beakon              95, 23          Montanha Congelante
+39      Elizabee            164, -84        Riacho Verdejante
+40      Sibelyx             252, 69         Montanha Congelante (Reino Selado)
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region

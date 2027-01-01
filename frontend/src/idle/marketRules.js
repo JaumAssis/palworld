@@ -1,4 +1,4 @@
-import { BOSSES, CATCH_RATE, FLOORS, SPECIES, catchRate, huntsOf, HUNTS, talentsOf } from './balance.js'
+import { BOSSES, CATCH_RATE, FLOORS, SPECIES, catchRate, huntsOf, HUNTS, isHuman, talentsOf } from './balance.js'
 
 // Mercado Clandestino: quanto o mercador paga por um Pal, e as regras dos anúncios entre jogadores. Só regras; os anúncios e as vendas
 // acontecem no servidor (backend/idle/market.js).
@@ -41,5 +41,6 @@ export const rarityWeight = (species) => Math.sqrt(CATCH_RATE[1] / catchRate(spe
 export const valueOf = (pal) => Math.round(BASE * bornOf(pal) ** CURVE * rarityWeight(pal.species) * qualityWeight(pal) * (pal.kind === 'lucky' ? LUCKY_WORTH : 1))
 
 // Ao mercador, só os da caixa: a coleção é o que a pessoa quis guardar. Para outro jogador, qualquer um do depósito.
-export const canSell = (pal) => !pal.kept && Object.hasOwn(SPECIES, pal.species)
+export const canTrade = (pal) => Object.hasOwn(SPECIES, pal.species) && !isHuman(pal.species) // gente não se vende
+export const canSell = (pal) => !pal.kept && canTrade(pal)
 export const priceOk = (coins, doge) => [coins, doge].every((n) => Number.isInteger(n) && n >= 0 && n <= PRICE_MAX) && coins + doge > 0

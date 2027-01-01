@@ -15,7 +15,7 @@ export const catchText = (chance, t) => `${(chance * 100).toLocaleString(t('loca
 // Quem aprende um golpe: [espécie, nível], de quem aprende mais cedo ao mais tarde.
 export const learnersOf = (move) => SPECIES_IDS.flatMap((id) => LEARNS[id].filter(([one]) => one === move).map(([, level]) => [id, level])).sort((a, b) => a[1] - b[1])
 
-const TABLES = { pal: PAL_NAMES, gear: GEAR, mat: MATERIALS, move: MOVES, area: HUNTS }
+const TABLES = { pal: Object.fromEntries(SPECIES_IDS.map((id) => [id, id])), gear: GEAR, mat: MATERIALS, move: MOVES, area: HUNTS }
 // Cada tipo de página de uma coisa só, com a página que tem a lista dela.
 export const LIST_OF = { pal: 'pals', gear: 'pieces', mat: 'materials', move: 'moves', area: 'areas' }
 

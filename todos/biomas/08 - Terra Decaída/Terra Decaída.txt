@@ -1,0 +1,100 @@
+TERRA DECAÍDA (Feybreak) - PALWORLD 1.1
+Ilha grande no sudoeste, para o fim do jogo. Tem dentro dela praia, rochas, planalto, floresta, lava e gelo.
+
+Clima: Sem informação nas fontes
+Nível dos Pals: 50 a 69
+Espécies soltas: 42
+Recursos (pontos aproximados): Exoquartzo (348), Cromita (257), Areia Estelar (222), Óleo cru (60)
+
+LUGARES
+NOME                                        NOME EM INGLÊS                        NÍVEL     COORDENADAS
+Caverna dos Pilares de Pedra                Stone Pillar Cave                     -         -908, -1093
+Chapada Incendiada                          Scorched Hill                         -         -1041, -1139
+Colina do Coral Congelante                  Frozen Coral Hill                     -         -1243, -1531
+Costa Marítima Desolada                     Withered Seaside                      -         -709, -1103
+Grande Árvore Cristalizada                  Crystalized Ancient Tree              -         -982, -1165
+Naufrágio da Terra Decaída                  Feybreak Shipwreck                    -         -1417, -1450
+Passagem Secreta para o Portão Circular     Hidden Passage to the Oculus Gate     -         -1079, -1283
+Planalto das Cinzas Enferrujadas            Deserted Ash Plateau                  -         -1300, -1198
+Planalto de Lava Ardente                    Emberstone Plateau                    -         -790, -1235
+Planície da Terra Amarela                   Loess Plains                          -         -902, -1416
+Portão Circular em Frente à Torre           The Oculus Gate, Tower in Sight       -         -1115, -1355
+Terra das Cinzas Queimadas                  Scorched Ashland                      50 a 60   -805, -954
+
+PALS SOLTOS NO MAPA
+Nº    PAL                 ELEMENTO                NÍVEL     HORÁRIO       PONTOS  ONDE
+009B  Croajiro Noct       Água / Sombra           61 a 62   Dia e noite   449     Planalto (61 a 62)
+030   Killamari           Sombra / Água           56 a 62   Dia e noite   201     Rochas (56 a 62)
+034B  Caprity Noct        Sombra                  52 a 58   Dia e noite   51      Floresta (52 a 58)
+045   Jelliette           Água                    50 a 58   Dia e noite   110     Praia (50 a 54), Rochas (56 a 58)
+046   Jellroy             Água / Sombra           50 a 63   Só à noite    405     Praia (50 a 55), Rochas (56 a 63)
+048   Gloopie             Água / Sombra           50 a 62   Dia e noite   265     Praia (50 a 54), Rochas (56 a 62)
+056B  Loupmoon Cryst      Gelo                    63 a 65   Dia e noite   122     Gelo (63 a 65)
+057   Cawgnito            Sombra                  56 a 57   Dia e noite   262     Planalto (56 a 57)
+064   Vanwyrm             Fogo / Sombra           57 a 63   Dia e noite   426     Planalto (57), Rochas (58 a 63)
+064B  Vanwyrm Cryst       Gelo / Sombra           65 a 67   Dia e noite   179     Gelo (65 a 67)
+065   Felbat              Sombra                  63 a 66   Dia e noite   121     Gelo (63 a 66)
+075B  Surfent Terra       Terra                   52 a 63   Dia e noite   149     Praia (52 a 55), Rochas (61 a 63)
+080   Helzephyr           Sombra                  62 a 66   Dia e noite   525     Planalto (62 a 66)
+083B  Fenglope Lux        Eletricidade            57 a 59   Dia e noite   262     Planalto (57 a 59)
+085B  Bushi Noct          Fogo / Sombra           50 a 67   Dia e noite   1669    Gelo (63 a 66), Praia (50 a 55), Floresta (53 a 64), Lava (65 a 67), Planalto (56 a 66), Rochas (56 a 63)
+092B  Dazzi Noct          Sombra / Eletricidade   50 a 57   Dia e noite   111     Praia (50 a 55), Planalto (56 a 57)
+094   Relaxaurus          Dragão / Água           60 a 68   Dia e noite   7       Gelo (66 a 68), Planalto (60 a 66), Rochas (60 a 62)
+094B  Relaxaurus Lux      Dragão / Eletricidade   63 a 69   Dia e noite   7       Gelo (68 a 69), Planalto (63 a 68), Rochas (63 a 65)
+097   Ghangler            Sombra / Água           50 a 58   Dia e noite   60      Praia (50 a 54), Rochas (56 a 58)
+098   Rayhound            Eletricidade            52 a 58   Dia e noite   120     Floresta (52 a 58)
+104   Ragnahawk           Fogo                    65 a 67   Dia e noite   21      Lava (65 a 67)
+111B  Kitsun Noct         Sombra                  61 a 66   Dia e noite   354     Planalto (61 a 66)
+112   Blazehowl           Fogo                    65 a 67   Dia e noite   33      Lava (65 a 67)
+112B  Blazehowl Noct      Fogo / Sombra           65 a 67   Dia e noite   137     Gelo (65 a 67)
+113B  Warsect Terra       Terra                   53 a 64   Dia e noite   58      Floresta (53 a 64)
+118B  Shroomer Noct       Folha / Sombra          63 a 66   Dia e noite   160     Gelo (63 a 66)
+121B  Jormuntide Ignis    Dragão / Fogo           66 a 67   Dia e noite   33      Lava (66 a 67)
+129B  Reptyro Cryst       Gelo / Terra            66 a 67   Dia e noite   112     Gelo (66 a 67)
+130   Starryon            Sombra                  53 a 67   Mais à noite  178     Floresta (53 a 64), Lava (65 a 67)
+132B  Cryolinx Terra      Terra                   62 a 64   Dia e noite   156     Rochas (62 a 64)
+135   Sootseer            Sombra / Fogo           64 a 67   Só à noite    300     Gelo (64 a 67)
+143   Nyafia              Sombra                  50 a 58   Dia e noite   263     Planalto (50 a 58)
+144   Mimog               Normal                  50 a 67   Dia e noite   1669    Gelo (63 a 66), Praia (50 a 55), Floresta (50 a 65), Lava (65 a 67), Planalto (56 a 65), Rochas (56 a 65)
+147   Prunelia            Folha / Sombra          52 a 66   Dia e noite   652     Floresta (52 a 54), Planalto (61 a 66)
+148   Nitemary            Sombra                  65 a 67   Dia e noite   137     Gelo (65 a 67)
+149   Smokie              Sombra                  50 a 66   Dia e noite   1669    Gelo (62 a 63), Praia (50 a 53), Floresta (50 a 63), Lava (64 a 66), Planalto (55 a 63), Rochas (56 a 62)
+150   Omascul             Sombra                  51 a 66   Dia e noite   1670    Gelo (64 a 66), Praia (51 a 55), Floresta (52 a 63), Lava (65 a 66), Planalto (57 a 64), Rochas (55 a 63)
+153   Splatterina         Sombra                  56 a 66   Só à noite    787     Planalto (56 a 66)
+154   Gildane             Terra                   53 a 66   Dia e noite   354     Floresta (53 a 64), Planalto (61 a 66)
+157   Celesdir            Normal                  54 a 68   Dia e noite   1662    Gelo (65), Praia (54 a 55), Floresta (55 a 59), Lava (67 a 68), Planalto (58 a 65), Rochas (59 a 65)
+161   Azurmane            Eletricidade            63 a 66   Dia e noite   112     Gelo (63 a 66)
+188B  Faleris Aqua        Água                    65 a 67   Dia e noite   121     Gelo (65 a 67)
+
+PALS DA PESCA
+Azurobe Cryst, Finsider Ignis, Ghangler Ignis, Kelpsea Ignis, Munchill, Polapup, Whalaska
+Só na pesca aqui: Azurobe Cryst, Finsider Ignis, Ghangler Ignis, Kelpsea Ignis, Munchill, Polapup, Whalaska
+
+CHEFES ALFA (lugar fixo)
+NÍVEL   PAL                 COORDENADAS     PERTO DE
+60      Dazzi Noct          -1201, -855     Chapada Incendiada
+60      Fenglope Lux        -858, -1146     Caverna dos Pilares de Pedra
+60      Nitemary            -923, -1014     Caverna dos Pilares de Pedra (Reino Selado)
+60      Nyafia              -920, -917      Terra das Cinzas Queimadas
+60      Omascul             -708, -930      Terra das Cinzas Queimadas
+60      Smokie              -879, -1467     Planície da Terra Amarela (Reino Selado)
+60      Tetroise Primo      -1082, -1320    Passagem Secreta para o Portão Circular (Reino Selado)
+62      Cryolinx Terra      -1285, -1302    Planalto das Cinzas Enferrujadas
+62      Silvegis            -985, -1023     Caverna dos Pilares de Pedra
+63      Gildane             -940, -1412     Planície da Terra Amarela
+63      Prunelia            -1355, -968     Planalto das Cinzas Enferrujadas (Reino Selado)
+63      Starryon            -893, -1293     Planalto de Lava Ardente
+64      Warsect Terra       -1019, -1236    Passagem Secreta para o Portão Circular
+65      Celesdir            -965, -1172     Grande Árvore Cristalizada
+65      Kitsun Noct         -847, -1307     Planalto de Lava Ardente
+65      Splatterina         -1079, -1455    Portão Circular em Frente à Torre
+66      Azurmane            -1131, -1668    Colina do Coral Congelante
+66      Faleris Aqua        -1306, -1620    Colina do Coral Congelante
+66      Loupmoon Cryst      -1147, -1414    Portão Circular em Frente à Torre
+
+O número de pontos é quantos lugares podem gerar aquele Pal, não a chance de ele aparecer.
+
+
+FONTES (consultadas em 30/12/2026)
+https://paldb.cc/en/Palpagos_Islands
+https://pindrop.gg/palworld/region
