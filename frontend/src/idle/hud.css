@@ -833,6 +833,8 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-session dt { color: var(--soft); }
 .ph-session dd { display: flex; gap: 10px; margin: 0; font-variant-numeric: tabular-nums; }
 .ph-eco-base .ph-station { position: static; transform: none; }
+/* Apertado, o botão não pode sair de baixo do mouse: o deslocamento do mapa não vale aqui. */
+.ph-eco-base .ph-btn.ph-station:active:not(:disabled) { transform: translateY(1px); }
 .ph-eco-base div.ph-station { display: flex; gap: 4px; }
 .ph-eco-base .ph-station > .ph-station-up { position: static; }
 .ph-hud.ph-ultra { display: grid; align-content: center; justify-items: stretch; gap: 12px; width: min(460px, 100%); height: auto; min-height: 100dvh; margin: 0 auto; padding: 20px; background: #000; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); }
