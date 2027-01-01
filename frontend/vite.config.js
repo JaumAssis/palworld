@@ -1,4 +1,5 @@
-import { createReadStream, readFileSync } from 'node:fs'
+import { copyFileSync, createReadStream, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -30,8 +31,11 @@ function palidleSprites() {
   const pathOf = (name) => fileURLToPath(new URL(`../todos/${files.get(name)}`, import.meta.url))
   return {
     name: 'palidle-sprites',
-    generateBundle() {
-      for (const name of files.keys()) this.emitFile({ type: 'asset', fileName: `__palidle/${name}.png`, source: readFileSync(pathOf(name)) })
+    // Copia arquivo por arquivo, sem carregar todos na memória: a VM tem só 1 GB e o build travava nela.
+    writeBundle({ dir }) {
+      const folder = join(dir, '__palidle')
+      mkdirSync(folder, { recursive: true })
+      for (const name of files.keys()) copyFileSync(pathOf(name), join(folder, `${name}.png`))
     },
     configureServer(server) {
       server.middlewares.use('/__palidle', (req, res, next) => {
@@ -95,4 +99,6 @@ function palidlePage() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), palidleSprites(), palidlePage()],
+  // Não calcula o tamanho compactado de cada arquivo no fim do build: era só informação e gastava memória.
+  build: { reportCompressedSize: false },
 })

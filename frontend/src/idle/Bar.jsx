@@ -1,6 +1,7 @@
+import { memo } from 'react'
 import { useIdleText } from './strings'
 
-export default function Bar({ label, value, max, kind }) {
+export default memo(function Bar({ label, value, max, kind }) {
   const { num } = useIdleText()
   return (
     <div className={`ph-bar ph-bar-${kind}`}>
@@ -8,4 +9,4 @@ export default function Bar({ label, value, max, kind }) {
       <span>{num(value)} / {num(max)} {label}</span>
     </div>
   )
-}
+})

@@ -54,7 +54,7 @@ function Stations({ engine, team, eggsReady, onDeposit, onResources, onStorage, 
   )
 }
 
-export default function Scene({ engine, game, onDeposit, onResources, onStorage, onCrafting, onIncubator, onSkills, children }) {
+export default function Scene({ engine, game, covered, onDeposit, onResources, onStorage, onCrafting, onIncubator, onSkills, children }) {
   const { t } = useIdleText()
   const { eco, skillBar, mapNotices, hotkeys, immersive } = useSettings()
   const { zoom, canIn, canOut, step, setFloor } = useZoom()
@@ -70,7 +70,7 @@ export default function Scene({ engine, game, onDeposit, onResources, onStorage,
   const stations = base && <Stations engine={engine} team={game.team} eggsReady={game.eggsReady} onDeposit={onDeposit} onResources={onResources} onStorage={onStorage} onCrafting={onCrafting} onIncubator={onIncubator} />
   return (
     <section className="ph-scene">
-      {eco ? <Economy game={game}>{stations}</Economy> : <SceneCanvas engine={engine} hunt={game.place} zoom={zoom} onZoom={step} onFloor={setFloor}>{stations}</SceneCanvas>}
+      {eco ? <Economy game={game}>{stations}</Economy> : <SceneCanvas engine={engine} hunt={game.place} zoom={zoom} covered={covered} onZoom={step} onFloor={setFloor}>{stations}</SceneCanvas>}
       {base && !eco && <WalkPad engine={engine} />}
 
       <div className="ph-area" data-tour="area">

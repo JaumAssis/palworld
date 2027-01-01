@@ -1,4 +1,5 @@
-export const clock = (at) => new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+const HOUR = new Intl.DateTimeFormat([], { hour: '2-digit', minute: '2-digit' }) // feito uma vez só: criar outro a cada volta pesa
+export const clock = (at) => HOUR.format(at)
 // Minutos por extenso: 3 h 20 min, ou 2 d 5 h.
 export const span = (minutes) => {
   const hours = Math.floor(minutes / 60)

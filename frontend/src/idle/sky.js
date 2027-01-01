@@ -25,7 +25,12 @@ function orderOf(cycle) {
   }
   return order
 }
+let found = { day: null, sky: null } // perguntam muitas vezes por segundo, sempre pelo mesmo dia
 export function skyOn(day) {
+  if (found.day !== day) found = { day, sky: drawDay(day) }
+  return found.sky
+}
+function drawDay(day) {
   const size = SKY_IDS.length
   const cycle = Math.floor(day / size)
   const order = orderOf(cycle)

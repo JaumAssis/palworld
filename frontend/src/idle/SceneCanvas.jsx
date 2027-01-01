@@ -6,7 +6,7 @@ import { getSettings } from './preferences'
 import { DUNGEON_IDS } from './dungeonRules'
 import { TRAINER_SHEET, loadSprites, palSheet, trainerSheet } from './sprites'
 import { drawSky } from './skyArt'
-import { HEAD, drawActor, drawBar, drawBlast, drawBurst, drawFainted, drawText, drawThrow, topOf } from './drawing'
+import { FRAME_WAIT, HEAD, drawActor, drawBar, drawBlast, drawBurst, drawFainted, drawText, drawThrow, topOf } from './drawing'
 import { ICONS } from './gear/gear'
 import { LEADERS } from './leaderRules'
 import { useIdleText } from './strings'
@@ -164,13 +164,14 @@ const PINCH = 1.3
 // Desenha a cena de um motor. hunt é a área ou 'base'; os children ficam presos ao mapa, cada um
 // em left/top = posição no mapa * var(--scale) px. zoom é sempre inteiro, para todo
 // pixel da arte sair do mesmo tamanho. onZoom(1 ou -1): a roda do mouse ou dois dedos pediram para aproximar ou afastar.
-// onFloor(n): o menor zoom que ainda cobre a tela.
-export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY = 0.5, interactive = true, onZoom, onFloor, children }) {
+// onFloor(n): o menor zoom que ainda cobre a tela. covered: algo tapa o mapa inteiro, então não há por que desenhar.
+export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY = 0.5, interactive = true, covered = false, onZoom, onFloor, children }) {
   const { t } = useIdleText()
   const { showTitle } = useTitles()
   const canvasRef = useRef(null)
   const viewRef = useRef(null)
   const anchorRef = useRef(null)
+  const scaleRef = useRef(1) // pixels da tela por pixel do mapa
   const world = worldOf(hunt)
   const [images, setImages] = useState(null)
   const [maps, setMaps] = useState({})
@@ -203,6 +204,7 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
       if (!clientWidth || !clientHeight) return
       const floor = Math.max(1, Math.ceil(clientWidth / world.w), Math.ceil(clientHeight / world.h))
       const scale = Math.max(zoom, floor)
+      scaleRef.current = scale
       onFloor?.(floor)
       canvas.width = Math.ceil(clientWidth / scale)
       canvas.height = Math.ceil(clientHeight / scale)
@@ -257,22 +259,25 @@ export default function SceneCanvas({ engine, hunt, zoom, focusX = 0.5, focusY =
   }, [zoomable])
 
   useEffect(() => {
-    if (!images) return undefined
+    if (!images || covered) return undefined
     const ctx = canvasRef.current.getContext('2d')
+    let drawn = 0
     let frame = requestAnimationFrame(function loop(now) {
+      frame = requestAnimationFrame(loop)
+      if (now - drawn < FRAME_WAIT) return
+      drawn = now
       const scene = engine.getScene()
       if (maps[scene.hunt]) draw(ctx, images, maps[scene.hunt], scene, now, { x: focusX, y: focusY }, showTitle)
       if (anchorRef.current) {
         const { canvas } = ctx
         const camera = cameraFor(scene, canvas, { x: focusX, y: focusY })
-        const scale = canvas.clientWidth / canvas.width
+        const scale = scaleRef.current
         anchorRef.current.style.transform = `translate(${Math.round(-camera.x * scale)}px, ${Math.round(-camera.y * scale)}px)`
         anchorRef.current.style.setProperty('--scale', scale)
       }
-      frame = requestAnimationFrame(loop)
     })
     return () => cancelAnimationFrame(frame)
-  }, [engine, images, maps, focusX, focusY, showTitle])
+  }, [engine, images, maps, focusX, focusY, showTitle, covered])
 
   function handleClick(e) {
     const canvas = e.currentTarget

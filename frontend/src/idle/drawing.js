@@ -1,6 +1,8 @@
 import { SPHERE_FRAME, frameFor, koFrame, palSheet } from './sprites'
 
 // Desenhos que o mapa (SceneCanvas.jsx) e as lutas entre jogadores (duelDraw.js) usam.
+// Tempo mínimo, em ms, entre um desenho e outro: em monitores de 120 Hz ou mais, desenhar 60 vezes por segundo já basta.
+export const FRAME_WAIT = 12
 export const HEAD = 62 // altura da barra de vida enquanto o desenho não chega
 
 export function drawBar(ctx, who, max, color, top) {

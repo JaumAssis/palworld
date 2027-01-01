@@ -4,6 +4,7 @@ import { AREA_CHANCE, BOSS_CHANCE, MATERIAL_RATE, RARITIES, SPECIES_CHANCE, area
 import { GEAR, MATERIALS } from './gear/gear'
 import { BOSSES, FLOORS, huntsOf } from './balance'
 import { LEADERS, leaderOfHat } from './leaderRules'
+import { decimal } from './numbers'
 import { PAL_NAMES } from './strings'
 
 // Textos do equipamento. t é o do useIdleText, que também sabe o nome de cada item (item_<id>).
@@ -45,7 +46,7 @@ export const eventValue = ({ key, value }, t) => NAMED[key]?.(value, t) ?? value
 const LABELS = { atk: 'gearAtk', def: 'gearDef', hp: 'gearHp', coins: 'gearCoins', loot: 'gearLoot', catch: 'gearCatch' }
 // Os que só a estátua de Anubis, o Bless e o Sacrifício dão.
 const MORE = { potion: 'gearPotion', boost: 'gearBoost', climate: 'gearClimate', xp: 'gearXp', sphere: 'gearSphere', talent: 'gearTalent', speed: 'gearSpeed' }
-const show = (n, t) => n.toLocaleString(t('locale'), { maximumFractionDigits: 2 })
+const show = (n, t) => decimal(n, t('locale'), 2)
 export const statLine = (stat, value, t) => `+${show(value, t)}% ${t(LABELS[stat] ?? MORE[stat])}`
 // Uma linha para cada efeito, de uma peça ou da soma delas (el e res viram uma por elemento).
 export function bonusLines(bonus, t) {

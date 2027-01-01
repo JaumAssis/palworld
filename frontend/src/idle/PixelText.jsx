@@ -1,3 +1,4 @@
+import { memo } from 'react'
 // Alfabeto próprio do Palidle, 5x7, desenhado à mão. Acentos e cedilha são somados à letra base.
 const FONT = {
   A: '.###. #...# #...# ##### #...# #...# #...#', B: '####. #...# #...# ####. #...# #...# ####.',
@@ -49,7 +50,7 @@ const cache = {}
 
 // Cada palavra é uma imagem, para a frase quebrar de linha normalmente. O tamanho do pixel vem da
 // variável CSS --px. *palavra* sai na cor de destaque.
-export default function PixelText({ children }) {
+export default memo(function PixelText({ children }) {
   return (
     <span className="px-text">
       <span className="px-read">{children.replaceAll('*', '')}</span>
@@ -65,4 +66,4 @@ export default function PixelText({ children }) {
       })}
     </span>
   )
-}
+})

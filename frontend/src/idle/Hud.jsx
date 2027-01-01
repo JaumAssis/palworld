@@ -722,7 +722,8 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
     <main className={['ph-hud', mobile && 'ph-mobile', mobile && sheet && 'ph-has-sheet', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': mobile ? 1 : (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
       {mobile ? <MobileBar game={game} onTeam={() => handleMenu('squadTab')} /> : <TopBar game={game} open={open} people={people} onOpen={setOpen} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />}
       <div className="ph-stage">
-        <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onStorage={openStorage} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
+        {/* No celular, uma folha ou uma janela tapa o mapa inteiro. */}
+        <Scene engine={engine} game={game} covered={mobile && Boolean(sheet || open || above.length > 0 || inRoom)} onDeposit={openDeposit} onResources={openResources} onStorage={openStorage} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
           {!mobile && dock}
         </Scene>
         {(!mobile || sheet === 'squadTab') && <div className="ph-col ph-left">

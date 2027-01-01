@@ -1,4 +1,5 @@
 import { TALLIES } from './huntRules'
+import { decimal } from './numbers'
 import { useMobile } from './useMobile'
 import { useStoredFlag } from './useStoredFlag'
 import { palName, useIdleText } from './strings'
@@ -12,7 +13,7 @@ export default function HuntStats({ hunting, fighter }) {
   const [closed, close] = useStoredFlag('palidle.foldHunt.v1')
   const [opened, open] = useStoredFlag('palidle.openHunt.v1')
   const [folded, toggle] = mobile ? [!opened, open] : [closed, close]
-  const short = (n, digits = 2) => n.toLocaleString(t('locale'), { maximumFractionDigits: digits })
+  const short = (n, digits = 2) => decimal(n, t('locale'), digits)
   const every = (n) => (n > 0 ? t('oneEvery').replace('{n}', short(1 / n, 1)) : '')
   const { rate, kills, xp, safe } = hunting
   const rows = [

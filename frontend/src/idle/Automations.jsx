@@ -2,6 +2,7 @@ import { memo, useMemo, useState } from 'react'
 import { AUTOMATIONS, POTION_AT, POTION_IDS, RESTOCK_MAX } from './engine'
 import { KEEP_RULES, QUALITY_STEPS, RARITY_STEPS, TALENT_KEYS, activeRules, keepsPal } from './keepRules'
 import { QUALITIES } from './marketRules'
+import { decimal } from './numbers'
 import { HUNT_CHECK, RETURN_SECONDS } from './huntRules'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Icon from './Icon'
@@ -146,7 +147,7 @@ function TravelSetup({ engine, game }) {
   const { t, num } = useIdleText()
   const ranked = engine.rankHunts()
   const list = ranked.filter(({ id }, n) => n < SHOWN || id === game.hunt)
-  const rate = (n, digits) => n.toLocaleString(t('locale'), { maximumFractionDigits: digits })
+  const rate = (n, digits) => decimal(n, t('locale'), digits)
   return (
     <>
       <h3 className="ph-group">{t('bestForPal')} {palName(game.team.find((pal) => pal.id === game.active))}</h3>

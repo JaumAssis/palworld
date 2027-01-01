@@ -1,3 +1,4 @@
+import { memo } from 'react'
 // Letras 5x7 desenhadas à mão: cada "#" é um pixel do logo.
 const GLYPHS = {
   P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
@@ -18,7 +19,7 @@ for (const letter of 'PALIDLE') {
   width += GLYPHS[letter][0].length + 2
 }
 
-export default function PixelTitle({ className }) {
+export default memo(function PixelTitle({ className }) {
   return (
     <svg className={className} viewBox={`0 0 ${width} 10`} shapeRendering="crispEdges" role="img" aria-label="PALIDLE">
       {pixels.map(({ x, y }) => <rect key={`o${x}-${y}`} x={x - 1} y={y - 1} width="3" height="4" fill="#0d0d1b" />)}
@@ -26,4 +27,4 @@ export default function PixelTitle({ className }) {
       {pixels.map(({ x, y }) => <rect key={`p${x}-${y}`} x={x} y={y} width="1" height="1" fill={ROW_COLORS[y - 1]} />)}
     </svg>
   )
-}
+})

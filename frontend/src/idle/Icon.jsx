@@ -1,3 +1,4 @@
+import { memo } from 'react'
 // Arte gerada por scripts/palidle_icons.py; para mudar, edite o script e rode de novo.
 import bigUrl from './icons/icons28.png'
 import menuUrl from './icons/icons36.png'
@@ -70,7 +71,7 @@ const RUNS = Object.fromEntries(Object.entries(ICONS).map(([name, rows]) => [nam
 const ART = ['shop', 'journal', 'map', 'book', 'help', 'playerXp', 'palXp', 'bothXp', 'cleaver', 'fright', 'loot', 'leaders', 'raid', 'thief', 'market', 'colosseum', 'champion', 'skins', 'quests']
 
 // Ao lado de um texto que já diz o que é, o ícone fica sem alt para o leitor de tela não repetir.
-export default function Icon({ name, size = 20, alt }) {
+export default memo(function Icon({ name, size = 20, alt }) {
   const at = ART.indexOf(name)
   if (at >= 0) {
     const big = size >= 50
@@ -83,4 +84,4 @@ export default function Icon({ name, size = 20, alt }) {
       {RUNS[name].map((run) => <rect key={`${run.x}-${run.y}`} height="1" {...run} />)}
     </svg>
   )
-}
+})

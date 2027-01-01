@@ -1568,6 +1568,7 @@ html:has(.ph-mobile) { overscroll-behavior: none; }
 .ph-mobile .ph-right { display: contents; }
 .ph-mobile .ph-phone[hidden] { display: none; }
 .ph-mobile .ph-phone { position: absolute; inset: 0; z-index: 1; width: auto; height: auto; margin: 0; padding: 8px 16px 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0 22%, transparent 22% 30%, rgba(255, 255, 255, 0.05) 30% 36%, transparent 36%), #12244e; box-shadow: none; }
+.ph-mobile .ph-phone { backdrop-filter: none; } /* o fundo já é opaco */
 .ph-mobile .ph-phone::before { content: none; }
 .ph-mobile .ph-home { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto 1fr; gap: 20px 4px; padding-bottom: 8px; overflow-y: auto; }
 .ph-mobile .ph-folder { gap: 20px 4px; }

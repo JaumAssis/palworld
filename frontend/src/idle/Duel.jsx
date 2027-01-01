@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { STEP, createDuel } from './duelRules'
+import { FRAME_WAIT } from './drawing'
 import { VIEW, createView, drawDuel, loadDuel, noteHits } from './duelDraw'
 import { useIdleText } from './strings'
 
@@ -35,6 +36,7 @@ export function DuelCanvas({ kind, setup, mine = 0, speed = 0, skip = false, lab
     loadDuel(kind).then((images) => { art = images }, () => {}) // sem a arte, a luta segue e o resultado aparece
     function loop(now) {
       frame = requestAnimationFrame(loop)
+      if (now - last < FRAME_WAIT) return
       const passed = Math.min(0.1, (now - last) / 1000) * (live.current.speed || 1) // com a aba escondida, a luta espera
       last = now
       if (live.current.speed > 0) {

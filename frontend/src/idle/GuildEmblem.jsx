@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { cleanEmblem } from './guildRules'
 import { SYMBOLS } from './symbols'
 import { useIdleText } from './strings'
@@ -41,11 +42,11 @@ function cellsOf(emblem) {
 }
 
 // Ao lado do nome da guilda, fica sem alt para o leitor de tela não repetir.
-export default function GuildEmblem({ emblem, size = 40, alt }) {
+export default memo(function GuildEmblem({ emblem, size = 40, alt }) {
   const { t } = useIdleText()
   return (
     <svg className="ph-emblem-flag" width={size * 0.9} height={size} viewBox="0 -1 18 20" shapeRendering="crispEdges" {...(alt ? { role: 'img', 'aria-label': t('guildFlag') } : { 'aria-hidden': true })}>
       {cellsOf(cleanEmblem(emblem)).map(([x, y, fill], n) => <rect key={n} x={x} y={y} width="1.02" height="1.02" fill={fill} />)}
     </svg>
   )
-}
+})

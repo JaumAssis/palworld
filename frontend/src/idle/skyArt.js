@@ -160,8 +160,22 @@ function lightning({ ctx, time }) {
   }
 }
 
+// O arco-íris não se mexe: fica pronto em uma folha à parte, refeita só quando a tela ou a luz mudam.
 const BOW = ['255, 96, 96', '255, 170, 76', '255, 232, 104', '118, 224, 122', '98, 178, 255', '180, 124, 255']
+let bow = null // { canvas, key }
 function rainbow({ ctx, dark }) {
+  const { width, height } = ctx.canvas
+  const key = [width, height, dark.toFixed(2)].join()
+  if (bow?.key !== key) {
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    paintBow(canvas.getContext('2d'), dark)
+    bow = { canvas, key }
+  }
+  ctx.drawImage(bow.canvas, 0, 0)
+}
+function paintBow(ctx, dark) {
   const { width: w, height: h } = ctx.canvas
   const band = Math.max(4, Math.round(h / 70))
   ctx.lineWidth = band
