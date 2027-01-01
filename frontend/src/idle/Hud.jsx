@@ -5,7 +5,7 @@ import { isHuman, xpToNext } from './balance'
 import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
-import { DISCORD } from './links'
+import { DISCORD, VOTE } from './links'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Arena from './Arena'
@@ -95,7 +95,7 @@ function VoteLink({ nick, wait }) {
   const { t } = useIdleText()
   const label = wait > 0 ? `${t('voteAgain').replace('{time}', timeLeft(wait))} ${t('voteNick')}` : `${t('tipVote')} ${t('voteNick')}`
   return (
-    <a className={`ph-chip ph-gift ph-vote${wait > 0 ? '' : ' ph-gift-ready'}`} href={`https://idlehub.io/votar/palidle?jogador=${encodeURIComponent(nick)}`} target="_blank" rel="noopener noreferrer" title={label} aria-label={`${t('vote')}. ${label}`}>
+    <a className={`ph-chip ph-gift ph-vote${wait > 0 ? '' : ' ph-gift-ready'}`} href={`${VOTE}${encodeURIComponent(nick)}`} target="_blank" rel="noopener noreferrer" title={label} aria-label={`${t('vote')}. ${label}`}>
       <Icon name="orb" size={27} /><span>{wait > 0 ? timeLeft(wait) : t('vote')}</span><Badge count={wait > 0 ? 0 : 1} label="voteReady" />
     </a>
   )
