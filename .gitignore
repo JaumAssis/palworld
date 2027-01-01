@@ -19,3 +19,6 @@ build/
 .DS_Store
 Thumbs.db
 
+
+# Cópias do token do Discord
+deploy/discord/*env*

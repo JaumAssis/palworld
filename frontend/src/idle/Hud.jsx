@@ -5,6 +5,7 @@ import { isHuman, xpToNext } from './balance'
 import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
+import { DISCORD } from './links'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Arena from './Arena'
@@ -117,6 +118,7 @@ function TopBar({ game, open, people, onOpen, onNews }) {
       </div>
       <Shrines game={game} open={open} onOpen={onOpen} />
       <button className="ph-news-btn" onClick={onNews} title={t('patch')} aria-label={t('patch')}><Icon name="news" size={30} /></button>
+      <a className="ph-news-btn" href={DISCORD} target="_blank" rel="noopener noreferrer" title={t('tipDiscord')} aria-label={t('tipDiscord')}><Icon name="talk" size={30} /></a>
       <button className="ph-news-btn" onClick={leave} title={site('authLogout')} aria-label={site('authLogout')}><Icon name="exit" size={27} /></button>
       <LangButton />
       {failed && <p className="ph-chat-error ph-leave-error" role="alert">{t('offline')}</p>}

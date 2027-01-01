@@ -4,11 +4,12 @@ import { VIEWS } from './registry'
 
 // Mostra os textos de pages.js: só as marcas explicadas lá, sempre como texto, nunca como HTML.
 function Words({ text }) {
-  return text.split(/(\*\*.+?\*\*|\[\[[^\]]+\]\])/g).map((part, n) => {
+  return text.split(/(\*\*.+?\*\*|\[\[[^\]]+\]\]|https:\/\/[\w./-]*\w)/g).map((part, n) => {
     if (part.startsWith('[[')) {
       const [to, label] = part.slice(2, -2).split('|')
       return <Go key={n} to={to} title={label}>{label}</Go>
     }
+    if (part.startsWith('https://')) return <a key={n} className="ph-wiki-link" href={part} target="_blank" rel="noopener noreferrer" title={part}>{part.slice(8)}</a>
     return part.startsWith('**') ? <strong key={n}><Words text={part.slice(2, -2)} /></strong> : part
   })
 }

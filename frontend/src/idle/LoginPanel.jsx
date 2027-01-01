@@ -132,6 +132,7 @@ export default function LoginPanel({ onDone }) {
               : <button key={id} type="button" className="pi-btn" title={`${name}: ${t('soon')}`} disabled>{name} <small>{t('soon')}</small></button>))}
           </div>
           {social?.providers.length > 0 && <p className="pi-small">{t('socialNote')}</p>}
+          <p className="pi-small">{t('acceptTerms')} <Link to="/idle/termos" target="_blank">{t('termsLink')}</Link> · <Link to="/idle/privacidade" target="_blank">{t('privacyLink')}</Link></p>
         </>
       )}
     </section>

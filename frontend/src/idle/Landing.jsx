@@ -8,6 +8,7 @@ import { createEngine, SPHERE_IDS } from './engine'
 import { GEAR } from './gear/gear'
 import { LEADERS } from './leaderRules'
 import { feetOf, palSize } from './palSize'
+import { DISCORD } from './links'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, useIdleText } from './strings'
 import { useEngineClock } from './useEngineClock'
@@ -288,7 +289,7 @@ export default function Landing() {
           </div>
         </section>
       </main>
-      <footer className="pl-foot"><p>{t('ld_footer')}</p><p>{t('ld_privacy')}</p></footer>
+      <footer className="pl-foot"><p>{t('ld_footer')}</p><p>{t('ld_privacy')}</p><p><Link to="/idle/termos">{t('termsLink')}</Link> · <Link to="/idle/privacidade">{t('privacyLink')}</Link> · <a href={DISCORD} target="_blank" rel="noopener noreferrer" title={t('tipDiscord')}>Discord</a></p></footer>
       {asking && <LoginDialog onClose={close} onDone={() => setAsking(false)} />}
     </div>
   )

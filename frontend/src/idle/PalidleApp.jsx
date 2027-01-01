@@ -27,6 +27,7 @@ import { usePageMeta } from './usePageMeta'
 import './palidle.css'
 
 const Admin = lazy(() => import('./Admin')) // só quem abre o painel baixa
+const Legal = lazy(() => import('./Legal')) // traz os textos da Ajuda
 
 // after: em quantos ms o aviso segue sozinho, para quem deixou a aba aberta não voltar e achar o jogo parado.
 function Notice({ text, detail, action, onAction, after }) {
@@ -184,6 +185,8 @@ export default function PalidleApp() {
       <Route index element={<Landing />} />
       <Route path="app" element={<RequireAccount>{(user) => <Game key={user.id} />}</RequireAccount>} />
       <Route path="admin" element={<Suspense fallback={<Notice text="loading" />}><Admin /></Suspense>} />
+      <Route path="termos" element={<Suspense fallback={<Notice text="loading" />}><Legal key="terms" page="terms" /></Suspense>} />
+      <Route path="privacidade" element={<Suspense fallback={<Notice text="loading" />}><Legal key="account" page="account" /></Suspense>} />
       <Route path="*" element={<Navigate to="/idle" replace />} />
     </Routes>
   )

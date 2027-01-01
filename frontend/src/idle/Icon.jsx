@@ -31,6 +31,7 @@ const ICONS = {
   screen: ['kkkkkkkkkk', 'kwwwwwwwwk', 'kwddddddwk', 'kwdwwdddwk', 'kwddddddwk', 'kwdwwwddwk', 'kwwwwwwwwk', 'kkkkkkkkkk', '...kwwk...', '..kkkkkk..'],
   gauge: ['..........', '..kkkkkk..', '.kwwwwwwk.', 'kwwggyywwk', 'kwgwwwwrwk', 'kwgwwkwrwk', 'kwwwkkwwwk', 'kwwwkkwwwk', 'kkkkkkkkkk', '..........'],
   shield: ['....kk....', '.kkkbbkkk.', '.kbbbdddk.', '.kbbbdddk.', '.kbbbdddk.', '.kbbbdddk.', '..kbbddk..', '..kbbddk..', '...kbdk...', '....kk....'],
+  talk: ['..........', '.kkkkkkkk.', 'kwwwwwwwwk', 'kwddddddwk', 'kwwwwwwwwk', 'kwddddwwwk', 'kwwwwwwwwk', '.kkwwkkkk.', '..kwk.....', '..kk......'],
   ticket: ['..........', '.kkkkkkkk.', '.kwwwkwwk.', '.kwwwwwwk.', '..kwwkwk..', '..kwwwwk..', '.kwwwkwwk.', '.kwwwwwwk.', '.kkkkkkkk.', '..........'],
   pvp: ['..................', '..................', '..kkkk......kkkk..', '.krrrrk.kk.kbbbbk.', 'krrrrSkkyykkdbbbbk', 'krkkkkkyyyykkkkkbk', 'krkwkwkyyyykwkwkbk', 'krkkkkkkyykkkkkkbk', '.krrSk..kk..kdbbk.', '..kkkk......kkkk..', '.kkkkkk....kkkkkk.', 'krrrrrSk..kdbbbbbk', 'krrrrrSSkkddbbbbbk', 'krrrrrSSkkddbbbbbk', 'krrrrrSSkkddbbbbbk', 'krrrrrSSkkddbbbbbk', 'kkkkkkkkkkkkkkkkkk', '..................'],
   craft: ['..kkkkkk..', '.k112233kk', '.k1122333k', '.kkkpQkkkk', '...kpQk...', '...kpQk...', '...kpQk...', '...kpQk...', '...kpQk...', '...kkkk...'],

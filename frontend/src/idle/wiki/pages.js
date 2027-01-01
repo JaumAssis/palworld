@@ -1,6 +1,8 @@
 // Os textos da wiki, nos dois idiomas. Uma função nova do jogo pede uma página aqui, ou um trecho em uma que já existe.
-// Marcas: "## " título, "- " item de lista, "1. " item numerado, "@nome" uma tabela de views.jsx, **negrito**,
+// Marcas: "## " título, "- " item de lista, "1. " item numerado, "@nome" uma tabela de views.jsx, **negrito**, um endereço https:// vira link,
 // [[página|texto]] um link e {nome} um número de facts.js. Páginas de uma coisa só: pal:, gear:, mat:, move: e area:, mais o id.
+import { DISCORD } from '../links.js'
+
 export const GROUPS = [
   { id: 'start', pages: ['first', 'plan', 'screen', 'questions'] },
   { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'humans', 'special', 'temperature'] },
@@ -8,7 +10,7 @@ export const GROUPS = [
   { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money', 'server'] },
   { id: 'battles', pages: ['boss', 'tower', 'leaders', 'wanted', 'camps', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
   { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles', 'skins'] },
-  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'fair', 'account', 'soon'] },
+  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'fair', 'terms', 'account', 'soon'] },
 ]
 
 export const PAGES = {
@@ -89,6 +91,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Votar:** abre a votação do jogo, no site IdleHub, em outra aba. Cada voto dá um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
+- **Balão:** o servidor do jogo no Discord, em outra aba.
 - **Porta:** sai da conta.
 ## À esquerda: o seu personagem
 - O seu nível, o seu XP e o que você tem: **moedas, Dogecoins, Orbes de Dragão Valiosos e fichas de chefe**. Veja [[money|Moedas e fichas]].
@@ -120,6 +123,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Vote:** opens the voting page of the game, on the IdleHub website, in another tab. Each vote gives one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
+- **Speech bubble:** the game server on Discord, in another tab.
 - **Door:** logs you out.
 ## On the left: your character
 - Your level, your XP and what you own: **coins, Dogecoins, Precious Dragon Orbs and Boss tokens**. See [[money|Coins and tokens]].
@@ -1436,7 +1440,7 @@ Abra pela engrenagem no painel do personagem. Cada opção tem um **?** que expl
 - **Desempenho:** se o computador ou o celular sofre, ligue o Modo otimizado. O **Modo Economia** troca o mapa por números, e o **Ultra Economia** deixa só texto. A caçada continua nos três.
 - **Contas:** vincule o Google ou o Discord à sua conta, para entrar nela sem digitar a senha. Veja [[account|Conta e privacidade]].
 - **Suporte:** mande um pedido e leia a resposta ali mesmo. Dá para ter 3 esperando resposta.
-- **Segurança:** ainda está vazia.
+- **Segurança:** as regras do [[fair|jogo justo]] e como cuidar da sua senha.
 As opções ficam guardadas neste aparelho.`],
     en: ['Settings', `
 Open it with the gear in the character panel. Each option has a **?** that explains what it does.
@@ -1445,7 +1449,7 @@ Open it with the gear in the character panel. Each option has a **?** that expla
 - **Performance:** if your computer or phone struggles, turn on the Optimized mode. The **Economy Mode** swaps the map for numbers, and the **Ultra Economy** leaves only text. The hunt goes on in all three.
 - **Accounts:** link Google or Discord to your account, to log in without typing the password. See [[account|Account and privacy]].
 - **Support:** send a request and read the answer right there. You can have 3 waiting.
-- **Security:** still empty.
+- **Security:** the [[fair|fair play]] rules and how to take care of your password.
 The options are kept on this device.`],
   },
   guild: {
@@ -1534,6 +1538,70 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - While you do not answer, the hunt goes on. Only [[pvp|PvP]], the [[colosseum|Arena]], [[raid|Raids]] and the [[market|market]] wait.
 - The test **is not a punishment**. An account is only suspended by a person, after looking at the case. If you think it was a mistake, contact Support.`],
   },
+  terms: {
+    pt: ['Termos de Uso', `
+Última atualização: 1 de janeiro de 2027. Ao criar uma conta ou jogar, você aceita estes termos. Se não concordar, não use o jogo.
+## O que é o Palidle
+- Um jogo idle de navegador, grátis para jogar.
+- É um **projeto de fãs, não oficial**. Palworld, os nomes e os personagens dele pertencem à Pocketpair, Inc., que não participa do jogo nem o aprova.
+- Representa o dono de algum conteúdo e quer falar sobre ele? Mande um pedido pelo Suporte do jogo ou pelo nosso Discord, no fim desta página. Ele será analisado, e o que for preciso será retirado.
+## Quem pode jogar
+- É preciso ter **13 anos ou mais**. Com menos de 18, use o jogo com a autorização dos seus pais ou responsáveis.
+## A sua conta
+- Ela é pessoal: não venda, não empreste e não passe a senha. Você responde pelo que é feito nela.
+- O nickname não pode ofender, enganar nem usar o nome de outra pessoa.
+- Você pode pedir para apagar a conta quando quiser. Veja [[account|Conta e privacidade]].
+## Regras de convivência
+- Jogue sem programas que joguem por você, sem mudar o jogo e sem explorar erros. As regras completas estão em [[fair|Jogo justo]].
+- No chat, não vale ofensa, preconceito, ameaça, assédio, conteúdo sexual ou ilegal, golpe, propaganda repetida nem dados pessoais de ninguém.
+- Não tente invadir, derrubar ou sobrecarregar o jogo. Achou uma falha de segurança? Conte ao Suporte.
+## Itens e moedas do jogo
+- Moedas, Dogecoins, Orbes, Pals e peças são só do jogo. **Não valem dinheiro** e não podem ser trocados por dinheiro.
+- Hoje nada é vendido por dinheiro de verdade. Se isso mudar, estes termos serão atualizados antes, com preço, entrega e direito de arrependimento.
+- Votar em sites de ranking é opcional. O prêmio é um bônus, e nunca uma exigência para jogar.
+## Suspensão
+- Quem descumpre as regras pode ter o progresso recusado, sair de um ranking ou ter a conta suspensa. Quem decide uma suspensão é uma pessoa, depois de olhar o caso.
+## Funcionamento
+- O jogo muda com o tempo: regras, números e prêmios podem ser ajustados. As mudanças aparecem nas novidades.
+- Fazemos o possível para manter o jogo no ar e o progresso salvo, mas pode haver falhas, pausas ou o fim do jogo.
+- Nada aqui tira os direitos que a lei garante a você.
+## Mudanças nestes termos
+- A data no começo mostra a última versão. Mudanças importantes são avisadas nas novidades do jogo.
+## Lei e contato
+- Valem as leis do Brasil, como o Código de Defesa do Consumidor, o Marco Civil da Internet e a LGPD.
+- Fale com a gente em Configurações, na aba Suporte. Não tem conta? Abra um tópico privado no canal **atendimento** do nosso Discord: ${DISCORD}`],
+    en: ['Terms of Use', `
+Last updated: January 1, 2027. By creating an account or playing, you accept these terms. If you do not agree, do not use the game.
+## What Palidle is
+- An idle browser game, free to play.
+- It is an **unofficial fan project**. Palworld, its names and its characters belong to Pocketpair, Inc., which takes no part in the game and does not endorse it.
+- Do you represent the owner of some content and want to talk about it? Send a request through the game Support or our Discord, at the end of this page. It will be reviewed, and whatever is needed will be removed.
+## Who can play
+- You must be **13 or older**. If you are under 18, use the game with permission from your parents or guardians.
+## Your account
+- It is personal: do not sell it, lend it or share the password. You answer for what is done with it.
+- The nickname cannot offend, mislead or use someone else's name.
+- You can ask for the account to be deleted whenever you want. See [[account|Account and privacy]].
+## Rules for living together
+- Play without programs that play for you, without changing the game and without exploiting bugs. The full rules are in [[fair|Fair play]].
+- In the chat there is no room for insults, prejudice, threats, harassment, sexual or illegal content, scams, repeated ads or anyone's personal data.
+- Do not try to break into, take down or overload the game. Found a security flaw? Tell Support.
+## Game items and coins
+- Coins, Dogecoins, Orbs, Pals and pieces belong to the game only. **They have no money value** and cannot be exchanged for money.
+- Today nothing is sold for real money. If that changes, these terms will be updated first, with price, delivery and the right to cancel.
+- Voting on ranking websites is optional. The prize is a bonus, and never a requirement to play.
+## Suspension
+- Anyone who breaks the rules can have progress refused, be taken off a ranking or have the account suspended. A suspension is decided by a person, after looking at the case.
+## How it runs
+- The game changes over time: rules, numbers and prizes can be adjusted. Changes show up in the patch notes.
+- We do our best to keep the game online and the progress saved, but there can be failures, pauses or the end of the game.
+- Nothing here takes away the rights the law gives you.
+## Changes to these terms
+- The date at the start shows the latest version. Important changes are announced in the patch notes of the game.
+## Law and contact
+- The laws of Brazil apply, such as the Consumer Protection Code, the Internet Civil Framework and the LGPD.
+- Talk to us in Settings, in the Support tab. No account? Open a private thread in the **atendimento** (support) channel of our Discord: ${DISCORD}`],
+  },
   account: {
     pt: ['Conta e privacidade', `
 ## Progresso
@@ -1554,6 +1622,7 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - Contagens de sinais de robô por dia, apagadas em {signDays} dias, e quando você passou no teste. Veja [[fair|Jogo justo]].
 - O teste contra robôs é da **Cloudflare**, que recebe o seu endereço IP e dados do navegador para responder. Nós não mandamos o seu nome nem a sua conta.
 - Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Votar; nada mais vai junto.
+- O nosso servidor no **Discord** é opcional. O que você faz lá segue a política de privacidade do Discord, e o jogo não envia nada da sua conta para ele.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
 - Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
 - Convites sem resposta somem depois de 180 dias.
@@ -1562,6 +1631,9 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - O histórico das invasões e as suas últimas partidas do PvP ficam {historyDays} dias.
 - Os seus pontos na [[colosseum|Arena]], até a semana virar. Quem venceu a semana fica guardado por {championWeeks} semanas.
 - Um cookie, só para manter você dentro da conta.
+- O seu endereço IP, a página pedida e o navegador, no registro de acessos do servidor. É para segurança, e some em cerca de 14 dias.
+## Para que usamos
+- Só para o jogo funcionar, para a segurança dele e para responder aos seus pedidos. Não vendemos dados, não há anúncios e não montamos um perfil seu.
 ## Quem vê
 - Os amigos veem o que está em [[friends|Amigos e chat]].
 - Quem está na sua [[guild|guilda]] vê o seu nickname, nível, personagem, cargo, quanto você ajudou e se você está online.
@@ -1570,7 +1642,7 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - Na [[colosseum|Arena]], o ranking mostra o seu nickname, pontos, vitórias e derrotas, e o oponente vê os Pals que você escolheu, na luta.
 - Quem administra o jogo pode ver o seu progresso, para dar suporte e enviar presentes.
 ## Os seus direitos
-Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Configurações, na aba Suporte, com o assunto "Problema com a conta".
+Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Configurações, na aba Suporte, com o assunto "Problema com a conta". Se não consegue entrar, abra um tópico privado no canal **atendimento** do nosso Discord: ${DISCORD} Nunca mande a sua senha.
 ## Cuide da conta
 - Use uma senha que você não usa em outro lugar.
 - Nunca passe a senha para ninguém. O suporte nunca pede.
@@ -1595,6 +1667,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - Counts of robot signs per day, deleted in {signDays} days, and when you passed the test. See [[fair|Fair play]].
 - The robot test is from **Cloudflare**, which receives your IP address and browser data to answer it. We do not send your name or your account.
 - The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote; nothing else goes with it.
+- Our **Discord** server is optional. What you do there follows the privacy policy of Discord, and the game sends nothing from your account to it.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
 - The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.
 - Unanswered invites disappear after 180 days.
@@ -1603,6 +1676,9 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - The raid history and your latest PvP matches stay for {historyDays} days.
 - Your points in the [[colosseum|Arena]], until the week turns. The winner of the week is kept for {championWeeks} weeks.
 - One cookie, only to keep you logged in.
+- Your IP address, the page requested and the browser, in the access log of the server. It is for security, and is gone in about 14 days.
+## What we use it for
+- Only for the game to work, for its security and to answer your requests. We do not sell data, there are no ads and we do not build a profile of you.
 ## Who sees it
 - Your friends see what is listed in [[friends|Friends and chat]].
 - The people in your [[guild|guild]] see your nickname, level, character, role, how much you helped and whether you are online.
@@ -1611,7 +1687,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - In the [[colosseum|Arena]], the ranking shows your nickname, points, wins and losses, and your opponent sees the Pals you picked, in the fight.
 - Whoever runs the game can see your progress, to give support and send gifts.
 ## Your rights
-Under the LGPD, the Brazilian data law, you can ask to see, correct or delete your data. Use Settings, in the Support tab, with the subject "Account problem".
+Under the LGPD, the Brazilian data law, you can ask to see, correct or delete your data. Use Settings, in the Support tab, with the subject "Account problem". If you cannot log in, open a private thread in the **atendimento** (support) channel of our Discord: ${DISCORD} Never send your password.
 ## Take care of your account
 - Use a password you do not use anywhere else.
 - Never give your password to anyone. Support never asks for it.
