@@ -347,13 +347,14 @@ Em algumas noites, caçadores clandestinos ou mercenários **tomam uma área**, 
 - O [[areas|Mapa]] mostra uma marca vermelha no bioma e a lista das áreas tomadas que você já abriu.
 - Os caçadores são os mais comuns. Quanto mais alta a área, mais fortes eles são. Os mercenários e domadores são raros.
 ## Capturar
-Dá para capturar com esferas, mas é mais difícil: {humanCatch}% menos chance que um Pal da mesma raridade. Um humano vai sempre para a coleção, e tem nível, status e [[talents|talentos]], como um Pal.
+Dá para capturar com esferas, mas é mais difícil: {humanCatch}% menos chance que um Pal da mesma raridade. Um humano capturado vai para a coleção, e tem nível, status e [[talents|talentos]], como um Pal.
 ## Para que servem
 - **Não entram em campo**, nem no PvP, na Arena ou como invasores.
 - No time, ganham a [[levels|XP dividida]] e sobem de nível.
 - Todos têm a passiva **Defensor**: na defesa da sua base, na [[raid|Invasão]], somam {defender} pontos ao efeito do posto. Na muralha, por exemplo, {guardCut}% menos dano vira {wallHuman}%. Cabem até {defendersMax}.
 - Também podem ir nos esquadrões dos [[camps|Acampamentos]].
-- Não se vendem, não se trocam e não vão para o Sacrifício. Para abrir espaço, use "Dispensar" na ficha.
+- Podem ser vendidos ao mercador ou a outros jogadores, no [[market|Mercado Clandestino]]. Para o mercador, passe o humano da coleção para a caixa. A Auto Venda nunca vende um humano.
+- Não vão para o Sacrifício.
 @humans`],
     en: ['Humans', `
 On some nights, poachers or mercenaries **take over an area**, and show up instead of its Pals until dawn.
@@ -361,13 +362,14 @@ On some nights, poachers or mercenaries **take over an area**, and show up inste
 - The [[areas|Map]] shows a red mark on the biome and the list of taken areas you already opened.
 - Poachers are the most common. The higher the area, the stronger they are. Mercenaries and tamers are rare.
 ## Capturing
-You can capture them with spheres, but it is harder: {humanCatch}% less chance than a Pal of the same rarity. A human always goes to the collection, and has a level, stats and [[talents|talents]], like a Pal.
+You can capture them with spheres, but it is harder: {humanCatch}% less chance than a Pal of the same rarity. A captured human goes to the collection, and has a level, stats and [[talents|talents]], like a Pal.
 ## What they are for
 - **They do not take the field**, nor fight in PvP, in the Arena or as raiders.
 - In the team, they get the [[levels|shared XP]] and level up.
 - All of them have the **Defender** passive: defending your base, in [[raid|Raid]], they add {defender} points to the effect of the post. On the wall, for example, {guardCut}% less damage becomes {wallHuman}%. Up to {defendersMax} fit.
 - They can also go in the squads for the [[camps|Camps]].
-- They cannot be sold, traded or sacrificed. To make room, use "Dismiss" on their sheet.
+- They can be sold to the merchant or to other players, in the [[market|Black Market]]. For the merchant, move the human from the collection to the box. Auto Sale never sells a human.
+- They cannot be sacrificed.
 @humans`],
   },
   wanted: {
@@ -395,17 +397,19 @@ Winning turns on an effect: {bountyCoins}% more coins and {bountyLoot}% more ite
   server: {
     pt: ['Bônus do servidor', `
 Em alguns momentos, **todos** os jogadores ganham mais ao mesmo tempo. Quem liga é o admin do jogo, sem hora fixa.
-- Um letreiro em cima da tela, ao lado do nome do jogo, mostra o que está valendo e quanto falta. Com o mouse em cima, ele para. Ele também ocupa um quadrado em Efeitos ativos.
+- Um letreiro em cima da tela, ao lado do nome do jogo, mostra o que está valendo e quanto falta, um de cada vez. Com o mouse em cima, ele para. Os avisos do admin passam ali também. Cada bônus ocupa um quadrado em Efeitos ativos.
 - Um bônus marcado para depois aparece no letreiro até um dia antes, com o tempo que falta para começar.
 - Pode ser de XP, de moedas, de itens e peças deixados pelos Pals, de chance de captura, de chance de Lucky ou de chance de ovo.
+- Pode valer em tudo ou só em alguns lugares: Caçada, [[boss|Boss]], [[tower|Torre]], [[leaders|Líderes]], [[wanted|Procurados]] ou [[dungeon|Masmorras]]. O letreiro diz onde.
 - Ele entra por cima do que você já tem: com 100% de XP, você ganha o dobro do que ganharia. Veja [[levels|Níveis]] e [[special|Lucky e Predadores]].
 - Dois ao mesmo tempo somam. A chance de captura nunca passa de {catchMax}%.
 - Vale só com o jogo aberto, e não aumenta prêmios fixos, como os das [[missions|missões]].`],
     en: ['Server bonus', `
 At times, **every** player earns more at once. The game admin turns it on, at no fixed hour.
-- A sign at the top of the screen, next to the game name, shows what is on and how long is left. It stops with the mouse over it. It also takes a square in Active effects.
+- A sign at the top of the screen, next to the game name, shows what is on and how long is left, one at a time. It stops with the mouse over it. Notices from the admin pass there too. Each bonus takes a square in Active effects.
 - A bonus set for later shows in the sign up to one day before, with the time left until it starts.
 - It can be for XP, coins, items and pieces left by Pals, capture chance, Lucky chance or egg chance.
+- It can count everywhere or only in some places: the hunt, [[boss|Boss]], [[tower|Tower]], [[leaders|Leaders]], [[wanted|Wanted]] or [[dungeon|Dungeons]]. The sign says where.
 - It goes on top of what you already have: with 100% XP, you earn double what you would. See [[levels|Levels]] and [[special|Lucky and Predators]].
 - Two at the same time add up. The capture chance never goes above {catchMax}%.
 - It only counts with the game open, and does not raise fixed prizes, like those of the [[missions|missions]].`],
@@ -884,7 +888,7 @@ Quando você captura um Pal com o [[team|time]] cheio, ele iria para a caixa. Se
 Mude as regras e clique em **Salvar**. O botão **Guardar agora** leva os que já estão na caixa e passam nelas.
 ## Auto Venda
 Vende na hora, pelo [[market|preço do mercador]], os Pals capturados que iriam para a caixa. Um Pal vendido não volta, então ajuste antes as regras da Auto Coleção.
-- Nunca vende Lucky, chefes, qualidade Perfeita, o primeiro de cada espécie, presentes e Pals de ovos.
+- Nunca vende Lucky, humanos, chefes, qualidade Perfeita, o primeiro de cada espécie, presentes e Pals de ovos.
 - Não mexe em quem já está na caixa.
 - As capturas continuam contando para as [[talents|medalhas]].
 ## Cuidados
@@ -920,7 +924,7 @@ When you capture a Pal with a full [[team|team]], it would go to the box. If it 
 Change the rules and click **Save**. The **Keep them now** button takes the ones already in the box that pass them.
 ## Auto Sale
 Sells right away, at the [[market|merchant's price]], the captured Pals that would go to the box. A sold Pal does not come back, so set the Auto Collection rules first.
-- Never sells Lucky, bosses, Perfect quality, the first of each species, gifts and Pals from eggs.
+- Never sells Lucky, humans, bosses, Perfect quality, the first of each species, gifts and Pals from eggs.
 - Does not touch whoever is already in the box.
 - Captures still count for the [[talents|medals]].
 ## Watch out
@@ -1006,9 +1010,11 @@ The Tower holds the **Sealed Realms**: {floors} floors with one boss each. **It 
   },
   party: {
     pt: ['Lutar em grupo', `
-Toda luta de [[boss|Boss]], [[tower|Torre]], [[leaders|Líderes]] e [[dungeon|Masmorras]] começa em uma sala de {partyMax} lugares: você e até {partyFriends} amigos. Também dá para lutar só.
+Toda luta de [[boss|Boss]], [[tower|Torre]], [[leaders|Líderes]] e [[dungeon|Masmorras]] começa em uma sala de {partyMax} lugares: você e até {partyFriends} pessoas. Também dá para lutar só.
 ## A sala
 - Clique em uma vaga para ver os [[friends|amigos]] que estão online e convidar. O convite vale 1 minuto.
+- **Abrir a sala** deixa entrar qualquer jogador que esteja procurando uma. Dá para fechar de novo, e quem abriu a sala pode tirar alguém antes da luta.
+- **Encontrar sala** leva você para a sala aberta de outra pessoa, na mesma aba de Batalhas. Se ainda não houver uma, a sua fica aberta enquanto você espera. Com **Só esta luta**, ele só aceita a luta que você escolheu.
 - Quem entra avisa que está pronto. Quem abriu a sala começa a luta.
 - Todos precisam poder fazer aquela luta: nível, andar aberto, tempo de espera e, nas Masmorras, estar na Base.
 - **Cada pessoa paga a sua ficha**, só quando a luta começa. Fechar a sala não gasta nada.
@@ -1022,9 +1028,11 @@ Todos ganham os prêmios inteiros: nada é dividido. Cada um tem o seu sorteio d
 ## Quem vê o quê
 Só quem está na sala vê o seu nickname, nível, personagem e Pal em campo. Nada disso fica guardado depois.`],
     en: ['Fighting in a group', `
-Every [[boss|Boss]], [[tower|Tower]], [[leaders|Leaders]] and [[dungeon|Dungeon]] fight starts in a room with {partyMax} spots: you and up to {partyFriends} friends. You can also fight alone.
+Every [[boss|Boss]], [[tower|Tower]], [[leaders|Leaders]] and [[dungeon|Dungeon]] fight starts in a room with {partyMax} spots: you and up to {partyFriends} people. You can also fight alone.
 ## The room
 - Click a spot to see the [[friends|friends]] who are online and invite them. The invite lasts 1 minute.
+- **Open the room** lets in any player who is looking for one. You can close it again, and whoever opened the room can remove someone before the fight.
+- **Find a room** takes you to the open room of someone else, in the same Battles tab. If there is none yet, yours stays open while you wait. With **Only this fight**, it only accepts the fight you picked.
 - Whoever joins says when they are ready. The person who opened the room starts the fight.
 - Everyone must be able to do that fight: level, open floor, waiting time and, in the Dungeons, being at the Base.
 - **Each person pays their own token**, only when the fight starts. Closing the room costs nothing.
@@ -1686,6 +1694,7 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 ## Quem vê
 - Os amigos veem o que está em [[friends|Amigos e chat]].
 - Quem está na sua [[guild|guilda]] vê o seu nickname, nível, personagem, cargo, quanto você ajudou e se você está online.
+- Em uma [[party|sala de luta]], quem está nela vê o seu nickname, nível, personagem e Pal em campo. Com a sala aberta, pode ser alguém que você não conhece.
 - No ranking das Masmorras aparecem só o nickname, o andar e o tempo.
 - No [[pvp|PvP]] e na [[raid|Invasão]], quem joga vê o seu nickname, nível, personagem, poder e os Pals da formação.
 - Na [[colosseum|Arena]], o ranking mostra o seu nickname, pontos, vitórias e derrotas, e o oponente vê os Pals que você escolheu, na luta.
@@ -1732,6 +1741,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 ## Who sees it
 - Your friends see what is listed in [[friends|Friends and chat]].
 - The people in your [[guild|guild]] see your nickname, level, character, role, how much you helped and whether you are online.
+- In a [[party|fight room]], the people in it see your nickname, level, character and Pal in the field. With the room open, it can be someone you do not know.
 - The Dungeon ranking shows only the nickname, the floor and the time.
 - In [[pvp|PvP]] and [[raid|Raids]], players see your nickname, level, character, power and the Pals in the formation.
 - In the [[colosseum|Arena]], the ranking shows your nickname, points, wins and losses, and your opponent sees the Pals you picked, in the fight.

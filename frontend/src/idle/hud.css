@@ -70,16 +70,16 @@
 .ph-news-btn:hover { background: #2859b4; }
 .ph-leave-error { position: absolute; top: 100%; right: 28px; z-index: 1; padding: 6px 10px; background: var(--deep); }
 
-/* O letreiro dos bônus do servidor: o texto entra pela direita e some na esquerda. */
+/* O letreiro dos bônus do servidor e dos avisos: o texto entra pela direita e some na esquerda, e aí vem o próximo (EventBanner.jsx). */
 .ph-sign { position: relative; flex: 1 1 0; min-width: 120px; height: 40px; overflow: hidden; container-type: inline-size; background: var(--well); border: 2px solid var(--gold); }
-.ph-hud .ph-events { display: flex; align-items: center; gap: 48px; width: max-content; height: 100%; color: var(--sun); font-size: 15px; white-space: nowrap; animation: ph-sign 20s linear infinite; }
-.ph-events li { display: flex; align-items: center; gap: 14px; }
-.ph-events .ph-event-soon { color: var(--soft); }
+.ph-hud .ph-events { display: flex; align-items: center; gap: 14px; width: max-content; height: 100%; margin: 0; color: var(--sun); font-size: 15px; white-space: nowrap; animation: ph-sign 20s linear both; }
+.ph-hud .ph-event-soon { color: var(--soft); }
 .ph-sign:hover .ph-events { animation-play-state: paused; }
 @keyframes ph-sign { from { transform: translateX(100cqw); } to { transform: translateX(-100%); } }
+@keyframes ph-sign-still { from, to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .ph-sign { overflow-x: auto; scrollbar-width: thin; }
-  .ph-hud .ph-events { padding: 0 12px; animation: none; }
+  .ph-hud .ph-events { padding: 0 12px; animation-name: ph-sign-still; } /* parado, e ainda assim troca no fim do tempo */
 }
 
 /* Mapa e colunas */
@@ -1089,6 +1089,10 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-seat-bad em { color: #ffb0a0; }
 .ph-seat-art { display: flex; align-items: flex-end; justify-content: center; }
 .ph-seat-art > :last-child { margin-left: -18px; }
+.ph-seat .ph-seat-kick { padding: 2px 8px; font-size: 14px; }
+.ph-room-open { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; }
+.ph-room-open > span { display: flex; align-items: center; gap: 8px; }
+.ph-room-open > p { flex-basis: 100%; margin: 0; text-align: center; }
 .ph-seat-free { align-content: center; padding: 8px; background: rgba(10, 16, 36, 0.35); border: 3px dashed rgba(255, 255, 255, 0.35); }
 .ph-room-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .ph-invite { position: absolute; top: 90px; left: 50%; z-index: 4; display: grid; justify-items: center; gap: 8px; width: min(420px, 100% - 40px); text-align: center; transform: translateX(-50%); }

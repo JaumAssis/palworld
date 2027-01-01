@@ -16,6 +16,7 @@ const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
 const { createTitles } = require('./titles');
 const { createBonuses } = require('./bonuses');
+const { createNotices } = require('./notices');
 const { BUILD } = require('./build');
 const { createPvpCounts } = require('./pvpCounts');
 const { createVotes } = require('./idlehub');
@@ -52,9 +53,11 @@ const map = (v, clean, max = MAX_ENTRIES) => Object.fromEntries(
   Object.entries(isObject(v) ? v : {}).filter(([key]) => ID_RE.test(key)).slice(0, max).map(([key, value]) => [key, clean(value)])
 );
 
+const PLUS_MAX = 1000; // igual ao de frontend/src/idle/balance.js
 const pals = (v, max) => (Array.isArray(v) ? v : []).filter(isObject).slice(0, max).map((p) => ({
   id: int(p.id, 0, 1e9), species: id(p.species), level: int(p.level, 1, LEVEL_MAX), xp: int(p.xp, 0, XP_MAX),
   ...(Array.isArray(p.iv) && { iv: [0, 1, 2].map((n) => int(p.iv[n], 0, 100)) }), // talentos: vida, ataque e defesa
+  ...(Array.isArray(p.plus) && { plus: [0, 1, 2].map((n) => int(p.plus[n], 0, PLUS_MAX)) }), // % a mais em vida, ataque e defesa: só em Pal criado pelo admin
   ...(Number.isFinite(p.born) && { born: int(p.born, 1, LEVEL_MAX) }), // nível em que foi capturado; é o que conta no preço
   ...(p.kind === 'lucky' && { kind: 'lucky' }),
   ...(p.kept === true && { kept: true }), // no depósito: está na coleção, e não na caixa
@@ -227,6 +230,8 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
   }
   const titles = createTitles(db);
   const bonuses = createBonuses(db);
+  const notices = createNotices(db);
+  const sign = () => [...notices.shown(), ...bonuses.shown()]; // o letreiro do jogo
   const votes = createVotes(db);
   const pvpCounts = createPvpCounts(db);
   const guilds = createGuilds(db, banOf, isOnline, titles.tagOf);
@@ -257,7 +262,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
     const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: bonuses.shown(), vote: votes.nextFor(req.playerId), voteCount: votes.countFor(req.playerId), pvp: pvpCounts.shown(req.playerId), save: save && { ...save, nick } });
+    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: sign(), vote: votes.nextFor(req.playerId), voteCount: votes.countFor(req.playerId), pvp: pvpCounts.shown(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -337,7 +342,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
       // Uma página antiga perderia o que ela ainda não conhece: os presentes esperam ela se recarregar.
       gifts: build === BUILD ? giftsWaiting.all(req.playerId).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })) : [],
       titles: titles.wearable(req.playerId), // os especiais, dados pelo admin
-      bonuses: bonuses.shown(), // os do servidor, para todos
+      bonuses: sign(), // os do servidor e os avisos do admin, para todos
       vote: votes.nextFor(req.playerId), // quando o voto no IdleHub volta a dar prêmio
       voteCount: votes.countFor(req.playerId), // e quantos já contam para o próximo prêmio
       pvp: pvpCounts.shown(req.playerId), // as lutas contra outros jogadores hoje e na semana, para as missões

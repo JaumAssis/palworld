@@ -2,7 +2,7 @@ import { memo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NEST_MAX } from './eggRules'
 import { POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
-import { SPECIES, isHuman } from './balance'
+import { SPECIES } from './balance'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import { HEADS_MIN, canOffer } from './sacrificeRules'
 import { offersOf } from './statueRules'
@@ -104,7 +104,7 @@ function PalSlot({ pal, away, caught, by, from, teamFull, onInfo, onMove, onTeam
           <Icon name="plus" size={16} />
         </button>
       )}
-      {onMove && !away && !isHuman(pal.species) && (
+      {onMove && !away && (
         <button className={`ph-btn ph-slot-move${pal.kept ? ' ph-slot-back' : ''}`} title={move} aria-label={`${move}: ${palName(pal)}`} onClick={() => onMove(pal.id, !pal.kept)}>
           <Icon name="arrow" size={16} />
         </button>

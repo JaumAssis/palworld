@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useAdminText } from './adminText'
-import { BONUS_KINDS, BONUS_MAX } from './serverBonus'
+import { BONUS_KINDS, BONUS_MAX, BONUS_PLACES, placesFor } from './serverBonus'
 
 const NAME_MAX = 40 // estes iguais aos de backend/idle/bonuses.js
 const MINUTES_MAX = 30 * 24 * 60
 const UNITS = { minutes: 1, hours: 60, days: 24 * 60 }
-const EMPTY = { pt: '', en: '', bonus: {}, when: 'now', at: '', time: '2', unit: 'hours' }
+const EMPTY = { pt: '', en: '', bonus: {}, places: [], when: 'now', at: '', time: '2', unit: 'hours' }
 
 // Bônus para todos os jogadores de uma vez, sem publicar nada: ligar agora, marcar para depois e encerrar. api é a de Admin.jsx.
 export default function AdminBonus({ api, onOut }) {
@@ -48,16 +48,18 @@ export default function AdminBonus({ api, onOut }) {
     }
   }
 
-  const { pt, en, bonus, when, at, time, unit } = draft
+  const { pt, en, bonus, places, when, at, time, unit } = draft
   const change = (next) => setDraft({ ...draft, ...next })
   const given = Object.fromEntries(BONUS_KINDS.map((kind) => [kind, Number(bonus[kind] || 0)]).filter(([, n]) => n > 0))
   const minutes = Number(time) * UNITS[unit]
-  const ready = Object.keys(given).length > 0 && (when === 'now' || at !== '')
+  // Lucky e ovo só existem na caçada: marcados para outro lugar, não fariam nada.
+  const nowhere = places.length > 0 && Object.keys(given).some((kind) => !placesFor(kind).some((place) => places.includes(place)))
+  const ready = Object.keys(given).length > 0 && !nowhere && (when === 'now' || at !== '')
 
   async function submit(e) {
     e.preventDefault()
     const startsAt = when === 'now' ? null : new Date(at).getTime()
-    if (await run('/bonuses', { pt, en, bonus: given, minutes, startsAt }, t(when === 'now' ? 'bonusOn' : 'bonusSet'))) setDraft(EMPTY)
+    if (await run('/bonuses', { pt, en, bonus: given, places, minutes, startsAt }, t(when === 'now' ? 'bonusOn' : 'bonusSet'))) setDraft(EMPTY)
   }
 
   const stamp = (ms) => date(new Date(ms).toISOString().slice(0, 19).replace('T', ' '))
@@ -65,18 +67,25 @@ export default function AdminBonus({ api, onOut }) {
     <span>
       <strong>{one[t('titleLang')] || one.pt || t('bonusNoName')}</strong>{' '}
       {BONUS_KINDS.filter((kind) => one.bonus[kind]).map((kind) => `${t(`bonus_${kind}`)} +${one.bonus[kind]}%`).join(' · ')}
+      <br />{t('bonusWhere')}: {one.places.length > 0 ? one.places.map((place) => t(`place_${place}`)).join(', ') : t('place_all')}
       <br /><small>{stamp(one.startsAt)} {t('bonusTo')} {stamp(one.endsAt)} · {t('bonusBy')} {one.admin}</small>
     </span>
   )
 
   return (
-    <section className="pa-list pa-wide">
+    <section className="pa-list">
       <h2>{t('bonuses')}</h2>
       <p>{t('bonusNote')}</p>
       <form className="pa-box" onSubmit={submit}>
         <div className="pa-row">
           {BONUS_KINDS.map((kind) => <label key={kind}>{t(`bonus_${kind}`)} (+%)<input type="number" min={0} max={BONUS_MAX} step={1} placeholder="0" value={bonus[kind] ?? ''} onChange={(e) => change({ bonus: { ...bonus, [kind]: e.target.value } })} /></label>)}
         </div>
+        <div className="pa-places" role="group" aria-label={t('bonusWhere')}>
+          <strong>{t('bonusWhere')}</strong>
+          <button type="button" className="pi-btn pi-btn-small" aria-pressed={places.length === 0} title={t('tipPlaceAll')} onClick={() => change({ places: [] })}>{t('place_all')}</button>
+          {BONUS_PLACES.map((place) => <button key={place} type="button" className="pi-btn pi-btn-small" aria-pressed={places.includes(place)} title={`${t('tipPlace')}: ${t(`place_${place}`)}`} onClick={() => change({ places: places.includes(place) ? places.filter((one) => one !== place) : [...places, place] })}>{t(`place_${place}`)}</button>)}
+        </div>
+        {nowhere && <p className="pi-error" role="status">{t('bonusHuntOnly')}</p>}
         <div className="pa-row">
           <label>{t('bonusName')}<input value={pt} maxLength={NAME_MAX} onChange={(e) => change({ pt: e.target.value })} /></label>
           <label>{t('bonusNameEn')}<input value={en} maxLength={NAME_MAX} onChange={(e) => change({ en: e.target.value })} /></label>
@@ -109,7 +118,7 @@ export default function AdminBonus({ api, onOut }) {
           )
         })}
       </ul>
-      {list?.past.length > 0 && <details><summary>{t('bonusPast')}</summary><ul className="pa-items">{list.past.map((one) => <li key={one.id}>{line(one)}</li>)}</ul></details>}
+      {list?.past.length > 0 && <details><summary>{t('bonusPast')}</summary><ul className="pa-items">{list.past.map((one) => <li key={one.id}>{line(one)}<button className="pi-btn pi-btn-small" title={t('tipBonusAgain')} onClick={() => setDraft({ ...EMPTY, pt: one.pt, en: one.en === one.pt ? '' : one.en, bonus: one.bonus, places: one.places })}>{t('bonusAgain')}</button></li>)}</ul></details>}
     </section>
   )
 }

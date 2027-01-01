@@ -128,7 +128,10 @@ export function rollTalents(random, low = 0) {
 }
 export const hasOldTalents = ({ iv }) => !Array.isArray(iv) || OLD_TALENTS.every((old, n) => iv[n] === old)
 export const talentsOf = (pal) => pal.iv ?? OLD_TALENTS
-const talent = (pal, n) => 1 + talentBonus(talentsOf(pal)[n]) / 100
+// plus: % a mais em [vida, ataque, defesa]. Só um Pal criado pelo admin tem (backend/idle/admin.js).
+export const PLUS_MAX = 1000
+export const loadPlus = (raw) => (Array.isArray(raw) && raw.length === 3 && raw.every((n) => Number.isInteger(n) && n >= 0 && n <= PLUS_MAX) && raw.some((n) => n > 0) ? [...raw] : undefined)
+const talent = (pal, n) => (1 + talentBonus(talentsOf(pal)[n]) / 100) * (1 + (pal.plus?.[n] ?? 0) / 100)
 const special = (pal, stat) => (pal.kind === 'lucky' ? LUCKY[stat] : 1)
 
 export const maxHpOf = (pal) => Math.round((40 + 10 * pal.level) * (SPECIES[pal.species].hp / 100) * talent(pal, 0) * special(pal, 'hp'))

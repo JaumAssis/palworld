@@ -7,6 +7,7 @@ const { createLeave } = require('./guilds');
 const { cleanText, TEXT_MAX } = require('./support');
 const { createTitles, cleanTitle } = require('./titles');
 const { createBonuses, cleanBonus } = require('./bonuses');
+const { createNotices, cleanNotice, untilOf } = require('./notices');
 const { createSuspects } = require('./suspects');
 const { createHuman } = require('../auth/human');
 
@@ -16,6 +17,8 @@ const HISTORY = 20;
 const TICKETS = 30; // pedidos de suporte por vez
 const NOTE_MAX = 200;
 const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
+const PLUS_MAX = 1000; // idem
+const TALENT_MAX = 100; // idem
 const ITEMS_MAX = 10;
 const ID_RE = /^[a-z][a-z_]{0,31}$/;
 
@@ -35,6 +38,12 @@ function cleanItem(raw) {
   if (kind === 'skin') return isId(id) ? { kind, id } : null;
   if (kind === 'egg') return isId(id) && whole(amount, 100) ? { kind, id, amount } : null;
   if (kind === 'boost') return ['playerXp', 'palXp', 'capture', 'champion'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
+  if (kind === 'pal' && raw.made === true) { // criado do zero: o jogo e guard.js o recebem como está, sem sorteio
+    const three = (list, top) => Array.isArray(list) && list.length === 3 && list.every((n) => Number.isInteger(n) && n >= 0 && n <= top);
+    if (!isId(species) || !whole(level, LEVEL_MAX) || !three(raw.iv, TALENT_MAX) || !three(raw.plus, PLUS_MAX)) return null;
+    const iv = raw.iv.every((n) => n === 50) ? [50, 50, 51] : raw.iv; // 50 nos três é a marca de um Pal antigo, que ganha outro sorteio
+    return { kind, traded: true, made: true, species, level, xp: 0, born: level, iv, lucky: raw.lucky === true, ...(raw.plus.some((n) => n > 0) && { plus: raw.plus }) };
+  }
   if (kind === 'pal') return isId(species) && whole(level, LEVEL_MAX) ? { kind, species, level, lucky: raw.lucky === true } : null;
   return null;
 }
@@ -90,6 +99,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
 
   const titles = createTitles(db);
   const bonuses = createBonuses(db);
+  const notices = createNotices(db);
 
   const router = express.Router();
   router.use((req, res, next) => {
@@ -214,6 +224,36 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
     if (!bonuses.end(id)) return res.status(404).json({ error: 'bonus_not_found' });
     res.json(bonuses.all());
   });
+
+  // Avisos no letreiro do jogo.
+  const noticeId = (req) => (/^\d{1,9}$/.test(req.params.notice) ? Number(req.params.notice) : 0);
+  const noticeDone = (res, done) => (done ? res.json(notices.all()) : res.status(404).json({ error: 'notice_not_found' }));
+  router.get('/notices', (_req, res) => res.json(notices.all()));
+  router.post('/notices', (req, res) => {
+    const notice = cleanNotice(req.body);
+    const until = untilOf(req.body?.minutes, Date.now());
+    if (!notice || until === undefined) return res.status(400).json({ error: 'invalid_notice' });
+    if (notices.full() || notices.crowded()) return res.status(409).json({ error: notices.full() ? 'notices_full' : 'notices_crowded' });
+    notices.add(notice, until, req.admin);
+    noticeDone(res, true);
+  });
+  router.post('/notices/:notice', (req, res) => {
+    const notice = cleanNotice(req.body);
+    if (!notice) return res.status(400).json({ error: 'invalid_notice' });
+    noticeDone(res, notices.change(noticeId(req), notice));
+  });
+  router.post('/notices/:notice/on', (req, res) => {
+    const until = untilOf(req.body?.minutes, Date.now());
+    if (until === undefined) return res.status(400).json({ error: 'invalid_notice' });
+    if (notices.crowded(noticeId(req))) return res.status(409).json({ error: 'notices_crowded' });
+    noticeDone(res, notices.turnOn(noticeId(req), until, req.admin));
+  });
+  for (const [path, change] of [['off', notices.turnOff], ['delete', notices.remove]]) {
+    router.post(`/notices/:notice/${path}`, (req, res) => {
+      if (!isObject(req.body)) return res.status(400).json({ error: 'invalid_request' });
+      noticeDone(res, change(noticeId(req)));
+    });
+  }
 
   // Toda ação é sobre uma conta que existe e já abriu o /idle.
   router.param('id', (req, res, next, raw) => {

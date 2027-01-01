@@ -2,7 +2,7 @@ import { TALENT_MAX, attackBonus, hitEvery, palStats, talentBonus, talentsOf } f
 import { powerOf } from './duelRules'
 import { SKY_BONUS, skyBoost } from './sky'
 import { lifeOf } from './gearRules'
-import { PAL_NAMES, useIdleText } from './strings'
+import { PAL_NAMES, plusText, useIdleText } from './strings'
 import Bar from './Bar'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
@@ -56,6 +56,7 @@ export function Stats({ pal, sheet, game }) {
       <section className="ph-card">
         <h3>{t('talents')}</h3>
         {['hp', 'attack', 'defense'].map((id, n) => <Bar key={id} label={`${t(`talent_${id}`)} (+${num(Math.round(talentBonus(talentsOf(pal)[n]) * 10) / 10)}%)`} value={talentsOf(pal)[n]} max={TALENT_MAX} kind="xp" />)}
+        {pal.plus && <p>{plusText(pal, t)}</p>}
         <p className="ph-note">{t('talentsNote')}</p>
       </section>
       {sheet && <Base species={pal.species} stats={sheet.stats} />}

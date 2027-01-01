@@ -2,16 +2,20 @@ import { useEffect, useState } from 'react'
 import { useAdminText } from './adminText'
 
 // Contas com sinais de robô (backend/idle/suspects.js). api é a de Admin.jsx. Aqui nada pune sozinho: o admin olha e decide.
-export default function AdminSuspects({ api, onOpen, onOut }) {
+export default function AdminSuspects({ api, onOpen, onOut, onCount }) {
   const { t, errorText, date } = useAdminText()
   const [data, setData] = useState(null)
+  const [take] = useState(() => (next) => {
+    setData(next)
+    onCount(next.suspects.length)
+  })
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let alive = true
     api('/suspects').then(
-      (next) => { if (alive) setData(next) },
+      (next) => { if (alive) take(next) },
       (err) => {
         if (!alive) return
         if (err.status === 401) onOut()
@@ -19,13 +23,13 @@ export default function AdminSuspects({ api, onOpen, onOut }) {
       },
     )
     return () => { alive = false }
-  }, [api, onOut])
+  }, [api, onOut, take])
 
   async function act(id, action) {
     setBusy(true)
     setError(null)
     try {
-      setData(await api(`/suspects/${id}/${action}`, 'POST', {}))
+      take(await api(`/suspects/${id}/${action}`, 'POST', {}))
     } catch (err) {
       if (err.status === 401) onOut()
       else setError(err)
@@ -36,7 +40,7 @@ export default function AdminSuspects({ api, onOpen, onOut }) {
 
   const when = (ms) => date(new Date(ms).toISOString().slice(0, 19).replace('T', ' '))
   return (
-    <section className="pa-list pa-wide">
+    <section className="pa-list">
       <h2>{t('suspects')} {data && `(${data.suspects.length})`}</h2>
       <p>{t('suspectsNote')}</p>
       {data && !data.ready && <p>{t('humanOff')}</p>}

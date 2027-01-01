@@ -43,6 +43,8 @@ const sum = (list) => list.reduce((total, n) => total + n, 0);
 const count = (map, id) => map?.[id] ?? 0;
 const add = (map, id, n) => { map[id] = (map[id] ?? 0) + n; };
 
+const setPlus = (pal, plus) => { if (plus) pal.plus = plus; else delete pal.plus; };
+
 class Refused extends Error {}
 // detail só serve para entender uma recusa injusta: vai para o registro do servidor, nunca para o navegador.
 const refuse = (reason, detail = '') => { throw Object.assign(new Refused(reason), { detail }); };
@@ -296,16 +298,20 @@ function createGuard(db) {
       return people.length === 0 ? place : { ...place, species: [...place.species, ...people], worth: Math.max(place.worth, r.HUNTS[one].tier * Math.max(...people.map(r.rarityBonus))) };
     });
 
-    const server = r.sumOf(bonuses.between(from, now)); // o que o admin ligou para todos
+    const given = bonuses.between(from, now); // o que o admin ligou para todos; alguns só valem em um tipo de luta
+    const server = r.sumOf(given, 'hunt');
+    const gain = (kind, place) => 1 + r.sumOf(given, place)[kind] / 100;
     const bonus = (() => {
       const of = (save, at) => r.totalOf(save.worn, [...r.statueBonuses(save.statue), r.blessBonus(save.bless.tier > 0 ? save.bless : r.newBless(), at), r.ritualBonus(save.ritual, at), r.bountyBonus(save.wanted, at)]);
       const both = [of(prev, from), of(next, now)];
       return { xp: Math.max(...both.map(({ xp }) => xp)), coins: Math.max(...both.map(({ coins }) => coins)), loot: Math.max(...both.map(({ loot }) => loot)) };
     })();
     const boosted = (key) => 1 + (long || count(prev.boosts, key) > 0 || count(next.boosts, key) > 0 ? r.XP_BOOST : 0) + (champion ? r.CHAMPION.xp : 0);
-    const more = (1 + bonus.xp / 100) * (1 + server.xp / 100);
+    const moreAt = (place) => (1 + bonus.xp / 100) * gain('xp', place);
+    const more = moreAt('hunt');
     const guild = guildPoints.get(id);
-    const richer = (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100) * (1 + server.coins / 100);
+    const richerAt = (place) => (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100) * gain('coins', place);
+    const richer = richerAt('hunt');
     // O melhor derrotado comum, para quem está em um nível.
     const bestXp = (level) => Math.max(...places.filter(({ id: hunt }) => r.HUNTS[hunt].minLevel <= level || !long).map(({ id: hunt, worth }) => r.xpOf(topOf(hunt, level)) * worth)) * more + 1;
     const bestCoins = Math.max(...places.map(({ id: hunt, worth }) => r.coinsOf(topOf(hunt, next.level)) * worth)) * richer + 1;
@@ -333,8 +339,8 @@ function createGuard(db) {
       wins.push(foe);
       const first = foe.floor > prev.tower || (foe.leader !== undefined && count(prev.leaders, r.LEADERS[foe.leader].id) <= foe.grade);
       const worth = foe.reward * r.rarityBonus(foe.species) * (first ? r.FIRST_CLEAR : 1);
-      extra.xp += r.xpOf(foe.level) * worth * more + 1;
-      grant.wealth += r.coinsOf(foe.level) * worth * richer + 1;
+      extra.xp += r.xpOf(foe.level) * worth * moreAt(r.placeOfFoe(foe)) + 1;
+      grant.wealth += r.coinsOf(foe.level) * worth * richerAt(r.placeOfFoe(foe)) + 1;
       if (foe.leader !== undefined) (ledger.rivals ??= {})[r.LEADERS[foe.leader].id] = true; // pode ser capturado: a esfera costuma cair depois
       if (foe.leader === undefined) {
         bossDrops(foe.species);
@@ -378,8 +384,8 @@ function createGuard(db) {
       const times = Math.min(wanted[key] - last, Math.max(1, wanted[key] - r.periodOf(from, grade) + 1));
       ledger[`wanted_${key}`] = wanted[key];
       const worth = foe.reward * r.rarityBonus(foe.species) * times;
-      extra.xp += r.xpOf(foe.level) * worth * more + 1;
-      grant.wealth += r.coinsOf(foe.level) * worth * richer + 1;
+      extra.xp += r.xpOf(foe.level) * worth * moreAt('wanted') + 1;
+      grant.wealth += r.coinsOf(foe.level) * worth * richerAt('wanted') + 1;
       for (let n = 0; n < times; n++) reward(r.prizesFor(foe, lowest), next.level);
       bountyHours += r.BOUNTY.hours[grade] * times;
       wantedWins += times;
@@ -456,8 +462,8 @@ function createGuard(db) {
           species.push(...r.DUNGEONS[r.dungeonOn(day)].find(({ to }) => floor <= to).commons);
         } else {
           for (const boss of r.bossesOn(day)[floor]) {
-            extra.xp += r.xpOf(r.levelAt(floor)) * pays * 5 * r.rarityBonus(boss) * more + 1;
-            grant.wealth += r.coinsOf(r.levelAt(floor)) * pays * 5 * r.rarityBonus(boss) * richer + 1;
+            extra.xp += r.xpOf(r.levelAt(floor)) * pays * 5 * r.rarityBonus(boss) * moreAt('dungeon') + 1;
+            grant.wealth += r.coinsOf(r.levelAt(floor)) * pays * 5 * r.rarityBonus(boss) * richerAt('dungeon') + 1;
             bossDrops(boss);
           }
           if (floor <= reached) {
@@ -467,7 +473,7 @@ function createGuard(db) {
           }
         }
       }
-      hunted = { xp: Math.max(hunted.xp, best * more + 1), coins: Math.max(hunted.coins, r.coinsOf(r.levelAt(top)) * (3 + (5 * top) / r.DEPTH) * 1.5 * richer + 1) };
+      hunted = { xp: Math.max(hunted.xp, best * moreAt('dungeon') + 1), coins: Math.max(hunted.coins, r.coinsOf(r.levelAt(top)) * (3 + (5 * top) / r.DEPTH) * 1.5 * richerAt('dungeon') + 1) };
       const drops = dropsOf([...new Set(species)].map((one) => [one, 1]), null);
       diveDrops = diveDrops ? merge([diveDrops, drops]) : drops;
     }
@@ -608,7 +614,7 @@ function createGuard(db) {
 
     // ---- Materiais e peças. O que a bancada, a base e as vendas gastaram conta como material achado a mais.
     const drops = merge([...places, ...(diveDrops ? [diveDrops] : [])]);
-    const loot = (1 + bonus.loot / 100) * (1 + server.loot / 100);
+    const loot = (1 + bonus.loot / 100) * Math.max(gain('loot', 'hunt'), diveDrops ? gain('loot', 'dungeon') : 1);
     let spentCoins = 0;
     if (prev.thief > now + 60 * 1000 && (next.thief < prev.thief - 60 * 1000 || next.thiefTimes < prev.thiefTimes)) spentCoins += r.POTION_COSTS[r.SIN_POTION]; // deixou de ser Ladrão, ou perde menos, antes da hora
     let base = {};
@@ -785,11 +791,12 @@ function createGuard(db) {
         if (r.hasOldTalents(before)) fresh.push(pal); // ganha um sorteio ao abrir o jogo
         else if (!Array.isArray(pal.iv) || pal.iv.some((n, at) => n !== before.iv[at])) refuse('talents');
         pal.born = r.bornOf(before);
+        setPlus(pal, before.plus); // só quem dá é o admin, e não muda mais
         gained += between(before.level, before.xp ?? 0, pal);
         continue;
       }
       // Do Mercado Clandestino: tem de ser exatamente o Pal que saiu do anúncio.
-      const deal = grant.traded.find((one) => one.species === pal.species && one.lucky === (pal.kind === 'lucky') && one.iv.every((n, at) => n === pal.iv?.[at]));
+      const deal = grant.traded.find((one) => one.species === pal.species && one.lucky === (pal.kind === 'lucky') && one.iv.every((n, at) => n === pal.iv?.[at]) && String(one.plus) === String(pal.plus));
       if (deal) {
         grant.traded.splice(grant.traded.indexOf(deal), 1);
         fromMarket.add(pal.id);
@@ -797,6 +804,7 @@ function createGuard(db) {
         gained += between(deal.level, deal.xp, pal);
         continue;
       }
+      setPlus(pal);
       fresh.push(pal);
       if (begun && r.STARTERS.includes(pal.species)) { // o primeiro Pal da pessoa
         begun = false;

@@ -74,7 +74,7 @@ function createMarket(db) {
     save.box = save.box.filter((one) => one !== pal);
     setData.run(JSON.stringify(save), me);
     const { species, level, xp = 0 } = pal;
-    add.run({ me, pal: JSON.stringify({ species, level, xp, iv: rules.talentsOf(pal), born: rules.bornOf(pal), lucky: pal.kind === 'lucky' }), coins, doge, now: Date.now() });
+    add.run({ me, pal: JSON.stringify({ species, level, xp, iv: rules.talentsOf(pal), born: rules.bornOf(pal), lucky: pal.kind === 'lucky', ...(pal.plus && { plus: pal.plus }) }), coins, doge, now: Date.now() });
     return {};
   });
 

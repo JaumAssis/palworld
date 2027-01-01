@@ -199,7 +199,7 @@ try {
   attachGuild = idleRouter.attachGuild;
   idleTagOf = idleRouter.tagOf;
   idleBanOf = createBanCheck(idleDb);
-  attachParty = require('./idle/parties').createParties(idleDb, idleBanOf, guard.group);
+  attachParty = require('./idle/parties').createParties(idleDb, idleBanOf, guard.group, idleRouter.needsCheck);
   attachQueue = require('./idle/queue').createQueue(idleDb, idleBanOf, idleRouter.needsCheck);
   attachColosseum = idleRouter.attachColosseum;
 } catch (err) {

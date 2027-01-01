@@ -20,16 +20,20 @@ function Ticket({ ticket, busy, onAnswer, onOpen }) {
 }
 
 // Pedidos de suporte esperando resposta. api é a de Admin.jsx.
-export default function AdminTickets({ api, onOpen, onOut }) {
+export default function AdminTickets({ api, onOpen, onOut, onCount }) {
   const { t, errorText } = useAdminText()
   const [data, setData] = useState(null)
+  const [take] = useState(() => (next) => {
+    setData(next)
+    onCount(next.total)
+  })
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let alive = true
     api('/tickets').then(
-      (next) => { if (alive) setData(next) },
+      (next) => { if (alive) take(next) },
       (err) => {
         if (!alive) return
         if (err.status === 401) onOut()
@@ -37,13 +41,13 @@ export default function AdminTickets({ api, onOpen, onOut }) {
       },
     )
     return () => { alive = false }
-  }, [api, onOut])
+  }, [api, onOut, take])
 
   async function answer(id, reply) {
     setBusy(true)
     setError(null)
     try {
-      setData(await api(`/tickets/${id}/answer`, 'POST', { reply }))
+      take(await api(`/tickets/${id}/answer`, 'POST', { reply }))
     } catch (err) {
       if (err.status === 401) onOut()
       else setError(err)
@@ -53,7 +57,7 @@ export default function AdminTickets({ api, onOpen, onOut }) {
   }
 
   return (
-    <section className="pa-list pa-wide">
+    <section className="pa-list">
       <h2>{t('support')} {data && `(${data.total})`}</h2>
       {error && <p className="pi-error" role="alert">{errorText(error)}</p>}
       {data?.tickets.length === 0 && <p>{t('noTickets')}</p>}

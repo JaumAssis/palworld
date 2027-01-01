@@ -151,7 +151,9 @@ const strings = {
     invite: 'Convidar', inviteAgain: 'Convidar de novo', inviteFriends: 'Convidar amigos', nobodyOnline: 'Nenhum amigo online agora. Dá para lutar só ou esperar.', downTo: 'até o andar',
     roomCost: 'Entrada: {n}× ficha de chefe por pessoa, cobrada só quando a luta começa.', roomFree: 'Esta luta não gasta ficha.', startAlone: 'Lutar só', startTogether: 'Começar com o grupo',
     imReady: 'Estou pronto', notReadyYet: 'Ainda não estou pronto', tipReady: 'Avisar que você já pode começar', leaveRoom: 'Sair da sala', roomWaiting: 'A luta começa quando todos estiverem prontos.',
-    roomNote: 'Só amigos podem ser convidados. Quem está na sala vê o seu nickname, nível, personagem e Pal em campo. Todos ganham os prêmios inteiros.',
+    openRoom: 'Abrir a sala', tipOpenRoom: 'Deixar entrar quem estiver procurando uma sala', findRoom: 'Encontrar sala', tipFindRoom: 'Entrar na sala aberta de outra pessoa', findAlone: 'Você já tem companhia nesta sala', stopFinding: 'Parar de procurar', finding: 'Procurando uma sala. A sua também fica aberta, e quem aparecer primeiro entra.', onlyThis: 'Só esta luta', tipOnlyThis: 'Não entrar em uma luta diferente da que você escolheu',
+    roomIsOpen: 'Sala aberta: qualquer jogador pode entrar.', roomIsClosed: 'Sala fechada: só entra quem você convidar.', roomKick: 'Tirar', tipRoomKick: 'Tirar da sala', partyKicked: 'Quem abriu a sala tirou você dela.', palPlus: 'Pal especial', sign: 'Avisos e bônus do servidor', onlyAt: 'só em', place_hunt: 'Caçada', place_boss: 'Boss', place_tower: 'Torre', place_leaders: 'Líderes', place_wanted: 'Procurados', place_dungeon: 'Masmorras',
+    roomNote: 'Por convite, só entram amigos. Com a sala aberta, entra qualquer jogador. Quem está na sala vê o seu nickname, nível, personagem e Pal em campo. Todos ganham os prêmios inteiros.',
     foeLocked: 'Esta luta ainda não abriu para você', partyInvite: 'Convite para lutar', partyCalls: 'chama você para lutar:', tipAcceptParty: 'Entrar na sala',
     other_inBattle: 'Está em outra luta', other_inDungeon: 'Está nas Masmorras', other_swapFainted: 'O Pal está desmaiado', other_foeLocked: 'Ainda não abriu esta luta', other_foeLevel: 'Falta nível', other_foeResting: 'Lutou há pouco', other_noToken: 'Sem ficha',
     other_dungeonUsed: 'Já desceu hoje', other_dungeonTokens: 'Faltam fichas', other_dungeonFromBase: 'Fora da Base',
@@ -595,7 +597,9 @@ const strings = {
     invite: 'Invite', inviteAgain: 'Invite again', inviteFriends: 'Invite friends', nobodyOnline: 'No friends online right now. You can fight alone or wait.', downTo: 'down to floor',
     roomCost: 'Entry: {n}× boss token per person, taken only when the fight starts.', roomFree: 'This fight costs no token.', startAlone: 'Fight alone', startTogether: 'Start with the group',
     imReady: 'I am ready', notReadyYet: 'I am not ready yet', tipReady: 'Tell the others you can start', leaveRoom: 'Leave the room', roomWaiting: 'The fight starts when everyone is ready.',
-    roomNote: 'Only friends can be invited. People in the room see your nickname, level, character and Pal in the field. Everyone gets the full rewards.',
+    openRoom: 'Open the room', tipOpenRoom: 'Let in anyone looking for a room', findRoom: 'Find a room', tipFindRoom: 'Join the open room of someone else', findAlone: 'You already have company in this room', stopFinding: 'Stop looking', finding: 'Looking for a room. Yours is open too, and whoever shows up first gets in.', onlyThis: 'Only this fight', tipOnlyThis: 'Do not join a fight other than the one you picked',
+    roomIsOpen: 'Open room: any player can join.', roomIsClosed: 'Closed room: only people you invite can join.', roomKick: 'Remove', tipRoomKick: 'Remove from the room', partyKicked: 'The person who opened the room removed you.', palPlus: 'Special Pal', sign: 'Server notices and bonuses', onlyAt: 'only in', place_hunt: 'Hunt', place_boss: 'Boss', place_tower: 'Tower', place_leaders: 'Leaders', place_wanted: 'Wanted', place_dungeon: 'Dungeons',
+    roomNote: 'By invite, only friends can join. With the room open, any player can. People in the room see your nickname, level, character and Pal in the field. Everyone gets the full rewards.',
     foeLocked: 'This fight is not open to you yet', partyInvite: 'Fight invite', partyCalls: 'is calling you to fight:', tipAcceptParty: 'Join the room',
     other_inBattle: 'In another fight', other_inDungeon: 'In the Dungeons', other_swapFainted: 'Their Pal has fainted', other_foeLocked: 'Has not opened this fight', other_foeLevel: 'Level too low', other_foeResting: 'Fought it recently', other_noToken: 'No token',
     other_dungeonUsed: 'Already went down today', other_dungeonTokens: 'Not enough tokens', other_dungeonFromBase: 'Not at the Base',
@@ -908,7 +912,9 @@ export const PAL_NAMES = Object.defineProperties({}, Object.fromEntries(ALL_IDS.
 })))
 export const palName = ({ species, kind }) => `${PAL_NAMES[species]}${kind === 'lucky' ? ' Lucky' : ''}`
 export const moveName = (id, lang) => MOVES[id].name[lang] ?? MOVES[id].name.pt
-export const talentText = (pal, t) => ['hp', 'attack', 'defense'].map((id, n) => `${t(`talent_${id}`)} ${talentsOf(pal)[n]}`).join(', ')
+// O que um Pal criado pelo admin tem a mais (balance.js).
+export const plusText = ({ plus }, t) => `${t('palPlus')}: ${['hp', 'attack', 'defense'].map((id, n) => `${t(`talent_${id}`)} +${plus[n]}%`).join(', ')}`
+export const talentText = (pal, t) => [['hp', 'attack', 'defense'].map((id, n) => `${t(`talent_${id}`)} ${talentsOf(pal)[n]}`).join(', '), pal.plus && plusText(pal, t)].filter(Boolean).join('. ')
 
 // Números grandes ficam curtos: 1,25 mi, 2,2 bi.
 const SHORT = Object.fromEntries([['pt', 'pt-BR'], ['en', 'en-US']].map(([lang, locale]) => [lang, new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 })]))

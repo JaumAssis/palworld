@@ -1,4 +1,4 @@
-import { SPECIES, talentsOf } from './balance.js'
+import { SPECIES, isHuman, talentsOf } from './balance.js'
 import { QUALITIES, canSell, qualityOf } from './marketRules.js'
 
 // Auto Coleção e Auto Venda: o que acontece com um Pal na hora da captura, quando o time está cheio.
@@ -35,4 +35,4 @@ const PASSES = {
 export const keepsPal = (pal, keep, caught = {}) => activeRules(keep).some((id) => PASSES[id](pal, keep, caught))
 
 // Estes a Auto Venda nunca vende, com ou sem regras. guard.js conta com isso.
-export const autoSells = (pal, { boss, fresh } = {}) => !boss && !fresh && pal.kind !== 'lucky' && qualityOf(pal) < PERFECT && canSell(pal)
+export const autoSells = (pal, { boss, fresh } = {}) => !boss && !fresh && !isHuman(pal.species) && pal.kind !== 'lucky' && qualityOf(pal) < PERFECT && canSell(pal)

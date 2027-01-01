@@ -7,13 +7,15 @@ import { xpToNext } from './balance'
 import { palName, useIdleText } from './strings'
 import Bar from './Bar'
 import { Stats, ZoomSprite } from './PalSheet'
-import { Quality } from './SellPals'
+import { bornOf, valueOf } from './marketRules'
+import { Coins, Quality } from './SellPals'
 
 // Ficha de um humano capturado. Ele não luta: vai para o time ganhar XP e para a defesa da base, com a passiva Defensor.
 export default function HumanInfo({ engine, game, pal, inTeam, teamLocked, onZoom }) {
   const { t } = useIdleText()
   const [sure, setSure] = useState(false)
   const noRoom = game.box.length >= spaceOf(game, 'box')
+  const camping = Object.values(game.camps).some(({ pals }) => pals.includes(pal.id))
   const full = game.team.length >= TEAM_MAX
   return (
     <>
@@ -22,7 +24,7 @@ export default function HumanInfo({ engine, game, pal, inTeam, teamLocked, onZoo
         <div>
           <strong>{palName(pal)} {t('level')} {pal.level}</strong>
           <small>{t('humanKind')}</small>
-          <p className="ph-worth"><Quality pal={pal} /></p>
+          <p className="ph-worth" title={t('npcPaysHint')}><Quality pal={pal} /> {t('bornAt').replace('{n}', bornOf(pal))} · {t('npcPays')}: <Coins value={valueOf(pal)} /></p>
           <Bar label={t('hp')} value={pal.hp} max={lifeOf(pal, game.bonus)} kind="hp" />
           <Bar label={t('xp')} value={pal.xp} max={xpToNext(pal.level)} kind="xp" />
         </div>
@@ -31,8 +33,9 @@ export default function HumanInfo({ engine, game, pal, inTeam, teamLocked, onZoo
             ? !teamLocked && <button className="ph-btn" disabled={noRoom} title={t(noRoom ? 'storageFull' : 'tipStore')} onClick={() => engine.store(pal.id)}>{t('toDeposit')}</button>
             : (
               <>
-                <button className="ph-btn" disabled={teamLocked || full} title={t(teamLocked ? 'teamAtChest' : full ? 'teamFull' : 'toTeam')} onClick={() => engine.recruit(pal.id)}>{t('toTeam')}</button>
-                <button className="ph-btn" title={t('tipDismiss')} onClick={() => (sure ? engine.dismiss(pal.id) : setSure(true))}>{t(sure ? 'dismissSure' : 'dismiss')}</button>
+                <button className="ph-btn" disabled={camping} title={t(camping ? 'atCamp' : pal.kept ? 'tipToBox' : 'tipToCollection')} onClick={() => engine.collect(pal.id, !pal.kept)}>{t(pal.kept ? 'toBox' : 'toCollection')}</button>
+                <button className="ph-btn" disabled={teamLocked || full || camping} title={t(camping ? 'atCamp' : teamLocked ? 'teamAtChest' : full ? 'teamFull' : 'toTeam')} onClick={() => engine.recruit(pal.id)}>{t('toTeam')}</button>
+                <button className="ph-btn" disabled={camping} title={t(camping ? 'atCamp' : 'tipDismiss')} onClick={() => (sure ? engine.dismiss(pal.id) : setSure(true))}>{t(sure ? 'dismissSure' : 'dismiss')}</button>
               </>
             )}
         </span>

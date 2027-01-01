@@ -13,6 +13,9 @@ export function foeOf({ which, n, grade = 0 }, now = Date.now()) {
   return { boss: BOSSES, tower: FLOORS }[which]?.[n]
 }
 
+// A mesma luta em duas salas. Nos Procurados, o nível é o de quem abriu, então só conta se é o do dia ou o da semana.
+export const sameFight = (a, b) => a.which === b.which && (a.which === 'wanted' || a.n === b.n) && (a.grade ?? 0) === (b.grade ?? 0)
+
 // Quanto a luta cresce com o tamanho do grupo. A vida, e quantos Pals derrotar em um andar comum, acompanham o número de pessoas e mais
 // um pouco; o dano sobe de leve. De propósito não aparece na tela nem na wiki: o dono do jogo quer que só se sinta.
 const EXTRA = { hp: 0.1, atk: 0.08 }

@@ -1,5 +1,6 @@
 import { SPECIES, STARTERS } from './balance'
 import { claimDayOf } from './missionRules'
+import { sameFight } from './partyRules'
 import { playSound } from './sounds'
 import { known } from './social'
 
@@ -7,12 +8,15 @@ import { known } from './social'
 // primeiro amigo é convidado: até lá, e para quem luta só, a sala existe apenas nesta página. socket pode ser null (sem servidor).
 const SEND_EVERY = 400
 const ANSWER_TIME = 8000
-const ERRORS = { too_many_requests: 'tooFast', party_away: 'partyAway', party_busy: 'partyBusy', party_full: 'partyFull', party_gone: 'partyGone', party_closed: 'partyClosed', party_not_ready: 'partyNotReady' }
+const ERRORS = { too_many_requests: 'tooFast', party_away: 'partyAway', party_busy: 'partyBusy', party_full: 'partyFull', party_gone: 'partyGone', party_closed: 'partyClosed', party_not_ready: 'partyNotReady', party_kicked: 'partyKicked', human_needed: 'human_needed', banned: 'banned' }
 
 export function createParty(engine, socket) {
   const listeners = new Set()
-  // room: { id, foe, started, host, members }: members são os outros, e id é null enquanto ela não está no servidor.
-  let state = { room: null, invite: null, message: null, ready: false, busy: false }
+  // room: { id, foe, started, open, host, members }: members são os outros, e id é null enquanto ela não está no servidor.
+  // seeking: procurando uma sala aberta; only: só aceita a mesma luta, e não qualquer uma do tipo.
+  let state = { room: null, invite: null, message: null, ready: false, busy: false, seeking: false, only: false }
+  let entering = false // um pedido de entrar por vez
+  let missed = false // abriu outra sala enquanto isso: procura de novo
   let nick = null
   let newest = null // a última sala que chegou por aviso: pode chegar antes de a resposta de um pedido ser lida
   let sent = { note: null, totals: {} } // o que o servidor já sabe
@@ -32,7 +36,7 @@ export function createParty(engine, socket) {
 
   const forget = (message = null) => {
     sent = { note: null, totals: {} }
-    set({ room: null, ready: false, message })
+    set({ room: null, ready: false, seeking: false, message })
   }
 
   const enter = (room) => apply(newest?.id === room.id ? newest : room)
@@ -43,8 +47,9 @@ export function createParty(engine, socket) {
     if (room.started) for (const { nick: who, live, gone, totals } of others) engine.partyUpdate(who, { ...live, gone, totals })
     const before = state.room?.members ?? []
     set({
+      seeking: state.seeking && others.length === 0 && !room.started,
       room: {
-        id: room.id, foe: room.foe, started: room.started,
+        id: room.id, foe: room.foe, started: room.started, open: room.open === true,
         host: room.members.some((member) => member.host && member.nick === nick),
         members: others.map((member) => {
           const { look, ...one } = known(member)
@@ -92,6 +97,62 @@ export function createParty(engine, socket) {
     }
   }
 
+  // A sala deste jogador, criada no servidor se ainda não está lá. null se não deu ou se ele saiu enquanto esperava.
+  async function ensure() {
+    const opened = state.room
+    if (!opened?.host) return null
+    if (opened.id) return opened
+    const answer = await ask('create', { foe: opened.foe })
+    if (state.room !== opened) {
+      if (!answer.error) ask('leave')
+      return null
+    }
+    if (answer.error) {
+      set({ message: textOf(answer) })
+      return null
+    }
+    apply(answer.room)
+    return state.room
+  }
+
+  // Tenta entrar em uma das salas abertas: primeiro a da mesma luta, depois a mais cheia. Outro pode ter pegado a vaga antes.
+  async function tryEnter(rooms) {
+    if (!state.seeking) return
+    if (entering) {
+      missed = true
+      return
+    }
+    entering = true
+    const { foe } = state.room
+    const fits = rooms.filter((one) => !engine.whyNot(one.foe) && (!state.only || sameFight(one.foe, foe)))
+      .sort((a, b) => sameFight(b.foe, foe) - sameFight(a.foe, foe) || b.size - a.size)
+    for (const { id } of fits) {
+      if (!state.seeking) break
+      const answer = await ask('enter', { room: id })
+      if (!answer.error) {
+        if (state.room) {
+          forget()
+          enter(answer.room)
+          playSound('friend')
+        } else ask('leave') // desistiu enquanto esperava
+        break
+      }
+      if (answer.error !== 'party_gone') break
+    }
+    entering = false
+    if (missed && state.seeking) {
+      missed = false
+      seek()
+    }
+  }
+
+  async function seek() {
+    const answer = await ask('find', { which: state.room.foe.which })
+    if (!state.seeking) return
+    if (answer.error) set({ seeking: false, message: textOf(answer) })
+    else tryEnter(answer.rooms)
+  }
+
   async function hello() {
     const answer = await ask('here', { room: state.room?.id ?? null })
     if (answer.error) {
@@ -102,6 +163,7 @@ export function createParty(engine, socket) {
     sent = { note: null, totals: {} }
     if (answer.room) apply(answer.room)
     else if (state.room?.id) lost('partyClosed')
+    if (state.seeking) seek() // a busca se perde quando a conexão cai
   }
 
   const EVENTS = {
@@ -116,6 +178,7 @@ export function createParty(engine, socket) {
       if (room.id === state.room?.id) apply(room)
     },
     'party:member': ({ room, nick: who, live, totals }) => { if (room === state.room?.id) engine.partyUpdate(who, { ...live, totals }) },
+    'party:opened': (room) => tryEnter([room]),
     'party:closed': ({ room, reason }) => { if (room === state.room?.id) lost(ERRORS[reason]) },
     'party:start': ({ at, room }) => {
       if (room.id !== state.room?.id) return
@@ -151,24 +214,14 @@ export function createParty(engine, socket) {
     open(foe) {
       if (state.room?.id) ask('leave')
       forget()
-      set({ room: { id: null, foe, started: false, host: true, members: [] } })
+      set({ room: { id: null, foe, started: false, open: false, host: true, members: [] } })
     },
     async invite(who) {
       if (state.busy || !state.room?.host) return false
       set({ busy: true, message: null })
-      const opened = state.room
-      if (!opened.id) {
-        const answer = await ask('create', { foe: opened.foe })
-        if (state.room !== opened) { // fechou enquanto esperava
-          if (!answer.error) ask('leave')
-          set({ busy: false })
-          return false
-        }
-        if (answer.error) {
-          set({ busy: false, message: textOf(answer) })
-          return false
-        }
-        apply(answer.room)
+      if (!await ensure()) {
+        set({ busy: false })
+        return false
       }
       const answer = await ask('invite', { nick: who })
       set({ busy: false, message: answer.error ? textOf(answer) : null })
@@ -184,6 +237,39 @@ export function createParty(engine, socket) {
       }
       forget()
       enter(answer.room)
+    },
+    // Abre a sala para quem procura uma, ou fecha de novo.
+    async setOpen(open) {
+      if (state.busy || !state.room?.host) return
+      set({ busy: true, message: null })
+      const room = await ensure()
+      const answer = room && await ask('open', { open })
+      set({ busy: false, ...(!open && { seeking: false }) })
+      if (answer?.error) set({ message: textOf(answer) })
+      else if (answer && state.room?.id === room.id) apply(answer.room)
+    },
+    // Procura uma sala aberta. A própria também abre, para duas pessoas procurando se encontrarem.
+    async find() {
+      if (state.busy || state.seeking || !state.room?.host || state.room.members.length > 0) return
+      await this.setOpen(true)
+      if (!state.room?.open || state.room.members.length > 0) return
+      set({ seeking: true })
+      seek()
+    },
+    stopFinding() {
+      if (!state.seeking) return
+      set({ seeking: false })
+      ask('stop')
+    },
+    setOnly(only) {
+      set({ only })
+      if (state.seeking && !only) seek()
+    },
+    async kick(who) {
+      if (state.busy || !state.room?.host) return
+      set({ busy: true, message: null })
+      const answer = await ask('kick', { nick: who })
+      set({ busy: false, message: answer.error ? textOf(answer) : null })
     },
     setReady: (ready) => set({ ready, message: null }),
     clearMessage: () => set({ message: null }),

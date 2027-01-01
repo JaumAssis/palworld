@@ -4,6 +4,7 @@ import { BOOST_EFFECTS, POTION_COSTS, SPHERE_IDS } from './engine'
 import { EGG_KEYS } from './eggRules'
 import { eggName } from './gearText'
 import { useAdminText } from './adminText'
+import AdminPalMaker from './AdminPalMaker'
 import { TitleTag } from './AdminTitles'
 import { giftText } from './giftText'
 import { SKIN_IDS } from './skins'
@@ -164,7 +165,7 @@ function Gift({ busy, onAct }) {
   }
 
   return (
-    <form className="pa-box pa-wide" onSubmit={submit}>
+    <form className="pa-box" onSubmit={submit}>
       <h3>{t('give')}</h3>
       <p>{t('giveNote')}</p>
       <div className="pa-row">
@@ -185,25 +186,26 @@ function Gift({ busy, onAct }) {
   )
 }
 
-// Ficha de um jogador. onAct(ação, dados) devolve true quando dá certo.
-export default function AdminPlayer({ player, titles = [], busy, onAct }) {
+const TABS = ['summary', 'gift', 'make', 'levels', 'titles', 'account', 'log']
+
+// Ficha de um jogador, em abas. tab fica em Admin.jsx, para abrir o próximo jogador na mesma. Todas ficam montadas: trocar de aba não perde o
+// que estava escrito. onAct(ação, dados) devolve true quando dá certo.
+export default function AdminPlayer({ player, titles = [], tab, onTab, busy, onAct }) {
   const { t, date } = useAdminText()
   const { t: game } = useIdleText()
   const facts = [
-    ['nick', player.nick || '-'], ['level', player.level ?? '-'], ['since', date(player.since)], ['lastSaved', date(player.lastSaved)],
+    ['since', date(player.since)], ['lastSaved', date(player.lastSaved)],
     ['coins', player.coins ?? 0], ['doge', player.doge ?? 0], ['orbs', player.orbs ?? 0], ['defeated', player.defeated ?? 0], ['tower', player.tower ?? 0], ['pals', `${player.team ?? 0} + ${player.box ?? 0}`],
   ]
   return (
     <>
       <h2>{player.username} {player.banned === 1 && <em className="pa-tag">{t('bannedState')}</em>}</h2>
-      <dl className="pa-facts">{facts.map(([key, value]) => <div key={key}><dt>{t(key)}</dt><dd>{value}</dd></div>)}</dl>
-      <div className="pa-actions">
-        <Gift busy={busy} onAct={onAct} />
-        {player.squad.length > 0 && <Levels player={player} busy={busy} onAct={onAct} />}
-        <Titles held={player.titles ?? []} titles={titles} busy={busy} onAct={onAct} />
-        <Ban player={player} busy={busy} onAct={onAct} />
-        <Reset player={player} busy={busy} onAct={onAct} />
-        {player.guild && <Guild guild={player.guild} busy={busy} onAct={onAct} />}
+      <p>{t('nick')}: <strong>{player.nick || '-'}</strong> · {t('level')} <strong>{player.level ?? '-'}</strong></p>
+      <nav className="pa-tabs pa-subtabs" aria-label={t('playerTabs')}>
+        {TABS.map((id) => <button key={id} className="pi-btn pi-btn-small" aria-pressed={id === tab} title={t(`ptip_${id}`)} onClick={() => onTab(id)}>{t(`ptab_${id}`)}</button>)}
+      </nav>
+      <div className="pa-tab" hidden={tab !== 'summary'}>
+        <dl className="pa-facts">{facts.map(([key, value]) => <div key={key}><dt>{t(key)}</dt><dd>{value}</dd></div>)}</dl>
         {player.refused && (
           <section className="pa-box">
             <h3>{t('refused')}: {player.refused.refused}</h3>
@@ -211,11 +213,24 @@ export default function AdminPlayer({ player, titles = [], busy, onAct }) {
             <p>{t('refusedLast')}: {t(`why_${player.refused.reason}`)} · {date(player.refused.at)}</p>
           </section>
         )}
+      </div>
+      <div className="pa-tab" hidden={tab !== 'gift'}>
+        <Gift busy={busy} onAct={onAct} />
         <section className="pa-box">
           <h3>{t('gifts')}</h3>
           {player.gifts.length === 0 && <p>{t('empty')}</p>}
           <ul>{player.gifts.map((gift) => <li key={gift.id}><small>{date(gift.at)} · {t(gift.deliveredAt ? 'delivered' : 'waiting')}</small> {gift.items.map((item) => giftText(item, game)).join(', ')}{gift.note && ` ("${gift.note}")`}</li>)}</ul>
         </section>
+      </div>
+      <div className="pa-tab" hidden={tab !== 'make'}><AdminPalMaker busy={busy} onAct={onAct} /></div>
+      <div className="pa-tab" hidden={tab !== 'levels'}>{player.squad.length > 0 ? <Levels player={player} busy={busy} onAct={onAct} /> : <p>{t('noSquad')}</p>}</div>
+      <div className="pa-tab" hidden={tab !== 'titles'}><Titles held={player.titles ?? []} titles={titles} busy={busy} onAct={onAct} /></div>
+      <div className="pa-tab" hidden={tab !== 'account'}>
+        <Ban player={player} busy={busy} onAct={onAct} />
+        {player.guild && <Guild guild={player.guild} busy={busy} onAct={onAct} />}
+        <Reset player={player} busy={busy} onAct={onAct} />
+      </div>
+      <div className="pa-tab" hidden={tab !== 'log'}>
         <section className="pa-box">
           <h3>{t('log')}</h3>
           {player.log.length === 0 && <p>{t('empty')}</p>}

@@ -21,7 +21,7 @@ export function RoomFoe({ foe }) {
   return `${leader ? `${leader.name} ${t('and')} ` : ''}${PAL_NAMES[enemy.species]} ${t('level')} ${enemy.level}`
 }
 
-function Seat({ nick, level, trainer, look, pal, host, state, bad }) {
+function Seat({ nick, level, trainer, look, pal, host, state, bad, onKick }) {
   const { t } = useIdleText()
   return (
     <li className={`ph-card ph-seat${bad ? ' ph-seat-bad' : ''}`}>
@@ -34,6 +34,7 @@ function Seat({ nick, level, trainer, look, pal, host, state, bad }) {
       <small>{t('level')} {level}</small>
       <small>{palName(pal)} · {t('level')} {pal.level}</small>
       <em>{state}</em>
+      {onKick && <button className="ph-btn ph-seat-kick" title={`${t('tipRoomKick')}: ${nick}`} onClick={() => onKick(nick)}>{t('roomKick')}</button>}
     </li>
   )
 }
@@ -84,6 +85,24 @@ function Invites({ party, members, busy }) {
   )
 }
 
+// Deixar a sala aberta para quem procura uma, e procurar a de outra pessoa. Só para quem abriu a sala.
+function Opening({ party, state: { room: { open, members }, busy, seeking, only } }) {
+  const { t } = useIdleText()
+  return (
+    <section className="ph-card ph-room-open">
+      <span>
+        {t('openRoom')}
+        <button className="ph-switch" role="switch" aria-checked={open} aria-label={t('openRoom')} disabled={busy} title={t('tipOpenRoom')} onClick={() => party.setOpen(!open)}><i />{t(open ? 'on' : 'off')}</button>
+      </span>
+      {seeking
+        ? <button className="ph-btn" title={t('stopFinding')} onClick={() => party.stopFinding()}>{t('stopFinding')}</button>
+        : <button className="ph-btn" disabled={busy || members.length > 0} title={t(members.length > 0 ? 'findAlone' : 'tipFindRoom')} onClick={() => party.find()}><Icon name="friends" size={24} />{t('findRoom')}</button>}
+      <button className="ph-btn" aria-pressed={only} title={t('tipOnlyThis')} onClick={() => party.setOnly(!only)}>{t('onlyThis')}</button>
+      <p role="status">{t(seeking ? 'finding' : open ? 'roomIsOpen' : 'roomIsClosed')}</p>
+    </section>
+  )
+}
+
 // A sala antes da luta: quem joga, o Pal em campo e três vagas para amigos.
 export default function Room({ engine, game, party, state }) {
   const { t } = useIdleText()
@@ -103,7 +122,7 @@ export default function Room({ engine, game, party, state }) {
       <p className="ph-card"><strong><RoomFoe foe={foe} /></strong><br />{cost > 0 ? <><Icon name="token" size={18} /> {t('roomCost').replace('{n}', cost)}</> : t('roomFree')}</p>
       <ul className="ph-seats">
         <Seat nick={game.nick || t(game.trainer)} level={game.level} trainer={game.trainer} look={game.look} pal={pal} host={host} bad={Boolean(why)} state={blocked ?? t(host ? 'roomLeads' : ready ? 'roomReady' : 'roomNotReady')} />
-        {members.map((member) => <Seat key={member.nick} {...member} pal={member.live} bad={Boolean(member.why)} state={stateOf(member)} />)}
+        {members.map((member) => <Seat key={member.nick} {...member} pal={member.live} bad={Boolean(member.why)} state={stateOf(member)} onKick={host && !busy ? party.kick : undefined} />)}
         {Array.from({ length: free }, (_, n) => (
           <li key={`free${n}`} className="ph-seat ph-seat-free">
             {host
@@ -112,6 +131,7 @@ export default function Room({ engine, game, party, state }) {
           </li>
         ))}
       </ul>
+      {host && <Opening party={party} state={state} />}
       {less && <p className="ph-note">{less}</p>}
       {message && <p className="ph-chat-error" role="alert">{t(message)}</p>}
       {blocked && <p className="ph-note" role="status">{blocked}</p>}

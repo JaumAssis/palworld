@@ -137,7 +137,7 @@ const Times = ({ n }) => n > 1 && <b className="ph-times">×{n}</b>
 function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, thiefLeft: thief, thiefLoss, climate: { feel, loss } } }) {
   const { t, lang } = useIdleText()
   const [folded, toggle] = useStoredFlag('palidle.min.buffs.v1')
-  const server = events.filter(({ wait }) => wait === 0)
+  const server = events.filter(({ wait, notice }) => wait === 0 && !notice)
   const active = BOOST_EFFECTS.filter((id) => boosts[id] > 0)
   const weather = ['freezing', 'cold'].includes(feel) ? 'cold' : 'heat'
   const harm = `${t(`debuff_${weather}`)}: ${t('climateLoss').replace('{n}', loss.toLocaleString(t('locale')))} ${t('climateTip')}`
@@ -155,7 +155,7 @@ function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, 
       {robber && <span className="ph-debuff" role="img" title={robber} aria-label={robber}><Icon name="thief" size={18} /><Times n={thiefLoss / THIEF.loss} /><small>{timeLeft(thief)}</small></span>}
       {scared && <span className="ph-debuff" role="img" title={scared} aria-label={scared}><Icon name="fright" size={18} /><Times n={frightLoss / FRIGHT.loss} /><small>{timeLeft(ritual.fright)}</small></span>}
       {server.map((one) => {
-        const label = `${one[lang] || one.pt || t('serverBonus')}. ${t('eventEnds').replace('{time}', timeLeft(one.left))}`
+        const label = `${one[lang] || one.pt || t('serverBonus')}. ${one.places?.length > 0 ? `${t('onlyAt')} ${one.places.map((place) => t(`place_${place}`)).join(', ')}. ` : ''}${t('eventEnds').replace('{time}', timeLeft(one.left))}`
         return <span key={`event${one.id}`} role="img" title={label} aria-label={label}><Icon name="event" size={18} /><small>{timeLeft(one.left)}</small></span>
       })}
       {butcher && <span role="img" title={butcher} aria-label={butcher}><Icon name="cleaver" size={18} /><small>{timeLeft(ritual.butcher)}</small></span>}

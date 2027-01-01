@@ -1,4 +1,4 @@
-// Salas do Palidle: até 4 amigos lutam juntos. Cada um roda a própria luta no navegador, como no resto do jogo; aqui só passam os
+// Salas do Palidle: até 4 pessoas lutam juntas. Entram amigos convidados e, com a sala aberta, quem estiver procurando uma. Cada um roda a própria luta no navegador, como no resto do jogo; aqui só passam os
 // convites, quem está na sala e quanto cada um já fez nela (totals), que os outros somam. Nada vai para o banco: a sala some
 // quando todos saem. As pessoas são citadas só pelo nickname.
 const crypto = require('crypto');
@@ -12,6 +12,7 @@ const FIGHT_MS = 6 * 60 * 60 * 1000;
 const MAX_TOTALS = 200;
 const KILLS_SECOND = 2;
 const DAMAGE_SECOND = 60; // vezes o ataque básico do nível: bem acima do melhor Pal, com o melhor equipamento
+const SHOWN = 30; // salas abertas que uma busca recebe
 const WHICH = ['boss', 'tower', 'leaders', 'wanted', 'dungeon'];
 const ID_RE = /^[a-zA-Z][a-zA-Z0-9_]{0,31}$/;
 const TOTAL_RE = /^[a-z][a-z0-9]{0,11}$/;
@@ -22,8 +23,9 @@ const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo);
 const word = (v) => (typeof v === 'string' && ID_RE.test(v) ? v : null);
 
-// onStart(conta): a pessoa começou uma luta em grupo (guard.js).
-function createParties(db, banOf, onStart = () => {}) {
+// onStart(conta): a pessoa começou uma luta em grupo (guard.js). needsCheck(conta): falta o teste de humano (suspects.js), que também vale
+// para juntar desconhecidos.
+function createParties(db, banOf, onStart = () => {}, needsCheck = () => false) {
   const nickOf = db.prepare('SELECT nick FROM idle_nicks WHERE player_id = ?').pluck();
   const idOf = db.prepare('SELECT player_id FROM idle_nicks WHERE nick_key = ?').pluck();
   const friendsWith = db.prepare('SELECT 1 FROM idle_friends WHERE accepted = 1 AND ((from_id = @me AND to_id = @other) OR (from_id = @other AND to_id = @me))').pluck();
@@ -33,6 +35,7 @@ function createParties(db, banOf, onStart = () => {}) {
   const rooms = new Map();
   const roomOf = new Map(); // conta -> sala
   const invites = new Map(); // conta convidada -> { room, timer }
+  const seekers = new Map(); // conta procurando sala -> o tipo de luta
   const used = new Map(); // conta -> { tipo: { count, until } }
 
   function limit(playerId, kind) {
@@ -65,13 +68,21 @@ function createParties(db, banOf, onStart = () => {}) {
   }
 
   const view = (room) => ({
-    id: room.id, foe: room.foe, started: Boolean(room.started),
+    id: room.id, foe: room.foe, started: Boolean(room.started), open: room.open,
     members: [...room.members.values()].map(({ playerId, card, live, ready, why, gone, totals }) => ({ ...card, live, ready, why, gone, totals, host: playerId === room.host }))
   });
   function tell(room, event, data, except) {
     for (const { playerId, gone } of room.members.values()) if (!gone && playerId !== except) here.get(playerId)?.emit(event, data);
   }
   const tellRoom = (room) => tell(room, 'party:room', view(room));
+
+  // ---- Salas abertas. Quem procura recebe só a luta e quantas pessoas há nela: os nomes, só depois de entrar.
+  const card = ({ id, foe, members }) => ({ id, foe, size: members.size });
+  const welcomes = (room, playerId) => room.open && !room.started && room.members.size < SEATS && !room.members.has(playerId) && !room.out.has(playerId) && here.has(room.host) && !banOf(room.host);
+  function announce(room) {
+    for (const [playerId, which] of seekers) if (which === room.foe.which && welcomes(room, playerId)) here.get(playerId)?.emit('party:opened', card(room));
+  }
+  const alone = (playerId) => { if (roomOf.get(playerId)?.members.size > 1) fail('party_busy'); };
 
   function dropInvite(playerId) {
     const invite = invites.get(playerId);
@@ -101,7 +112,10 @@ function createParties(db, banOf, onStart = () => {}) {
     if (!room.started) {
       room.members.delete(playerId);
       if (playerId === room.host) closeRoom(room, 'party_closed');
-      else tellRoom(room);
+      else {
+        tellRoom(room);
+        announce(room);
+      }
       return;
     }
     // Na luta, o que a pessoa já fez continua valendo para os outros.
@@ -114,6 +128,7 @@ function createParties(db, banOf, onStart = () => {}) {
     leave(playerId);
     room.members.set(playerId, newMember(playerId));
     roomOf.set(playerId, room);
+    if (room.members.size > 1) for (const other of room.members.keys()) seekers.delete(other); // já achou com quem lutar
   }
 
   const mine = (playerId) => roomOf.get(playerId) ?? fail('party_gone');
@@ -140,7 +155,7 @@ function createParties(db, banOf, onStart = () => {}) {
     },
     create(playerId, { foe }) {
       if (!isObject(foe) || !WHICH.includes(foe.which)) fail('party_gone');
-      const room = { id: crypto.randomUUID(), host: playerId, started: false, members: new Map(), foe: { which: foe.which, n: int(foe.n, 0, foe.which === 'wanted' ? 99999 : 100), grade: int(foe.grade, 0, 2) } };
+      const room = { id: crypto.randomUUID(), host: playerId, started: false, open: false, out: new Set(), members: new Map(), foe: { which: foe.which, n: int(foe.n, 0, foe.which === 'wanted' ? 99999 : 100), grade: int(foe.grade, 0, 2) } };
       join(room, playerId);
       rooms.set(room.id, room);
       room.timer = setTimeout(() => closeRoom(room, 'party_closed'), LOBBY_MS);
@@ -172,7 +187,49 @@ function createParties(db, banOf, onStart = () => {}) {
       tell(room, 'party:room', view(room), playerId);
       return { room: view(room) };
     },
+    // Abre a sala para quem procura uma, ou fecha de novo. Quem já entrou continua.
+    open(playerId, { open }) {
+      const room = mineAsHost(playerId);
+      if (open === true && needsCheck(playerId)) fail('human_needed');
+      room.open = open === true;
+      if (!room.open) seekers.delete(playerId);
+      tell(room, 'party:room', view(room), playerId);
+      announce(room);
+      return { room: view(room) };
+    },
+    // Entra na busca e devolve as salas abertas desse tipo de luta. As que abrirem depois chegam em party:opened, e é o jogo que escolhe.
+    find(playerId, { which }) {
+      if (!WHICH.includes(which)) fail('party_gone');
+      if (needsCheck(playerId)) fail('human_needed');
+      alone(playerId);
+      seekers.set(playerId, which);
+      return { rooms: [...rooms.values()].filter((room) => room.foe.which === which && welcomes(room, playerId)).slice(0, SHOWN).map(card) };
+    },
+    stop(playerId) {
+      seekers.delete(playerId);
+      return {};
+    },
+    enter(playerId, { room: id }) {
+      if (needsCheck(playerId)) fail('human_needed');
+      alone(playerId);
+      const room = typeof id === 'string' ? rooms.get(id) : undefined;
+      if (!room || !welcomes(room, playerId)) fail('party_gone');
+      join(room, playerId);
+      tell(room, 'party:room', view(room), playerId);
+      return { room: view(room) };
+    },
+    // O dono tira alguém antes da luta. Quem saiu assim só volta com um convite.
+    kick(playerId, { nick }) {
+      const room = mineAsHost(playerId);
+      const member = [...room.members.values()].find((one) => one.card.nick === nick && one.playerId !== playerId);
+      if (!member) fail('party_gone');
+      room.out.add(member.playerId);
+      here.get(member.playerId)?.emit('party:closed', { room: room.id, reason: 'party_kicked' });
+      leave(member.playerId);
+      return {};
+    },
     leave(playerId) {
+      seekers.delete(playerId);
       leave(playerId);
       return {};
     },
@@ -206,6 +263,7 @@ function createParties(db, banOf, onStart = () => {}) {
       const members = [...room.members.values()];
       if (members.length < 2 || members.some((member) => member.why || !here.has(member.playerId) || (member.playerId !== playerId && !member.ready))) fail('party_not_ready');
       room.started = Date.now();
+      members.forEach((member) => seekers.delete(member.playerId));
       members.forEach((member) => onStart(member.playerId));
       clearTimeout(room.timer);
       room.timer = setTimeout(() => closeRoom(room), FIGHT_MS);
@@ -236,6 +294,7 @@ function createParties(db, banOf, onStart = () => {}) {
       if (here.get(playerId) !== socket) return;
       here.delete(playerId);
       used.delete(playerId);
+      seekers.delete(playerId);
       dropInvite(playerId);
       const member = roomOf.get(playerId)?.members.get(playerId);
       if (!member) return;

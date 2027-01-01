@@ -54,7 +54,7 @@ export default function AdminTitles({ api, titles, onTitles, onOut }) {
   const { id, pt, en, color, icon } = draft
   const [shape, symbol] = icon.split('-')
   return (
-    <section className="pa-list pa-wide">
+    <section className="pa-list">
       <h2>{t('titles')} ({titles.length})</h2>
       <p>{t('titlesNote')}</p>
       <form className="pa-box" onSubmit={(e) => { e.preventDefault(); run(id ? `/titles/${id}` : '/titles', { pt, en, color, icon }) }}>

@@ -224,6 +224,15 @@ function prepareSchema(db) {
       ends_at INTEGER NOT NULL,
       admin TEXT NOT NULL
     );
+    -- Avisos do admin no letreiro (notices.js).
+    CREATE TABLE IF NOT EXISTS idle_notices (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      pt TEXT NOT NULL,
+      en TEXT NOT NULL,
+      shown INTEGER NOT NULL DEFAULT 1,  -- 0: desligado pelo admin, guardado para usar de novo
+      ends_at INTEGER,                   -- em ms; NULL fica sempre ativo
+      admin TEXT NOT NULL
+    );
     CREATE INDEX IF NOT EXISTS idx_idle_bonuses ON idle_bonuses(ends_at);
     -- O que cada conta ainda pode ganhar (guard.js) e quantas gravações foram recusadas. Some quando a conta é reiniciada.
     CREATE TABLE IF NOT EXISTS idle_guard (
@@ -289,6 +298,8 @@ function prepareSchema(db) {
   // 1: o voto ainda espera outro para completar um Orbe (idlehub.js). Os de antes já foram pagos.
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_votes') WHERE name = 'waiting'").get()) db.exec('ALTER TABLE idle_votes ADD COLUMN waiting INTEGER NOT NULL DEFAULT 0');
   db.prepare('DELETE FROM idle_votes WHERE at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
+  // Onde o bônus vale (bonuses.js): '' é em todo lugar.
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_bonuses') WHERE name = 'places'").get()) db.exec("ALTER TABLE idle_bonuses ADD COLUMN places TEXT NOT NULL DEFAULT ''");
   db.prepare('DELETE FROM idle_bonuses WHERE ends_at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_friends WHERE accepted = 0 AND created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   db.prepare(`DELETE FROM idle_tickets WHERE answered_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
