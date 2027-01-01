@@ -22,7 +22,7 @@ import { MADE, RECIPES } from '../gear/recipes'
 import { MOVES } from '../moves'
 import { SIGN_DAYS } from '../signs'
 import { DEFENDER, DEFENDERS_MAX, RAID_ODDS } from '../peopleRules'
-import { BOUNTY, WANTED_LEVELS, wantedFoe } from '../wantedRules'
+import { BOUNTY, DOGE_GAP, WANTED_LEVELS, wantedFoe } from '../wantedRules'
 import { CAMPS_AT_ONCE, CAMP_HOURS, CAMP_TOP, EDGE, EVEN, LOST_SHARE, SQUAD } from '../campRules'
 
 const HOUR = 60 * 60 * 1000
@@ -58,7 +58,7 @@ export const FACTS = {
   guardCut: percent(1 - GUARD_TAKEN), patrolSlow: percent(1 - PATROL_SLOW), fortMax: FORT_MAX, wallEach: percent(wallBonus(1) - 1), towerEach: percent(towerBonus(1) - 1), vaultEach: percent(vaultSafe(1)), revengeDays: REVENGE_DAYS, historyDays: HISTORY_DAYS,
   leaders: LEADERS.length, keys: KEYS, leaderLevel: LEADERS[0].levels[0], leaderWait: LEADER_FOES[0][0].wait / HOUR, guestNormal: GUEST_CATCH[0] * 100, guestHard: GUEST_CATCH[1] * 100, guestExtreme: GUEST_CATCH[2] * 100, orderEvery: ORDER.every, orderFury: ORDER.fury, orderWarning: ORDER.warning, orderPower: ORDER.power, orderDodge: percent(1 - ORDER.dodge),
   raidedOdds: percent(RAID_ODDS), humanCatch: percent(1 - HUMAN_CATCH), defender: DEFENDER, defendersMax: DEFENDERS_MAX, wallHuman: percent(1 - GUARD_TAKEN) + DEFENDER,
-  wantedLevel: WANTED_LEVELS[0], wantedDayTime: wantedFoe(0, 0, 0).seconds / 60, wantedWeekTime: wantedFoe(0, 1, 0).seconds / 60, bountyCoins: BOUNTY.coins, bountyLoot: BOUNTY.loot, bountyDay: BOUNTY.hours[0], bountyWeek: BOUNTY.hours[1], bountyMax: BOUNTY.max,
+  wantedLevel: WANTED_LEVELS[0], wantedDayTime: wantedFoe(WANTED_LEVELS[0], 0, 0).seconds / 60, wantedWeekTime: wantedFoe(WANTED_LEVELS[0], 1, 0).seconds / 60, dogeGap: DOGE_GAP, bountyCoins: BOUNTY.coins, bountyLoot: BOUNTY.loot, bountyDay: BOUNTY.hours[0], bountyWeek: BOUNTY.hours[1], bountyMax: BOUNTY.max,
   squad: SQUAD, campHours: CAMP_HOURS, campsOut: CAMPS_AT_ONCE, campEven: percent(EVEN), campEdge: percent(EDGE), campTop: CAMP_TOP, campLost: percent(LOST_SHARE),
   depth: DEPTH, costMin: costOf(GOALS[0]), costMax: costOf(DEPTH), pairFrom: PAIR_FROM, chestKills: CHEST_KILLS, firstTitle: TITLES[0].at,
   pieces: Object.keys(GEAR).length, variants: ALL_GEAR.length, slots: SLOTS.length, craftable: Object.keys(RECIPES).length, materials: Object.keys(MATERIALS).length, made: Object.keys(MADE).length,

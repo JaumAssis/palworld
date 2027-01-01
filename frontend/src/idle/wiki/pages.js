@@ -357,7 +357,8 @@ You can capture them with spheres, but it is harder: {humanCatch}% less chance t
 Criminosos **gigantes** com uma recompensa pela cabeça. Ficam no celular, em Batalhas, e abrem no nível {wantedLevel}. Não gastam ficha, e dá para chamar amigos.
 - **Procurado do dia:** muda às {claimHour}h de Brasília. A luta dura até {wantedDayTime} minutos.
 - **Chefão da semana:** muda no domingo, à meia-noite de Brasília. Tem bem mais vida, e a luta dura até {wantedWeekTime} minutos.
-- Você escolhe o nível da luta, entre os que já alcançou. Mais alto dá mais moedas e XP.
+- **Nível do dia:** você escolhe, entre os que já alcançou. Mais alto dá mais moedas e XP. Se ele for {dogeGap} níveis ou mais abaixo do seu, não vem o Dogecoin. No nível 153, por exemplo, o 150 dá, e o 90 não.
+- **Nível do chefão:** é sempre o seu, sem escolha. Leve poções, equipamento e, se precisar, amigos. Na sala de um amigo de nível bem menor, você ajuda, mas não ganha nada.
 - Cada um se vence uma vez. Se perder, dá para tentar de novo na hora.
 - Eles **não se capturam**.
 ## Recompensa
@@ -366,7 +367,8 @@ Vencer liga um efeito: {bountyCoins}% a mais de moedas e {bountyLoot}% a mais de
 **Giant** criminals with a price on their heads. They are on the phone, under Battles, and open at level {wantedLevel}. They cost no token, and you can call friends.
 - **Wanted of the day:** changes at {claimHour}:00 in Brasília. The fight lasts up to {wantedDayTime} minutes.
 - **Kingpin of the week:** changes on Sunday, at midnight in Brasília. They have much more health, and the fight lasts up to {wantedWeekTime} minutes.
-- You choose the level of the fight, among those you reached. A higher one gives more coins and XP.
+- **Level of the day:** you choose, among those you reached. A higher one gives more coins and XP. If it is {dogeGap} levels or more below yours, there is no Dogecoin. At level 153, for example, 150 gives it, and 90 does not.
+- **Level of the kingpin:** always yours, with no choice. Bring potions, equipment and, if needed, friends. In the room of a friend of a much lower level, you help, but earn nothing.
 - Each one can be beaten once. If you lose, you can try again right away.
 - They **cannot be captured**.
 ## Bounty
@@ -375,16 +377,16 @@ Winning turns on an effect: {bountyCoins}% more coins and {bountyLoot}% more ite
   server: {
     pt: ['Bônus do servidor', `
 Em alguns momentos, **todos** os jogadores ganham mais ao mesmo tempo. Quem liga é o admin do jogo, sem hora fixa.
-- Uma faixa no alto da tela mostra o que está valendo e quanto falta. Ele também ocupa um quadrado em Efeitos ativos.
-- Um bônus marcado para depois aparece na faixa até um dia antes, com o tempo que falta para começar.
+- Um letreiro em cima da tela, ao lado do nome do jogo, mostra o que está valendo e quanto falta. Com o mouse em cima, ele para. Ele também ocupa um quadrado em Efeitos ativos.
+- Um bônus marcado para depois aparece no letreiro até um dia antes, com o tempo que falta para começar.
 - Pode ser de XP, de moedas, de itens e peças deixados pelos Pals, de chance de captura, de chance de Lucky ou de chance de ovo.
 - Ele entra por cima do que você já tem: com 100% de XP, você ganha o dobro do que ganharia. Veja [[levels|Níveis]] e [[special|Lucky e Predadores]].
 - Dois ao mesmo tempo somam. A chance de captura nunca passa de {catchMax}%.
 - Vale só com o jogo aberto, e não aumenta prêmios fixos, como os das [[missions|missões]].`],
     en: ['Server bonus', `
 At times, **every** player earns more at once. The game admin turns it on, at no fixed hour.
-- A strip at the top of the screen shows what is on and how long is left. It also takes a square in Active effects.
-- A bonus set for later shows in the strip up to one day before, with the time left until it starts.
+- A sign at the top of the screen, next to the game name, shows what is on and how long is left. It stops with the mouse over it. It also takes a square in Active effects.
+- A bonus set for later shows in the sign up to one day before, with the time left until it starts.
 - It can be for XP, coins, items and pieces left by Pals, capture chance, Lucky chance or egg chance.
 - It goes on top of what you already have: with 100% XP, you earn double what you would. See [[levels|Levels]] and [[special|Lucky and Predators]].
 - Two at the same time add up. The capture chance never goes above {catchMax}%.

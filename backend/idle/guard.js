@@ -10,6 +10,7 @@ const { prepareSchema } = require('./schema');
 const { createTitles } = require('./titles');
 const { createBonuses } = require('./bonuses');
 
+const CLIMB_MS = 15 * 60 * 1000; // mais que a luta mais longa dos Procurados
 const RULES = ['balance', 'serverBonus', 'peopleRules', 'wantedRules', 'campRules', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
@@ -356,19 +357,23 @@ function createGuard(db) {
 
     // ---- Procurados: um por dia e um por semana, de um nível que a pessoa já tem. Sem internet na virada, dois ou mais podem chegar juntos.
     const { wanted } = next;
+    // O nível da luta é comparado com o da pessoa. Se ela subiu há pouco, a luta pode ter começado antes.
+    const climbing = now - (ledger.climb?.at ?? 0) < CLIMB_MS;
+    const lowest = climbing ? Math.min(prev.level, ledger.climb.was) : prev.level;
+    if (next.level > prev.level) ledger.climb = { was: lowest, at: now };
     let bountyHours = 0;
     let wantedWins = 0;
     [['day', 'dayRank'], ['week', 'weekRank']].forEach(([key, rank], grade) => {
       if (wanted[key] === prev.wanted[key]) return;
       const last = Math.max(ledger[`wanted_${key}`] ?? 0, prev.wanted[key]);
       const foe = r.wantedFoe(wanted[rank], grade, wanted[key]);
-      if (wanted[key] <= last || wanted[key] > r.periodOf(now + DAY, grade) || !foe || next.level < foe.level || tooStrong(foe.level)) refuse('wanted');
+      if (wanted[key] <= last || wanted[key] > r.periodOf(now + DAY, grade) || !foe || r.isHelp(foe, lowest) || next.level < foe.level || tooStrong(foe.level)) refuse('wanted');
       const times = Math.min(wanted[key] - last, Math.max(1, wanted[key] - r.periodOf(from, grade) + 1));
       ledger[`wanted_${key}`] = wanted[key];
       const worth = foe.reward * r.rarityBonus(foe.species) * times;
       extra.xp += r.xpOf(foe.level) * worth * more + 1;
       grant.wealth += r.coinsOf(foe.level) * worth * richer + 1;
-      for (let n = 0; n < times; n++) reward(foe.prizes, next.level);
+      for (let n = 0; n < times; n++) reward(r.prizesFor(foe, lowest), next.level);
       bountyHours += r.BOUNTY.hours[grade] * times;
       wantedWins += times;
     });

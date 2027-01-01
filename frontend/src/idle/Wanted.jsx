@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SPECIES, coinsOf, countersOf, rarityBonus, underLevel } from './balance'
-import { BOUNTY, WANTED_KINDS, WANTED_LEVELS, wantedFoe } from './wantedRules'
+import { BOUNTY, WANTED_KINDS, DOGE_GAP, givesDoge, levelsFor, ownLevel, prizesFor, wantedFoe } from './wantedRules'
 import { giftText } from './giftText'
 import { PAL_NAMES, useIdleText } from './strings'
 import Elements from './Elements'
@@ -8,12 +8,11 @@ import GiftArt from './GiftArt'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
 
-// O cartaz de um procurado: o do dia (grade 0) ou o chefão da semana (1), no nível que a pessoa escolher entre os que já alcançou.
+// O cartaz de um procurado: o do dia (grade 0) ou o chefão da semana (1), no nível da pessoa. No do dia, ela pode escolher outro.
 function Poster({ grade, game, fighter, blocked, onFight }) {
   const { t, num } = useIdleText()
-  const top = WANTED_LEVELS.findLastIndex((level) => level <= game.level)
-  const [rank, setRank] = useState(Math.max(0, top))
-  const foe = wantedFoe(rank, grade, game.wantedNow[grade])
+  const [picked, setPicked] = useState(null) // null: o mais alto
+  const foe = wantedFoe(picked ?? ownLevel(game.level), grade, game.wantedNow[grade])
   const { species, level } = foe
   const { el } = SPECIES[species]
   const done = game.wantedDone[grade]
@@ -26,19 +25,22 @@ function Poster({ grade, game, fighter, blocked, onFight }) {
       <div className="ph-poster-art"><PalSprite id={species} kind="predator" size={160} walking={!done} /></div>
       <strong>{PAL_NAMES[species]}</strong>
       <span className="ph-els"><Elements ids={el} /> {t('bring')} <Elements ids={countersOf(el)} /></span>
-      <label className="ph-select">{t('wantedLevel')}
-        <select value={rank} title={t('tipWantedLevel')} disabled={top < 0} onChange={(e) => setRank(Number(e.target.value))}>
-          {WANTED_LEVELS.slice(0, Math.max(1, top + 1)).map((one, n) => <option key={one} value={n}>{t('level')} {num(one)}</option>)}
-        </select>
-      </label>
+      {grade === 1
+        ? <span>{t('wantedLevel')}: <b>{t('level')} {num(level)}</b></span>
+        : <label className="ph-select">{t('wantedLevel')}
+          <select value={level} title={t('tipWantedLevel')} disabled={game.level < level} onChange={(e) => setPicked(Number(e.target.value))}>
+            {levelsFor(game.level).map((one) => <option key={one} value={one}>{t('level')} {num(one)}</option>)}
+          </select>
+        </label>}
       <small><Icon name="coin" size={14} alt={t('coins')} /> {num(Math.round(coinsOf(level) * foe.reward * rarityBonus(species)))} · {foe.seconds / 60} min</small>
       {pain > 1 && <small className="ph-pain">{t('painTaken')} ×{num(pain)} {t('painTimes')}</small>}
       <ul className="ph-leader-prizes" aria-label={t('rewards')}>
-        {foe.prizes.map((item) => <li key={item.kind} title={giftText(item, t)}><GiftArt item={item} /><span>{giftText(item, t)}</span></li>)}
+        {prizesFor(foe, game.level).map((item) => <li key={item.kind} title={giftText(item, t)}><GiftArt item={item} /><span>{giftText(item, t)}</span></li>)}
         <li><Icon name="wanted" size={36} /><span>{t('bounty')}, {BOUNTY.hours[grade]} {t('hours')}</span></li>
       </ul>
+      {!why && !givesDoge(foe, game.level) && <p className="ph-note">{t('wantedNoDoge').replace('{n}', num(game.level - DOGE_GAP))}</p>}
       {why && <p className="ph-note" role="status">{reason}</p>}
-      <button className="ph-btn" disabled={Boolean(why)} title={reason ?? `${t('fight')}: ${PAL_NAMES[species]}`} onClick={() => onFight(rank, grade)}><Icon name="swords" size={18} />{t('fight')} ({t('levelWord')} {num(level)})</button>
+      <button className="ph-btn" disabled={Boolean(why)} title={reason ?? `${t('fight')}: ${PAL_NAMES[species]}`} onClick={() => onFight(level, grade)}><Icon name="swords" size={18} />{t('fight')} ({t('levelWord')} {num(level)})</button>
     </article>
   )
 }

@@ -129,7 +129,7 @@ function cleanSave(raw) {
     statue: map(raw.statue, (n) => int(n, 0, 99), EFFIGY_KINDS), // nível de cada uma na estátua de Anubis
     ...(isObject(raw.bless) && { bless: { day: int(raw.bless.day, 0, 1e6), stat: id(raw.bless.stat) ?? '', tier: int(raw.bless.tier, 0, 5), until: int(raw.bless.until, 0, 1e14) } }),
     ...(isObject(raw.ritual) && { ritual: { fright: int(raw.ritual.fright, 0, 1e14), butcher: int(raw.ritual.butcher, 0, 1e14), scares: int(raw.ritual.scares, 0, 100) } }), // até quando valem os efeitos do Sacrifício, e quantas vezes o susto somou
-    ...(isObject(raw.wanted) && { wanted: { until: int(raw.wanted.until, 0, 1e14), day: int(raw.wanted.day, 0, 1e6), week: int(raw.wanted.week, 0, 1e6), dayRank: int(raw.wanted.dayRank, 0, 30), weekRank: int(raw.wanted.weekRank, 0, 30), wins: int(raw.wanted.wins, 0, 1e6) } }), // Procurados; guard.js confere
+    ...(isObject(raw.wanted) && { wanted: { until: int(raw.wanted.until, 0, 1e14), day: int(raw.wanted.day, 0, 1e6), week: int(raw.wanted.week, 0, 1e6), dayRank: int(raw.wanted.dayRank, 0, LEVEL_MAX), weekRank: int(raw.wanted.weekRank, 0, LEVEL_MAX), wins: int(raw.wanted.wins, 0, 1e6) } }), // Procurados; guard.js confere
     camps: map(raw.camps, (one) => ({ wins: int(one?.wins, 0, 1e6), until: int(one?.until, 0, 1e14), won: int(one?.won, 0, 1), pals: (Array.isArray(one?.pals) ? one.pals : []).slice(0, 3).map((n) => int(n, 0, 1e9)) }), 7), // Acampamentos
     leaders: map(raw.leaders, (n) => int(n, 0, 3), 9), // quantas dificuldades de cada líder já venceu
     guests: map(raw.guests, (n) => int(n, 0, 1), 9), // líderes capturados, que passeiam na base

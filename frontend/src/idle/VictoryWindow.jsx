@@ -11,7 +11,7 @@ import PixelText from './PixelText'
 // O fim de uma luta vencida contra um chefe ou um líder: o que ela deu. Tudo já está com a pessoa, e a caçada segue atrás da janela.
 export default function VictoryWindow({ victory, onClose }) {
   const { t, num } = useIdleText()
-  const { foe, seconds, friends, items, first, coins, xp, caught, person } = victory
+  const { foe, seconds, friends, items, first, coins, xp, caught, person, helping } = victory
   const { species, level } = foe
   const leader = LEADERS[foe.leader]
   const name = `${leader ? `${leader.name} ${t('and')} ` : ''}${PAL_NAMES[species]}`
@@ -34,7 +34,8 @@ export default function VictoryWindow({ victory, onClose }) {
         </ul>
         {first && <p className="ph-win-first">{t('winFirst')}</p>}
         {friends.length > 0 && <p className="ph-note">{t('winWith')} {friends.join(', ')}</p>}
-        {foe.group === 'wanted' && <p className="ph-win-first"><Icon name="wanted" size={24} /> {t('bountyWon').replace('{n}', BOUNTY.hours[foe.wanted])}</p>}
+        {helping && <p className="ph-note">{t('wantedHelped')}</p>}
+        {foe.group === 'wanted' && !helping && <p className="ph-win-first"><Icon name="wanted" size={24} /> {t('bountyWon').replace('{n}', BOUNTY.hours[foe.wanted])}</p>}
         <h3>{t('winLoot')}</h3>
         {loot.length > 0
           ? <ul className="ph-win-loot">{loot.map((item, n) => <li key={n} className="ph-card" style={{ '--n': n }}><GiftArt item={item} /> <strong>{giftText(item, t)}</strong></li>)}</ul>

@@ -4,6 +4,7 @@ import { LEADERS } from './leaderRules'
 import { PARTY_MAX, foeOf } from './partyRules'
 import { errorText, loadFriends } from './social'
 import { PAL_NAMES, palName, useIdleText } from './strings'
+import { DOGE_GAP, givesDoge, isHelp } from './wantedRules'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
 import TrainerSprite from './TrainerSprite'
@@ -94,6 +95,8 @@ export default function Room({ engine, game, party, state }) {
   const waiting = members.some((member) => member.why || (!member.host && !member.ready))
   const free = PARTY_MAX - 1 - members.length
   const stateOf = (member) => t(member.why ? `other_${member.why}` : member.host ? 'roomLeads' : member.ready ? 'roomReady' : 'roomNotReady')
+  const enemy = foe.which === 'wanted' && foeOf(foe)
+  const less = enemy && (isHelp(enemy, game.level) ? t('wantedHelp') : !givesDoge(enemy, game.level) && t('wantedNoDoge').replace('{n}', game.level - DOGE_GAP))
   const blocked = why ? `${t(why)}${why === 'foeLevel' ? `: ${foeOf(foe).level}` : ''}` : null
   return (
     <>
@@ -109,6 +112,7 @@ export default function Room({ engine, game, party, state }) {
           </li>
         ))}
       </ul>
+      {less && <p className="ph-note">{less}</p>}
       {message && <p className="ph-chat-error" role="alert">{t(message)}</p>}
       {blocked && <p className="ph-note" role="status">{blocked}</p>}
       {why === 'dungeonFromBase' && <button className="ph-btn" title={t('tip_base')} onClick={() => engine.goBase()}><Icon name="base" size={24} />{t('goToBase')}</button>}

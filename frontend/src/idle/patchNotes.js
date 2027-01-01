@@ -2,6 +2,11 @@
 // topo, com a data em AAAA-MM-DD e o texto nos dois idiomas.
 export const PATCH_NOTES = [
   {
+    date: '2027-01-01',
+    pt: ['Procurados: o chefão da semana ficou mais forte e agora é sempre do seu nível. No do dia você ainda escolhe, e há uma opção nova perto do seu nível; mas, 10 níveis ou mais abaixo do seu, não vem o Dogecoin.', 'Bônus do servidor: o aviso agora passa em um letreiro, ao lado do nome do jogo, e não cobre mais o mapa.'],
+    en: ['Wanted: the kingpin of the week is stronger and is now always at your level. You still choose the level of the one of the day, with a new option close to yours; but 10 levels or more below yours gives no Dogecoin.', 'Server bonus: the notice now runs on a sign next to the game name, and no longer covers the map.'],
+  },
+  {
     date: '2026-12-31',
     pt: [
       'Votos: o botão Votar, em cima da tela, abre a votação no site IdleHub. Cada voto, um a cada 24 horas, dá 1 Orbe de Dragão Valioso, a moeda nova que aparece embaixo dos Dogecoins.',

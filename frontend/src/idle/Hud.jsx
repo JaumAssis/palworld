@@ -107,7 +107,7 @@ function TopBar({ game, open, people, onOpen, onNews }) {
   return (
     <header className="pl-top ph-top" data-tour="top">
       <Link className="pl-brand" to="/idle" title={t('home')} aria-label={t('home')}><PixelTitle /></Link>
-      <p className="ph-fan">{site('fanDisclaimer')}</p>
+      <EventBanner events={game.events} />
       <div className="ph-chips">
         <p className="ph-chip" title={t('onlineNow')}><SphereIcon id="pal" size={28} /><strong>{num(people)}</strong> {t('online')}</p>
         <button className={`ph-chip ph-gift${game.gift.ready ? ' ph-gift-ready' : ''}`} title={t(game.gift.ready ? 'tipGiftReady' : 'tipDailyGift')} aria-label={t('dailyGift')} aria-pressed={open === 'dailyGift'} onClick={() => onOpen(open === 'dailyGift' ? null : 'dailyGift')}>
@@ -677,7 +677,6 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
     <>
     <main className={['ph-hud', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
       <TopBar game={game} open={open} people={people} onOpen={setOpen} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
-      <EventBanner events={game.events} />
       <div className="ph-stage">
         <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onStorage={openStorage} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
           <nav className="ph-dock" data-tour="menu">

@@ -38,15 +38,6 @@
 /* Barra do topo: a mesma da página inicial, com os recursos */
 .ph-hud .ph-top { position: relative; flex: none; }
 .ph-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-/* O aviso de projeto de fã: ao lado do nome do jogo; sem espaço ali, em uma faixa própria no pé da barra. */
-.ph-fan { flex: 1 1 0; min-width: 0; max-width: 640px; margin: 0 auto; color: var(--cream); font-size: 12px; line-height: 14px; text-align: center; text-wrap: balance; }
-@media (max-width: 1750px) {
-  .ph-hud .ph-top { height: 84px; padding-bottom: 20px; }
-  .ph-fan { position: absolute; right: 24px; bottom: 4px; left: 24px; max-width: none; }
-}
-@media (max-width: 1250px) {
-  .ph-hud .ph-top { height: 98px; padding-bottom: 34px; }
-}
 .ph-chip { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 10px; color: var(--soft); background: var(--well); box-shadow: inset 0 0 0 2px var(--blue); white-space: nowrap; }
 .ph-chip strong { color: var(--cream); font-size: 15px; font-variant-numeric: tabular-nums; }
 
@@ -79,10 +70,17 @@
 .ph-news-btn:hover { background: #2859b4; }
 .ph-leave-error { position: absolute; top: 100%; right: 28px; z-index: 1; padding: 6px 10px; background: var(--deep); }
 
-/* Bônus do servidor: uma faixa entre a barra e o mapa. */
-.ph-hud .ph-events { flex: none; }
-.ph-events li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; padding: 4px 12px; color: var(--ink); background: var(--sun); border-bottom: 2px solid var(--gold); font-size: 14px; text-align: center; overflow-wrap: anywhere; }
-.ph-events .ph-event-soon { color: var(--cream); background: var(--blue); }
+/* O letreiro dos bônus do servidor: o texto entra pela direita e some na esquerda. */
+.ph-sign { position: relative; flex: 1 1 0; min-width: 120px; height: 40px; overflow: hidden; container-type: inline-size; background: var(--well); border: 2px solid var(--gold); }
+.ph-hud .ph-events { display: flex; align-items: center; gap: 48px; width: max-content; height: 100%; color: var(--sun); font-size: 15px; white-space: nowrap; animation: ph-sign 20s linear infinite; }
+.ph-events li { display: flex; align-items: center; gap: 14px; }
+.ph-events .ph-event-soon { color: var(--soft); }
+.ph-sign:hover .ph-events { animation-play-state: paused; }
+@keyframes ph-sign { from { transform: translateX(100cqw); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ph-sign { overflow-x: auto; scrollbar-width: thin; }
+  .ph-hud .ph-events { padding: 0 12px; animation: none; }
+}
 
 /* Mapa e colunas */
 .ph-stage { position: relative; flex: 1; min-height: 0; }
@@ -673,7 +671,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 @media (max-width: 899px) {
   .ph-hud .ph-top { flex-wrap: wrap; gap: 8px 12px; height: auto; padding: 10px 14px; }
   .ph-chips { order: 1; width: 100%; margin: 0; gap: 6px; }
-  .ph-fan { position: static; flex: none; order: 2; width: 100%; }
+  .ph-sign { flex: none; order: 2; width: 100%; height: 32px; }
   .ph-chip { padding: 3px 7px; }
 }
 @media (max-width: 640px) {
@@ -738,7 +736,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
   .ph-slot-move { padding: 9px; }
   .ph-sorts .ph-btn, .ph-market-tools :is(input, select) { min-height: 40px; }
 }
-.ph-immersive :is(.ph-top, .ph-events, .ph-col, .ph-dock) { display: none; }
+.ph-immersive :is(.ph-top, .ph-col, .ph-dock) { display: none; }
 .ph-leave-immersive { position: absolute; top: 16px; right: 16px; }
 
 /* Configurações */

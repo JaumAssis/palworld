@@ -101,8 +101,10 @@ Fica no celular, em Batalhas.
   - São 32 criminosos, que vão se revezando. É igual para todos.
   - Quando a luta começa, ele cresce até ficar gigante, com a aura vermelha
     dos Pals predadores. Fiz a aura em cima do desenho de cada um.
-  - A pessoa escolhe o nível da luta, entre os que já alcançou, do 10 ao
-    5.000 (números meus).
+  - No do dia, a pessoa escolhe o nível da luta. Com 10 níveis ou mais abaixo
+    do dela, não vem o Dogecoin.
+  - O da semana é sempre no nível da pessoa. Na sala de um amigo de nível bem
+    menor, ela ajuda, mas não ganha nada.
   - Dá para chamar amigos. Não gasta ficha. Se perder, tenta de novo na hora.
   - Cada um se vence uma vez: um por dia e um por semana.
   - Não se capturam.

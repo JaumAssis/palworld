@@ -140,7 +140,7 @@ function createParties(db, banOf, onStart = () => {}) {
     },
     create(playerId, { foe }) {
       if (!isObject(foe) || !WHICH.includes(foe.which)) fail('party_gone');
-      const room = { id: crypto.randomUUID(), host: playerId, started: false, members: new Map(), foe: { which: foe.which, n: int(foe.n, 0, 100), grade: int(foe.grade, 0, 2) } };
+      const room = { id: crypto.randomUUID(), host: playerId, started: false, members: new Map(), foe: { which: foe.which, n: int(foe.n, 0, foe.which === 'wanted' ? 99999 : 100), grade: int(foe.grade, 0, 2) } };
       join(room, playerId);
       rooms.set(room.id, room);
       room.timer = setTimeout(() => closeRoom(room, 'party_closed'), LOBBY_MS);

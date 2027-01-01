@@ -22,7 +22,7 @@ import { isOn, sumOf, withServer } from './serverBonus.js'
 import { FORT, FORT_MAX, POSTS, RAID_LEVEL, canUpgrade, fortCost, fortLevel, needsGuard, thiefEnd, thiefLoss } from './raidRules.js'
 import { foeOf, partyForce } from './partyRules.js'
 import { DEFENDERS_MAX, nightOf, pairAt, raidedAt } from './peopleRules.js'
-import { GROW_SECONDS, beatenOn, bountyBonus, bountyLeft, loadWanted, newWanted, periodOf, wonWanted } from './wantedRules.js'
+import { GROW_SECONDS, beatenOn, bountyBonus, bountyLeft, loadWanted, newWanted, periodOf, isHelp, prizesFor, wonWanted } from './wantedRules.js'
 import { CAMPS_AT_ONCE, CAMP_MS, SQUAD, awayPals, campChance, campOf, campPrize, loadCamps } from './campRules.js'
 import { autoSells, keepsPal, loadKeep, newKeep } from './keepRules.js'
 import { FOE_HIT, HUNT_CHECK, MOVE_GAP, RATE_FROM, RATE_WINDOW, RETURN_SECONDS, SPAWN_EVERY, TALLIES, forecast, loadAreas, nextHunt, rankHunts, wildLevels } from './huntRules.js'
@@ -619,7 +619,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     const foe = foeOf({ which, n, grade }, now())
     if (!foe || foe.floor > save.tower + 1 || (which === 'leaders' && lockOf(save.leaders, n, grade))) return 'foeLocked'
     if (!foe.floor && save.level < foe.level) return 'foeLevel'
-    if (which === 'wanted' && beatenOn(save.wanted, now(), grade)) return grade === 1 ? 'wantedWeek' : 'wantedDay'
+    if (which === 'wanted' && !isHelping(foe) && beatenOn(save.wanted, now(), grade)) return grade === 1 ? 'wantedWeek' : 'wantedDay'
     if (waitOf(foe) > 0) return 'foeResting'
     return which === 'boss' && save.tokens < 1 ? 'noToken' : null
   }
@@ -981,13 +981,18 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   // Quando o chefe aceita luta de novo, em ms. 0 = agora.
   const waitOf = (foe) => Math.max(0, (save.bossAt[foe.key] ?? 0) - now())
 
+  // No chefão da semana abaixo do próprio nível, na sala de um amigo: a pessoa luta junto, mas não ganha nada.
+  const isHelping = (foe) => isHelp(foe, save.level)
+
   function startBattle(foe) {
     throws.forEach(resolveThrow) // esfera no ar não se perde
     save.base = false
     clearScene()
-    battle = { foe, left: foe.seconds, won: false, spoils: { items: [] } }
+    const helping = isHelping(foe)
+    if (foe.wanted !== undefined) foe = { ...foe, prizes: prizesFor(foe, save.level) } // o nível que conta é o do começo da luta
+    battle = { foe, left: foe.seconds, won: false, spoils: { items: [], helping } }
     victory = null
-    wilds = [{ ...makeWild({ pool: party ? 'boss' : undefined, species: foe.species, level: foe.level, hpTimes: foe.hpTimes, atkTimes: foe.atkTimes, reward: foe.reward }), boss: true, x: hero.x + 260, y: hero.y, ...(foe.wanted !== undefined && { look: 'predator', grown: 0 }) }]
+    wilds = [{ ...makeWild({ pool: party ? 'boss' : undefined, species: foe.species, level: foe.level, hpTimes: foe.hpTimes, atkTimes: foe.atkTimes, reward: helping ? 0 : foe.reward }), boss: true, x: hero.x + 260, y: hero.y, ...(foe.wanted !== undefined && { look: 'predator', grown: 0 }) }]
     if (foe.leader !== undefined) Object.assign(battle, { leader: { x: hero.x + 340, y: hero.y - 8, dir: 'left', moving: false }, order: null, orderIn: ORDER.every })
   }
 
@@ -1071,9 +1076,11 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     battle.won = true
     battle.order = null
     if (foe.wanted !== undefined) {
-      save.wanted = wonWanted(save.wanted, foe.wanted, foe.rank, now())
-      battle.spoils.items.push(...foe.prizes.map(giveReward))
-      redress()
+      if (!battle.spoils.helping) {
+        save.wanted = wonWanted(save.wanted, foe.wanted, foe.level, now())
+        battle.spoils.items.push(...foe.prizes.map(giveReward))
+        redress()
+      }
     } else save.bossAt[foe.key] = now() + foe.wait
     if (foe.floor) track('tower')
     if (foe.floor > save.tower) {
