@@ -7,6 +7,10 @@ import { SPECIES } from './src/idle/species.js'
 import { HUMANS } from './src/idle/humans.js'
 import { PAGE, SITE } from './src/idle/page.js'
 
+// Arquivos de public/ que vão para o site. Os outros são do jogo de cartas, que está desligado (veja src/App.jsx).
+// Para religar o jogo de cartas, troque por: const PUBLIC_FILES = null, e o Vite volta a copiar a pasta inteira.
+const PUBLIC_FILES = ['robots.txt', 'sitemap.xml', 'palidle-aba.png', 'palidle-icone-192.png', 'palidle-capa.png']
+
 // Os sprites do Palidle ficam em todos/. Este plugin publica em /__palidle/ só os que o jogo usa
 // (a lista abaixo); o resto da pasta não vai para o site.
 function palidleSprites() {
@@ -36,6 +40,7 @@ function palidleSprites() {
       const folder = join(dir, '__palidle')
       mkdirSync(folder, { recursive: true })
       for (const name of files.keys()) copyFileSync(pathOf(name), join(folder, `${name}.png`))
+      for (const name of PUBLIC_FILES ?? []) copyFileSync(fileURLToPath(new URL(`public/${name}`, import.meta.url)), join(dir, name))
     },
     configureServer(server) {
       server.middlewares.use('/__palidle', (req, res, next) => {
@@ -90,7 +95,10 @@ function palidlePage() {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        this.emitFile({ type: 'asset', fileName: 'idle/index.html', source: idleHtml(String(bundle['index.html'].source)) })
+        const page = idleHtml(String(bundle['index.html'].source))
+        this.emitFile({ type: 'asset', fileName: 'idle/index.html', source: page })
+        // O jogo de cartas está desligado e a / leva ao Palidle, então ela também se apresenta como Palidle.
+        if (PUBLIC_FILES) bundle['index.html'].source = page
       },
     },
   }
@@ -100,5 +108,5 @@ function palidlePage() {
 export default defineConfig({
   plugins: [react(), palidleSprites(), palidlePage()],
   // Não calcula o tamanho compactado de cada arquivo no fim do build: era só informação e gastava memória.
-  build: { reportCompressedSize: false },
+  build: { reportCompressedSize: false, copyPublicDir: !PUBLIC_FILES },
 })
