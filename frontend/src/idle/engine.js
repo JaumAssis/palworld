@@ -6,12 +6,13 @@ import {
   MOVE_DIVISOR, SHARED_XP, MOVE_SLOTS, defenseOf, gameClock, hasOldTalents, hitEvery, learnedMoves, maxHpOf, moveWait, movesOf, palStats, rareShare, rarityBonus, rollTalents, talentsOf, typeMult, toggleMove, underLevel, wildAttack, wildHp, xpOf, xpToNext,
 } from './balance.js'
 import { climateOf } from './climate.js'
+import { skyBoost, skyLeft, skyOf } from './sky.js'
 import { canCraft, recipeOf, timesFor } from './craftRules.js'
 import { BOX_TOP, SPACE, SPACES, canExpand, spaceCost, spaceLevel, spaceOf, spaceTop } from './storageRules.js'
 import { MADE } from './gear/recipes.js'
 import { MOVES } from './moves.js'
 import { ORIGINAL, cleanLook, cleanNick } from './look.js'
-import { isSkin, loadSkins } from './skins.js'
+import { SKIN_PRICES, isSkin, loadSkins } from './skins.js'
 import { CHEST_KILLS, GOALS, chestOf, costOf, dungeonOn, foeOn, isBossFloor, loadDungeon, needOn, newDungeon } from './dungeonRules.js'
 import { GUEST_CATCH, LEADERS, LEADER_FOES, ORDER, loadGuests, loadLeaders, lockOf } from './leaderRules.js'
 import { createGuests, stepGuests } from './guests.js'
@@ -240,7 +241,7 @@ function loadSave(storage, now, random) {
   save.xp = int(raw.xp, 0, xpToNext(save.level) - 1, 0)
   save.coins = int(raw.coins, 0, 1e12, 0)
   save.doge = int(raw.doge, 0, 1e12, 0)
-  save.orbs = int(raw.orbs, 0, 1e9, 0) // Orbes de Dragão Valiosos; só chegam por presente do servidor
+  save.orbs = int(raw.orbs, 0, 1e9, 0) // Orbes de Dragão Valiosos; só chegam por presente do servidor, e quem confere o gasto é guard.js
   // Antes havia um tipo só de esfera, guardado como número.
   const bag = typeof raw.spheres === 'number' ? { pal: raw.spheres } : raw.spheres
   for (const id of SPHERE_IDS) save.spheres[id] = int(bag?.[id], 0, 1e6, 0)
@@ -407,7 +408,8 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   const heroSpeed = () => SPECIES[pal().species].speed * (1 + bonus.speed / 100)
   const waitFor = (id) => Math.max(0, (readyAt.get(`${save.active}:${id}`) ?? 0) - clockTime)
   const basePower = () => palStats(pal(), save.caught[pal().species]).power * (1 + bonus.atk / 100) * (1 - frightLoss(ritual(), now()) / 100)
-  const attackPower = () => basePower() * (1 - climate().loss / 100)
+  const skyFor = (one) => skyBoost(skyOf(now()), one.species) // o clima do dia
+  const attackPower = () => basePower() * (1 - climate().loss / 100) * skyFor(pal())
 
   // Para as contas de huntRules.js: quem luta, e o resto que muda o ritmo.
   const fighter = () => ({ pal: pal(), power: basePower(), life: maxHp() })
@@ -452,6 +454,15 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     for (const { id, goal } of missions.filter((mission) => mission.kind === kind)) count[id] = Math.min(goal, (count[id] ?? 0) + 1)
   }
 
+  // As missões de PvP: o servidor conta, e aqui só se copia o que é do dia e da semana em andamento.
+  let pvp = null
+  function countPvp() {
+    const { day, week, count } = save.missions
+    for (const { id, group, kind, goal } of missions.filter(({ type }) => type === 'pvp')) {
+      if (group === 'daily' ? pvp.day === day : pvp.week === week) count[id] = Math.min(goal, pvp[group][kind] ?? 0)
+    }
+  }
+
   // Entrega um item do prêmio e devolve o que a pessoa recebeu: o elemento do ovo é sorteado aqui.
   function giveReward(item) {
     const got = item.kind === 'egg' ? { kind: 'egg', id: drawEgg(item.rare, random), amount: item.amount } : item
@@ -471,7 +482,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (done[mission.id] || !(count[mission.id] >= mission.goal)) return null
     done[mission.id] = 1
     const reward = rewardOf(mission, save.level).map(giveReward)
-    if (mission.group === 'daily') track('daily')
+    if (mission.group === 'daily' && mission.type === 'hunt') track('daily')
     return reward
   }
 
@@ -676,6 +687,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       place: place(),
       clock: gameClock(now()),
       climate: climate(),
+      sky: { id: skyOf(now()), left: skyLeft(now()) * 60 }, // segundos
       victory,
       battle: battle && { ...battle, spinning: throws.length > 0, order: battle.order && { ...battle.order }, left: Math.max(0, Math.ceil(battle.left)), hp: life.hp, maxHp: life.max },
       party: party && { out: party.out, others: party.others.map(({ nick, species, kind, level, hp, out, gone }) => ({ nick, species, kind, level, hp, out, gone })) },
@@ -1273,12 +1285,12 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (run()) countFloor()
   }
 
-  const hit = (power, elements, to) => Math.max(1, Math.round((power / defenseOf(to)) * typeMult(elements, SPECIES[to.species].el) * (0.85 + random() * 0.3)))
+  const hit = (power, elements, to) => Math.max(1, Math.round((power / (defenseOf(to) * skyFor(to))) * typeMult(elements, SPECIES[to.species].el) * (0.85 + random() * 0.3)))
 
   // O que o equipamento muda: mais dano com o melhor elemento do golpe e menos dano recebido.
   const best = (by, elements) => Math.max(0, ...elements.map((el) => by[el] ?? 0))
   const strike = (power, elements) => hit(power * (1 + best(bonus.el, elements) / 100), elements, target)
-  const suffer = (power, elements) => hit((power * (1 - best(bonus.res, elements) / 100)) / (1 + bonus.def / 100), elements, pal())
+  const suffer = (power, elements) => hit((power * skyFor(target) * (1 - best(bonus.res, elements) / 100)) / (1 + bonus.def / 100), elements, pal())
 
   // O Pal em campo leva o dano e, sem vida, desmaia.
   function hurt(damage, color = '#ff7a6b') {
@@ -1716,7 +1728,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       return () => listeners.delete(fn)
     },
     getSnapshot: () => snapshot,
-    getScene: () => ({ hero, trainer, avatar: save.trainer, look: dressed, title: save.title, leader: battle?.leader && { ...battle.leader, id: LEADERS[battle.foe.leader].id }, wilds, throws, bursts, floats, blasts, active: pal()?.species, kind: pal()?.kind, allies: party ? party.others.filter(({ gone }) => !gone) : [], guests: save.base ? guests : [], hunt: place(), maxHp: save.active ? maxHp() : 1 }),
+    getScene: () => ({ hero, trainer, avatar: save.trainer, look: dressed, title: save.title, leader: battle?.leader && { ...battle.leader, id: LEADERS[battle.foe.leader].id }, wilds, throws, bursts, floats, blasts, active: pal()?.species, kind: pal()?.kind, allies: party ? party.others.filter(({ gone }) => !gone) : [], guests: save.base ? guests : [], hunt: place(), sky: skyOf(now()), maxHp: save.active ? maxHp() : 1 }),
     persist,
     tick(seconds) {
       if (!save.active) return
@@ -1809,6 +1821,13 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       addMaterial(id, MADE[id].gives * times)
       commit()
       return true
+    },
+    buySkin(id) {
+      const price = SKIN_PRICES[id]
+      if (!price || save.skins.includes(id) || save.orbs < price) return
+      save.orbs -= price
+      save.skins = loadSkins([...save.skins, id])
+      commit()
     },
     // A skin em uso. Vazio, nenhuma: volta a aparecer a roupa vestida.
     setSkin(id) {
@@ -1919,6 +1938,13 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       const mission = missions.find((one) => one.id === id)
       const got = mission && pay(mission)
       if (!got) return
+      showEggs(got)
+      commit()
+    },
+    // Tudo o que já está completo, de uma vez. As diárias vêm antes: contam para uma das semanais.
+    claimAll() {
+      const got = missions.flatMap((mission) => pay(mission) ?? [])
+      if (got.length === 0) return
       showEggs(got)
       commit()
     },
@@ -2072,6 +2098,12 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       voteCount = count
       publish()
     },
+    setPvp(next) {
+      if (!next || !save.active) return
+      pvp = next
+      countPvp()
+      publish()
+    },
     setGuild(level) {
       if (level === guildLevel) return
       guildLevel = level
@@ -2163,7 +2195,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       const { wins = 0, until = 0 } = save.camps[id] ?? {}
       if (!camp || save.level < camp.open || until > 0 || pals.length === 0 || pals.length !== ids.length || pals.length > SQUAD) return
       if (Object.values(save.camps).filter((one) => one.until > 0).length >= CAMPS_AT_ONCE) return
-      const won = random() < campChance(id, wins, pals, save.caught) ? 1 : 0
+      const won = random() < campChance(id, wins, pals, save.caught, skyOf(now())) ? 1 : 0
       save.camps = { ...save.camps, [id]: { wins, until: now() + CAMP_MS, won, pals: pals.map((p) => p.id) } }
       commit()
     },

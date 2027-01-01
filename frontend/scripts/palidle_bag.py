@@ -323,8 +323,39 @@ def chest():
     return a
 
 
+def wardrobe():
+    """Guarda-roupa aberto, com roupas no cabide."""
+    a = Art()
+    full = lambda tone: np.full((H, W), tone)
+    dark = ramp('#1c1420', '#2c1e28', '#3e2a30')
+    a.fill(poly([(23, 6), (65, 6), (65, 58), (23, 58)]), WOOD, full(0.55))
+    a.fill(poly([(26, 11), (62, 11), (62, 52), (26, 52)]), dark, full(0.4))
+    a.fill(poly([(20, 3), (68, 3), (66, 9), (22, 9)]), WOOD, full(0.85))
+    a.fill(poly([(25, 53), (63, 53), (63, 57), (25, 57)]), WOOD, full(0.3))
+    a.flat(line([(26, 15), (61, 15)]), STEEL[3])
+    a.flat(line([(26, 16), (61, 16)]), STEEL[1])
+    black, white = ramp('#14141e', '#2a2a38', '#44445a', '#66667c'), ramp('#8a96b4', '#c4cede', '#eef2f8', '#ffffff')
+    clothes = [(31, ramp('#1a418c', '#2f6cc0', '#5ca0e8', '#9ccaf8'), None), (44, black, white), (57, ramp('#8a4a1e', '#c87c28', '#f0ac3c', '#ffe08a'), None)]
+    for x, colors, apron in clothes:
+        a.flat(line([(x, 14), (x, 19)]), STEEL[2])
+        wide = 7 if apron is not None else 5
+        a.fill(poly([(x - 5, 21), (x, 18), (x + 5, 21), (x + 4, 30), (x + wide, 46), (x - wide, 46), (x - 4, 30)]), colors)
+        if apron is not None:
+            a.fill(poly([(x - 2, 23), (x + 3, 23), (x + 4, 41), (x - 3, 41)]), apron, full(0.8))
+            a.flat(line([(x - 6, 45), (x + 6, 45)]), apron[3])
+            a.flat(ellipse(x, 21, 2.4, 1.4), (210, 70, 76))
+    for s in (-1, 1):
+        x0, x1 = 44 + s * 21, 44 + s * 37
+        a.fill(poly([(x0, 7), (x1, 3), (x1, 62), (x0, 58)]), WOOD, full(0.62 if s < 0 else 0.4))
+        for top, low in ((11, 30), (35, 54)):
+            a.flat(edge(poly([(x0 + s * 3, top), (x1 - s * 3, top - 2), (x1 - s * 3, low + 1), (x0 + s * 3, low)])), WOOD[0])
+        a.fill(ellipse(x1 - s * 3.4, 33, 1.7, 1.7), GOLD, full(0.8))
+    a.flat(edge(a.px[..., 3] > 0), INK)
+    return a
+
+
 if __name__ == '__main__':
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for name, draw in dict(items=items, hatchery=hatchery, sacrifice=sacrifice, bless=bless, chest=chest).items():
+    for name, draw in dict(items=items, hatchery=hatchery, sacrifice=sacrifice, bless=bless, chest=chest, wardrobe=wardrobe).items():
         draw().save(out / f'{name}.png')

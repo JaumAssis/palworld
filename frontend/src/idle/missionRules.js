@@ -1,6 +1,7 @@
 import { coinsOf } from './balance.js'
 
-// Missões diárias e semanais: só as regras. Quem conta o progresso e entrega o prêmio é engine.js.
+// Missões diárias e semanais, de caçada e de PvP: só as regras. Quem conta a caçada e entrega o prêmio é engine.js; as lutas contra outros
+// jogadores são contadas pelo servidor (backend/idle/pvpCounts.js).
 // As fichas de chefe (token), que pagam o Boss e as Masmorras, vêm da semanal mais difícil e de uma das diárias.
 const DAY = 24 * 60 * 60 * 1000
 const BRASILIA = 3 * 60 * 60 * 1000 // tudo segue a hora de Brasília, igual para todos
@@ -21,7 +22,7 @@ export const eventWeekOf = (day) => Math.floor((day + 4) / 7)
 export const eventLeft = (now) => Math.ceil((((eventWeekOf(dayOf(now)) + 1) * 7 - 4) * DAY + BRASILIA - now) / 60000)
 
 // kind é o que conta (engine.js, track). kills: moedas de quantos selvagens do nível do jogador.
-const mission = (group, kind, goal, { kills = 0, items = [], hard = false }) => ({ id: `${group[0]}_${kind}`, group, kind, goal, kills, items, hard })
+const mission = (group, kind, goal, { kills = 0, items = [], hard = false, type = 'hunt' }) => ({ id: `${group[0]}_${kind}`, group, type, kind, goal, kills, items, hard })
 export const DAILY = [
   mission('daily', 'defeat', 500, { kills: 400 }),
   mission('daily', 'night', 250, { items: [{ kind: 'doge', amount: 1 }] }),
@@ -41,6 +42,27 @@ export const WEEKLY = [
   mission('weekly', 'defeat', 12000, { items: [{ kind: 'token', amount: 2 }], hard: true }), // a mais difícil: a única semanal com fichas
 ]
 
+// As de PvP. Não dão XP nem ficha de chefe. kind é o que pvpDeeds.js conta: PvP, Arena e Invasão.
+export const MISSION_TYPES = ['hunt', 'pvp']
+const pvp = (group, kind, goal, prize) => mission(group, kind, goal, { ...prize, type: 'pvp' })
+export const DAILY_PVP = [
+  pvp('daily', 'duel', 3, { kills: 100 }),
+  pvp('daily', 'down', 10, { items: [{ kind: 'sphere', id: 'ultra', amount: 3 }] }),
+  pvp('daily', 'duelWin', 2, { items: [{ kind: 'doge', amount: 1 }] }),
+  pvp('daily', 'raid', 2, { items: [{ kind: 'potion', id: 'full', amount: 2 }] }),
+  pvp('daily', 'skyWin', 1, { items: [{ kind: 'boost', id: 'capture', amount: 30 }] }),
+]
+export const DAILY_PVP_COUNT = 3
+export const WEEKLY_PVP = [
+  pvp('weekly', 'duel', 20, { kills: 600 }),
+  pvp('weekly', 'duelWin', 8, { items: [{ kind: 'doge', amount: 5 }] }),
+  pvp('weekly', 'down', 60, { items: [{ kind: 'sphere', id: 'legendary', amount: 5 }] }),
+  pvp('weekly', 'mixWin', 3, { items: [{ kind: 'boost', id: 'capture', amount: 120 }] }),
+  pvp('weekly', 'raidWin', 4, { items: [{ kind: 'egg', amount: 1 }] }),
+]
+export const MIX = 5 // elementos diferentes no time, para a missão mixWin
+const pvpOn = (day) => Array.from({ length: DAILY_PVP_COUNT }, (_, n) => DAILY_PVP[(day * 2 + n) % DAILY_PVP.length])
+
 // Uma das diárias dá também DAILY_TOKENS fichas: a mais difícil do dia, menos um dia a cada OTHER_EVERY, em que é outra.
 export const DAILY_TOKENS = 2
 const OTHER_EVERY = 5
@@ -53,8 +75,8 @@ function dailyOn(day) {
 }
 
 // As do dia são as mesmas para todo mundo e mudam a cada dia.
-export const missionsOn = (day) => [...dailyOn(day), ...WEEKLY]
-export const MISSION_IDS = [...DAILY, ...WEEKLY].map(({ id }) => id)
+export const missionsOn = (day) => [...dailyOn(day), ...pvpOn(day), ...WEEKLY, ...WEEKLY_PVP]
+export const MISSION_IDS = [...DAILY, ...DAILY_PVP, ...WEEKLY, ...WEEKLY_PVP].map(({ id }) => id)
 
 // Presente diário: um por dia, em sequência; depois do último, recomeça. Quem falta continua de onde parou.
 // O progresso guarda { day, step }: o dia (claimDayOf) do último presente e quantos já foram desta volta.

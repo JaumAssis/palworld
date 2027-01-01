@@ -71,7 +71,7 @@ function wallHp(save) {
 // O cenário vai de 0, a torre, a 20, de onde vêm os invasores. y é a distância da câmera.
 const SPOTS = { wall1: [7.2, -0.6], wall2: [7.6, 0.7], tower1: [1.4, -0.4], tower2: [2.6, 0.6], patrol: [9.4, 0.1] }
 export const WALL_AT = 4.6
-export function raidSetup(raider, owner, seed) {
+export function raidSetup(raider, owner, seed, sky) {
   const wall = fortLevel(owner, 'wall')
   const guards = guardOf(owner)
   const patrol = guards.find(([post]) => post === 'patrol')?.[1]
@@ -84,11 +84,11 @@ export function raidSetup(raider, owner, seed) {
     patrol: () => ({}),
   }
   return {
-    seed, limit: RAID_TIME, holds: 1, tower: tierOf(fortLevel(owner, 'tower')), wall: tierOf(wall),
+    seed, limit: RAID_TIME, holds: 1, sky, tower: tierOf(fortLevel(owner, 'tower')), wall: tierOf(wall),
     units: [
-      ...raidersOf(raider).map((pal, n) => ({ ...fighterOf(pal, raider.caught?.[pal.species]), side: 0, taken: RAIDER_TAKEN, x: 16.5 + (n % 2) * 1.4 + n * 0.3, y: [0, -0.8, 0.8, -0.4, 0.4][n], ...(patrol && { pace: cents(PATROL_SLOW - more(patrol)) }) })),
+      ...raidersOf(raider).map((pal, n) => ({ ...fighterOf(pal, raider.caught?.[pal.species], sky), side: 0, taken: RAIDER_TAKEN, x: 16.5 + (n % 2) * 1.4 + n * 0.3, y: [0, -0.8, 0.8, -0.4, 0.4][n], ...(patrol && { pace: cents(PATROL_SLOW - more(patrol)) }) })),
       { wall: true, side: 1, x: WALL_AT, y: 0, hp: wallHp(owner), atk: 0, def: 1, moves: [], weak: WALL_WEAK[tierOf(wall)] },
-      ...guards.map(([post, pal]) => ({ ...fighterOf(pal, owner.caught?.[pal.species]), ...extra[postKind(post)](pal), post, side: 1, x: SPOTS[post][0], y: SPOTS[post][1] })),
+      ...guards.map(([post, pal]) => ({ ...fighterOf(pal, owner.caught?.[pal.species], sky), ...extra[postKind(post)](pal), post, side: 1, x: SPOTS[post][0], y: SPOTS[post][1] })),
     ],
   }
 }

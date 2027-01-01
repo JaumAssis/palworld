@@ -1,12 +1,17 @@
 import { TALLIES } from './huntRules'
+import { useMobile } from './useMobile'
 import { useStoredFlag } from './useStoredFlag'
 import { palName, useIdleText } from './strings'
 import FoldButton from './FoldButton'
 
 // Os números da caçada nesta área, ao lado do nome dela: o ritmo do Pal em campo e o que já aconteceu ali.
+// No celular eles começam fechados, para o mapa aparecer.
 export default function HuntStats({ hunting, fighter }) {
   const { t, num } = useIdleText()
-  const [folded, toggle] = useStoredFlag('palidle.foldHunt.v1')
+  const mobile = useMobile()
+  const [closed, close] = useStoredFlag('palidle.foldHunt.v1')
+  const [opened, open] = useStoredFlag('palidle.openHunt.v1')
+  const [folded, toggle] = mobile ? [!opened, open] : [closed, close]
   const short = (n, digits = 2) => n.toLocaleString(t('locale'), { maximumFractionDigits: digits })
   const every = (n) => (n > 0 ? t('oneEvery').replace('{n}', short(1 / n, 1)) : '')
   const { rate, kills, xp, safe } = hunting

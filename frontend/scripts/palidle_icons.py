@@ -417,10 +417,45 @@ def champion(i):
     i.flat(i.rect(13, 25.8, 19, 27.4), GOLD[3])
 
 
+def maid(i):
+    """O vestido de faxineira, da loja de Skins."""
+    black, white = ramp('#14141e', '#23232f', '#343444', '#4c4c60', '#74748a'), ramp('#8a96b4', '#b8c4da', '#e2e8f2', '#f6f8fc', '#ffffff')
+    for s in (-1, 1):
+        i.part(i.ell(16 + s * 7.2, 9, 3.8, 3.8), black, 'ball')
+        i.part(i.rect(16 + s * 8.6 - 2.6, 11.4, 16 + s * 8.6 + 2.6, 13.8, 1), white, tone=3)
+    i.part(i.poly((11, 6), (21, 6), (20.4, 16), (11.6, 16)), black, tone=2)
+    i.part(i.poly((11.6, 15), (20.4, 15), (28.4, 27), (3.6, 27)), black, tone=2)
+    for n in range(7):
+        i.part(i.ell(4.9 + n * 3.7, 27.4, 2.3, 2.2), white, tone=3)
+    i.part(i.poly((13, 9.6), (19, 9.6), (19, 15), (22.6, 23.4), (9.4, 23.4), (13, 15)), white, tone=3)
+    i.part(i.rect(11, 14.2, 21, 16.4), white, tone=4)
+    i.part(i.poly((16, 7), (11.4, 4.2), (11.4, 9.8)) | i.poly((16, 7), (20.6, 4.2), (20.6, 9.8)), RED, tone=3)
+    i.part(i.ell(16, 7, 1.5), RED, tone=4)
+
+
+def quests(i):
+    """Mapa de pirata: pergaminho enrolado nas pontas, a caveira, o caminho pontilhado e o X."""
+    paper = ramp('#9c6a34', '#c8964e', '#e8c47c', '#f7dfa4', '#fff2cc')
+    i.part(i.poly((5, 6), (27, 6), (26, 11), (27.4, 16), (26, 21), (27, 27), (5, 27), (6, 21), (4.6, 16), (6, 11)), paper, tone=3, slope=0.6)
+    for y in (5.4, 27):
+        i.part(i.rect(2, y - 2.6, 30, y + 2.4, 2.4), paper, tone=2)
+        for x in (4, 28):
+            i.part(i.ell(x, y, 2, 2.4), paper, tone=0)
+    # a caveira
+    bone = ramp('#8a7a70', '#c8bcae', '#f2ece0', '#ffffff', '#ffffff')
+    i.part(i.ell(11, 12.4, 3.6, 3.2) | i.rect(9.2, 14, 12.8, 17), bone, tone=3)
+    for x in (9.6, 12.4):
+        i.flat(i.ell(x, 12.6, 1), INK)
+    # o caminho e o X
+    for x, y in ((16.4, 14.4), (19.6, 12.4), (22.6, 14), (22.4, 17.4)):
+        i.flat(i.ell(x, y, 1), ramp('#5a2e1c')[0])
+    i.part(i.line((15.6, 18.4), (21.4, 23), w=2.2) | i.line((21.4, 18.4), (15.6, 23), w=2.2), RED, tone=2)
+
+
 ICONS = {
     'shop': shop, 'journal': journal, 'map': treasure_map, 'book': paldex, 'help': wiki,
     'playerXp': player_xp, 'palXp': pal_xp, 'bothXp': both_xp, 'cleaver': cleaver, 'fright': horror, 'loot': loot, 'leaders': leaders, 'raid': palisade, 'thief': thief, 'market': market,
-    'colosseum': colosseum, 'champion': champion,
+    'colosseum': colosseum, 'champion': champion, 'skins': maid, 'quests': quests,
 }
 
 

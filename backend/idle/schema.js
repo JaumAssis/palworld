@@ -115,6 +115,14 @@ function prepareSchema(db) {
       at INTEGER NOT NULL         -- em ms; apagado depois de RAID_DAYS
     );
     CREATE INDEX IF NOT EXISTS idx_idle_duels_player ON idle_duels(player_id, id);
+    -- O que cada pessoa fez contra outros jogadores em um dia (d123) ou semana (w45), para as missões de PvP (pvpCounts.js). Apagado depois de RAID_DAYS.
+    CREATE TABLE IF NOT EXISTS idle_pvp (
+      player_id INTEGER NOT NULL,
+      period TEXT NOT NULL,
+      deeds TEXT NOT NULL,
+      at INTEGER NOT NULL,
+      PRIMARY KEY (player_id, period)
+    );
     -- Arena, o evento da semana (colosseum.js): os pontos, apagados quando a semana vira.
     CREATE TABLE IF NOT EXISTS idle_colosseum (
       week INTEGER NOT NULL,
@@ -276,7 +284,7 @@ function prepareSchema(db) {
   // De onde veio cada item da fila: '' é presente do admin; os outros, da Invasão (arena.js), do Mercado (market.js) e da guilda (guilds.js).
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_gifts') WHERE name = 'source'").get()) db.exec("ALTER TABLE idle_gifts ADD COLUMN source TEXT NOT NULL DEFAULT ''");
   db.prepare("DELETE FROM idle_gifts WHERE source <> '' AND delivered_at < datetime('now', ?)").run(`-${RAID_DAYS} days`);
-  for (const table of ['idle_raids', 'idle_duels']) db.prepare(`DELETE FROM ${table} WHERE at < ?`).run(Date.now() - RAID_DAYS * 24 * 60 * 60 * 1000);
+  for (const table of ['idle_raids', 'idle_duels', 'idle_pvp']) db.prepare(`DELETE FROM ${table} WHERE at < ?`).run(Date.now() - RAID_DAYS * 24 * 60 * 60 * 1000);
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   // 1: o voto ainda espera outro para completar um Orbe (idlehub.js). Os de antes já foram pagos.
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_votes') WHERE name = 'waiting'").get()) db.exec('ALTER TABLE idle_votes ADD COLUMN waiting INTEGER NOT NULL DEFAULT 0');

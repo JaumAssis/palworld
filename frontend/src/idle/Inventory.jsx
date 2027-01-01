@@ -21,6 +21,7 @@ import PalSprite from './PalSprite'
 import Resources from './Resources'
 import Sacrifice from './Sacrifice'
 import SellPals from './SellPals'
+import SkinPicker from './SkinPicker'
 import PalFilter from './PalFilter'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
@@ -33,6 +34,7 @@ import chestArt from './bag/chest.png'
 import incubatorArt from './bag/hatchery.png'
 import itemsArt from './bag/items.png'
 import sacrificeArt from './bag/sacrifice.png'
+import wardrobeArt from './bag/wardrobe.png'
 
 function Items({ engine, game, spheres, potions, stocked }) {
   const { t } = useIdleText()
@@ -257,6 +259,7 @@ export default function Inventory({ engine, game, market, onInfo }) {
         {open === 'incubator' && <Incubator engine={engine} game={game} />}
         {open === 'bless' && <Bless engine={engine} game={game} />}
         {open === 'sacrifice' && <Sacrifice engine={engine} game={game} />}
+        {open === 'skins' && <SkinPicker owned={game.skins} worn={game.look.costume} trainer={game.trainer} onChoose={engine.setSkin} />}
         {open === 'statue' && <Statue engine={engine} game={game} />}
         {open === 'pals' && <Pals engine={engine} game={game} market={market} locked onInfo={onInfo} />}
       </>
@@ -278,6 +281,7 @@ export default function Inventory({ engine, game, market, onInfo }) {
         <Pocket id="sacrifice" art={sacrificeArt} count={herds > 0 ? quantity(herds, 'herdOne', 'herdMany') : t('sacNothing')} onOpen={() => setOpen('sacrifice')} />
         <Pocket id="bless" art={blessArt} count={blessCount} onOpen={() => setOpen('bless')} />
         <Pocket id="statue" art={anubisArt} count={offers > 0 ? quantity(offers, 'offerOne', 'offerMany') : t('nothingToOffer')} onOpen={() => setOpen('statue')} />
+        <Pocket id="skins" art={wardrobeArt} count={game.skins.length > 0 ? quantity(game.skins.length, 'skinCount', 'skinsCount') : t('noSkinYet')} onOpen={() => setOpen('skins')} />
       </div>
     </>
   )

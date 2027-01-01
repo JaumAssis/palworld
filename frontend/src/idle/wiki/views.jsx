@@ -8,7 +8,7 @@ import { HEADS_MAX, HEADS_MIN, ITEMS_EACH, OUTCOMES, oddsOf } from '../sacrifice
 import { QUALITIES, valueOf } from '../marketRules'
 import { EFFIGIES, EFFIGY_IDS, MIMOG_AT, biomesOf, effigyBonus, needAll } from '../statueRules'
 import { eggName, statLine } from '../gearText'
-import { DAILY, GIFT_DAYS, WEEKLY } from '../missionRules'
+import { DAILY, DAILY_PVP, GIFT_DAYS, WEEKLY, WEEKLY_PVP } from '../missionRules'
 import { DEPTH, DUNGEONS, TITLES, chestOf, levelAt } from '../dungeonRules'
 import { GRADES, KEYS, LEADERS, LEADER_FOES, LEADER_TITLES } from '../leaderRules'
 import { LeaderFace, LeaderKey } from '../LeaderArt'
@@ -33,7 +33,8 @@ import ItemIcon from '../ItemIcon'
 import PalSprite from '../PalSprite'
 import PotionIcon from '../PotionIcon'
 import SkinArt from '../SkinArt'
-import { SKIN_IDS } from '../skins'
+import { SKIN_IDS, SKIN_PRICES } from '../skins'
+import { SKIES, SKY_IDS, skyIcon } from '../sky'
 import SphereIcon from '../SphereIcon'
 import Stars from '../Stars'
 import TierIcon from '../TierIcon'
@@ -53,6 +54,11 @@ export function ElementTable() {
       rows={ELEMENTS.map((id) => ({ key: id, cells: [<Elements key="a" ids={[id]} />, BEATS[id].length > 0 ? <Elements key="b" ids={BEATS[id]} /> : '–', <Elements key="c" ids={ELEMENTS.filter((other) => typeMult([other], [id]) > 1)} />] }))}
     />
   )
+}
+
+export function SkyTable() {
+  const { t } = useWikiText()
+  return <Table head={[t('wk_sky'), t('wk_skyStrong')]} rows={SKY_IDS.map((id) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><Icon name={skyIcon(id)} size={24} />{t(`sky_${id}`)}</span>, <Elements key="b" ids={[SKIES[id]]} />] }))} />
 }
 
 export function MoveTable({ filter, onFilter }) {
@@ -157,9 +163,9 @@ export function GiftTable() {
 
 export function MissionTable() {
   const { t } = useWikiText()
-  return [['missions_daily', DAILY], ['missions_weekly', WEEKLY]].map(([key, list]) => (
-    <section key={key}>
-      <h3>{t(key)}</h3>
+  return [['hunt', 'daily', DAILY], ['hunt', 'weekly', WEEKLY], ['pvp', 'daily', DAILY_PVP], ['pvp', 'weekly', WEEKLY_PVP]].map(([type, group, list]) => (
+    <section key={type + group}>
+      <h3>{t(`missions_${type}`)}: {t(`missions_${group}`)}</h3>
       <Table head={[t('wk_mission'), t('wk_prize')]} rows={list.map((one) => ({ key: one.id, cells: [t(`mission_${one.kind}`).replace('{n}', one.goal.toLocaleString(t('locale'))), prizeText(one, t)] }))} />
     </section>
   ))
@@ -401,7 +407,7 @@ export function TitleTable() {
 
 export function SkinTable() {
   const { t } = useWikiText()
-  return <Table head={[t('skinOne'), t('wk_how')]} rows={SKIN_IDS.map((id) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><SkinArt id={id} size={96} />{t(`skin_${id}`)}</span>, t(`skinFrom_${id}`)] }))} />
+  return <Table head={[t('skinOne'), t('wk_how')]} rows={SKIN_IDS.map((id) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><SkinArt id={id} size={96} />{t(`skin_${id}`)}</span>, SKIN_PRICES[id] ? `${t(`skinFrom_${id}`)}: ${SKIN_PRICES[id]} ${t('orbs')}` : t(`skinFrom_${id}`)] }))} />
 }
 
 export function HumanTable() {

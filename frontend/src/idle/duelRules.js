@@ -1,5 +1,6 @@
 import { MOVE_DIVISOR, SPECIES, defenseOf, hitEvery, maxHpOf, moveWait, movesOf, palStats, typeMult } from './balance.js'
 import { MOVES } from './moves.js'
+import { skyBoost } from './sky.js'
 
 // A luta entre jogadores, do PvP e da Invasão. O servidor roda esta conta e decide quem venceu (backend/idle/arena.js); a tela roda a
 // mesma, com a mesma semente, só para mostrar. Por isso aqui dentro não entram Math.random nem funções cujo resultado mude de um
@@ -18,11 +19,12 @@ export function powerOf(pal, caught = 0) {
   return Math.round(Math.sqrt(maxHpOf(pal) * defenseOf(pal) * power * hits))
 }
 
-// Só números e ids: é o que vai do servidor para a tela.
-export function fighterOf(pal, caught = 0) {
+// Só números e ids: é o que vai do servidor para a tela. sky: o clima do dia (sky.js), que já entra no ataque e na defesa.
+export function fighterOf(pal, caught = 0, sky) {
+  const boost = skyBoost(sky, pal.species)
   return {
     species: pal.species, ...(pal.kind === 'lucky' && { kind: 'lucky' }), level: pal.level,
-    hp: Math.round(maxHpOf(pal) * VIGOR), atk: Math.round(palStats(pal, caught).power * 100) / 100, def: Math.round(defenseOf(pal) * 100) / 100, moves: movesOf(pal),
+    hp: Math.round(maxHpOf(pal) * VIGOR), atk: Math.round(palStats(pal, caught).power * boost * 100) / 100, def: Math.round(defenseOf(pal) * boost * 100) / 100, moves: movesOf(pal),
   }
 }
 export const vigor = (hp) => Math.round(hp * VIGOR)
@@ -127,7 +129,8 @@ export function createDuel({ seed, limit, holds, units: list }) {
 export function runDuel(setup) {
   const duel = createDuel(setup)
   while (duel.winner === null) duel.step()
-  return { winner: duel.winner, time: Math.round(duel.time) }
+  const downs = [0, 1].map((side) => duel.units.filter((unit) => unit.side === side && !unit.wall && unit.hp <= 0).length) // os caídos de cada lado
+  return { winner: duel.winner, time: Math.round(duel.time), downs }
 }
 
 // Os Pals de uma formação { lugar: id do Pal }: [[lugar, pal]]. O que já não está com a pessoa, ou se repete, fica de fora.

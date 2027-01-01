@@ -3,6 +3,7 @@ import { CHOICES, SOUNDS, setSetting, useAutoSize, useSettings } from './prefere
 import { SIGN_DAYS } from './signs'
 import { playSound } from './sounds'
 import { useIdleText } from './strings'
+import { useMobile } from './useMobile'
 import Accounts from './Accounts'
 import Icon from './Icon'
 import Support from './Support'
@@ -62,7 +63,7 @@ function Interaction({ onClose }) {
   return (
     <>
       <Switch id="immersive" onChange={onClose} />
-      {['seeThrough', 'daylight', 'hotkeys'].map((id) => <Switch key={id} id={id} />)}
+      {['seeThrough', 'daylight', 'skyFx', 'hotkeys'].map((id) => <Switch key={id} id={id} />)}
     </>
   )
 }
@@ -70,9 +71,10 @@ function Interaction({ onClose }) {
 function Panels() {
   const { t } = useIdleText()
   const auto = useAutoSize()
+  const mobile = useMobile() // ali os painéis já ocupam a tela inteira
   return (
     <>
-      <Choice id="size" name={(value) => (value === 'auto' ? `${t('automatic')} (${auto}%)` : `${value}%`)} />
+      {!mobile && <Choice id="size" name={(value) => (value === 'auto' ? `${t('automatic')} (${auto}%)` : `${value}%`)} />}
       {['skillBar', 'mapNotices', 'chatTags', 'darkPanels'].map((id) => <Switch key={id} id={id} />)}
     </>
   )

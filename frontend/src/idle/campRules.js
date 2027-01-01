@@ -1,5 +1,6 @@
 import { HUMANS, SPECIES, coinsOf, countersOf } from './balance.js'
 import { powerOf } from './duelRules.js'
+import { skyBoost } from './sky.js'
 
 // Acampamentos: as outras facções têm um cada. A pessoa manda um esquadrão da coleção invadir, ele fica fora por CAMP_HOURS, mesmo com o jogo
 // fechado, e volta com moedas e materiais. Cada vitória deixa o acampamento mais forte e o prêmio maior. Não dá XP.
@@ -28,12 +29,13 @@ export const campOf = (id) => CAMPS.find((camp) => camp.id === id)
 
 export const campLevel = (id, wins) => Math.round(campOf(id).open * (1 + 0.25 * Math.min(CAMP_TOP, wins)))
 // Os três que guardam o acampamento, todos com status 100.
-export const campPower = (id, wins) => SQUAD * powerOf({ species: campOf(id).people[0], level: campLevel(id, wins) })
+// sky: o clima do dia, que vale para os dois lados.
+export const campPower = (id, wins, sky) => SQUAD * powerOf({ species: campOf(id).people[0], level: campLevel(id, wins) }) * skyBoost(sky, campOf(id).people[0])
 export const hasEdge = (id, pal) => countersOf([campOf(id).el]).some((el) => SPECIES[pal.species].el.includes(el))
-export function campChance(id, wins, pals, caught = {}) {
+export function campChance(id, wins, pals, caught = {}, sky) {
   if (pals.length === 0) return 0
-  const power = pals.reduce((sum, pal) => sum + powerOf(pal, caught[pal.species]), 0)
-  const chance = EVEN * (power / campPower(id, wins)) + EDGE * pals.filter((pal) => hasEdge(id, pal)).length
+  const power = pals.reduce((sum, pal) => sum + powerOf(pal, caught[pal.species]) * skyBoost(sky, pal.species), 0)
+  const chance = EVEN * (power / campPower(id, wins, sky)) + EDGE * pals.filter((pal) => hasEdge(id, pal)).length
   return Math.min(CHANCE[1], Math.max(CHANCE[0], chance))
 }
 export const campPrize = (id, wins, won) => [

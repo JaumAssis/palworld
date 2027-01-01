@@ -49,4 +49,4 @@ export const FIRST_CELLS = AUTO_CELLS
 export const validCells = (cells) => Array.isArray(cells) && cells.length === PICKS && cells.every((cell) => CELLS.includes(cell)) && new Set(cells).size === PICKS
 
 const sideOf = ({ picks, cells }) => ({ team: picks.map((pal, id) => ({ ...pal, id })), box: [], caught: {}, arena: Object.fromEntries(cells.map((cell, id) => [cell, id])) })
-export const draftSetup = (a, b, seed) => arenaSetup(sideOf(a), sideOf(b), seed)
+export const draftSetup = (a, b, seed, sky) => arenaSetup(sideOf(a), sideOf(b), seed, sky)

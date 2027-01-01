@@ -83,6 +83,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const clearMarket = db.prepare('DELETE FROM idle_market WHERE seller_id = ?');
   const clearColosseum = ['DELETE FROM idle_colosseum WHERE player_id = @id', 'DELETE FROM idle_colosseum_fights WHERE a_id = @id OR b_id = @id', 'DELETE FROM idle_colosseum_winners WHERE player_id = @id'].map((sql) => db.prepare(sql));
   const clearDuels = db.prepare('DELETE FROM idle_duels WHERE player_id = @id OR foe_id = @id');
+  const clearPvp = db.prepare('DELETE FROM idle_pvp WHERE player_id = ?');
 
   const guardOf = db.prepare("SELECT refused, reason, datetime(refused_at / 1000, 'unixepoch') AS at FROM idle_guard WHERE player_id = ? AND refused > 0");
   const clearGuard = db.prepare('DELETE FROM idle_guard WHERE player_id = ?');
@@ -323,6 +324,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
       suspects.drop(req.target.id);
       clearRaids.run({ id: req.target.id });
       clearDuels.run({ id: req.target.id });
+      clearPvp.run(req.target.id);
       clearColosseum.forEach((clear) => clear.run({ id: req.target.id }));
       clearMarket.run(req.target.id);
       clearAsks.run(req.target.id);

@@ -302,6 +302,12 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 }
 .ph-plate strong { font-size: 16px; }
 .ph-plate span { color: #7a4310; }
+/* O clima do dia, embaixo do nome da área. O clique abre a explicação. */
+.ph-sky { position: relative; z-index: 1; display: grid; justify-items: center; }
+.ph-sky button { display: flex; align-items: center; gap: 7px; padding: 4px 10px; color: var(--cream); background: rgba(11, 27, 66, 0.92); border: 0; box-shadow: 0 0 0 3px var(--ink); font-size: 13px; white-space: nowrap; cursor: pointer; }
+.ph-sky button:hover { background: var(--blue); }
+.ph-sky b { color: #7ee89a; }
+.ph-sky p { position: absolute; top: calc(100% + 6px); width: min(300px, 100vw - 24px); padding: 8px 10px; background: var(--deep); box-shadow: 0 0 0 3px var(--ink); font-size: 13px; }
 .ph-tag { padding: 5px 10px; background: rgba(11, 27, 66, 0.9); }
 .ph-return { display: flex; align-items: center; gap: 12px; }
 .ph-bodies { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -386,6 +392,7 @@ button.ph-card:hover:not(:disabled) { background: var(--blue); }
 .ph-pocket-sacrifice { --glow: #7f86e8; }
 .ph-pocket-bless { --glow: #e0708c; }
 .ph-pocket-statue { --glow: #d89a5c; }
+.ph-pocket-skins { --glow: #e89ac0; }
 .ph-bag-back { justify-self: start; }
 .ph-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; padding: 2px; }
 .ph-storage { display: grid; gap: 8px; }
@@ -535,13 +542,14 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-status i:nth-child(2) { height: 7px; }
 .ph-status i:nth-child(3) { height: 10px; }
 .ph-status i:nth-child(4) { height: 13px; }
-.ph-home { display: grid; flex: 1; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 16px 8px; min-height: 0; padding-top: 24px; }
+.ph-home { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto 1fr; gap: 16px 4px; min-height: 0; padding-top: 24px; }
 .ph-folder { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 16px 0; min-height: 0; padding-top: 14px; overflow-y: auto; scrollbar-width: thin; }
 .ph-app-icon { display: grid; justify-items: center; align-content: start; gap: 12px; padding: 4px 0; color: var(--cream); background: none; border: 0; text-shadow: inherit; cursor: pointer; }
 .ph-tile { position: relative; display: grid; place-items: center; width: 64px; height: 64px; box-shadow: inset 0 4px rgba(255, 255, 255, 0.35), 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink); }
 .ph-tile-automations { background: #e3bd80; }
 .ph-tile-shop { background: #d9695f; }
 .ph-tile-battles { background: #8a5fb0; }
+.ph-tile-skins { background: #d878a0; }
 .ph-tile-journal { background: #3f9e57; }
 .ph-tile-boss { background: #a83a4c; }
 .ph-tile-tower { background: #3f78b8; }
@@ -648,7 +656,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 @media (max-height: 930px) {
   .ph-square { height: 36px; }
   .ph-square .ph-icon { width: 27px; height: 27px; }
-  .ph-home { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr; gap: 8px 0; }
+  .ph-home { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto 1fr; gap: 8px 0; }
   .ph-app-icon { font-size: 10px; }
   .ph-tile { width: 46px; height: 46px; }
   .ph-tile .ph-icon { width: 36px !important; height: 36px !important; image-rendering: auto; }
@@ -951,6 +959,12 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-skin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .ph-skin-list .ph-btn { display: flex; align-items: center; gap: 8px; padding: 6px 10px; text-align: left; }
 .ph-skin-list .ph-btn > span:last-child { display: grid; min-width: 0; }
+/* A Loja de Skins */
+.ph-skin-purse { display: flex; align-items: center; gap: 6px; }
+.ph-skin-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 12px; }
+.ph-skin-card > :first-child { background: radial-gradient(ellipse 46% 12% at 50% 88%, #2c5cac 0 96%, transparent); }
+.ph-skin-card > div { display: grid; justify-items: start; gap: 8px; }
+.ph-skin-card strong { font-size: 18px; }
 .ph-title-list { display: grid; gap: 8px; margin: 8px; padding: 12px; }
 .ph-title-list header { display: flex; align-items: center; justify-content: space-between; }
 .ph-doll-title { min-height: 20px; color: var(--gold-light); }
@@ -1414,7 +1428,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-guild-row > div { display: grid; flex: 1 1 220px; gap: 3px; min-width: 0; }
 .ph-guild-row p { margin: 0; overflow-wrap: anywhere; }
 .ph-guild-place { color: var(--gold-light); }
-.ph-guild-members { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.ph-guild-members { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); align-items: start; }
 .ph-role { padding: 0 6px; color: var(--ink); background: #a9b4cc; font-size: 12px; }
 .ph-role-officer { background: #6ec3ff; }
 .ph-role-leader { background: #ffd257; }
@@ -1475,3 +1489,152 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-camp-squad .ph-slot, .ph-camp-squad .ph-post-free { width: 96px; min-height: 96px; }
 .ph-camp-squad .ph-post-free { display: grid; place-items: center; }
 .ph-camp-squad p { margin: 0; }
+
+/* Missões: pergaminhos de mapa do tesouro. O caminho pontilhado tem um ponto por missão e um X nas completas. */
+.ph-window.ph-window-missions { left: 50%; z-index: 2; width: min(1000px, 100% - 40px); max-height: calc(100% - 60px); box-shadow: 0 0 0 3px var(--ink), 0 12px 40px 10px rgba(6, 12, 30, 0.75); }
+.ph-window-missions .ph-scroll { container-type: inline-size; }
+.ph-quest-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 8px 2px 0; }
+.ph-quest-tabs .ph-btn { position: relative; justify-content: flex-start; gap: 12px; padding: 10px 14px; text-align: left; }
+.ph-quest-tabs span > strong { display: block; font-size: 17px; }
+.ph-quest-tabs [aria-pressed='true'] small { color: var(--ink); }
+.ph-quest-tabs .ph-badge { top: -8px; right: -2px; }
+.ph-quest-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ph-quest-bar p { display: flex; align-items: center; gap: 6px; }
+.ph-quest-bar .ph-btn:not(:disabled) { color: var(--ink); background: var(--sun); box-shadow: inset 0 -3px var(--gold); }
+.ph-parchments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.ph-parchment { --paper: #efd9a4; --line: #b98a4c; --brown: #4a2c16; position: relative; margin: 8px 0; padding: 20px 12px; color: var(--brown); background: radial-gradient(circle at 12% 18%, rgba(176, 122, 58, 0.28), transparent 26%), radial-gradient(circle at 88% 72%, rgba(176, 122, 58, 0.25), transparent 30%), var(--paper); box-shadow: inset 4px 0 var(--line), inset -4px 0 var(--line), 0 0 0 3px var(--ink); }
+/* As pontas enroladas */
+.ph-parchment::before, .ph-parchment::after { content: ''; position: absolute; right: -6px; left: -6px; height: 14px; background: linear-gradient(#fff0c6 0 4px, #dcb572 4px 10px, #a87338 10px); box-shadow: 0 0 0 3px var(--ink); }
+.ph-parchment::before { top: -6px; }
+.ph-parchment::after { bottom: -6px; }
+.ph-parchment header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.ph-window .ph-parchment h3 { margin: 0; color: #8c1f1f; font-size: 20px; }
+.ph-hud .ph-parchment small { color: #6b4526; }
+.ph-trail { display: flex; align-items: center; margin: 8px 0 12px; }
+.ph-trail i { display: flex; flex: 1; align-items: center; color: #b3261e; font: 800 20px/1 var(--sans); }
+.ph-trail i::before { content: ''; flex: 1; height: 4px; margin: 0 5px; background: repeating-linear-gradient(90deg, var(--brown) 0 7px, transparent 7px 13px); opacity: 0.6; }
+.ph-trail i:not([data-done])::after { content: ''; width: 12px; height: 12px; border: 3px solid var(--brown); opacity: 0.6; }
+.ph-trail b { margin-left: 12px; font-size: 16px; }
+.ph-parchment ul { display: grid; gap: 8px; }
+.ph-quest { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px; background: rgba(255, 246, 216, 0.72); border: 2px solid var(--line); }
+.ph-quest-kind { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; background: var(--blue); border: 2px solid var(--ink); }
+.ph-quest strong { line-height: 1.25; }
+.ph-quest em { margin-left: 8px; color: #b3261e; font: 700 12px var(--sans); }
+.ph-quest .ph-bar { color: var(--cream); }
+.ph-quest small { margin-top: 4px; }
+.ph-quest-prize { display: grid; justify-items: center; gap: 4px; min-width: 84px; }
+.ph-quest-prize .ph-prize { justify-content: center; }
+.ph-quest-prize .ph-btn { padding: 4px 9px; font-size: 13px; }
+.ph-quest-ready { background: #fff3c0; border-color: #c9252d; box-shadow: 0 0 0 2px var(--sun); }
+.ph-quest-ready .ph-btn { color: var(--ink); background: var(--sun); box-shadow: inset 0 -3px var(--gold); }
+.ph-quest-done > :not(.ph-quest-prize), .ph-quest-done .ph-prize { opacity: 0.6; }
+.ph-quest-stamp { padding: 2px 6px; color: #b3261e; border: 2px solid #b3261e; font-size: 12px; transform: rotate(-6deg); }
+@container (max-width: 720px) {
+  .ph-parchments { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 420px) {
+  .ph-quest { grid-template-columns: 36px minmax(0, 1fr); }
+  .ph-quest-kind { width: 36px; height: 36px; }
+  .ph-quest-prize { display: flex; grid-column: 1 / -1; justify-content: space-between; }
+  .ph-quest-tabs .ph-btn { gap: 6px; padding: 8px; }
+  .ph-quest-tabs small { font-size: 11px; }
+}
+
+/* ---- No navegador do celular (useMobile.js): barra fina no alto, menu de toque embaixo e, no meio, o mapa, uma folha ou uma janela inteira.
+   Nada aqui vale no computador. */
+html:has(.ph-mobile) { overscroll-behavior: none; }
+.ph-hud.ph-mobile { height: 100dvh; min-height: 0; overflow: hidden; }
+.ph-mobile :is(input, select, textarea) { font-size: 16px; } /* menor que isto, o iPhone aproxima a página ao tocar */
+.ph-mobile button { touch-action: manipulation; }
+.ph-mobile .ph-stage { display: block; flex: 1; min-height: 0; padding: 0; overflow: hidden; }
+.ph-mobile .ph-scene { position: absolute; inset: 0; height: auto; min-height: 0; margin: 0; }
+
+.ph-mbar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 10px; background: var(--blue); box-shadow: inset 0 -3px var(--gold); }
+.ph-mbar button { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; max-width: 300px; padding: 0; color: inherit; background: none; border: 0; text-align: left; }
+.ph-mbar button > span:last-child { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.ph-mbar strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.ph-mbar .ph-mini-hp { width: 100%; height: 8px; }
+.ph-hud .ph-mbar small { font-size: 11px; line-height: 12px; }
+.ph-mbar p { display: grid; flex: none; gap: 2px; font-size: 13px; }
+.ph-mbar p span { display: flex; align-items: center; gap: 5px; }
+.ph-mbar b { font-variant-numeric: tabular-nums; }
+
+.ph-mobile .ph-dock { position: relative; z-index: 4; display: grid; flex: none; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -3px var(--gold), 0 -6px var(--ink); }
+.ph-mobile .ph-dock button { width: auto; height: 58px; font-size: 11px; letter-spacing: -0.2px; white-space: nowrap; }
+.ph-mobile .ph-dock button > :first-child { height: 32px; }
+
+/* As folhas */
+.ph-mobile .ph-left { position: absolute; inset: 0; z-index: 1; display: flex; width: auto; padding: 18px 18px 24px; overflow-y: auto; overscroll-behavior: contain; background: #0a1534; }
+.ph-mobile .ph-right { display: contents; }
+.ph-mobile .ph-phone[hidden] { display: none; }
+.ph-mobile .ph-phone { position: absolute; inset: 0; z-index: 1; width: auto; height: auto; margin: 0; padding: 8px 16px 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0 22%, transparent 22% 30%, rgba(255, 255, 255, 0.05) 30% 36%, transparent 36%), #12244e; box-shadow: none; }
+.ph-mobile .ph-phone::before { content: none; }
+.ph-mobile .ph-home { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto 1fr; gap: 20px 4px; padding-bottom: 8px; overflow-y: auto; }
+.ph-mobile .ph-folder { gap: 20px 4px; }
+.ph-mobile .ph-app-icon { font-size: 13px; }
+.ph-mobile .ph-tile { width: 64px; height: 64px; }
+.ph-mobile .ph-tile .ph-icon { width: 54px !important; height: 54px !important; }
+.ph-mobile .ph-chat { position: absolute; inset: 0; z-index: 1; width: auto; height: auto; min-height: 0; max-height: none; margin: 0; box-shadow: none; }
+.ph-mobile .ph-chat-open { position: absolute; bottom: 12px; left: 12px; width: 52px; height: 52px; padding: 0; }
+.ph-msheet { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; gap: 14px; padding: 16px 14px 24px; overflow-y: auto; background: #0a1534; }
+.ph-mtiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+.ph-mtiles .ph-btn { position: relative; flex-direction: column; min-height: 88px; padding: 8px 4px; font-size: 13px; text-align: center; text-decoration: none; }
+.ph-mtiles img { image-rendering: pixelated; }
+.ph-mtiles .ph-badge { top: -8px; right: -4px; }
+.ph-msheet .ph-vote { justify-content: center; height: 48px; }
+.ph-mlinks { display: flex; flex-wrap: wrap; gap: 10px; }
+.ph-mlinks .ph-btn { flex: 1 1 140px; min-height: 44px; text-decoration: none; }
+
+/* As janelas ocupam todo o meio. Presente, vitória e resultado continuam menores, por cima. */
+.ph-hud.ph-mobile .ph-window:not(.ph-window-gift) { position: absolute; inset: 0; width: auto; height: auto; max-height: none; padding: 12px 10px 0; transform: none; box-shadow: none; animation: none; }
+.ph-mobile .ph-window:not(.ph-window-gift) > .ph-scroll { flex: 1; padding-bottom: 14px; overscroll-behavior: contain; }
+.ph-mobile .ph-window:not(.ph-window-gift, .ph-window-help) > .ph-scroll { align-content: start; }
+.ph-mobile .ph-window .ph-icon-btn { margin-top: -10px; }
+.ph-mobile .ph-title { margin-bottom: 12px; }
+.ph-mobile .ph-tabs { flex-wrap: wrap; }
+.ph-mobile .ph-tabs .ph-btn { min-height: 38px; font-size: 13px; }
+.ph-mobile .ph-settings { min-height: 0; }
+.ph-mobile .ph-strip :is(.ph-card-stats, .ph-slot-els) { display: none; }
+.ph-mobile .ph-strip .pi-sprite { --size: 40px !important; }
+.ph-mobile .ph-doll-body > :nth-child(2) { zoom: 0.72; }
+.ph-mobile .ph-pocket { flex-basis: 140px; }
+.ph-mobile .ph-pocket-art { height: 104px; }
+.ph-mobile .ph-pocket-art img { width: 132px; height: 96px; }
+.ph-mobile .ph-world-spot { min-width: 24px; height: 22px; padding: 0 3px; font-size: 11px; line-height: 17px; }
+/* Sem mouse não há dica ao passar por cima: cada efeito ativo diz por extenso o que faz. */
+.ph-mobile .ph-buffs { grid-template-columns: minmax(0, 1fr); }
+.ph-mobile .ph-buffs > i { display: none; }
+.ph-mobile .ph-buffs > [aria-label] { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; height: auto; padding: 8px; }
+.ph-mobile .ph-buffs > [aria-label]::after { content: attr(aria-label); font-size: 13px; }
+.ph-mobile .ph-buffs small { display: none; }
+
+/* Em cima do mapa */
+.ph-mobile .ph-area { top: 10px; right: 0; left: 0; gap: 8px; padding: 0 10px; transform: none; pointer-events: none; }
+.ph-mobile .ph-area > * { pointer-events: auto; }
+.ph-mobile .ph-spot { gap: 8px; }
+.ph-mobile .ph-plate { padding: 3px 12px; white-space: normal; text-align: center; }
+.ph-mobile .ph-plate strong { font-size: 14px; }
+.ph-mobile .ph-battle { width: min(420px, 100vw - 40px); margin-top: 8px; }
+.ph-mobile .ph-bottom { right: 12px; bottom: 12px; left: 12px; justify-content: flex-end; gap: 10px; }
+.ph-mobile .ph-skills { gap: 6px; }
+.ph-mobile .ph-skill { flex: 0 1 180px; min-width: 0; padding: 5px 6px; font-size: 12px; }
+.ph-mobile .ph-tools { position: relative; gap: 10px; }
+.ph-mobile .ph-picker { position: static; }
+.ph-mobile .ph-picker-list { right: 0; left: auto; grid-template-columns: repeat(4, 56px); transform: none; }
+.ph-mobile .ph-zoom { grid-auto-flow: column; }
+.ph-mobile .ph-pad { bottom: 78px; left: 12px; }
+.ph-mobile .ph-toasts { top: auto; bottom: 126px; left: 12px; max-width: 72%; font-size: 12px; }
+.ph-mobile :is(.ph-alert, .ph-queue) { position: absolute; top: auto; bottom: 126px; width: min(420px, 100% - 32px); }
+.ph-mobile .ph-queue.ph-queue-auto { width: auto; max-width: calc(100% - 32px); }
+.ph-mobile.ph-has-sheet .ph-queue-auto { display: none; }
+.ph-mobile .ph-invite { top: 20px; }
+.ph-mobile .ph-duel-news:not(.ph-phone *) { right: 12px; bottom: 126px; left: 12px; }
+.ph-hud.ph-mobile.ph-immersive :is(.ph-mbar, .ph-dock, .ph-col, .ph-chat-open) { display: none; }
+/* Deitado */
+@media (orientation: landscape) {
+  .ph-mobile .ph-left { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
+  .ph-mobile .ph-dock button { height: 48px; }
+  .ph-mobile .ph-home { grid-template-columns: repeat(5, 1fr); grid-template-rows: auto 1fr; }
+  .ph-mobile .ph-folder { grid-template-columns: repeat(5, 1fr); }
+  .ph-mobile .ph-area { right: auto; left: 0; justify-items: start; max-width: 60%; }
+}

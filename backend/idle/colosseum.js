@@ -8,6 +8,7 @@
 // Filas e partidas ficam na memória. No banco: os pontos da semana, quem já se enfrentou (apagado em dias) e quem ganhou cada semana.
 const crypto = require('crypto');
 const express = require('express');
+const { createPvpCounts } = require('./pvpCounts');
 
 const TICK_MS = 1000;
 const WEEK_CHECK_MS = 30 * 1000;
@@ -25,8 +26,9 @@ const random = () => crypto.randomInt(2 ** 32) / 2 ** 32;
 
 // needsCheck(id): a conta ainda precisa responder ao teste de humano (suspects.js).
 function createColosseum(db, banOf, needsCheck = () => false) {
+  const missions = createPvpCounts(db);
   let rules = null;
-  const ready = Promise.all(['duelRules', 'missionRules', 'colosseumRules'].map(load)).then((parts) => {
+  const ready = Promise.all(['duelRules', 'missionRules', 'colosseumRules', 'sky'].map(load)).then((parts) => {
     rules = Object.assign({}, ...parts);
     settle();
     setInterval(settle, WEEK_CHECK_MS).unref?.();
@@ -175,8 +177,10 @@ function createColosseum(db, banOf, needsCheck = () => false) {
     close(match);
     settle(); // se a semana virou durante a partida, os pontos já são da nova
     const { sides } = match;
-    const setup = rules.draftSetup(sides[0], sides[1], crypto.randomInt(2 ** 32));
-    const results = score(sides, rules.runDuel(setup).winner);
+    const setup = rules.draftSetup(sides[0], sides[1], crypto.randomInt(2 ** 32), rules.skyOf(Date.now()));
+    const end = rules.runDuel(setup);
+    const results = score(sides, end.winner);
+    sides.forEach(({ id }, side) => missions.note(id, setup, side, end));
     sides.forEach(({ id }, side) => send(id, 'fight', { setup, side, foe: sides[1 - side].nick, ...results[side] }));
   }
 

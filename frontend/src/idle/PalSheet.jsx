@@ -1,5 +1,6 @@
 import { TALENT_MAX, attackBonus, hitEvery, palStats, talentBonus, talentsOf } from './balance'
 import { powerOf } from './duelRules'
+import { SKY_BONUS, skyBoost } from './sky'
 import { lifeOf } from './gearRules'
 import { PAL_NAMES, useIdleText } from './strings'
 import Bar from './Bar'
@@ -39,8 +40,9 @@ function Base({ species, stats }) {
 export function Stats({ pal, sheet, game }) {
   const { t, num } = useIdleText()
   const { power, defense, speed } = palStats(pal, game.caught[pal.species])
-  const { bonus } = game
-  const now = [['fight', num(powerOf(pal, game.caught[pal.species]))], ['hp', lifeOf(pal, bonus)], ['attack', Math.round(power * (1 + bonus.atk / 100))], ['defense', Math.round(defense * (1 + bonus.def / 100))], ['speed', speed], ['rate', `${num(Math.round(100 / hitEvery(pal)) / 100)}/s`], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
+  const { bonus, sky } = game
+  const boost = skyBoost(sky?.id, pal.species)
+  const now = [['fight', num(powerOf(pal, game.caught[pal.species]))], ['hp', lifeOf(pal, bonus)], ['attack', Math.round(power * (1 + bonus.atk / 100) * boost)], ['defense', Math.round(defense * (1 + bonus.def / 100) * boost)], ['speed', speed], ['rate', `${num(Math.round(100 / hitEvery(pal)) / 100)}/s`], ['bonus', `+${attackBonus(game.caught[pal.species])}%`]]
   return (
     <>
       <section className="ph-card">
@@ -49,6 +51,7 @@ export function Stats({ pal, sheet, game }) {
           {now.map(([id, value]) => <div key={id} title={t(`now_${id}Hint`)}><dt>{t(`now_${id}`)}</dt><dd>{value}</dd></div>)}
         </dl>
         {bonus.hp + bonus.atk + bonus.def > 0 && <p className="ph-note">{t('statsGear')}</p>}
+        {boost > 1 && <p className="ph-note">{t('statsSky').replace('{sky}', t(`sky_${sky.id}`)).replace('{n}', SKY_BONUS)}</p>}
       </section>
       <section className="ph-card">
         <h3>{t('talents')}</h3>

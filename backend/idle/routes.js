@@ -17,6 +17,7 @@ const { createGuard } = require('./guard');
 const { createTitles } = require('./titles');
 const { createBonuses } = require('./bonuses');
 const { BUILD } = require('./build');
+const { createPvpCounts } = require('./pvpCounts');
 const { createVotes } = require('./idlehub');
 const { createSuspects } = require('./suspects');
 const { createHuman } = require('../auth/human');
@@ -227,6 +228,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
   const titles = createTitles(db);
   const bonuses = createBonuses(db);
   const votes = createVotes(db);
+  const pvpCounts = createPvpCounts(db);
   const guilds = createGuilds(db, banOf, isOnline, titles.tagOf);
   const friends = createFriendsRouter(db, isOnline, guilds.badge, titles.show);
 
@@ -255,7 +257,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
     const save = openGame(req.playerId, session);
     const nick = nickOf.get(req.playerId) ?? '';
     lastSeen.set(req.playerId, Date.now());
-    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: bonuses.shown(), vote: votes.nextFor(req.playerId), voteCount: votes.countFor(req.playerId), save: save && { ...save, nick } });
+    res.json({ version: SAVE_VERSION, build: BUILD, now: Date.now(), session, nick, online: onlineCount(), guild: guilds.card(req.playerId), titles: titles.wearable(req.playerId), bonuses: bonuses.shown(), vote: votes.nextFor(req.playerId), voteCount: votes.countFor(req.playerId), pvp: pvpCounts.shown(req.playerId), save: save && { ...save, nick } });
   });
 
   // Reserva o nickname. Dá para mudar de ideia até escolher o primeiro Pal; depois disso é definitivo.
@@ -338,6 +340,7 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
       bonuses: bonuses.shown(), // os do servidor, para todos
       vote: votes.nextFor(req.playerId), // quando o voto no IdleHub volta a dar prêmio
       voteCount: votes.countFor(req.playerId), // e quantos já contam para o próximo prêmio
+      pvp: pvpCounts.shown(req.playerId), // as lutas contra outros jogadores hoje e na semana, para as missões
       guild: guilds.card(req.playerId), // a guilda da pessoa e quantas novidades há nela
       check: suspects.needs(req.playerId), // falta provar que há uma pessoa aqui
       requests: friends.waiting(req.playerId), // convites de amizade esperando resposta

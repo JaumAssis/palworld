@@ -75,6 +75,7 @@ const APPS = {
   automations: { icon: 'card', size: 56 },
   journal: { icon: 'journal', size: 56, Content: Journal },
   shop: { icon: 'shop', size: 56 },
+  skins: { icon: 'skins', size: 56 },
   battles: { icon: 'swords', size: 54, Content: Battles },
   boss: { icon: 'boss', size: 54, parent: 'battles' },
   tower: { icon: 'tower', size: 54, parent: 'battles' },
@@ -88,13 +89,14 @@ const APPS = {
 }
 const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)
 
-export default function Phone({ engine, game, muted, onMute, onWindow, duelNews }) {
+export default function Phone({ engine, game, muted, onMute, onWindow, duelNews, mobile = false, shown = true }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const [tab, setTab] = useState(TABS[0])
   // Até onde cada aba foi lida. Só muda ao sair da aba, para a linha de não lidas não andar.
   const [seen, setSeen] = useState(() => ({ notices: game.notices, ids: { all: 0, captures: 0, combat: 0 } }))
-  const [folded, toggleFolded] = useStoredFlag('palidle.min.phone.v1')
+  const [minimized, toggleFolded] = useStoredFlag('palidle.min.phone.v1')
+  const folded = minimized && !mobile // no celular de verdade, ele ocupa a tela toda
   const Content = APPS[open]?.Content
 
   const unread = {
@@ -149,12 +151,12 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews 
   }
 
   return (
-    <section className={folded ? 'ph-phone ph-phone-min' : 'ph-phone'} aria-label={t('phone')}>
+    <section className={folded ? 'ph-phone ph-phone-min' : 'ph-phone'} aria-label={t('phone')} hidden={!shown}>
       <div className="ph-status">
         <Clock clock={game.clock} />
         {folded && <Badge count={appUnread.journal + appUnread.battles} />}
         <span aria-hidden="true"><i /><i /><i /><i /></span>
-        <FoldButton name={t('phone')} folded={folded} onToggle={toggleFolded} />
+        {!mobile && <FoldButton name={t('phone')} folded={folded} onToggle={toggleFolded} />}
       </div>
       {folded ? null : Content ? (
         <div className="ph-app">

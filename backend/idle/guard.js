@@ -7,6 +7,7 @@
 //
 // Isto não prova que a pessoa jogou: um robô no ritmo máximo passa. Só impede o que ninguém conseguiria.
 const { prepareSchema } = require('./schema');
+const { createPvpCounts } = require('./pvpCounts');
 const { createTitles } = require('./titles');
 const { createBonuses } = require('./bonuses');
 
@@ -50,6 +51,7 @@ function createGuard(db) {
   prepareSchema(db);
   const titles = createTitles(db);
   const bonuses = createBonuses(db);
+  const pvpCounts = createPvpCounts(db);
   const rowOf = db.prepare('SELECT at, ledger FROM idle_guard WHERE player_id = ?');
   const setRow = db.prepare('INSERT INTO idle_guard (player_id, at, ledger) VALUES (@id, @at, @ledger) ON CONFLICT(player_id) DO UPDATE SET at = excluded.at, ledger = excluded.ledger');
   const addRefused = db.prepare(`INSERT INTO idle_guard (player_id, at, ledger, refused, reason, refused_at) VALUES (@id, @at, '{}', 1, @reason, @now)
@@ -254,7 +256,12 @@ function createGuard(db) {
     }
 
     if (count(next.boosts, 'champion') > count(prev.boosts, 'champion') + grant.champion + 1) refuse('gift');
-    if (next.skins.some((skin) => !prev.skins.includes(skin) && !grant.skins.includes(skin))) refuse('gift');
+    // Skins novas: as de presente, ou compradas com Orbes, que saem da conta mais abaixo.
+    const bought = next.skins.filter((skin) => !prev.skins.includes(skin) && !grant.skins.includes(skin));
+    if (bought.some((skin) => !r.SKIN_PRICES[skin])) refuse('gift');
+    const spentOrbs = bought.reduce((sum, skin) => sum + r.SKIN_PRICES[skin], 0);
+    const orbsNow = prev.orbs + grant.orbs - spentOrbs;
+    if (orbsNow < 0) refuse('orbs');
     const champion = grant.champion > 0 || count(prev.boosts, 'champion') > 0;
 
     // ---- Quantos foram derrotados, e onde.
@@ -484,13 +491,14 @@ function createGuard(db) {
     const doneOnce = (mission, period) => {
       const daily = mission.group === 'daily';
       if ((paid[mission.id] ?? -1) >= period) return false;
+      if (mission.type === 'pvp') return pvpCounts.countOf(id, mission, period) >= mission.goal; // essas é o servidor que conta
       const saw = daily ? tally.d : mission.kind === 'tower' ? tally.tower : mission.kind === 'daily' ? tally.daily : tally.w;
       const visible = mission.kind !== 'potion'; // as poções bebidas não deixam rastro
       return !visible || saw >= mission.goal * DONE;
     };
     const pay = (mission, period) => {
       paid[mission.id] = period;
-      if (mission.group === 'daily') tally.daily += 1;
+      if (mission.group === 'daily' && mission.type === 'hunt') tally.daily += 1;
       reward(r.rewardOf(mission, next.level), next.level);
     };
     tally.d += beaten;
@@ -724,9 +732,9 @@ function createGuard(db) {
 
     // ---- Dogecoins e fichas.
     if (next.doge > prev.doge + grant.doge - spentDoge) refuse('doge');
-    // Orbes de Dragão Valiosos serão vendidos: só entram por presente do servidor, e nada no jogo os gasta ainda. Vale sempre a conta daqui.
-    if (next.orbs > prev.orbs + grant.orbs) refuse('orbs');
-    next.orbs = prev.orbs + grant.orbs;
+    // Orbes de Dragão Valiosos serão vendidos: só entram por presente do servidor e só saem na loja de Skins. Vale sempre a conta daqui.
+    if (next.orbs > orbsNow) refuse('orbs');
+    next.orbs = orbsNow;
     // A ficha do Boss sai no começo da luta, muitas vezes em uma gravação antes da vitória.
     const usedTokens = prev.tokens + grant.tokens - spentTokens - next.tokens;
     if (usedTokens < 0) refuse('tokens');
@@ -768,7 +776,7 @@ function createGuard(db) {
     const talents = (list) => list.filter((n) => n >= 90).length;
     const fresh = [];
     let luckies = 0;
-    const bought = new Set();
+    const fromMarket = new Set();
     let begun = prev.active === null;
     for (const pal of palsIn(next)) {
       const before = old_.get(pal.id);
@@ -784,7 +792,7 @@ function createGuard(db) {
       const deal = grant.traded.find((one) => one.species === pal.species && one.lucky === (pal.kind === 'lucky') && one.iv.every((n, at) => n === pal.iv?.[at]));
       if (deal) {
         grant.traded.splice(grant.traded.indexOf(deal), 1);
-        bought.add(pal.id);
+        fromMarket.add(pal.id);
         pal.born = deal.born;
         gained += between(deal.level, deal.xp, pal);
         continue;
@@ -815,7 +823,7 @@ function createGuard(db) {
       gained += between(source.level, 0, pal);
     }
     const newOnes = {};
-    for (const pal of palsIn(next)) if (!old_.has(pal.id) && !bought.has(pal.id)) add(newOnes, pal.species, 1);
+    for (const pal of palsIn(next)) if (!old_.has(pal.id) && !fromMarket.has(pal.id)) add(newOnes, pal.species, 1);
     for (const [species, n] of Object.entries(newOnes)) if (n > count(caught, species)) refuse('pals', `${n} ${species}, ${count(caught, species)} capturados`);
     for (const species of Object.keys(caught)) if (!wild.has(species) && !r.STARTERS.includes(species) && !newOnes[species] && !grant.pals.some((one) => one.fits(species))) refuse('pals', `${species} fora da área`);
     // Com o depósito cheio, o chefe capturado conta, mas é solto.

@@ -7,6 +7,7 @@ import { xpToNext } from './balance'
 import { palName, useIdleText } from './strings'
 import Bar from './Bar'
 import { Stats, ZoomSprite } from './PalSheet'
+import { Quality } from './SellPals'
 
 // Ficha de um humano capturado. Ele não luta: vai para o time ganhar XP e para a defesa da base, com a passiva Defensor.
 export default function HumanInfo({ engine, game, pal, inTeam, teamLocked, onZoom }) {
@@ -21,6 +22,7 @@ export default function HumanInfo({ engine, game, pal, inTeam, teamLocked, onZoo
         <div>
           <strong>{palName(pal)} {t('level')} {pal.level}</strong>
           <small>{t('humanKind')}</small>
+          <p className="ph-worth"><Quality pal={pal} /></p>
           <Bar label={t('hp')} value={pal.hp} max={lifeOf(pal, game.bonus)} kind="hp" />
           <Bar label={t('xp')} value={pal.xp} max={xpToNext(pal.level)} kind="xp" />
         </div>

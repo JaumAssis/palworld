@@ -58,7 +58,7 @@ let last = Promise.resolve() // a abertura espera o último envio, para nunca le
 
 const NO_GUILD = { guild: null, news: 0 }
 
-function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBonuses = [], firstVote = null, firstVoteCount = 0) {
+function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBonuses = [], firstVote = null, firstVoteCount = 0, firstPvp = null) {
   let data = JSON.stringify(save)
   let needsNick = !nick && (save?.active ?? null) !== null // já joga, mas está sem nickname: escolhe antes de abrir o jogo
   let box = null // o depósito como o motor o tem; null antes da primeira gravação
@@ -69,6 +69,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBon
   let bonuses = readBonuses(firstBonuses, clock()) // os do servidor, valendo ou para começar
   let vote = firstVote // quando o voto no IdleHub volta a dar prêmio; 0: já dá; null: votar não está ligado
   let voteCount = firstVoteCount // votos já contados para o próximo Orbe
+  let pvp = firstPvp // as lutas contra outros jogadores hoje e na semana, para as missões: { day, week, daily: { kind: n }, weekly }
   let check = false // o servidor pediu o teste de humano
   let answers = 0 // respostas do suporte ainda não lidas
   let status = 'ok' // ok | offline (tentando de novo) | taken (aberto em outro lugar) | outdated (página antiga) | out (sessão expirou) | banned | reset (o admin reiniciou a conta) | changed (o admin mudou um nível) | refused (o servidor não aceitou o que foi ganho; vale o último progresso aceito)
@@ -120,6 +121,12 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBon
     listeners.forEach((fn) => fn())
   }
 
+  function setPvp(next) {
+    if (!next || JSON.stringify(next) === JSON.stringify(pvp)) return
+    pvp = next
+    listeners.forEach((fn) => fn())
+  }
+
   function setCheck(next) {
     if (next === check) return
     check = next
@@ -146,7 +153,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBon
       const text = savedBox && sent ? `${head},"save":${withoutBox()},"box":${JSON.stringify(boxChanges(savedBox, sent))}}` : `${head},"save":${data}}`
       const { body, headers } = text.length < ZIP_FROM ? { body: text } : await packed(text)
       // keepalive: o envio termina mesmo se a aba estiver fechando.
-      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles, bonuses: events = [], vote: voteNext = null, voteCount: votesNow = 0, check: asked = false, now, build } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
+      const { parts, gifts, requests: waiting = 0, answers: replies = 0, online: people = online, guild: card = guild, titles, bonuses: events = [], vote: voteNext = null, voteCount: votesNow = 0, pvp: fights = null, check: asked = false, now, build } = await apiJson('/api/idle/save', { method: 'PUT', body, headers, keepalive: (body.byteLength ?? body.length) < KEEPALIVE_MAX })
       setClock(now)
       setBuild(build)
       savedBox = parts ? sent : null
@@ -157,6 +164,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBon
       setGuild(card)
       setBonuses(events)
       setVote(voteNext, votesNow)
+      setPvp(fights)
       setSpecialTitles(titles)
       setOnline(people)
       if (gifts?.length) onGifts?.(gifts) // sem ninguém ouvindo, o servidor manda de novo na próxima
@@ -245,6 +253,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBon
     getBonuses: () => bonuses,
     getVote: () => vote,
     getVoteCount: () => voteCount,
+    getPvp: () => pvp,
     getCheck: () => check,
     setCheck,
     getAnswers: () => answers,
@@ -271,7 +280,7 @@ function createStore(save, session, nick, first, firstGuild = NO_GUILD, firstBon
 export function openStore() {
   const opening = last.catch(() => {}).then(() => apiJson('/api/idle/open', { method: 'POST' }))
   last = opening
-  return opening.then(({ save, session, version, nick, online = 1, guild, titles = [], bonuses = [], vote, voteCount, now, build }) => {
+  return opening.then(({ save, session, version, nick, online = 1, guild, titles = [], bonuses = [], vote, voteCount, pvp, now, build }) => {
     if (version !== SAVE_VERSION) throw Object.assign(new Error('outdated'), { code: 'outdated' })
     setClock(now)
     setBuild(build)
@@ -282,6 +291,6 @@ export function openStore() {
       // Armazenamento bloqueado: não há o que limpar.
     }
     setSpecialTitles(titles)
-    return createStore(save, session, nick, online, guild, bonuses, vote, voteCount)
+    return createStore(save, session, nick, online, guild, bonuses, vote, voteCount, pvp)
   })
 }

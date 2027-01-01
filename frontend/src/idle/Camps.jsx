@@ -20,7 +20,7 @@ function Camp({ camp: { id, open, el, people }, engine, game, away, busy }) {
   const closed = game.level < open
   const level = campLevel(id, wins)
   const chosen = (squad ?? []).flatMap((pal) => game.box.find((one) => one.id === pal && one.kept) ?? [])
-  const chance = Math.round(campChance(id, wins, chosen, game.caught) * 100)
+  const chance = Math.round(campChance(id, wins, chosen, game.caught, game.sky.id) * 100)
   const sent = pals.flatMap((pal) => game.box.find((one) => one.id === pal) ?? [])
   const toggle = (pal) => setSquad((now) => (now.includes(pal) ? now.filter((one) => one !== pal) : now.length < SQUAD ? [...now, pal] : now))
   const full = chosen.length === SQUAD
@@ -62,7 +62,7 @@ function Camp({ camp: { id, open, el, people }, engine, game, away, busy }) {
                 </button>
               )
             })}
-            <p>{t('campChance')}: <b>{chance}%</b><br /><small>{t('campPower')}: {num(Math.round(campPower(id, wins)))}</small></p>
+            <p>{t('campChance')}: <b>{chance}%</b><br /><small>{t('campPower')}: {num(Math.round(campPower(id, wins, game.sky.id)))}</small></p>
           </div>
           <div className="ph-room-go">
             <button className="ph-btn" disabled={chosen.length === 0 || busy} title={t(chosen.length === 0 ? 'squadEmpty' : 'tipSendSquad').replace('{n}', CAMP_HOURS)} onClick={send}><Icon name="camps" size={24} />{t('sendSquad')}</button>

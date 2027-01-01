@@ -1,5 +1,6 @@
 import { loadImage } from './loadImage'
 import { palSheet } from './sprites'
+import { drawSky } from './skyArt'
 import { HEAD, drawActor, drawBar, drawBlast, drawFainted, drawText, topOf } from './drawing'
 import arenaUrl from './colosseum/board.png'
 import boardUrl from './raid/board.png'
@@ -84,6 +85,7 @@ export function drawDuel(ctx, art, kind, setup, duel, view, now, passed) {
     if (sheet) drawActor(ctx, sheet.img, sheet, who, now)
     bars.push(() => drawBar(ctx, who, unit.maxHp, unit.side === setup.mine ? '#5ee06a' : '#ff6b5b', sheet ? topOf(sheet) : HEAD))
   }
+  drawSky(ctx, setup.sky, now, { x: 0, y: 0 })
   bars.forEach((bar) => bar())
 
   ctx.textAlign = 'center'

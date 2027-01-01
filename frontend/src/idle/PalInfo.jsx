@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { LUCKY, MOVE_SLOTS, PREDATOR, SPECIES, isHuman, moveWait, movesOf, variantsOf, xpToNext } from './balance'
 import { useLanguage } from '../i18n/LanguageContext'
 import { TEAM_MAX } from './engine'
@@ -102,13 +102,16 @@ const TABS = { palStats: Stats, palMoves: Moves, palAbout: About, palVariants: V
 
 // teamLocked: aberta fora do baú da base, de onde não dá para mexer no time.
 // Ficha de um Pal da equipe ou do depósito: os números dele agora e os dados da espécie.
-export default function PalInfo({ engine, game, palId, teamLocked, onZoom, startTab = 'palStats' }) {
+export default function PalInfo({ engine, game, palId, teamLocked, onZoom, onClose, startTab = 'palStats' }) {
   const { t } = useIdleText()
   const say = useSay()
   const [tab, setTab] = useState(startTab)
   const inTeam = game.team.find((p) => p.id === palId)
   const pal = inTeam ?? game.box.find((p) => p.id === palId)
-  if (!pal) return <p className="ph-card">{t('palGone')}</p>
+  // Dispensado, vendido ou levado com a ficha aberta: ela se fecha, e fica a janela de onde a pessoa veio.
+  const gone = !pal
+  useLayoutEffect(() => { if (gone) onClose() }, [gone, onClose])
+  if (gone) return null
   if (isHuman(pal.species)) return <HumanInfo engine={engine} game={game} pal={pal} inTeam={Boolean(inTeam)} teamLocked={teamLocked} onZoom={onZoom} />
   const sheet = info.pals[pal.species]
   const camping = Object.values(game.camps).some(({ pals }) => pals.includes(pal.id))

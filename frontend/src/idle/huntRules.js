@@ -2,6 +2,7 @@ import { HUNTS, HUNT_IDS, huntOf, LAST_HUNT, MOVE_DIVISOR, SPECIES, coinsOf, def
 import { climateOf } from './climate.js'
 import { MOVES } from './moves.js'
 import { pairAt } from './peopleRules.js'
+import { skyBoost, skyOf } from './sky.js'
 
 // Previsão da caçada: quantos selvagens por segundo o Pal em campo derruba em cada área, e quanta XP isso dá. É o que o
 // painel do mapa mostra e o que a Caçada automática usa para escolher. A luta de verdade está em engine.js, com os mesmos números.
@@ -65,14 +66,16 @@ function fightTime(hp, basic, every, moves) {
 
 const best = (by, elements) => Math.max(0, ...elements.map((el) => by[el] ?? 0))
 
-// fighter: { pal, power, life }, com power já somando medalhas e bônus, mas sem o clima; level é o do jogador; now, a hora, que diz quem está na área; bonus, o total dele em %.
+// fighter: { pal, power, life }, com power já somando medalhas e bônus, mas sem a temperatura nem o clima do dia; level é o do jogador; now, a hora, que diz quem está na área; bonus, o total dele em %.
 // potion: { heal, cost } da que a automação está usando, ou null. Devolve, por segundo, kills e xp; endure, quantas lutas seguidas o Pal
 // aguenta sem poção; e safe, se dá para ficar lá sem o time cair.
 export function forecast({ pal, power, life }, hunt, { level, minutes, now, bonus, potion = null }) {
   const { tier, map } = HUNTS[hunt]
   const pair = pairAt(hunt, now)
   const [lo, top] = wildLevels(hunt, level)
-  const attack = power * (1 - climateOf(map, minutes, bonus).loss / 100)
+  const sky = skyOf(now)
+  const mine = skyBoost(sky, pal.species)
+  const attack = power * (1 - climateOf(map, minutes, bonus).loss / 100) * mine
   const every = Math.max(TICK, hitEvery(pal))
   const own = SPECIES[pal.species].el
   const rare = rareShare(pair[1])
@@ -83,11 +86,12 @@ export function forecast({ pal, power, life }, hunt, { level, minutes, now, bonu
   pair.forEach((species, n) => {
     const share = n === 1 ? rare : 1 - rare
     const foe = { species, level: (lo + top) / 2, hpTimes: tier, atkTimes: tier }
-    const hit = (strength, elements) => Math.max(1, (strength * (1 + best(bonus.el, elements) / 100) * typeMult(elements, SPECIES[species].el)) / defenseOf(foe))
+    const theirs = skyBoost(sky, species)
+    const hit = (strength, elements) => Math.max(1, (strength * (1 + best(bonus.el, elements) / 100) * typeMult(elements, SPECIES[species].el)) / (defenseOf(foe) * theirs))
     const moves = movesOf(pal).map((id) => ({ damage: hit((attack * MOVES[id].power) / MOVE_DIVISOR, [MOVES[id].el]), wait: moveWait(pal, id) }))
     const time = fightTime(wildHp(foe), hit(attack, own), every, moves)
     const { el } = SPECIES[species]
-    const blow = Math.max(1, (wildAttack(foe) * (1 - best(bonus.res, el) / 100) * typeMult(el, own)) / (1 + bonus.def / 100) / defenseOf(pal))
+    const blow = Math.max(1, (wildAttack(foe) * theirs * (1 - best(bonus.res, el) / 100) * typeMult(el, own)) / (1 + bonus.def / 100) / (defenseOf(pal) * mine))
     cycle += share * (time + NEXT_FOE)
     hurt += share * Math.floor(time / FOE_HIT) * blow
     const spread = ((top - lo) * (top - lo + 2)) / 12 // a XP cresce com o quadrado do nível: a média dela é maior que a do nível médio

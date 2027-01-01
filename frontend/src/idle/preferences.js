@@ -6,7 +6,7 @@ export const SOUNDS = ['lucky', 'capture', 'boss', 'mission', 'friend']
 export const CHOICES = { volume: ['low', 'medium', 'high'], size: ['auto', '100', '90', '80', '70'] }
 const DEFAULTS = {
   ...Object.fromEntries(SOUNDS.map((id) => [`sound_${id}`, true])), volume: 'medium',
-  immersive: false, seeThrough: true, daylight: true, hotkeys: true,
+  immersive: false, seeThrough: true, daylight: true, skyFx: true, hotkeys: true,
   size: 'auto', skillBar: true, mapNotices: true, chatTags: true, darkPanels: false,
   light: false, eco: false, ultra: false,
   duelAuto: false, duelScreen: true, // PvP: ficar sempre na fila, e mostrar a luta (duels.js)

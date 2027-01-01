@@ -14,13 +14,13 @@ export const AUTO_CELLS = ['c1', 'c3', 'c2', 'c11', 'c13'] // onde "preencher" p
 export const boardOf = (save) => placed(save, CELLS, save.arena).filter(([, pal]) => !isHuman(pal.species)).slice(0, ARENA_TEAM)
 
 // O tabuleiro de quem desafia fica embaixo; o do outro, em cima e espelhado.
-export function arenaSetup(mine, theirs, seed) {
+export function arenaSetup(mine, theirs, seed, sky) {
   const units = [mine, theirs].flatMap((save, side) => boardOf(save).map(([cell, pal]) => {
     const at = CELLS.indexOf(cell)
     const [column, row] = [at % COLUMNS, Math.floor(at / COLUMNS)]
-    return { ...fighterOf(pal, save.caught?.[pal.species]), ...ROW_BONUS[ROWS[row]], side, x: side === 0 ? column : COLUMNS - 1 - column, y: side === 0 ? 4 + row : 2 - row }
+    return { ...fighterOf(pal, save.caught?.[pal.species], sky), ...ROW_BONUS[ROWS[row]], side, x: side === 0 ? column : COLUMNS - 1 - column, y: side === 0 ? 4 + row : 2 - row }
   }))
-  return { seed, limit: ARENA_TIME, units }
+  return { seed, limit: ARENA_TIME, sky, units }
 }
 
 // Os tiers, pelos pontos. loss: parte dos pontos de uma derrota que se perde ali; nos primeiros, perder custa pouco.

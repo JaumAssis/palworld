@@ -5,6 +5,7 @@ import { darkness } from './balance'
 import { getSettings } from './preferences'
 import { DUNGEON_IDS } from './dungeonRules'
 import { TRAINER_SHEET, loadSprites, palSheet, trainerSheet } from './sprites'
+import { drawSky } from './skyArt'
 import { HEAD, drawActor, drawBar, drawBlast, drawBurst, drawFainted, drawText, drawThrow, topOf } from './drawing'
 import { ICONS } from './gear/gear'
 import { LEADERS } from './leaderRules'
@@ -126,7 +127,9 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
   }
   throws.forEach((one) => drawThrow(ctx, images.spheres[one.sphere], one))
   ctx.restore()
-  if (daylight && !DUNGEON_IDS.includes(scene.hunt)) drawNight(ctx, darkness(Date.now())) // lá embaixo não há dia nem noite
+  const dark = daylight && !DUNGEON_IDS.includes(scene.hunt) ? darkness(Date.now()) : 0 // lá embaixo não há dia nem noite
+  drawNight(ctx, dark)
+  drawSky(ctx, scene.sky, now, camera, dark)
   ctx.save()
   ctx.translate(-camera.x, -camera.y)
   bars.forEach((bar) => bar())

@@ -16,6 +16,7 @@ import { LeaderFace } from './LeaderArt'
 import PartyList from './PartyList'
 import PalSprite from './PalSprite'
 import SkillBar from './SkillBar'
+import SkyChip from './SkyChip'
 import SceneCanvas from './SceneCanvas'
 import SpherePicker from './SpherePicker'
 import WalkPad from './WalkPad'
@@ -83,6 +84,7 @@ export default function Scene({ engine, game, onDeposit, onResources, onStorage,
         </div>}
         {run && <DungeonRun engine={engine} run={run} />}
         {battle && <BattlePanel engine={engine} battle={battle} onLeave={() => engine.setHunt(game.hunt)} />}
+        <SkyChip sky={game.sky} />
         {game.party && <PartyList party={game.party} />}
         {base && game.rescued && <p className="ph-tag" role="status">{t('rescued')}</p>}
         {base && game.returnIn > 0 && <p className="ph-tag ph-return">{t('returning').replace('{n}', game.returnIn)} <button className="ph-btn" title={t('tipStayBase')} onClick={engine.stayAtBase}>{t('stayBase')}</button></p>}

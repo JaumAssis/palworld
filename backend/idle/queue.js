@@ -5,6 +5,7 @@
 // luta, os Pals do tabuleiro. A fila fica na memória; no banco, só os pontos, a conta de vitórias e derrotas e as últimas partidas de cada
 // pessoa.
 const crypto = require('crypto');
+const { createPvpCounts } = require('./pvpCounts');
 const { dayNow } = require('./ranking');
 
 const TICK_MS = 1000;
@@ -19,8 +20,9 @@ const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 function createQueue(db, banOf, needsCheck = () => false) {
+  const missions = createPvpCounts(db);
   let rules = null;
-  Promise.all(['balance', 'duelRules', 'arenaRules'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); }, (err) => console.error('[idle] fila do PvP desligada:', err.message));
+  Promise.all(['balance', 'duelRules', 'arenaRules', 'sky'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); }, (err) => console.error('[idle] fila do PvP desligada:', err.message));
 
   const saveOf = db.prepare('SELECT data FROM idle_saves WHERE player_id = ?').pluck();
   const nickOf = db.prepare('SELECT nick FROM idle_nicks WHERE player_id = ?').pluck();
@@ -77,8 +79,9 @@ function createQueue(db, banOf, needsCheck = () => false) {
       return;
     }
     for (const { id } of sides) queue.delete(id);
-    const setup = rules.arenaSetup(sides[0].save, sides[1].save, crypto.randomInt(2 ** 32));
-    const winner = rules.runDuel(setup).winner;
+    const setup = rules.arenaSetup(sides[0].save, sides[1].save, crypto.randomInt(2 ** 32), rules.skyOf(Date.now()));
+    const end = rules.runDuel(setup);
+    const { winner } = end;
     const ratings = sides.map(({ id }) => ratingOf.get(id) ?? 0);
     const times = metToday(a.id, b.id) + 1;
     met.pairs.set(pairOf(a.id, b.id), times);
@@ -88,6 +91,7 @@ function createQueue(db, banOf, needsCheck = () => false) {
       const points = !counts ? 0 : won ? rules.winPoints(ratings[side], ratings[1 - side]) : -rules.lossPoints(ratings[side], ratings[1 - side]);
       return { won, ...score(id, sides[1 - side].id, points, won) };
     }))();
+    sides.forEach(({ id }, side) => missions.note(id, setup, side, end));
     sides.forEach(({ id }, side) => send(id, 'fight', { setup, side, counts, foe: sides[1 - side].nick, ...results[side] }));
   }
 

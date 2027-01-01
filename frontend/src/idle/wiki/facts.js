@@ -9,7 +9,7 @@ import { ARENA_TEAM, ARENA_TIME, DUEL_REPEATS, POINTS, ROW_BONUS } from '../aren
 import { CHAMPION_WEEKS, DRAFT_LEVEL, DRAFT_REPEATS, OFFER, PICK_TIME, PLACE_TIME, PRIZE, draftLoss } from '../colosseumRules'
 import { FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
 import { FEELS, LOSS, PROTECTION } from '../climate'
-import { CLAIM_HOUR, DAILY, DAILY_COUNT, DAILY_TOKENS, GIFT_DAYS, WEEKLY } from '../missionRules'
+import { CLAIM_HOUR, DAILY, DAILY_COUNT, DAILY_PVP, DAILY_PVP_COUNT, DAILY_TOKENS, GIFT_DAYS, MIX, WEEKLY, WEEKLY_PVP } from '../missionRules'
 import { EGG_TALENT, HATCH_HOURS, NEST_MAX, RARE_FROM, WILD_EGG, WILD_RARE } from '../eggRules'
 import { BLESS_COST, BLESS_HOURS } from '../blessRules'
 import { ASK_DAYS, CATCHES_POINT, COINS_POINT, DONATE_DAY, GOALS as GUILD_GOALS, GOAL_DOGE, GOAL_KILLS, GOAL_PEOPLE, GOAL_POINTS, GUILD_COST, GUILD_LEVEL, GUILD_TOP, HELPED, KILLS_POINT, LEADER_AWAY, coinBonus, seatsAt } from '../guildRules'
@@ -21,6 +21,7 @@ import { GEAR, MATERIALS } from '../gear/gear'
 import { MADE, RECIPES } from '../gear/recipes'
 import { MOVES } from '../moves'
 import { SIGN_DAYS } from '../signs'
+import { SKY_BONUS, SKY_IDS } from '../sky'
 import { DEFENDER, DEFENDERS_MAX, RAID_ODDS } from '../peopleRules'
 import { BOUNTY, DOGE_GAP, WANTED_LEVELS, wantedFoe } from '../wantedRules'
 import { CAMPS_AT_ONCE, CAMP_HOURS, CAMP_TOP, EDGE, EVEN, LOST_SHARE, SQUAD } from '../campRules'
@@ -34,6 +35,7 @@ const weeklyTokens = WEEKLY.flatMap(({ items }) => items).filter(({ kind }) => k
 
 // Os números que os textos citam como {nome}. Saem das regras do jogo, então a wiki muda junto com elas.
 export const FACTS = {
+  skyBonus: SKY_BONUS, skies: SKY_IDS.length, dailyPvp: DAILY_PVP_COUNT, dailyPvpAll: DAILY_PVP.length, weeklyPvp: WEEKLY_PVP.length, mix: MIX,
   pals: SPECIES_IDS.length, areas: HUNT_IDS.length, biomes: BIOMES.length, lastLevel: HUNTS[LAST_HUNT].minLevel, moves: Object.keys(MOVES).length, moveSlots: MOVE_SLOTS,
   team: TEAM_MAX, box: BOX_MAX, boxTop: BOX_TOP, spaceBox: SPACE.box.length, body: BODY_SECONDS, pack: SPHERE_PACK, lock: BASE_LOCK, spawnEvery: SPAWN_EVERY, endure: ENDURE, endurePotion: ENDURE_POTION, potionShare: percent(POTION_SHARE), huntCheck: HUNT_CHECK, returnTime: RETURN_SECONDS, potionMin: POTION_AT.min, potionMax: POTION_AT.max,
   strong: percent(typeMult(['fire'], ['grass']) - 1), weak: percent(1 - typeMult(['grass'], ['fire'])),

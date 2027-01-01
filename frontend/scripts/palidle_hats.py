@@ -1254,6 +1254,25 @@ def dandilord(h):
         f.part(f.ell(x, 8 + 2.2 * math.sqrt(max(0, 1 - (x / half) ** 2)), 2.1, 2), ice, tone=3)
 
 
+def maid(h):
+    """Tiara de babados brancos, com um laço preto atrás."""
+    f = h.f
+    if h.side:
+        for y in (-1.6, 1.4, 4.4, 7.2):
+            f.part(f.ell(-1.6, y, 2.5, 2.3), WHITE, tone=3)
+        f.part(f.poly((-0.4, -1.6), (2.2, -1.6), (1.8, 9.4), (-0.4, 9.4)), BLACK, tone=2)
+        h.b.part(h.b.poly((-10, 2), (-17, -2), (-16, 8)) | h.b.poly((-10, 5), (-15, 16), (-11, 15)), BLACK, tone=2)
+        return
+    for n in range(9):
+        a = math.radians(12 + n * 19.5)
+        f.part(f.ell(math.cos(a) * 11, 8.4 - math.sin(a) * 11.6, 2.7, 2.6), WHITE, tone=3)
+    hairband(h, BLACK)
+    if h.back:
+        f.part(f.poly((0, 5), (-8, 0.4), (-8, 10)) | f.poly((0, 5), (8, 0.4), (8, 10)), BLACK, tone=2)
+        f.part(f.poly((-1.6, 6), (-5, 17), (-1.4, 15.6)) | f.poly((1.6, 6), (5, 17), (1.4, 15.6)), BLACK, tone=2)
+        f.part(f.ell(0, 5, 2, 2), BLACK, tone=3)
+
+
 # id da peça: (desenho, opções). cut: apaga o cabelo acima desta linha, para chapéus de copa mais estreita que a cabeça.
 # mane: pinta o que sobra do cabelo com estes tons, para o disfarce não deixar ver o cabelo de baixo.
 def tint(colors):
@@ -1279,7 +1298,7 @@ HATS = {
     'marcus_hat': (marcus, {'mane': tint(T('#d4a850'))}), 'victor_hat': (victor, {'mane': tint(ramp('#4c4c5c', '#84848f', '#c4c4cc', '#ececf0', '#ffffff'))}),
     'lily_hat': (lily, {'mane': tint(T('#d0e4d8'))}), 'bjorn_hat': (bjorn, {'mane': tint(ramp('#6c7894', '#a4b0c8', '#d8e0ec', '#f4f8fc', '#ffffff'))}),
     'saya_hat': (saya, {'mane': tint(T('#5454b4'))}), 'zoe_hat': (zoe, {'mane': tint(T('#f490a8'))}), 'auri_hat': (auri, {'mane': tint(T('#58a8cc'))}), 'zenara_hat': (zenara, {'mane': tint(T('#c0b0a0'))}),
-    'skin_champion': (laurel, {}), 'axel_hat': (axel, {}), 'splatterina_hat': (splatterina, {}), 'eye_of_cthulhu_mask': (cthulhu, {}), 'moon_lord_mask': (moon_lord, {}),
+    'skin_champion': (laurel, {}), 'skin_maid': (maid, {}), 'axel_hat': (axel, {}), 'splatterina_hat': (splatterina, {}), 'eye_of_cthulhu_mask': (cthulhu, {}), 'moon_lord_mask': (moon_lord, {}),
 }
 
 

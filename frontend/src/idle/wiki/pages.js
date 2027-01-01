@@ -5,7 +5,7 @@ import { DISCORD } from '../links.js'
 
 export const GROUPS = [
   { id: 'start', pages: ['first', 'plan', 'screen', 'questions'] },
-  { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'humans', 'special', 'temperature'] },
+  { id: 'hunt', pages: ['fight', 'elements', 'moves', 'catch', 'areas', 'clock', 'weather', 'humans', 'special', 'temperature'] },
   { id: 'pals', pages: ['pals', 'talents', 'team'] },
   { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money', 'server'] },
   { id: 'battles', pages: ['boss', 'tower', 'leaders', 'wanted', 'camps', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
@@ -89,6 +89,7 @@ The level that counts here is **your character's**, in the left panel.
 ## Em cima
 - **Presente:** o [[missions|presente diário]]. O número avisa que o de hoje está pronto.
 - **Vote e Ganhe:** abre a votação do jogo, no site IdleHub, em outra aba. A cada 2 votos, você ganha um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
+- **Mapa do tesouro:** as suas [[missions|Missões]]. O número avisa quantos prêmios estão prontos.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
 - **Balão:** o servidor do jogo no Discord, em outra aba.
@@ -96,10 +97,11 @@ The level that counts here is **your character's**, in the left panel.
 ## À esquerda: o seu personagem
 - O seu nível, o seu XP e o que você tem: **moedas, Dogecoins, Orbes de Dragão Valiosos e fichas de chefe**. Veja [[money|Moedas e fichas]].
 - **Guilda**, **Amigos** e a **armadura**, que abre o [[equipment|Equipamento]].
-- O cartão das [[missions|Missões]], a engrenagem das [[settings|Configurações]] e o termômetro da [[temperature|Temperatura]].
+- A engrenagem das [[settings|Configurações]] e o termômetro da [[temperature|Temperatura]].
 - Embaixo, os **seus Pals**. Em cima está quem luta. Para trocar, arraste outro para cima ou use o botão Trocar. Clique em um para ver a ficha.
 - Por último, os **efeitos ativos**, com o tempo que falta. O calor e o frio também aparecem ali. Passe o mouse em um para ver o que ele faz.
 ## No meio: o mapa
+- Perto do nome da área fica o [[weather|clima do dia]].
 - Ao lado do nome da área, os números da caçada: quantos o Pal em campo derruba e deve derrubar por segundo, a XP por segundo e quantos você já derrotou, capturou e viu ali. O − recolhe.
 - Os Pals derrotados aparecem em uma lista. Clique em um para jogar a esfera.
 - O botão dourado mostra a **esfera ativa**. O zoom é pelo + e pelo −, pela roda do mouse ou com dois dedos, e fica guardado neste aparelho.
@@ -109,18 +111,24 @@ The level that counts here is **your character's**, in the left panel.
 - **Base:** cura o time e abre o depósito, o armário, a incubadora e a bancada. Veja [[base|Base]].
 - **Palpédia:** os Pals que você já viu e capturou.
 - **Mapa:** troca de área.
-- **Inventário:** as suas esferas, poções e [[materials|recursos]], a caixa, a coleção, a incubadora, o Sacrifício, o Bless e a estátua de Anubis.
+- **Inventário:** as suas esferas, poções e [[materials|recursos]], a caixa, a coleção, a incubadora, as [[skins|skins]], o Sacrifício, o Bless e a estátua de Anubis.
 - **Wiki:** esta aqui.
 ## À direita: o celular
-- **Automações, Diário, Loja e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]], [[colosseum|Arena]] e [[raid|Invasão]].
+- **Automações, Diário, Loja, Skins e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]], [[colosseum|Arena]] e [[raid|Invasão]].
 - Logo embaixo, o chat. Ao lado do nome aparecem os ícones, a sigla da guilda e o [[titles|título]] de quem escreveu; dá para desligar em [[settings|Configurações]], Painéis. A aba Avisos mostra capturas, níveis e desmaios.
 ## Recolher e atalhos
 - O **−** no título de cada painel recolhe só ele, e o **+** abre de novo. O jogo lembra da sua escolha.
-- No teclado: **B** Base, **P** Palpédia, **M** Mapa, **I** Inventário, **L** Loja, **E** Equipamento, **Q** Missões, **H** esconde os painéis, **+** e **−** mudam o zoom, e de 1 a 5 troca quem luta. A mesma tecla fecha a janela.`],
+- No teclado: **B** Base, **P** Palpédia, **M** Mapa, **I** Inventário, **L** Loja, **E** Equipamento, **Q** Missões, **H** esconde os painéis, **+** e **−** mudam o zoom, e de 1 a 5 troca quem luta. A mesma tecla fecha a janela.
+## No celular de verdade
+No navegador de um celular a tela é outra, e o progresso é o mesmo.
+- O mapa ocupa a tela toda, e embaixo fica uma barra com **Equipe, Base, Mapa, Inventário, Celular e Mais**.
+- **Equipe** mostra o seu personagem, os seus Pals e os efeitos ativos. **Celular** abre os aplicativos. **Mais** tem as Missões, a Palpédia, os presentes e o resto.
+- O chat abre pelo botão dele, e toda janela ocupa a tela inteira. Toque no X para fechar.`],
     en: ['Where everything is', `
 ## At the top
 - **Gift box:** the [[missions|daily gift]]. The number tells you that today's is ready.
 - **Vote and Win:** opens the voting page of the game, on the IdleHub website, in another tab. Every 2 votes give you one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
+- **Treasure map:** your [[missions|Missions]]. The number tells you how many prizes are ready.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
 - **Speech bubble:** the game server on Discord, in another tab.
@@ -128,10 +136,11 @@ The level that counts here is **your character's**, in the left panel.
 ## On the left: your character
 - Your level, your XP and what you own: **coins, Dogecoins, Precious Dragon Orbs and Boss tokens**. See [[money|Coins and tokens]].
 - **Guild**, **Friends** and the **armor**, which opens [[equipment|Equipment]].
-- The [[missions|Missions]] card, the [[settings|Settings]] gear and the [[temperature|Temperature]] thermometer.
+- The [[settings|Settings]] gear and the [[temperature|Temperature]] thermometer.
 - Below, **your Pals**. On top is the one fighting. To switch, drag another one up or use the Switch button. Click one to see its sheet.
 - Last, the **active effects** with the time left. Heat and cold also show there. Hover over one to see what it does.
 ## In the middle: the map
+- Near the area name is the [[weather|weather of the day]].
 - Next to the area name, the hunt numbers: how many the Pal in the field defeats and should defeat per second, the XP per second, and how many you have defeated, captured and seen there. The − folds it.
 - Defeated Pals show up in a list. Click one to throw a sphere.
 - The golden button shows your **active sphere**. Zoom with + and −, the mouse wheel or two fingers. It is kept on this device.
@@ -141,14 +150,19 @@ The level that counts here is **your character's**, in the left panel.
 - **Base:** heals the team and opens the storage, the cabinet, the incubator and the bench. See [[base|Base]].
 - **Palpedia:** the Pals you have seen and caught.
 - **Map:** changes areas.
-- **Inventory:** your spheres, potions and [[materials|resources]], the box, the collection, the incubator, the Sacrifice, the Bless and the Anubis statue.
+- **Inventory:** your spheres, potions and [[materials|resources]], the box, the collection, the incubator, the [[skins|skins]], the Sacrifice, the Bless and the Anubis statue.
 - **Wiki:** this one.
 ## On the right: the phone
-- **Automations, Journal, Shop and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]], [[colosseum|Arena]] and [[raid|Raid]] are inside Battles.
+- **Automations, Journal, Shop, Skins and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]], [[colosseum|Arena]] and [[raid|Raid]] are inside Battles.
 - Right below it, the chat. Next to the name you see the icons, the guild tag and the [[titles|title]] of whoever wrote; you can turn it off in [[settings|Settings]], Panels. The Alerts tab shows captures, levels and faints.
 ## Collapsing and shortcuts
 - The **−** in each panel title collapses just that one, and the **+** opens it again. The game remembers your choice.
-- On the keyboard: **B** Base, **P** Palpedia, **M** Map, **I** Inventory, **L** Shop, **E** Equipment, **Q** Missions, **H** hides the panels, **+** and **−** change the zoom, and 1 to 5 switch who fights. The same key closes the window.`],
+- On the keyboard: **B** Base, **P** Palpedia, **M** Map, **I** Inventory, **L** Shop, **E** Equipment, **Q** Missions, **H** hides the panels, **+** and **−** change the zoom, and 1 to 5 switch who fights. The same key closes the window.
+## On a real phone
+In a phone browser the screen is different, and the progress is the same.
+- The map fills the screen, and below it there is a bar with **Team, Base, Map, Inventory, Phone and More**.
+- **Team** shows your character, your Pals and the active effects. **Phone** opens the apps. **More** has the Missions, the Palpedia, the gifts and the rest.
+- The chat opens from its own button, and every window fills the screen. Tap the X to close it.`],
   },
   questions: {
     pt: ['Dúvidas e palavras do jogo', `
@@ -442,6 +456,30 @@ The game has its own clock, the same for everyone. It is at the top of the phone
 - In the desert the difference is big: hot by day and cold at night. See [[temperature|Temperature]].
 The screen gets dark at night. To keep it always bright, turn off "Lighting by time of day" in [[settings|Settings]]. Night Pals are not affected.`],
   },
+  weather: {
+    pt: ['Clima do dia', `
+Todo dia o mundo inteiro tem um clima, igual para todos. Ele fortalece os Pals de **um elemento**.
+- Os Pals desse elemento têm **+{skyBonus}% de ataque e de defesa**.
+- Vale em todo lugar e para todo mundo: os seus Pals, os selvagens, os chefes, a [[tower|Torre]], o [[pvp|PvP]], a [[colosseum|Arena]], a [[raid|Invasão]] e os [[camps|Acampamentos]].
+- O clima muda às {claimHour}h de Brasília. São {skies}, e cada um aparece uma vez antes de repetirem.
+- Veja o de hoje no mapa, perto do nome da área. Passe o mouse ou toque nele para ver o que ele faz e quanto falta para mudar.
+- A ficha do Pal já mostra o ataque e a defesa com o clima.
+@skies
+## Os efeitos na tela
+A chuva, os raios de sol, o vento e os outros efeitos aparecem em todos os mapas. Para tirar, desligue "Efeitos do clima" nas [[settings|Configurações]]. O bônus continua valendo.
+O clima não muda o frio nem o calor da área. Isso é a [[temperature|Temperatura]].`],
+    en: ['Weather of the day', `
+Every day the whole world has one weather, the same for everyone. It strengthens the Pals of **one element**.
+- Pals of that element have **+{skyBonus}% attack and defense**.
+- It counts everywhere and for everyone: your Pals, the wild ones, the bosses, the [[tower|Tower]], [[pvp|PvP]], the [[colosseum|Arena]], [[raid|Raid]] and the [[camps|Camps]].
+- The weather changes at {claimHour}:00 in Brasília. There are {skies}, and each one shows up once before they repeat.
+- See the one of today on the map, near the area name. Hover or tap it to see what it does and how long until it changes.
+- The Pal sheet already shows the attack and defense with the weather.
+@skies
+## The effects on the screen
+The rain, the sun rays, the wind and the other effects show on every map. To remove them, turn off "Weather effects" in [[settings|Settings]]. The bonus still counts.
+The weather does not change how cold or hot an area is. That is the [[temperature|Temperature]].`],
+  },
   special: {
     pt: ['Lucky e Predador', `
 Duas versões especiais podem aparecer em qualquer área, no lugar de um selvagem.
@@ -592,10 +630,14 @@ How many wild Pals **of your own level** it takes to level up, without bonuses.
   },
   missions: {
     pt: ['Missões', `
-O cartão das missões fica no painel do personagem.
-- **Diárias:** {dailyCount} por dia, tiradas das {dailyAll} abaixo. Mudam às {claimHour}h de Brasília.
-- **Semanais:** {weeklyCount}, sempre as mesmas. Recomeçam na segunda-feira, à meia-noite.
-- Clique em Resgatar para receber. Se esquecer, o jogo entrega o prêmio na virada.
+Abra pelo **mapa do tesouro**, em cima da tela, ao lado do Jetragon. O número avisa quantos prêmios estão prontos. São dois tipos, cada um em uma aba: Caçada e PvP.
+- **Diárias:** {dailyCount} de caçada, tiradas de {dailyAll}, e {dailyPvp} de PvP, tiradas de {dailyPvpAll}. Mudam às {claimHour}h de Brasília.
+- **Semanais:** {weeklyCount} de caçada e {weeklyPvp} de PvP, sempre as mesmas. Recomeçam na segunda-feira, à meia-noite.
+- Clique em Resgatar para receber, ou em "Resgatar tudo". Se esquecer, o jogo entrega o prêmio na virada.
+## Missões de PvP
+- Contam as lutas do [[pvp|PvP]], da [[colosseum|Arena]] e da [[raid|Invasão]]. Quem conta é o servidor.
+- Uma delas pede um Pal do elemento do [[weather|clima do dia]], e outra, {mix} elementos diferentes no time. Um Pal de dois elementos conta os dois.
+- Elas não dão XP nem fichas de chefe.
 ## Fichas de chefe
 Todo dia **uma** das diárias dá também {dailyTokens} fichas, quase sempre a mais difícil. A semanal mais difícil dá {weeklyTokens}. Fora isso, só o presente diário dá fichas, então planeje onde gastar: em um [[boss|Boss]] ou nas [[dungeon|Masmorras]].
 ## Ovos
@@ -607,10 +649,14 @@ O presente em cima da tela dá um prêmio por dia. São {giftDays} em sequência
 @gifts
 @missions`],
     en: ['Missions', `
-The missions card is in the character panel.
-- **Daily:** {dailyCount} a day, taken from the {dailyAll} below. They change at {claimHour}:00 in Brasília.
-- **Weekly:** {weeklyCount}, always the same. They restart on Monday, at midnight.
-- Click Claim to get the prize. If you forget, the game delivers it when they renew.
+Open them with the **treasure map**, at the top of the screen, next to Jetragon. The number tells you how many prizes are ready. There are two types, each in its tab: Hunt and PvP.
+- **Daily:** {dailyCount} about hunting, taken from {dailyAll}, and {dailyPvp} about PvP, taken from {dailyPvpAll}. They change at {claimHour}:00 in Brasília.
+- **Weekly:** {weeklyCount} about hunting and {weeklyPvp} about PvP, always the same. They restart on Monday, at midnight.
+- Click Claim to get the prize, or "Claim all". If you forget, the game delivers it when they renew.
+## PvP missions
+- Fights in [[pvp|PvP]], the [[colosseum|Arena]] and [[raid|Raid]] count. The server does the counting.
+- One of them asks for a Pal of the element of the [[weather|weather of the day]], and another one for {mix} different elements in the team. A Pal with two elements counts both.
+- They give no XP and no boss tokens.
 ## Boss tokens
 Every day **one** of the dailies also gives {dailyTokens} tokens, almost always the hardest one. The hardest weekly gives {weeklyTokens}. Other than that, only the daily gift gives tokens, so plan where to spend them: on a [[boss|Boss]] or in the [[dungeon|Dungeons]].
 ## Eggs
@@ -895,7 +941,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Onde usar:** para abrir vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]]. É só um item do jogo, sem valor em dinheiro.
 ## Orbes de Dragão Valiosos
 - **Como ganhar:** votando no Palidle, no site IdleHub. O botão fica em cima da tela e abre a votação em outra aba. A cada 2 votos, você ganha 1. Cada nickname pode votar uma vez a cada 24 horas, e os votos não precisam ser em dias seguidos. Com o mouse no botão, você vê se já tem 1 dos 2. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
-- **Onde usar:** por enquanto, só dá para juntar. Não dá para vender nem trocar com outros jogadores.`],
+- **Onde usar:** no app Skins, no celular do jogo, para comprar [[skins|skins]]. Não dá para vender nem trocar com outros jogadores.`],
     en: ['Coins, tokens, Dogecoins and Orbs', `
 ## Coins
 - **How to get:** every defeated Pal, missions, Dungeon chests, and selling pieces, materials and Pals. The [[guild|guild]] level raises the ones from defeated Pals.
@@ -908,7 +954,7 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Where to use:** to open slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]]. It is only a game item, with no money value.
 ## Precious Dragon Orbs
 - **How to get:** by voting for Palidle on the IdleHub website. The button is at the top of the screen and opens the voting page in another tab. Every 2 votes give you 1. Each nickname can vote once every 24 hours, and the votes do not need to be on days in a row. Hover the button to see if you already have 1 of the 2. The Orb arrives by itself, with the game open or the next time you log in.
-- **Where to use:** for now, you can only collect them. They cannot be sold or traded with other players.`],
+- **Where to use:** in the Skins app, on the game phone, to buy [[skins|skins]]. They cannot be sold or traded with other players.`],
   },
   boss: {
     pt: ['Boss', `
@@ -1356,15 +1402,17 @@ The administration also gives **icons**, which sit before the name in the chat. 
     pt: ['Skins', `
 A skin é uma aparência que fica **por cima** da roupa e da peça de cabeça. Ela não muda nenhum número: os bônus continuam os do [[equipment|equipamento]] que você veste, e a proteção contra frio e calor também.
 @skins
-- A skin é um prêmio. Ela chega como presente e é sua para sempre.
-- Para usar, abra o Equipamento e escolha em "Skins". "Nenhuma" volta a mostrar a roupa.
+- O app **Skins**, no celular do jogo, mostra todas: as compráveis, com [[money|Orbes de Dragão Valiosos]], e as ganháveis, que são prêmio.
+- Comprada ou ganha, a skin é sua para sempre. Não dá para vender nem devolver.
+- Para usar, abra o Inventário e clique no armário **Skins**. Lá ficam só as que você tem. "Nenhuma" volta a mostrar a roupa.
 - A arma e a barreira do escudo continuam aparecendo. Os outros jogadores também veem a sua skin.
 - Quem ganha uma skin que já tem não recebe nada no lugar dela.`],
     en: ['Skins', `
 A skin is a look that goes **over** the clothes and the head piece. It changes no number: the bonuses are still the ones from the [[equipment|equipment]] you wear, and so is the protection against cold and heat.
 @skins
-- A skin is a prize. It arrives as a gift and is yours forever.
-- To use one, open Equipment and choose it under "Skins". "None" shows the clothes again.
+- The **Skins** app, on the game phone, shows all of them: the ones for sale, for [[money|Precious Dragon Orbs]], and the prizes.
+- Bought or won, a skin is yours forever. It cannot be sold or returned.
+- To use one, open the Inventory and click the **Skins** wardrobe. It only has the ones you own. "None" shows the clothes again.
 - The weapon and the shield barrier still show. Other players see your skin too.
 - If you win a skin you already have, you get nothing in its place.`],
   },
@@ -1436,7 +1484,7 @@ In the [[base|Base]], the green arrow next to the chest opens the space upgrades
     pt: ['Configurações', `
 Abra pela engrenagem no painel do personagem. Cada opção tem um **?** que explica o que ela faz.
 - **Áudio:** o volume e que sons tocar, como o de Lucky.
-- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, atalhos do teclado e o tamanho dos painéis, que no automático acompanha a sua tela.
+- **Interatividade e Painéis:** modo só com o mapa, transparência do cenário, luz pelo horário, efeitos do [[weather|clima]], atalhos do teclado e o tamanho dos painéis, que no automático acompanha a sua tela.
 - **Desempenho:** se o computador ou o celular sofre, ligue o Modo otimizado. O **Modo Economia** troca o mapa por números, e o **Ultra Economia** deixa só texto. A caçada continua nos três.
 - **Contas:** vincule o Google ou o Discord à sua conta, para entrar nela sem digitar a senha. Veja [[account|Conta e privacidade]].
 - **Suporte:** mande um pedido e leia a resposta ali mesmo. Dá para ter 3 esperando resposta.
@@ -1445,7 +1493,7 @@ As opções ficam guardadas neste aparelho.`],
     en: ['Settings', `
 Open it with the gear in the character panel. Each option has a **?** that explains what it does.
 - **Audio:** the volume and which sounds play, like the Lucky one.
-- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, keyboard shortcuts and the size of the panels, which on automatic follows your screen.
+- **Interaction and Panels:** map-only mode, see-through scenery, lighting by the hour, [[weather|weather]] effects, keyboard shortcuts and the size of the panels, which on automatic follows your screen.
 - **Performance:** if your computer or phone struggles, turn on the Optimized mode. The **Economy Mode** swaps the map for numbers, and the **Ultra Economy** leaves only text. The hunt goes on in all three.
 - **Accounts:** link Google or Discord to your account, to log in without typing the password. See [[account|Account and privacy]].
 - **Support:** send a request and read the answer right there. You can have 3 waiting.
@@ -1629,6 +1677,7 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - A guilda em que você está, o seu cargo e quanto você ajudou. Pedidos e convites sem resposta somem em {guildAskDays} dias.
 - As mensagens do chat Global e as da guilda ficam no máximo 2 horas.
 - O histórico das invasões e as suas últimas partidas do PvP ficam {historyDays} dias.
+- Quantas lutas contra outros jogadores você fez e venceu por dia e por semana, para as [[missions|missões]] de PvP. São só números, e somem em até {historyDays} dias.
 - Os seus pontos na [[colosseum|Arena]], até a semana virar. Quem venceu a semana fica guardado por {championWeeks} semanas.
 - Um cookie, só para manter você dentro da conta.
 - O seu endereço IP, a página pedida e o navegador, no registro de acessos do servidor. É para segurança, e some em cerca de 14 dias.
@@ -1674,6 +1723,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - The guild you are in, your role and how much you helped. Unanswered requests and invites disappear in {guildAskDays} days.
 - Global chat and guild messages stay for 2 hours at most.
 - The raid history and your latest PvP matches stay for {historyDays} days.
+- How many fights against other players you did and won per day and per week, for the PvP [[missions|missions]]. They are only numbers, and are gone within {historyDays} days.
 - Your points in the [[colosseum|Arena]], until the week turns. The winner of the week is kept for {championWeeks} weeks.
 - One cookie, only to keep you logged in.
 - Your IP address, the page requested and the browser, in the access log of the server. It is for security, and is gone in about 14 days.

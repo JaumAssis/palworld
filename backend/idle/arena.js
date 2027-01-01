@@ -9,6 +9,7 @@
 const crypto = require('crypto');
 const express = require('express');
 const { cleanNick, nickKey } = require('./nicks');
+const { createPvpCounts } = require('./pvpCounts');
 const { dayNow } = require('./ranking');
 
 const HOUR = 60 * 60 * 1000;
@@ -22,8 +23,9 @@ const fail = (status, code) => { throw Object.assign(new Error(code), { status, 
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 function createArena(db, banOf) {
+  const missions = createPvpCounts(db);
   let rules = null;
-  const ready = Promise.all(['balance', 'duelRules', 'raidRules'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); });
+  const ready = Promise.all(['balance', 'duelRules', 'raidRules', 'sky'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); });
   ready.catch((err) => console.error('[idle] PvP e Invasão desligados:', err.message));
 
   const rowOf = db.prepare('SELECT * FROM idle_arena WHERE player_id = ?');
@@ -152,8 +154,9 @@ function createArena(db, banOf) {
     const [a, b] = [full(me), full(other)];
     a.team = rules.raidersOf({ team: a.team.filter((pal) => Object.hasOwn(rules.SPECIES, pal.species ?? '')) });
     if (a.team.length === 0) fail(409, 'arena_empty');
-    const setup = rules.raidSetup(a, b, crypto.randomInt(2 ** 32));
-    const won = rules.runDuel(setup).winner === 0;
+    const setup = rules.raidSetup(a, b, crypto.randomInt(2 ** 32), rules.skyOf(now));
+    const end = rules.runDuel(setup);
+    const won = end.winner === 0;
     const loot = won ? lootFrom(other, b) : {};
     const items = (kind) => JSON.stringify(Object.entries(loot).map(([id, amount]) => ({ kind, id, amount })));
     const { until, times } = rules.thiefAgain({ until: row.thief, times: row.thief_times }, now);
@@ -171,6 +174,7 @@ function createArena(db, banOf) {
         addGift.run(other, '[]', nickOf.get(me), 'raidHeld');
       }
     })();
+    missions.note(me, setup, 0, end, true);
     return { setup, won, loot, nick: nickOf.get(other) };
   }
 

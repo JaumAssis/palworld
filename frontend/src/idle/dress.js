@@ -20,7 +20,8 @@ const R = {
 const GLOW = { cyan: [124, 252, 244], gold: [252, 220, 84], red: [255, 84, 72], ice: [190, 240, 255], white: [255, 255, 255], violet: [206, 140, 255] }
 
 // chest: peito; arms: braços (sem isso, ficam de fora); legs; boots; trim: cinto, punhos e canos; pads: ombreiras; collar: gola de pele;
-// skirt: a peça desce até a coxa; glow: luz do peito; cape e wings: capa e asas; tail: cauda; blindfold: venda nos olhos; beard: barba.
+// skirt: a peça desce até a coxa; glow: luz do peito; cape e wings: capa e asas; tail: cauda; blindfold: venda nos olhos; beard: barba;
+// gown: saia rodada até abaixo do joelho, com avental; bow: laço no pescoço.
 const pelt = (chest) => ({ chest, arms: R.hide, legs: R.hide, boots: R.rust, trim: R.ivory, collar: R.fur, skirt: chest })
 const metal = (chest, arms, trim, glow) => ({ chest, arms, legs: R.hide, boots: chest, trim, pads: { tones: chest, size: 3 }, collar: R.fur, glow })
 const plate = (tones, legs, glow, size = 4, trim = R.silver) => ({ chest: tones, arms: tones, legs, boots: tones, trim, pads: { tones, size }, skirt: tones, glow })
@@ -51,6 +52,7 @@ const STYLES = {
   leader_auri: { chest: R.snow, arms: R.snow, legs: R.blue, boots: R.gold, trim: R.gold, skirt: R.snow, cape: R.blue, glow: GLOW.cyan },
   leader_zenara: { chest: R.dark, arms: R.fur, legs: R.fur, boots: R.fur, trim: R.gold, collar: R.gold, skirt: R.fur, cape: R.fur, pads: { tones: R.fur, size: 5 } },
   // As skins (skins.js).
+  skin_maid: { chest: R.dark, arms: R.dark, legs: R.snow, boots: R.dark, trim: R.snow, pads: { tones: R.dark, size: 4 }, collar: R.snow, gown: { tones: R.dark, apron: R.snow }, bow: R.red },
   skin_champion: { chest: R.ivory, arms: R.silver, legs: R.snow, boots: R.gold, trim: R.gold, skirt: R.royal, pads: { tones: R.gold, size: 5 }, collar: R.gold, cape: R.royal, glow: GLOW.cyan },
   depresso_armor: { chest: R.depresso, arms: R.depresso, legs: R.depresso, boots: R.depresso, trim: R.depresso, skirt: R.depresso, tail: R.depresso },
 }
@@ -203,6 +205,34 @@ export function dress(data, source, width, frame, trainer, worn, atlas, heads) {
         for (let x = bodyLeft + 3; x <= bodyRight - 3; x++) if (parts[(shoulders + 9) * frame + x]?.[0] === 'shirt') put(x, shoulders + 9, style.chest[0])
         if (view === 'front') for (let y = 3; y < 9; y++) put(bodyX, shoulders + y, style.chest[1])
       }
+      if (style.gown) {
+        const { tones, apron } = style.gown
+        const sway = still ? 0 : [0, 1, 1, 0, 0, -1, -1, 0][n % 8]
+        for (let y = 0; y < 25; y++) {
+          const half = 7 + Math.floor(Math.sqrt(y) * 1.7)
+          const drift = Math.round((sway * y) / 24)
+          for (let x = -half; x <= half; x++) {
+            const [px, py] = [bodyX + x + drift, waist - 1 + y]
+            if (y < 14 && parts[py * frame + px]?.[0] === 'skin') continue // as mãos ficam na frente
+            const fold = (Math.abs(x) * 2 + (y > 14 ? 1 : 0)) % 7 < 2 ? 0.25 : 0
+            const front = side ? side * x > half - 5 : view === 'front' && Math.abs(x) < 4 + y / 5
+            const frill = y > 21
+            if (Math.abs(x) === half || y === 24) put(px, py, INK)
+            else if (frill) put(px, py, apron[(x + 40) % 3 === 0 ? 2 : 4])
+            else if (front && y < 19) put(px, py, tone(apron, y === 18 ? 0.35 : 0.95 - fold))
+            else put(px, py, tone(tones, 0.55 - fold))
+          }
+        }
+        // O peito do avental e as alças; atrás, o laço.
+        if (view === 'front') {
+          for (let y = 7; y < 19; y++) for (let x = -4; x <= 4; x++) put(bodyX + x, neckline + y, tone(apron, Math.abs(x) === 4 ? 0.35 : 0.95))
+        } else if (view === 'back') {
+          for (const way of [-1, 1]) {
+            for (let k = 0; k < 8; k++) for (let y = -Math.ceil(k / 2); y <= Math.ceil(k / 2); y++) put(bodyX + way * k, waist + y, k === 7 || Math.abs(y) === Math.ceil(k / 2) ? apron[1] : apron[4])
+            for (let y = 3; y < 15; y++) for (let x = 1; x < 4; x++) put(bodyX + way * (x + Math.floor(y / 5)), waist + y, apron[x === 3 ? 1 : 4])
+          }
+        }
+      }
       if (style.glow && view !== 'back') {
         const x = bodyX + side * 4
         for (const [dx, dy] of [[0, 4], [1, 4], [-1, 5], [0, 5], [0, 6], [1, 6]]) put(x + dx, shoulders + dy, style.glow)
@@ -223,6 +253,11 @@ export function dress(data, source, width, frame, trainer, worn, atlas, heads) {
             put(x, shoulders + y, y === drop ? style.collar[0] : tone(style.collar, 1 - y / 5 - ((x - from) % 3 === 2 ? 0.2 : 0)))
           }
         }
+      }
+      if (style.bow && view !== 'back') {
+        const x = bodyX + side * 5
+        for (const way of [-1, 1]) for (let k = 0; k < 4; k++) for (let y = -Math.ceil(k / 1.5); y <= Math.ceil(k / 1.5); y++) put(x + way * k, shoulders + 5 + y, k === 3 ? style.bow[1] : style.bow[3])
+        put(x, shoulders + 5, style.bow[4])
       }
       // Capa, asas e cauda: atrás do corpo ou, de costas, por cima dele.
       const behind = view !== 'back'

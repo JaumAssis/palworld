@@ -3,6 +3,7 @@ import { useIdleText } from './strings'
 
 // Cada passo ilumina o elemento com data-tour igual ao nome; o primeiro fica no meio da tela.
 const STEPS = ['welcome', 'character', 'pals', 'area', 'throw', 'menu', 'phone', 'top']
+const TOUCH = ['character', 'pals', 'menu', 'phone', 'top'] // no celular, as mesmas coisas ficam em outro lugar
 const CARD = { w: 340, h: 250 }
 const GAP = 24
 
@@ -21,7 +22,7 @@ function placeCard(box) {
   return { left, top, width: w }
 }
 
-export default function Tour({ name, onDone }) {
+export default function Tour({ name, onDone, mobile = false }) {
   const { t } = useIdleText()
   const [step, setStep] = useState(0)
   const [spot, setSpot] = useState(null) // { id, box, card }
@@ -59,7 +60,7 @@ export default function Tour({ name, onDone }) {
       <section key={id} className="ph-tour-card" style={spot.card} role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
         <small>{step + 1} / {STEPS.length}</small>
         <h2 id="tour-title">{t(`tour_${id}Title`)}{id === 'welcome' && `, ${name}!`}</h2>
-        <p id="tour-text">{t(`tour_${id}`)}</p>
+        <p id="tour-text">{t(mobile && TOUCH.includes(id) ? `tour_${id}Touch` : `tour_${id}`)}</p>
         <div>
           {!isLast && <button className="ph-tour-skip" title={t('tipSkip')} onClick={onDone}>{t('skip')}</button>}
           {step > 0 && <button className="ph-btn" title={t('back')} onClick={() => setStep(step - 1)}>{t('back')}</button>}

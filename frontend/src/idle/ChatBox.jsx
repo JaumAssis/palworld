@@ -152,7 +152,8 @@ function GuildChat({ guild, talk, chat, nick, text, onText, onOpen }) {
 
 // Quadro embaixo do celular: conversa global, a da guilda e avisos da caçada.
 // memo: o jogo redesenha 20 vezes por segundo.
-export default memo(function ChatBox({ log, notices, nick, muted, guild, chat, onGuild }) {
+// Com onShow (no celular), ele ocupa a tela toda quando shown; fechado, é só o botão que o abre.
+export default memo(function ChatBox({ log, notices, nick, muted, guild, chat, onGuild, shown = true, onShow }) {
   const { t } = useIdleText()
   const { user } = useAuth()
   const { messages } = useLobbyChat()
@@ -161,7 +162,9 @@ export default memo(function ChatBox({ log, notices, nick, muted, guild, chat, o
   const [text, setText] = useState('')
   const [guildText, setGuildText] = useState('')
   const [guildRead, setGuildRead] = useState(() => loadChatRead(GUILD_READ_KEY))
-  const [minimized, toggleMinimized] = useStoredFlag('palidle.chatMin.v1')
+  const [folded, toggleMinimized] = useStoredFlag('palidle.chatMin.v1')
+  const minimized = onShow ? !shown : folded
+  const [wasShown, setWasShown] = useState(shown)
   const total = notices.captures + notices.combat
   // Até onde cada aba foi lida. Só muda ao sair da aba, para a linha de não lidas não andar.
   const [readAt, setReadAt] = useState(() => loadChatRead(CHAT_READ_KEY))
@@ -180,11 +183,20 @@ export default memo(function ChatBox({ log, notices, nick, muted, guild, chat, o
     notices: muted ? 0 : total - seen.total,
   }
 
-  function markRead() {
-    if (minimized) return
+  function readTab() {
     if (tab === 'global' && messages.length > 0) setReadAt(messages.at(-1).ts)
     if (tab === 'guildChat' && talk.messages.length > 0) setGuildRead(talk.messages.at(-1).at)
     if (tab === 'notices') setSeen({ total, id: log.at(-1)?.id ?? 0 })
+  }
+
+  function markRead() {
+    if (!minimized) readTab()
+  }
+
+  // No celular, outro botão do menu também fecha o chat: o que estava à vista foi lido.
+  if (shown !== wasShown) {
+    setWasShown(shown)
+    if (!shown) readTab()
   }
 
   function changeTab(id) {
@@ -194,11 +206,22 @@ export default memo(function ChatBox({ log, notices, nick, muted, guild, chat, o
   }
 
   function handleToggle() {
+    if (onShow) {
+      onShow(!shown)
+      return
+    }
     markRead()
     toggleMinimized()
   }
 
   const toggleLabel = t(minimized ? 'openChat' : 'minimizeChat')
+  if (onShow && !shown) {
+    return (
+      <button className="ph-btn ph-chat-open" title={toggleLabel} aria-label={toggleLabel} onClick={handleToggle}>
+        <Icon name="talk" size={30} /><Badge count={unread.global + unread.guildChat} />
+      </button>
+    )
+  }
   return (
     <section className={`ph-panel ph-chat${minimized ? ' ph-chat-min' : ''}`} aria-label={t('chat')}>
       <h2 className="ph-title">

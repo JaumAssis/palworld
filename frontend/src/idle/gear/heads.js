@@ -68,8 +68,9 @@ export const HEADS = {
   auri_hat: {"cell": 201, "mane": [[50, 75, 113], [68, 120, 157], [88, 168, 204], [141, 194, 210], [211, 228, 219]], "behind": 204},
   zenara_hat: {"cell": 207, "mane": [[90, 78, 96], [139, 125, 127], [192, 176, 160], [212, 199, 180], [238, 230, 208]], "behind": 210},
   skin_champion: {"cell": 213},
-  axel_hat: {"cell": 216},
-  splatterina_hat: {"cell": 219},
-  eye_of_cthulhu_mask: {"cell": 222},
-  moon_lord_mask: {"cell": 225},
+  skin_maid: {"cell": 216, "behind": 219},
+  axel_hat: {"cell": 222},
+  splatterina_hat: {"cell": 225},
+  eye_of_cthulhu_mask: {"cell": 228},
+  moon_lord_mask: {"cell": 231},
 }

@@ -38,9 +38,17 @@ const ICONS = {
   heat: ['....kk....', '...krk....', '..krrk.k..', '..krrkkrk.', '.krrorrrk.', '.krooorrrk', 'krroyyorrk', 'krroyyyork', '.krrywyrk.', '..kkkkkk..'],
   cold: ['...kbbk...', '.kkbeebkk.', 'kbbkbbkbbk', 'kbebbbbebk', '.kkbWWbkk.', '.kkbWWbkk.', 'kbebbbbebk', 'kbbkbbkbbk', '.kkbeebkk.', '...kbbk...'],
   sun: ['....yy....', '.y......y.', '..kkkkkk..', '.kyyyyyyk.', 'ykyyAAyyky', 'ykyyAAyyky', '.kyyyyyyk.', '..kkkkkk..', '.y......y.', '....yy....'],
+  cloud: ['..........', '...kkkk...', '..kllllk..', '.kllllllkk', 'kllllllllk', 'klmlllmllk', 'kmmmmmmmmk', '.kkkkkkkk.', '..........', '..........'],
+  rain: ['..kkkkkk..', '.kllllllk.', 'kllllllllk', 'kmllllllmk', '.kkkkkkkk.', '.b..b..b..', '.d..d..d..', '...b..b...', '...d..d...', '..........'],
+  storm: ['..kkkkkk..', '.kmmmmmmk.', 'kmmmmmmmmk', 'ksmmmmmmsk', '.kkkyykkk.', '...yyy....', '..yyyyy...', '....yy....', '...yy.....', '...y......'],
+  wind: ['..........', '....www...', '...w...w..', '.......w..', 'bbbbbbb...', '..........', 'wwwwwwww..', '........w.', '.....w..w.', '......ww..'],
+  sand: ['pppppppppp', '.oooooooo.', '..pppppp..', '...oooo...', '..pppp....', '...ooo....', '....pp....', '....oo....', '.....p....', '..........'],
+  bloom: ['...kkkk...', '.kkkrrkkk.', 'krrkrrkrrk', 'krrryyrrrk', '.kkryyrkk.', '.krrkkrrk.', '.krrkgkrk.', '..kk.gkk..', '....gg....', '.....g....'],
+  rainbow: ['..........', '..kkkkkk..', '.krrrrrrk.', 'krryyyyrrk', 'kryggggyrk', 'kryg..gyrk', 'kryg..gyrk', 'wwww..wwww', 'wwww..wwww', '..........'],
+  phone: ['.kkkkkkkk.', '.kllllllk.', '.klbbbblk.', '.klbbbblk.', '.klbbbblk.', '.klbbbblk.', '.klbbbblk.', '.kllllllk.', '.kllkkllk.', '.kkkkkkkk.'],
+  more: ['..........', '.ww.ww.ww.', '.ww.ww.ww.', '..........', '.ww.ww.ww.', '.ww.ww.ww.', '..........', '.ww.ww.ww.', '.ww.ww.ww.', '..........'],
   moon: ['...kkkk...', '..kAAk....', '.kAAk.....', 'kAAAk.....', 'kAAAk.....', 'kAAAAk...k', 'kyAAAAkkAk', '.kyAAAAAk.', '..kyyyyk..', '...kkkk...'],
   arrow: ['....kk....', '...kwwk...', '..kwwwwk..', '.kwwwwwwk.', 'kwwwwwwwwk', 'kkkkwwkkkk', '...kwwk...', '...kwwk...', '...kwwk...', '...kkkk...'],
-  missions: ['..................', '..................', '..................', '.kkkkkkkkkkkkkkkk.', 'kYYYYYYYYYYYYYYYYk', 'kZZZZZZZZZZZZZZZZk', 'kNNNNNNNNNNNNNNNNk', 'kNNNNNNNNNNNNNNNNk', 'kZZZZZZZZZZZZZZZZk', 'kZyyoZZZZZZZZZZZZk', 'kZyooZZZZZZZZZZZZk', 'kZZZZZZZZZZZrrooZk', 'kZwwZwwZwwZZrrooZk', 'kVVVVVVVVVVVVVVVVk', '.kkkkkkkkkkkkkkkk.', '..................', '..................', '..................'],
   egg: ['...kkkk...', '..kwwwwk..', '.kwwbbwwk.', '.kwwbbwwk.', 'kwwwwwwwwk', 'kbbwwwwbwk', 'kbbwwwbbwk', 'kwwwbbwwlk', '.kwwbbwlk.', '..kkkkkk..'],
   token: ['..kkkkkk..', '.krrrrrrk.', 'krrwrrwrrk', 'krwwwwwwrk', 'krwkwwkwrk', 'krwwwwwwSk', 'krrwkkwrSk', 'krrrwwrSSk', '.kSSSSSSk.', '..kkkkkk..'],
   cabinet: ['kkkkkkkkkk', 'kyyyyyyyyk', 'kooooooook', 'k333kk333k', 'k344kk443k', 'k341kk143k', 'k341kk143k', 'k344kk443k', 'kooooooook', 'kkkkkkkkkk'],
@@ -59,7 +67,7 @@ const toRuns = (rows) => rows.flatMap((row, y) => [...row.matchAll(/([^.])\1*/g)
 const RUNS = Object.fromEntries(Object.entries(ICONS).map(([name, rows]) => [name, toRuns(rows)]))
 
 // Os mais detalhados são imagens: a folha de 28 pontos para os grandes (56) e a de 36 para os do menu e os menores.
-const ART = ['shop', 'journal', 'map', 'book', 'help', 'playerXp', 'palXp', 'bothXp', 'cleaver', 'fright', 'loot', 'leaders', 'raid', 'thief', 'market', 'colosseum', 'champion']
+const ART = ['shop', 'journal', 'map', 'book', 'help', 'playerXp', 'palXp', 'bothXp', 'cleaver', 'fright', 'loot', 'leaders', 'raid', 'thief', 'market', 'colosseum', 'champion', 'skins', 'quests']
 
 // Ao lado de um texto que já diz o que é, o ícone fica sem alt para o leitor de tela não repetir.
 export default function Icon({ name, size = 20, alt }) {

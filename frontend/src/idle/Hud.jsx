@@ -5,7 +5,7 @@ import { isHuman, xpToNext } from './balance'
 import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
-import { DISCORD, VOTE } from './links'
+import { DISCORD } from './links'
 import { PATCH_NOTES } from './patchNotes'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Arena from './Arena'
@@ -43,6 +43,10 @@ import Inventory, { Pals as Deposit } from './Inventory'
 import LangButton from './LangButton'
 import MapWindow from './MapWindow'
 import Missions from './Missions'
+import { MobileBar, MoreSheet } from './Mobile'
+import SkinShop from './SkinShop'
+import VoteLink from './VoteLink'
+import { useMobile } from './useMobile'
 import Paldeck from './Paldeck'
 import PalSprite from './PalSprite'
 import PalZoom from './PalZoom'
@@ -85,20 +89,13 @@ import './hud.css'
 const PalInfo = lazy(() => import('./PalInfo')) // traz as fichas de todas as espécies, só quando alguém abre
 const Wiki = lazy(() => import('./Wiki'))
 const MENU = [['base', 'base', 36], ['paldeck', 'book', 36], ['map', 'map', 36], ['inventory', 'bag', 36], ['help', 'help', 36]]
+// No celular: team, phone e more abrem uma folha, e o resto fica dentro delas.
+const TOUCH_MENU = [['squadTab', 'pal', 32], ['base', 'base', 32], ['map', 'map', 32], ['inventory', 'bag', 32], ['phone', 'phone', 30], ['more', 'more', 30]]
+const SHEETS = ['squadTab', 'phone', 'more']
+const TOUR_AT = { squadTab: 'pals', phone: 'phone', more: 'top' }
 
 function Title({ children, extra }) {
   return <h2 className="ph-title"><PixelText>{children}</PixelText>{extra}</h2>
-}
-
-// Abre a votação no IdleHub, em outra aba. Só o nickname vai junto. O prêmio chega pelo servidor (backend/idle/idlehub.js).
-function VoteLink({ nick, wait, count }) {
-  const { t } = useIdleText()
-  const label = [wait > 0 ? t('voteAgain').replace('{time}', timeLeft(wait)) : t('tipVote'), count > 0 && t('voteHalf'), t('voteNick')].filter(Boolean).join(' ')
-  return (
-    <a className={`ph-chip ph-gift ph-vote${wait > 0 ? '' : ' ph-gift-ready'}`} href={`${VOTE}${encodeURIComponent(nick)}`} target="_blank" rel="noopener noreferrer" title={label} aria-label={`${t('vote')}. ${label}`}>
-      <Icon name="orb" size={27} /><span>{wait > 0 ? timeLeft(wait) : t('vote')}</span><Badge count={wait > 0 ? 0 : 1} label="voteReady" />
-    </a>
-  )
 }
 
 function TopBar({ game, open, people, onOpen, onNews }) {
@@ -188,7 +185,7 @@ function Character({ game, requests, answers, guild: { guild, news }, onOpen }) 
   const title = (
     <Title extra={
       <>
-        {folded && <><span className="ph-fold-note">{t('level')} <b>{game.level}</b></span><Badge count={requests + news + answers + game.freshGear + game.quests.ready} /></>}
+        {folded && <><span className="ph-fold-note">{t('level')} <b>{game.level}</b></span><Badge count={requests + news + answers + game.freshGear} /></>}
         <FoldButton name={t('character')} folded={folded} onToggle={toggle} />
       </>
     }>{t('character')}</Title>
@@ -216,9 +213,6 @@ function Character({ game, requests, answers, guild: { guild, news }, onOpen }) 
           <Bar label={t('xp')} value={game.xp} max={xpToNext(game.level)} kind="xp" />
           <Wallet game={game} />
           <div className="ph-shortcuts">
-            <button className="ph-square ph-missions" title={t('tipMissions')} onClick={() => onOpen('missions')}>
-              <Icon name="missions" size={36} /><span className="ph-sr">{t('missions')}</span><Badge count={game.quests.ready} />
-            </button>
             <button className="ph-square ph-gear" title={t(answers > 0 ? 'supportAnswered' : 'settings')} onClick={() => onOpen('settings')}>
               <Icon name="gear" size={36} /><span className="ph-sr">{t('settings')}</span><Badge count={answers} />
             </button>
@@ -230,11 +224,14 @@ function Character({ game, requests, answers, guild: { guild, news }, onOpen }) 
   )
 }
 
-// Atalhos para as duas estátuas do Inventário. O número avisa do sorteio grátis e das efígies que já dá para entregar.
+// Atalhos para as missões e as duas estátuas do Inventário. O número avisa dos prêmios de missão, do sorteio grátis e das efígies que já dá para entregar.
 function Shrines({ game, open, onOpen }) {
   const { t } = useIdleText()
   return (
     <div className="ph-shrines">
+      <button className={`ph-square${game.quests.ready > 0 ? ' ph-gift-ready' : ''}`} title={t('tipMissions')} aria-pressed={open === 'missions'} onClick={() => onOpen(open === 'missions' ? null : 'missions')}>
+        <Icon name="quests" size={36} /><span className="ph-sr">{t('missions')}</span><Badge count={game.quests.ready} />
+      </button>
       {[['bless', blessArt, game.bless.cost === 0 ? 1 : 0, 'blessWaiting'], ['statue', anubisArt, offersOf(game), 'offerMany']].map(([id, art, count, label]) => (
         <button key={id} className="ph-square" title={`${t(id)}: ${t(`${id}Text`)}${count > 0 ? `. ${id === 'statue' ? `${count} ` : ''}${t(count === 1 && id === 'statue' ? 'offerOne' : label)}` : ''}`} aria-pressed={open === id} onClick={() => onOpen(open === id ? null : id)}>
           <img src={art} alt={t(`art_${id}`)} width={44} height={32} /><span className="ph-sr">{t(id)}</span><Badge count={count} label={label} />
@@ -417,9 +414,10 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, wanted: Wanted, camps: Camps, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, wanted: Wanted, camps: Camps, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, skins: SkinShop, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
 
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
+const TITLES = { tower: 'realms', skins: 'skinShop' } // as que têm outro nome no alto
 const PASSAGE = { shop: 'market', market: 'shop' }
 const TURN_MS = 400 // meia volta; a mesma de ph-turn em hud.css
 
@@ -446,7 +444,7 @@ function Window({ id, covered, turn, onPassage, onClose, ...props }) {
   return (
     <div className={`ph-panel ph-window ph-window-${id}${turn ? ` ph-turn-${turn}` : ''}`} role="dialog" aria-label={t(id)}>
       <header>
-        <Title>{t(id === 'tower' ? 'realms' : id)}</Title>
+        <Title>{t(TITLES[id] ?? id)}</Title>
         {PASSAGE[id] && onPassage && (
           <button className={`ph-btn ph-icon-btn ph-passage ph-passage-${id}`} disabled={turn === 'out'} title={t(`tip_passage_${PASSAGE[id]}`)} aria-label={t(`tip_passage_${PASSAGE[id]}`)} onClick={() => onPassage(PASSAGE[id])}>
             <Icon name={PASSAGE[id]} size={28} />
@@ -629,6 +627,16 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
     }
   }
   const showing = drafting || draft.result // nada mais aparece por cima
+  // No celular, a equipe, o celular do jogo, o chat e o "Mais" abrem em uma folha, embaixo das janelas.
+  const mobile = useMobile()
+  const [sheet, setSheet] = useState(null)
+  const [showChat] = useState(() => (on) => setSheet(on ? 'chat' : null))
+  const scene = game.battle ? 'battle' : game.dungeon.run ? 'run' : game.base ? 'base' : 'hunt'
+  const [lastScene, setLastScene] = useState(scene)
+  if (scene !== lastScene) {
+    setLastScene(scene)
+    if (scene !== 'hunt') setSheet(null) // começou uma luta, ou a pessoa foi para a base: o mapa aparece
+  }
   // Mutado, nem o celular nem a aba Avisos mostram novidades da caçada.
   const [muted, toggleMuted] = useStoredFlag('palidle.muted.v1')
   const touring = !game.tour
@@ -654,6 +662,12 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
 
   // A Base não abre janela: leva o jogador até lá e, estando lá, de volta para a caçada.
   function handleMenu(id) {
+    if (SHEETS.includes(id)) {
+      setSheet(id === sheet && !open && above.length === 0 ? null : id)
+      setOpen(null)
+      return
+    }
+    setSheet(null)
     if (id !== 'base') {
       setOpen(id === open ? null : id)
       return
@@ -675,44 +689,57 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
     else if (Object.hasOwn(WINDOW_KEYS, key) && !(key === keyFor('base').toLowerCase() && game.dungeon.run)) handleMenu(WINDOW_KEYS[key])
   })
 
+  // O que avisa em cada botão do menu.
+  const alerts = {
+    inventory: game.eggsReady,
+    squadTab: requests + guild.news + answers + game.freshGear,
+    phone: (game.unguarded ? 1 : 0) + game.campsReady,
+    more: game.quests.ready + (game.gift.ready ? 1 : 0) + (game.bless.cost === 0 ? 1 : 0),
+  }
+  const dock = (
+    <nav className="ph-dock" data-tour="menu">
+      {(mobile ? TOUCH_MENU : MENU).map(([id, icon, size = 30]) => (
+        <button
+          key={id}
+          data-tour={mobile ? TOUR_AT[id] : undefined}
+          disabled={id === 'base' && Boolean(game.dungeon.run)}
+          title={id === 'base' && game.dungeon.run ? t('inDungeon') : id === going ? `${t('leavingHint')}: ${t(game.leaving)}` : id !== 'base' ? t(`tip_${id}`) : t(game.base ? 'backToHunt' : locked ? 'baseLocked' : 'tip_base')}
+          data-key={hotkeys ? keyFor(id) : undefined}
+          aria-keyshortcuts={hotkeys ? keyFor(id) : undefined}
+          aria-pressed={id === going || (id === 'base' ? game.base : SHEETS.includes(id) ? id === sheet && !open : id === open)}
+          className={id === 'base' && locked && id !== going ? 'ph-held' : undefined}
+          onClick={() => handleMenu(id)}
+        >
+          {icon === 'pal' ? <SphereIcon id="pal" size={size} /> : <Icon name={icon} size={size} />}{id === going ? t('leaving') : id === 'base' && locked ? (game.baseLock > 0 ? `${game.baseLock} s` : t('fightingNow')) : t(id)}
+          <Badge count={alerts[id] ?? 0} label={id === 'inventory' ? 'eggReadyMany' : undefined} />
+        </button>
+      ))}
+    </nav>
+  )
+
   return (
     <>
-    <main className={['ph-hud', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
-      <TopBar game={game} open={open} people={people} onOpen={setOpen} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />
+    <main className={['ph-hud', mobile && 'ph-mobile', mobile && sheet && 'ph-has-sheet', (darkPanels || (daylight && game.clock.night)) && 'ph-night', alone && 'ph-immersive'].filter(Boolean).join(' ')} style={{ '--ui': mobile ? 1 : (size === 'auto' ? auto : Number(size)) / 100 }} inert={touring}>
+      {mobile ? <MobileBar game={game} onTeam={() => handleMenu('squadTab')} /> : <TopBar game={game} open={open} people={people} onOpen={setOpen} onNews={() => setOpen(open === 'patch' ? null : 'patch')} />}
       <div className="ph-stage">
         <Scene engine={engine} game={game} onDeposit={openDeposit} onResources={openResources} onStorage={openStorage} onCrafting={openCrafting} onIncubator={openIncubator} onSkills={openSkills}>
-          <nav className="ph-dock" data-tour="menu">
-            {MENU.map(([id, icon, size = 30]) => (
-              <button
-                key={id}
-                disabled={id === 'base' && Boolean(game.dungeon.run)}
-                title={id === 'base' && game.dungeon.run ? t('inDungeon') : id === going ? `${t('leavingHint')}: ${t(game.leaving)}` : id !== 'base' ? t(`tip_${id}`) : t(game.base ? 'backToHunt' : locked ? 'baseLocked' : 'tip_base')}
-                data-key={hotkeys ? keyFor(id) : undefined}
-                aria-keyshortcuts={hotkeys ? keyFor(id) : undefined}
-                aria-pressed={id === going || (id === 'base' ? game.base : id === open)}
-                className={id === 'base' && locked && id !== going ? 'ph-held' : undefined}
-                onClick={() => handleMenu(id)}
-              >
-                <Icon name={icon} size={size} />{id === going ? t('leaving') : id === 'base' && locked ? (game.baseLock > 0 ? `${game.baseLock} s` : t('fightingNow')) : t(id)}
-                {id === 'inventory' && <Badge count={game.eggsReady} label="eggReadyMany" />}
-              </button>
-            ))}
-          </nav>
+          {!mobile && dock}
         </Scene>
-        <div className="ph-col ph-left">
+        {(!mobile || sheet === 'squadTab') && <div className="ph-col ph-left">
           <Character guild={guild} game={game} requests={requests} answers={answers} onOpen={setOpen} />
           <Pals engine={engine} game={game} onInfo={openPal} />
           <Buffs game={game} />
-        </div>
-        <div className="ph-col ph-right" data-tour="phone">
-          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} duelNews={duel.news} />
-          <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} />
+        </div>}
+        {mobile && sheet === 'more' && <MoreSheet game={game} answers={answers} people={people} onOpen={setOpen} />}
+        <div className="ph-col ph-right" data-tour={mobile ? undefined : 'phone'}>
+          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} duelNews={duel.news} mobile={mobile} shown={!mobile || sheet === 'phone'} />
+          <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} shown={!mobile || sheet === 'chat'} onShow={mobile ? showChat : undefined} />
         </div>
         {alone && <button className="ph-btn ph-leave-immersive" title={t('leaveImmersive')} onClick={() => setSetting('immersive', false)}>{t('leaveImmersive')}</button>}
         {game.victory && !touring && !watching && !duel.result && !showing && <VictoryWindow key={game.victory.id} victory={game.victory} onClose={engine.closeVictory} />}
         {game.inbox.length > 0 && !game.victory && !duel.result && !showing && !touring && !watching && <GiftWindow gifts={game.inbox} onClose={engine.clearInbox} />}
         {!touring && <PartyNews party={party} state={lobby} />}
-        {alone && duel.news && <DuelNews news={duel.news} onOpen={() => setOpen('pvp')} />}
+        {(alone || (mobile && sheet !== 'phone')) && duel.news && <DuelNews news={duel.news} onOpen={() => setOpen('pvp')} />}
         {duel.result && !touring && <DuelResult fight={duel.result} onClose={duels.closeResult} />}
         {draft.result && !touring && !duel.result && <DraftResult fight={draft.result} onClose={drafts.closeResult} />}
         {draft.phase !== 'idle' && open !== 'colosseum' && !touring && <DraftBar draft={draft} onOpen={() => setOpen('colosseum')} onLeave={drafts.leave} />}
@@ -723,8 +750,9 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
         {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}
       </div>
+      {mobile && dock}
     </main>
-    {touring && <Tour name={game.nick || t(game.trainer)} onDone={engine.finishTour} />}
+    {touring && <Tour mobile={mobile} name={game.nick || t(game.trainer)} onDone={engine.finishTour} />}
     </>
   )
 }

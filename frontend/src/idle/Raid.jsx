@@ -64,7 +64,7 @@ function Defense({ engine, game }) {
   return (
     <>
       {game.unguarded && <p className="ph-card ph-warn" role="status"><Icon name="raid" size={36} />{t('raidUnguarded')}</p>}
-      <DuelCanvas kind="raid" setup={raidSetup(null, game, 1)} mine={1} label={t('yourBase')} />
+      <DuelCanvas kind="raid" setup={raidSetup(null, game, 1, game.sky.id)} mine={1} label={t('yourBase')} />
       <h3 className="ph-group">{t('guards')}<small>{t('combatPower')}: {num(totalPower(game, guards.map(([, pal]) => pal)))}</small></h3>
       <p className="ph-note">{t('guardsNote')} {t('guardsHumans').replace('{max}', DEFENDERS_MAX).replace('{n}', DEFENDER)}</p>
       <div className="ph-posts">
