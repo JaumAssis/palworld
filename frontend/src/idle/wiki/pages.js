@@ -1357,6 +1357,12 @@ Abra pela **armadura** no painel do personagem. O que você veste aparece no per
 - A peça que você acabou de ganhar aparece com **Novo**, no começo da mochila. O aviso sai quando você clica nela.
 - O escudo aparece como uma barreira de energia em volta de você, na cor da raridade dele.
 - Para mudar só a aparência, sem mexer nos bônus, use uma [[skins|skin]].
+## Companheiro
+No quadro **Companheiro**, em cima do personagem, escolha um Pal do seu depósito, da caixa ou da coleção, para andar atrás de você na caçada, nas lutas e na [[base|base]].
+- Ele é só para ver: não luta, não ganha XP e não dá bônus.
+- Se a espécie dele estiver com uma [[skins|skin]], ele anda com ela.
+- Enquanto for o companheiro, ele não é vendido nem sacrificado. Se for para a equipe, deixa de andar atrás de você até voltar ao depósito.
+- Só você vê o seu companheiro.
 ## Raridade
 Uma peça pode existir em até cinco: Comum, Incomum, Raro, Épico e Lendário. O bônus cresce até 80% do Comum para o Lendário.
 ## De onde vêm
@@ -1376,6 +1382,12 @@ Open it with the **armor** in the character panel. What you wear shows on the ch
 - A piece you just got shows a **New** tag, at the start of the bag. The tag goes away when you click it.
 - The shield shows as an energy barrier around you, in the color of its rarity.
 - To change only the look, without touching the bonuses, use a [[skins|skin]].
+## Companion
+In the **Companion** frame, above the character, choose a Pal from your storage, from the box or the collection, to walk behind you on the hunt, in fights and in the [[base|base]].
+- It is only for looks: it does not fight, earn XP or give bonuses.
+- If its species is wearing a [[skins|skin]], it walks with it.
+- While it is the companion, it is not sold or sacrificed. If it joins the team, it stops walking behind you until it is back in the storage.
+- Only you see your companion.
 ## Rarity
 A piece can exist in up to five: Common, Uncommon, Rare, Epic and Legendary. The bonus grows up to 80% from Common to Legendary.
 ## Where they come from

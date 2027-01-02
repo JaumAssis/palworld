@@ -965,6 +965,14 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-doll-right { grid-column: 3; grid-row: 1; }
 .ph-doll-slot small { font-size: 12px; }
 .ph-doll-body { display: grid; justify-items: center; align-content: end; gap: 4px; padding: 8px 8px 10px; background: radial-gradient(ellipse 34% 12% at 50% 82%, #2c5cac 0 96%, transparent), radial-gradient(ellipse 70% 60% at 50% 55%, #1d3f80, transparent), var(--ink); }
+.ph-doll-body { grid-template-rows: 1fr auto auto auto; }
+.ph-pet { align-self: start; display: grid; justify-items: center; align-content: start; gap: 2px; width: 124px; height: auto; min-height: 108px; padding: 6px; }
+.ph-pet small { color: var(--gold-light); font-size: 12px; font-weight: 700; }
+.ph-pet > span:last-child { max-width: 100%; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ph-doll-pair { position: relative; display: grid; justify-items: center; width: 100%; }
+.ph-doll-pair > :last-child { position: relative; }
+.ph-pet-beside { position: absolute; left: 28%; translate: -50% 0; pointer-events: none; }
+.ph-pet-empty { display: grid; place-items: center; height: 64px; opacity: 0.7; }
 .ph-needs { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
 .ph-needs li > * { display: flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; color: var(--cream); background: var(--well); border: 2px solid #4f9e62; font: inherit; font-weight: 600; text-align: left; }
 .ph-needs button { cursor: pointer; }
@@ -1739,7 +1747,7 @@ html:has(.ph-mobile) { overscroll-behavior: none; }
 .ph-mobile .ph-settings { min-height: 0; }
 .ph-mobile .ph-strip :is(.ph-card-stats, .ph-slot-els) { display: none; }
 .ph-mobile .ph-strip .pi-sprite { --size: 40px !important; }
-.ph-mobile .ph-doll-body > :nth-child(2) { zoom: 0.72; }
+.ph-mobile .ph-doll-body > :nth-child(3) { zoom: 0.72; }
 .ph-mobile .ph-pocket { flex-basis: 140px; }
 .ph-mobile .ph-pocket-art { height: 104px; }
 .ph-mobile .ph-pocket-art img { width: 132px; height: 96px; }

@@ -82,8 +82,8 @@ function Mine({ game, listings, busy, onAnnounce, onCancel }) {
   const [toggle] = useState(() => (id) => setPicked((old) => (old === id ? null : id)))
   const own = listings.filter((pal) => pal.mine)
   const full = own.length >= LISTINGS_MAX
-  const { box } = game
-  const pals = useMemo(() => box.filter(canTrade).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box])
+  const { box, pet } = game
+  const pals = useMemo(() => box.filter((pal) => pal.id !== pet && canTrade(pal)).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box, pet])
   const chosen = useMemo(() => (picked === null ? [] : [picked]), [picked])
   const pal = pals.find(({ id }) => id === picked)
   const [coins, doge] = [Number(price.coins), Number(price.doge)]

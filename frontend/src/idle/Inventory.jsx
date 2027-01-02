@@ -226,9 +226,9 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
 }
 
 // Quantas espécies já têm Pals bastantes na caixa para um sacrifício.
-function herdsOf(box) {
+function herdsOf(box, pet) {
   const count = {}
-  for (const pal of box) if (canOffer(pal)) count[pal.species] = (count[pal.species] ?? 0) + 1
+  for (const pal of box) if (pal.id !== pet && canOffer(pal)) count[pal.species] = (count[pal.species] ?? 0) + 1
   return Object.values(count).filter((n) => n >= HEADS_MIN).length
 }
 
@@ -270,7 +270,7 @@ export default function Inventory({ engine, game, market, onInfo }) {
   const { tier, stat, cost } = game.bless
   const blessCount = tier > 0 ? <><Stars tier={tier} max={tier} /> {statLine(stat, BLESSINGS[stat][tier - 1], t)}</> : t(cost === 0 ? 'blessWaiting' : 'blessNone')
   const offers = offersOf(game)
-  const herds = herdsOf(game.box)
+  const herds = herdsOf(game.box, game.pet)
   const quantity = (n, one, many) => `${n} ${t(n === 1 ? one : many)}`
   return (
     <>

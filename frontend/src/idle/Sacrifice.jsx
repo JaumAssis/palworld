@@ -62,13 +62,13 @@ export default function Sacrifice({ engine, game }) {
   const [stopped, setStopped] = useState(false) // já parou, mas o resultado ainda não apareceu
   const [result, setResult] = useState(null) // o do último giro; enquanto gira, ainda não aparece
 
-  const { box } = game
+  const { box, pet } = game
   const groups = useMemo(() => {
     const bySpecies = {}
-    for (const pal of box.filter(canOffer)) (bySpecies[pal.species] ??= []).push(pal)
+    for (const pal of box.filter((one) => one.id !== pet && canOffer(one))) (bySpecies[pal.species] ??= []).push(pal)
     return Object.entries(bySpecies).filter(([, pals]) => pals.length >= HEADS_MIN).sort((a, b) => b[1].length - a[1].length || PAL_NAMES[a[0]].localeCompare(PAL_NAMES[b[0]]))
-  }, [box])
-  const pals = useMemo(() => box.filter((pal) => pal.species === species && canOffer(pal)).sort(weakestFirst), [box, species])
+  }, [box, pet])
+  const pals = useMemo(() => box.filter((pal) => pal.species === species && pal.id !== pet && canOffer(pal)).sort(weakestFirst), [box, species, pet])
   // Um escolhido pode ter saído da caixa nesse meio-tempo.
   const picked = useMemo(() => chosen.filter((id) => pals.some((pal) => pal.id === id)), [chosen, pals])
 

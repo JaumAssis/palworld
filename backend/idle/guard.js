@@ -133,7 +133,7 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, orders: {}, supply: 0, vip: 0, sure: { time: 0, n: 0 }, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], palWorn: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
+  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, orders: {}, supply: 0, vip: 0, sure: { time: 0, n: 0 }, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], palWorn: {}, pet: null, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
@@ -189,6 +189,7 @@ function createGuard(db) {
     });
     const out = { ...save, team: pals(save.team), box: pals(save.box) };
     out.active = ids.get(save.active) ?? null;
+    if (save.pet !== undefined) out.pet = ids.get(save.pet) ?? null;
     for (const kind of ['arena', 'guard']) if (save[kind]) out[kind] = Object.fromEntries(Object.entries(save[kind]).filter(([, id]) => ids.has(id)).map(([place, id]) => [place, ids.get(id)]));
     if (save.camps) out.camps = Object.fromEntries(Object.entries(save.camps).map(([id, camp]) => [id, { ...camp, pals: (camp.pals ?? []).filter((pal) => ids.has(pal)).map((pal) => ids.get(pal)) }]));
     return out;

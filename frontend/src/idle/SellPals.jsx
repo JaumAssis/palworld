@@ -43,13 +43,13 @@ export const PalCards = memo(function PalCards({ pals, picked, hint, onToggle })
 })
 
 // Vender ao mercador: escolhe vários da caixa, vê o total e confirma. onSold(moedas) avisa a tela do mercado.
-export default function SellPals({ game: { box, caught }, market, onSold }) {
+export default function SellPals({ game: { box, caught, pet }, market, onSold }) {
   const { t, num } = useIdleText()
   const [chosen, setChosen] = useState([])
   const [asking, ask] = useState(false)
   const [busy, setBusy] = useState(false)
   const [news, setNews] = useState(null) // { text } ou { error }
-  const pals = useMemo(() => box.filter(canSell).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box])
+  const pals = useMemo(() => box.filter((pal) => pal.id !== pet && canSell(pal)).sort((a, b) => valueOf(b) - valueOf(a) || a.id - b.id), [box, pet])
   const [medals] = useState(caught) // o objeto é outro a cada desenho, e quase não muda com a lista aberta
   const [find, setFind] = useState(NO_FILTER)
   const [sort, order] = usePalSort('palidle.sellSort.v1')

@@ -75,7 +75,7 @@ const leaderById = (id) => LEADERS.find((leader) => leader.id === id)
 
 // titleOf: { text, color } de um título, na língua do jogo, ou null.
 function draw(ctx, images, map, scene, now, focus, titleOf) {
-  const { hero, trainer, avatar, look, title, leader: rival, wilds, throws, bursts = [], floats, blasts, active, kind, maxHp, allies = [], guests = [] } = scene
+  const { hero, trainer, avatar, look, title, leader: rival, wilds, throws, bursts = [], floats, blasts, active, kind, maxHp, allies = [], guests = [], pet } = scene
   const { seeThrough, daylight, light } = getSettings()
   ctx.imageSmoothingEnabled = false
   const camera = cameraFor(scene, ctx.canvas, focus)
@@ -93,7 +93,7 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
     left < camera.x + width && left + frame.w > camera.x && top < camera.y + height && top + frame.h > camera.y
   ))
   const dressed = (id) => ({ avatar: leaderById(id).trainer, look: leaderById(id).look })
-  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => (w.person ? { who: w, ...dressed(w.person) } : { who: w, species: w.species, kind: w.look ?? w.kind })), ...guests.flatMap((guest) => [{ who: guest.pal, species: guest.species, isGuest: true }, { who: guest.person, ...dressed(guest.id) }]), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: lookOf(ally), ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, ...dressed(rival.id) }] : [])]
+  const actors = [...props.map((prop) => ({ who: prop, isProp: true })), ...wilds.filter((w) => !w.caged).map((w) => (w.person ? { who: w, ...dressed(w.person) } : { who: w, species: w.species, kind: w.look ?? w.kind })), ...guests.flatMap((guest) => [{ who: guest.pal, species: guest.species, isGuest: true }, { who: guest.person, ...dressed(guest.id) }]), { who: hero, species: active, kind, isHero: true }, { who: trainer, avatar, look }, ...(pet ? [{ who: pet.at, species: pet.species, kind: pet.kind, isGuest: true }] : []), ...allies.flatMap((ally) => [{ who: ally.pal, species: ally.species, kind: lookOf(ally), ally }, { who: ally.person, avatar: ally.trainer, look: ally.look }]), ...(rival ? [{ who: rival, ...dressed(rival.id) }] : [])]
   actors.sort((a, b) => a.who.y - b.who.y)
   const bars = [] // desenhadas depois da noite, para continuarem legíveis
   const countdown = (who) => () => {

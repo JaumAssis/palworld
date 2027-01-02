@@ -135,6 +135,7 @@ function cleanSave(raw) {
     mats: map(raw.mats, (n) => int(n, 0, 1e6)),
     skins: (Array.isArray(raw.skins) ? raw.skins : []).slice(0, SKINS_MAX).map(id).filter(Boolean), // a em uso é look.costume; guard.js confere
     palWorn: map(raw.palWorn, id), // a skin em uso de cada espécie de Pal; guard.js confere
+    pet: Number.isFinite(raw.pet) ? int(raw.pet, 0, 1e9) : null, // id do companheiro, só para ver
     eggs: map(raw.eggs, (n) => int(n, 0, 999), EGG_KINDS),
     // Vagas abertas da incubadora: vazia ou com um ovo e quando ele fica pronto.
     nests: (Array.isArray(raw.nests) ? raw.nests : []).slice(0, NEST_MAX).map((nest) => (isObject(nest) && id(nest.egg) ? { egg: id(nest.egg), until: int(nest.until, 0, 1e14) } : null)),

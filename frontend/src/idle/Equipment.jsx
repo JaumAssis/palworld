@@ -2,15 +2,25 @@ import { memo, useEffect, useMemo, useState } from 'react'
 import { KINDS, RARITIES, SLOTS, canWear, extraOf, kindOf, pieceOf, priceOf, spareOf, totalOf } from './gearRules'
 import { bonusLines, gearName, oddsText, sourceOf } from './gearText'
 import { GEAR } from './gear/gear'
-import { useIdleText } from './strings'
+import { SPECIES, isHuman } from './balance'
+import { palFrame, palSize } from './palSize'
+import { lookOf } from './palSkins'
+import { palName, useIdleText } from './strings'
 import Badge from './Badge'
 import Icon from './Icon'
 import ItemIcon from './ItemIcon'
+import PalPicker from './PalPicker'
+import PalSprite from './PalSprite'
 import TitlePicker from './TitlePicker'
 import { useTitles } from './specialTitles'
+import { TRAINER_SHEET } from './sprites'
 import TrainerSprite from './TrainerSprite'
 
 const COLUMNS = [SLOTS.slice(0, 4), SLOTS.slice(4)]
+const BODY = 192 // tamanho do personagem
+const PET_MAX = 260 // um Pal enorme encolhe para caber no palco
+const NONE = {}
+const show = (el) => el?.scrollIntoView?.({ block: 'start' }) // a lista abre embaixo do personagem
 const TURNS = ['front', 'right', 'back', 'left']
 
 function Slot({ slot, piece, chosen, onChoose }) {
@@ -88,6 +98,27 @@ function Detail({ engine, game, piece, slot }) {
   )
 }
 
+// O companheiro em pé ao lado do personagem, virado para o mesmo lado e com os pés na mesma linha.
+function Beside({ pet, dir }) {
+  const size = Math.min(PET_MAX, palSize(pet.species))
+  const frame = palFrame(pet.species)
+  const gap = Math.round(((frame - SPECIES[pet.species].floor[0]) / frame) * size - (1 - TRAINER_SHEET.floor / TRAINER_SHEET.frame) * BODY)
+  return <span className="ph-pet-beside" style={{ bottom: -gap }}><PalSprite id={pet.species} kind={lookOf(pet)} size={size} walking dir={dir} /></span>
+}
+
+// O quadro do companheiro, o Pal do depósito que anda atrás do personagem. É só para ver.
+function Companion({ pet, open, onOpen }) {
+  const { t } = useIdleText()
+  const label = `${t('petTitle')}: ${pet ? palName(pet) : t('petNone')}. ${t('tipPet')}`
+  return (
+    <button className="ph-slot ph-pet" aria-pressed={open} title={label} aria-label={label} onClick={onOpen}>
+      <small>{t('petTitle')}</small>
+      {pet ? <PalSprite id={pet.species} kind={lookOf(pet)} size={64} walking /> : <span className="ph-pet-empty"><Icon name="plus" size={28} /></span>}
+      <span>{pet ? palName(pet) : t('petChoose')}</span>
+    </button>
+  )
+}
+
 // Vaga em que uma peça entra: a escolhida, se for do tipo dela; senão a primeira livre, ou a primeira.
 function slotFor(kind, picked, worn) {
   const fits = SLOTS.filter((slot) => kindOf(slot) === kind)
@@ -103,6 +134,8 @@ export default function Equipment({ engine, game }) {
   const [chosen, choose] = useState(null)
   const [all, setAll] = useState(false)
   const [turn, setTurn] = useState(0)
+  const [petting, setPetting] = useState(false) // a lista para escolher o companheiro está aberta
+  const [stored, setStored] = useState(null) // os ids do depósito quando a lista abriu
   const { gear, worn, newGear } = game
   const [first] = useState(newGear)
   const [onLook] = useState(() => (key) => { // clicar na peça já conta como ver
@@ -116,6 +149,14 @@ export default function Equipment({ engine, game }) {
   // Com a janela aberta, o que chega já foi visto.
   useEffect(() => { if (game.freshGear > 0) engine.seeGear() }, [engine, game.freshGear])
 
+  function openPet() {
+    setStored(new Set(game.box.map(({ id }) => id)))
+    setPetting(!petting)
+  }
+  function setPet(id) {
+    engine.setPet(id)
+    setPetting(false)
+  }
   function openSlot(slot) {
     pick(slot)
     setKind(kindOf(slot))
@@ -135,11 +176,20 @@ export default function Equipment({ engine, game }) {
           </div>
         ))}
         <div className="ph-doll-body">
+          <Companion pet={game.companion} open={petting} onOpen={openPet} />
           <span className="ph-doll-title" style={{ color: title?.color }}>{title?.text}</span>
-          <TrainerSprite trainer={game.trainer} look={game.look} size={192} walking dir={TURNS[turn]} />
+          <div className="ph-doll-pair">
+            {game.companion && <Beside pet={game.companion} dir={TURNS[turn]} />}
+            <TrainerSprite trainer={game.trainer} look={game.look} size={BODY} walking dir={TURNS[turn]} />
+          </div>
           <button className="ph-btn" title={t('tipTurn')} onClick={() => setTurn((turn + 1) % TURNS.length)}>{t('turnAround')}</button>
         </div>
       </section>
+      {petting && (
+        <div ref={show}>
+          <PalPicker game={game} title={t('petPick')} note={t('petNote')} taken={game.companion?.id} used={game.companion ? { [game.companion.id]: t('petTitle') } : NONE} only={({ id, species }) => stored.has(id) && !isHuman(species)} onPick={setPet} onClear={() => setPet()} onClose={() => setPetting(false)} />
+        </div>
+      )}
       <TitlePicker record={game.dungeon.record} won={game.leaders} title={game.title} onChoose={engine.setTitle} />
       <section className="ph-card">
         <strong>{t('gearTotal')}</strong>
