@@ -23,7 +23,7 @@ export const BOUNTY = { coins: 20, loot: 20, hours: [2, 6], max: 24 } // Caçado
 export const GROW_SECONDS = 0.8 // quanto leva para virar gigante, quando a luta começa
 const HOUR = 60 * 60 * 1000
 
-const FIGHTS = [{ hp: 15, atk: 1.1, seconds: 180, reward: 25 }, { hp: 60, atk: 2, seconds: 300, reward: 120 }]
+const FIGHTS = [{ hp: 28, atk: 2, seconds: 180, reward: 25 }, { hp: 60, atk: 2, seconds: 300, reward: 120 }]
 const PRIZES = [
   [{ kind: 'sphere', id: 'ultra', amount: 5 }, { kind: 'doge', amount: 1 }],
   [{ kind: 'sphere', id: 'legendary', amount: 5 }, { kind: 'doge', amount: 3 }, { kind: 'token', amount: 1 }],

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SPECIES, defenseOf, maxHpOf, palStats, talentsOf } from './balance'
+import { SPECIES, defenseOf, isHuman, maxHpOf, palStats, talentsOf } from './balance'
 import { PAL_NAMES, palName } from './strings'
 
 // true = começa do maior para o menor.
@@ -45,9 +45,10 @@ export const talentOf = (pal) => {
 
 const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 export const NO_FILTER = { query: '', el: '' }
+export const HUMANS_ONLY = 'human' // no lugar de um elemento, em find.el
 export function filterPals(pals, { query, el }) {
   const words = plain(query)
-  return pals.filter((pal) => (!words || plain(palName(pal)).includes(words)) && (!el || SPECIES[pal.species].el.includes(el)))
+  return pals.filter((pal) => (!words || plain(palName(pal)).includes(words)) && (!el || (el === HUMANS_ONLY ? isHuman(pal.species) : SPECIES[pal.species].el.includes(el))))
 }
 
 // Empate: o de nível maior primeiro e, depois, por nome.

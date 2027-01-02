@@ -1,6 +1,7 @@
 // Entrar com o Google ou com o Discord (OAuth 2.0, código de autorização com PKCE).
 // Só pedimos o número da conta lá (openid no Google, identify no Discord): nem e-mail, nem nome, nem foto. O Discord manda também o nome e
 // a foto junto com o número; eles são descartados aqui, sem gravar. Os tokens também não são guardados.
+// No prêmio do servidor do Discord (club), pedimos também para ver se a pessoa está nele (guilds.members.read). Os outros servidores não aparecem.
 const crypto = require('crypto');
 const express = require('express');
 const rateLimit = require('express-rate-limit');
@@ -9,6 +10,9 @@ const WAIT_MS = 10 * 60 * 1000; // para voltar do Google ou do Discord, e depois
 const FRESH_MS = 10 * 60 * 1000; // logo depois de entrar, mudar os vínculos não pede a senha de novo
 const TIMEOUT_MS = 10 * 1000;
 const SUBJECT_RE = /^[\w.-]{1,255}$/;
+
+const CLUB = '1588581962640130182'; // o servidor do Palidle no Discord; é um número público, o do convite em frontend/src/idle/links.js
+const CLUB_SCOPE = 'identify guilds.members.read';
 
 const PROVIDERS = {
   google: {
@@ -45,7 +49,8 @@ function settings(env) {
 
 // checkPassword(username, password) devolve a conta ou null; createUser(username, vincular) cria uma conta sem senha; enter(req, conta, depois, comSenha)
 // abre uma sessão nova. nameOk diz se o nome serve. limiter é o mesmo das tentativas de senha, e human, o teste de humano.
-function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limiter, human = (_req, _res, next) => next(), env = process.env, fetch = globalThis.fetch }) {
+// club.prize é o prêmio do servidor do Discord (backend/idle/discordPrize.js); sem ele, a janela do jogo só mostra o convite.
+function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limiter, human = (_req, _res, next) => next(), club = {}, env = process.env, fetch = globalThis.fetch }) {
   db.exec(`
     -- Que conta do Google ou do Discord abre cada conta daqui. subject é o número dela lá.
     CREATE TABLE IF NOT EXISTS user_logins (
@@ -73,7 +78,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
 
   async function ask(url, options) {
     const res = await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Accept: 'application/json', 'User-Agent': 'Palidle', ...options.headers } });
-    if (!res.ok) throw new Error(`${new URL(url).host} respondeu ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`${new URL(url).host} respondeu ${res.status}`), { status: res.status });
     return res.json();
   }
 
@@ -98,16 +103,23 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
     if (!req.session.userId && !req.session.idleAdmin) req.session.cookie.maxAge = WAIT_MS;
   };
 
+  // A pessoa está no servidor? O Discord responde 404 quando não está. O que mais vier (apelido, cargos) é descartado.
+  const inClub = (token) => ask(`https://discord.com/api/v10/users/@me/guilds/${CLUB}/member`, { headers: { Authorization: `Bearer ${token}` } }).then(
+    () => true,
+    (err) => { if (err.status === 404) return false; throw err; }
+  );
+
   // Guarda a ida na sessão e devolve o endereço do Google ou do Discord. linkTo: a conta que vai ganhar o vínculo; sem ela, é para entrar.
-  function depart(req, name, linkTo) {
+  // prize: a ida também confere se a pessoa está no servidor do Discord.
+  function depart(req, name, linkTo, prize = false) {
     const provider = PROVIDERS[name];
-    const trip = { provider: name, state: random(), verifier: random(), nonce: random(), until: Date.now() + WAIT_MS, linkTo };
+    const trip = { provider: name, state: random(), verifier: random(), nonce: random(), until: Date.now() + WAIT_MS, linkTo, prize };
     req.session.social = trip;
     delete req.session.socialNew;
     delete req.session.socialMove;
     brief(req);
     const query = new URLSearchParams({
-      response_type: 'code', client_id: env[provider.id], redirect_uri: backTo(name), scope: provider.scope, state: trip.state,
+      response_type: 'code', client_id: env[provider.id], redirect_uri: backTo(name), scope: prize ? CLUB_SCOPE : provider.scope, state: trip.state,
       code_challenge: crypto.createHash('sha256').update(trip.verifier).digest('base64url'), code_challenge_method: 'S256',
       ...(name === 'google' && { nonce: trip.nonce }), ...provider.extra
     });
@@ -122,7 +134,7 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
     const trip = req.session.social;
     delete req.session.social; // vale uma vez só
     const linkTo = trip?.linkTo;
-    const end = (result) => res.redirect(linkTo ? `${site}/idle/app?contas=${result}` : `${site}/idle?entrar=${result}`);
+    const end = (result) => res.redirect(trip?.prize ? `${site}/idle/app?discord=${result}` : linkTo ? `${site}/idle/app?contas=${result}` : `${site}/idle?entrar=${result}`);
     // Sem o state desta sessão, o pedido não começou aqui: pode ser alguém tentando pôr a pessoa na conta dele.
     if (!trip || trip.provider !== name || trip.until < Date.now() || !same(req.query.state, trip.state)) return end('erro');
     if (linkTo && linkTo !== req.session.userId) return end('erro'); // saiu ou trocou de conta no meio do caminho
@@ -138,15 +150,19 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
       const subject = await provider.subject(tokens, { clientId, nonce: trip.nonce, ask });
       if (typeof subject !== 'string' || !SUBJECT_RE.test(subject)) throw new Error('resposta sem o número da conta');
       const user = ownerOf.get(name, subject);
+      const linked = async () => {
+        if (!trip.prize) return end('ok');
+        return end(await inClub(tokens.access_token) ? club.prize.give(linkTo, subject) : 'fora');
+      };
       if (linkTo) {
-        if (user?.id === linkTo) return end('ok');
-        if (linksOf.all(linkTo).includes(name)) return end('tem');
+        if (user?.id === linkTo) return await linked();
+        if (linksOf.all(linkTo).includes(name)) return end(trip.prize ? 'outra' : 'tem');
         if (user) {
           req.session.socialMove = { provider: name, subject, from: user.id, username: user.username, to: linkTo, until: Date.now() + WAIT_MS };
-          return end('usada');
+          return res.redirect(`${site}/idle/app?contas=usada`); // quem decide é a pessoa, em Configurações
         }
         link.run(name, subject, linkTo);
-        return end('ok');
+        return await linked();
       }
       if (user) return enter(req, user, (err) => (err ? end('erro') : res.redirect(`${site}/idle/app`)), false);
       // Primeira vez: a pessoa escolhe o nome da conta, ou liga a uma que já tem.
@@ -238,6 +254,15 @@ function createSocialRouter(db, { checkPassword, createUser, enter, nameOk, limi
   };
 
   router.get('/mine', mine, (req, res) => res.json(state(req)));
+
+  // O prêmio do servidor do Discord. Quem já vinculou só vai conferir, e não muda nada na conta: não precisa da senha.
+  const hasPrize = () => Boolean(club.prize) && ready.includes('discord');
+  const hasDiscord = (req) => linksOf.all(req.owner.id).includes('discord');
+  router.get('/club', mine, (req, res) => res.json({ ready: hasPrize(), linked: hasDiscord(req), fresh: isFresh(req), claimed: hasPrize() && club.prize.claimed(req.owner.id) }));
+  const unless = (test, step) => (req, res, next) => (test(req) ? next() : step(req, res, next));
+  router.post('/club', mine, (_req, res, next) => (hasPrize() ? next() : res.status(404).json({ error: 'not_found' })),
+    unless(hasDiscord, limiter), unless(hasDiscord, prove), // conferir de novo não gasta as tentativas de senha; a volta tem o limite dela (trips)
+    (req, res) => res.json({ url: depart(req, 'discord', req.owner.id, true) }));
 
   router.post('/:provider/connect', limiter, mine, prove, (req, res) => {
     const { provider } = req.params;

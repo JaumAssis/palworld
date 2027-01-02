@@ -10,6 +10,7 @@ import { CHAMPION_WINS, ELEMENT_WINS, SKIN_PRICES, WANTED_SKINS } from '../skins
 import { LOOT_BOOST, LUCKY_BOOST, SALE_MAX, SALE_MIN, SUPPLY, SURE, VIP_XP } from '../orbRules'
 import { CHAMPION_WEEKS, DRAFT_LEVEL, DRAFT_REPEATS, OFFER, PICK_TIME, PLACE_TIME, PRIZE, draftLoss } from '../colosseumRules'
 import { FORT_MAX, GUARD_TAKEN, HISTORY_DAYS, PATROL_SLOW, POSTS, RAID_DAILY, RAID_LEVEL, RAID_TIME, REVENGE_DAYS, SHIELD_HOURS, STEAL, THIEF, towerBonus, vaultSafe, wallBonus } from '../raidRules'
+import { BANK, BANK_COINS, BANK_DAY, BANK_DAYS, BANK_XP, DEFEAT, HISTORY_DAYS as BANK_HISTORY, MONTH_PRIZES, MONTH_WARS, RAID_HP as BOSS_HP, RAID_TOP, SQUAD as WAR_SQUAD, SURVIVE, WAR_GUILDS, WAR_HOUR, rankBonus, warLevel } from '../guildWarRules'
 import { FEELS, LOSS, PROTECTION } from '../climate'
 import { CLAIM_HOUR, DAILY, DAILY_COUNT, DAILY_PVP, DAILY_PVP_COUNT, DAILY_TOKENS, GIFT_DAYS, MIX, WEEKLY, WEEKLY_PVP } from '../missionRules'
 import { EGG_TALENT, HATCH_HOURS, NEST_MAX, RARE_FROM, WILD_EGG, WILD_RARE } from '../eggRules'
@@ -52,6 +53,8 @@ export const FACTS = {
   blessHours: BLESS_HOURS, blessCost: BLESS_COST, effigyOdds: Math.round(1 / EFFIGY_CHANCE), rareEffigyOdds: Math.round(1 / RARE_CHANCE), mimogAt: MIMOG_AT,
   headsMin: HEADS_MIN, headsMax: HEADS_MAX, headItems: ITEMS_EACH, frightLoss: FRIGHT.loss, frightTime: FRIGHT.minutes, frightMost: FRIGHT.loss * FRIGHT.max, butcherAtk: BUTCHER.atk, butcherXp: BUTCHER.xp, butcherTime: BUTCHER.minutes, butcherMax: RITUAL_HOURS,
   guildLevel: GUILD_LEVEL, guildCost: GUILD_COST, guildTop: GUILD_TOP, guildCoins: coinBonus(2) - coinBonus(1), guildSeats: seatsAt(1), guildSeatsEach: seatsAt(2) - seatsAt(1), killsPoint: KILLS_POINT, catchesPoint: CATCHES_POINT, coinsPoint: COINS_POINT, donateDay: DONATE_DAY,
+  bank: BANK, bankCoins: BANK_COINS, bankDay: BANK_DAY, bankDays: BANK_DAYS, bankXp: BANK_XP, bankHistory: BANK_HISTORY, warHour: WAR_HOUR, warSquad: WAR_SQUAD, warGuilds: WAR_GUILDS, survive: SURVIVE, defeatTop: DEFEAT, warLow: warLevel(50), warHigh: warLevel(1000), monthWars: MONTH_WARS,
+  rankFirst: rankBonus(1), rankThird: rankBonus(3), rankTenth: rankBonus(10), rankRest: rankBonus(99), prizeFirst: MONTH_PRIZES[0][1], prizeSecond: MONTH_PRIZES[1][1], prizeThird: MONTH_PRIZES[2][1], prizeTenth: MONTH_PRIZES[3][1], bossHp: BOSS_HP, bossTop: RAID_TOP, bossShare: 100 / RAID_TOP,
   goals: GUILD_GOALS.length, goalPeople: GOAL_PEOPLE, goalPoints: GOAL_POINTS, goalDoge: GOAL_DOGE, goalKills: GOAL_KILLS, helpKills: GUILD_GOALS[0].each * HELPED, helpCatches: GUILD_GOALS[1].each * HELPED, helpPoints: GUILD_GOALS[2].each * HELPED, leaderAway: LEADER_AWAY, guildAskDays: ASK_DAYS,
   listingsMax: LISTINGS_MAX, listingDays: LISTING_DAYS, levelOver: LEVEL_OVER, luckyWorth: LUCKY_WORTH,
   legendTime: legend.seconds / 60, legendWait: legend.wait / HOUR, legendCatch: percent(legend.catch), raidTime: raid.seconds / 60, raidWait: raid.wait / HOUR, raidEgg: percent(raid.egg),

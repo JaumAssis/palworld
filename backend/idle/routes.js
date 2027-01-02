@@ -12,6 +12,7 @@ const { createSupportRouter } = require('./support');
 const { createArena } = require('./arena');
 const { createColosseum } = require('./colosseum');
 const { createFeats } = require('./feats');
+const { createLoginGifts } = require('./loginGifts');
 const { createGuilds } = require('./guilds');
 const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
@@ -133,6 +134,7 @@ function cleanSave(raw) {
     worn: map(raw.worn, id, 9), // o que está vestido em cada vaga
     mats: map(raw.mats, (n) => int(n, 0, 1e6)),
     skins: (Array.isArray(raw.skins) ? raw.skins : []).slice(0, SKINS_MAX).map(id).filter(Boolean), // a em uso é look.costume; guard.js confere
+    palWorn: map(raw.palWorn, id), // a skin em uso de cada espécie de Pal; guard.js confere
     eggs: map(raw.eggs, (n) => int(n, 0, 999), EGG_KINDS),
     // Vagas abertas da incubadora: vazia ou com um ovo e quando ele fica pronto.
     nests: (Array.isArray(raw.nests) ? raw.nests : []).slice(0, NEST_MAX).map((nest) => (isObject(nest) && id(nest.egg) ? { egg: id(nest.egg), until: int(nest.until, 0, 1e14) } : null)),
@@ -211,8 +213,11 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
     return { save: checked.save, before };
   });
   // Os ids dos Pals são refeitos aqui do mesmo jeito que o jogo faz ao abrir (engine.js, loadSave), para guard.js saber qual é qual.
+  const loginGifts = createLoginGifts(db);
+  loginGifts.catchUp();
   const openGame = db.transaction((playerId, session) => {
     const { data } = openStmt.get(playerId, session);
+    loginGifts.opened(playerId);
     guard.opened(playerId);
     if (!data) return null;
     const save = guard.renumber(JSON.parse(data));

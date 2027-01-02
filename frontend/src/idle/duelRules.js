@@ -1,3 +1,4 @@
+import { lookOf } from './palSkins.js'
 import { MOVE_DIVISOR, SPECIES, defenseOf, hitEvery, maxHpOf, moveWait, movesOf, palStats, typeMult } from './balance.js'
 import { MOVES } from './moves.js'
 import { skyBoost } from './sky.js'
@@ -23,7 +24,7 @@ export function powerOf(pal, caught = 0) {
 export function fighterOf(pal, caught = 0, sky) {
   const boost = skyBoost(sky, pal.species)
   return {
-    species: pal.species, ...(pal.kind === 'lucky' && { kind: 'lucky' }), level: pal.level,
+    species: pal.species, ...(lookOf(pal) && { kind: lookOf(pal) }), level: pal.level,
     hp: Math.round(maxHpOf(pal) * VIGOR), atk: Math.round(palStats(pal, caught).power * boost * 100) / 100, def: Math.round(defenseOf(pal) * boost * 100) / 100, moves: movesOf(pal),
   }
 }
@@ -49,7 +50,7 @@ export function createDuel({ seed, limit, holds, units: list }) {
   const units = list.map((unit, id) => {
     const of = SPECIES[unit.species]
     return {
-      ...unit, id, maxHp: unit.hp, el: of?.el ?? [], speed: of?.speed ?? 0, every: of ? hitEvery(unit) : 0, dir: unit.side === 0 ? 1 : -1,
+      ...unit, id, maxHp: unit.maxHp ?? unit.hp, el: of?.el ?? [], speed: of?.speed ?? 0, every: of ? hitEvery(unit) : 0, dir: unit.side === 0 ? 1 : -1,
       ready: of ? 0.3 + (list.filter((one, n) => n < id && one.side === unit.side).length) * 0.07 : 0, casts: unit.moves.map((move) => ({ move, at: 1 + MOVES[move].cooldown * 0.25 })), nextCast: 0, moving: false, target: null,
     }
   })

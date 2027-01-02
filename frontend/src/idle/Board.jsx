@@ -1,4 +1,5 @@
 import { CELLS, COLUMNS, ROWS, rowOf } from './arenaRules'
+import { lookOf } from './palSkins'
 import { palName, useIdleText } from './strings'
 import Icon from './Icon'
 import PalSprite from './PalSprite'
@@ -22,7 +23,7 @@ export default function Board({ art, at, spot, over, disabled, onCell }) {
           const label = `${t(`row_${rowOf(cell)}`)}, ${(n % COLUMNS) + 1}: ${pal ? `${palName(pal)} ${t('level')} ${pal.level}` : t('freeCell')}`
           return (
             <button key={cell} style={placeOf(n)} data-drop={cell} data-over={over === cell || undefined} data-pal={pal?.id} data-from={pal && 'board'} disabled={disabled} aria-pressed={spot === cell} title={label} aria-label={label} onClick={() => onCell(cell)}>
-              {pal ? <PalSprite id={pal.species} kind={pal.kind} size={64} /> : <Icon name="plus" size={16} />}
+              {pal ? <PalSprite id={pal.species} kind={lookOf(pal)} size={64} /> : <Icon name="plus" size={16} />}
             </button>
           )
         })}

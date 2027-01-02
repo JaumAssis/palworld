@@ -2,6 +2,7 @@ import { memo, useMemo, useState } from 'react'
 import { SPECIES, TALENT_MAX } from './balance'
 import { QUALITIES, averageOf, bornOf, canSell, qualityOf, valueOf } from './marketRules'
 import { errorText } from './social'
+import { lookOf } from './palSkins'
 import { palName, talentText, useIdleText } from './strings'
 import { NO_FILTER, filterPals, sortPals, usePalSort } from './usePalSort'
 import Elements from './Elements'
@@ -28,7 +29,7 @@ export const PalCards = memo(function PalCards({ pals, picked, hint, onToggle })
     <Paged list={pals}>{(part) => <div className="ph-slots ph-market-pals">
       {part.map((pal) => (
         <button key={pal.id} className={`ph-slot ph-slot-pal${pal.kind ? ' ph-lucky' : ''}`} aria-pressed={picked.includes(pal.id)} title={`${palName(pal)}: ${t(hint)}. ${talentText(pal, t)}`} onClick={() => onToggle(pal.id)}>
-          <PalSprite id={pal.species} kind={pal.kind} />
+          <PalSprite id={pal.species} kind={lookOf(pal)} />
           <strong>{t('level')} {pal.level}</strong>
           <span className="ph-slot-name">{palName(pal)}</span>
           <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>

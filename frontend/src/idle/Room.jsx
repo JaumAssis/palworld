@@ -3,6 +3,7 @@ import { costOf } from './dungeonRules'
 import { LEADERS } from './leaderRules'
 import { PARTY_MAX, foeOf } from './partyRules'
 import { errorText, loadFriends } from './social'
+import { lookOf } from './palSkins'
 import { PAL_NAMES, palName, useIdleText } from './strings'
 import { DOGE_GAP, givesDoge, isHelp } from './wantedRules'
 import Icon from './Icon'
@@ -28,7 +29,7 @@ function Seat({ nick, level, trainer, look, pal, host, state, bad, onKick }) {
       <small>{t(host ? 'roomHost' : 'roomGuest')}</small>
       <div className="ph-seat-art">
         <TrainerSprite trainer={trainer} look={look} size={96} walking />
-        <PalSprite id={pal.species} kind={pal.kind} size={64} walking />
+        <PalSprite id={pal.species} kind={lookOf(pal)} size={64} walking />
       </div>
       <strong>{nick}</strong>
       <small>{t('level')} {level}</small>

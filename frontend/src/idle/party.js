@@ -184,7 +184,7 @@ export function createParty(engine, socket) {
       if (room.id !== state.room?.id) return
       apply(room)
       sent = { note: null, totals: {} }
-      const others = state.room.members.map(({ nick: name, trainer, look, live: { species, kind, level } }) => ({ nick: name, trainer, look, species, kind, level }))
+      const others = state.room.members.map(({ nick: name, trainer, look, live: { species, kind, skin, level } }) => ({ nick: name, trainer, look, species, kind, skin, level }))
       if (engine.fight(room.foe, { day: claimDayOf(at), others })) return
       ask('leave')
       forget(engine.whyNot(room.foe))

@@ -57,7 +57,7 @@ function createParties(db, banOf, onStart = () => {}, needsCheck = () => false) 
       best: Math.max(...[...(save.team ?? []), ...(save.box ?? [])].map((p) => p.level ?? 1)), // o Pal mais forte que a pessoa pode pôr em campo
       playerId, ready: false, gone: false, why: null, timer: null, totals: {},
       card: { nick, level: save.level ?? 1, trainer: save.trainer ?? null, look: save.look ?? null, worn: save.worn ?? null },
-      live: { species: pal.species, kind: pal.kind ?? null, level: pal.level, hp: 100, out: false }
+      live: { species: pal.species, kind: pal.kind ?? null, skin: save.palWorn?.[pal.species] ?? null, level: pal.level, hp: 100, out: false }
     };
   }
 
@@ -239,7 +239,7 @@ function createParties(db, banOf, onStart = () => {}, needsCheck = () => false) 
       const member = room.members.get(playerId);
       if (isObject(live)) {
         const species = word(live.species) ?? member.live.species;
-        member.live = { species, kind: live.kind === 'lucky' ? 'lucky' : null, level: int(live.level, 1, 99999), hp: int(live.hp, 0, 100), out: live.out === true };
+        member.live = { species, kind: live.kind === 'lucky' ? 'lucky' : null, skin: word(live.skin), level: int(live.level, 1, 99999), hp: int(live.hp, 0, 100), out: live.out === true };
       }
       if (!room.started) {
         member.ready = ready === true;

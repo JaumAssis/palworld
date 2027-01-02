@@ -23,6 +23,8 @@ export function levelOf(points) {
   }
   return { level, have: left, need: level < GUILD_TOP ? needFor(level) : 0 }
 }
+export const MIN_TOP = 1000 // o maior nível que uma guilda pode pedir para entrar
+export const cleanMin = (raw) => (Number.isFinite(raw) ? Math.min(MIN_TOP, Math.max(0, Math.floor(raw))) : 0)
 export const seatsAt = (level) => 20 + 2 * (level - 1)
 export const coinBonus = (level) => level // em %, para todos os membros
 

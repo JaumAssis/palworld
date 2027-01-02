@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { SPECIES } from './src/idle/species.js'
 import { HUMANS } from './src/idle/humans.js'
+import { PAL_SKIN_IDS } from './src/idle/palSkins.js'
 import { PAGE, SITE } from './src/idle/page.js'
 
 // Arquivos de public/ que vão para o site. Os outros são do jogo de cartas, que está desligado (veja src/App.jsx).
@@ -29,6 +30,8 @@ function palidleSprites() {
       ...(floor[1] ? [[`${id}_ko`, `../frontend/src/idle/people/${id}_ko.png`]] : []),
       ...(floor[3] ? [[`${id}_predator`, `../frontend/src/idle/people/${id}_predator.png`]] : []),
     ]),
+    // As skins de Pal, geradas por scripts/palidle_palskins.py: a folha comum, a do desmaio e as duas no tamanho do mapa.
+    ...PAL_SKIN_IDS.flatMap((id) => ['', '_ko', '_map', '_ko_map'].map((part) => [`${id}${part}`, `../frontend/src/idle/palskins/${id}${part}.png`])),
     ...['jogador', 'jogadora'].map((id) => [id, `Player/${id}.png`]),
     ...spheres.map((id) => [`${id}_sphere`, `spheres/${id}_sphere.png`]),
   ])

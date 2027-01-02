@@ -11,6 +11,7 @@ export const dayOf = (now) => Math.floor((now - BRASILIA) / DAY)
 export const CLAIM_HOUR = 18
 const EARLY = (24 - CLAIM_HOUR) * 60 * 60 * 1000
 export const claimDayOf = (now) => dayOf(now + EARLY)
+export const claimStart = (now) => claimDayOf(now) * DAY + BRASILIA - EARLY // quando o dia de agora começou, em ms
 export const weekOf = (day) => Math.floor((day + 3) / 7) // vira na segunda-feira
 export function timeLeft(now) {
   const until = (next, early = 0) => Math.ceil((next * DAY + BRASILIA - early - now) / 60000) // minutos

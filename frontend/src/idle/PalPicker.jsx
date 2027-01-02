@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { SPECIES, isHuman } from './balance'
 import { byPower } from './duelRules'
+import { lookOf } from './palSkins'
 import { palName, useIdleText } from './strings'
 import { NO_FILTER, filterPals, sortPals, usePalSort } from './usePalSort'
 import CardStats from './CardStats'
@@ -51,7 +52,7 @@ export default function PalPicker({ game, title, note, taken, used, full, only =
               const at = used[pal.id]
               return (
                 <button key={pal.id} className="ph-slot ph-slot-pal" data-pal={draggable && pal.id} data-from={draggable && 'box'} aria-pressed={pal.id === taken} disabled={full && !at} title={`${name}${at ? `. ${at}` : ''}`} onClick={() => onPick(pal.id)}>
-                  <PalSprite id={pal.species} kind={pal.kind} size={56} />
+                  <PalSprite id={pal.species} kind={lookOf(pal)} size={56} />
                   <span>{name}</span>
                   <Power value={powers.get(pal.id)} />
                   <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>

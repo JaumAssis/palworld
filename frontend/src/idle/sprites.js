@@ -1,6 +1,7 @@
 import { loadImage } from './loadImage'
 import { PARTS, recolor } from './look'
 import { dress } from './dress'
+import { isSkinLook } from './palSkins'
 import { isHumanSkin, leaderOfSkin } from './skins'
 import iconsUrl from './gear/icons.png'
 import wearUrl from './gear/wear.png'
@@ -124,7 +125,8 @@ function resize(img, scale) {
   return { img: canvas, frame, scale: frame / from }
 }
 
-// kind: normal, lucky, predator ou ko (desmaiado). Devolve null enquanto a imagem não chega.
+// kind: normal, lucky, predator, ko (desmaiado) ou o look de uma skin (palSkins.js), com _ko se desmaiado. Devolve null enquanto a imagem não
+// chega. A skin já vem em uma folha no tamanho do mapa (_map): reduzir aqui apagaria os detalhes dela.
 export function palSheet(species, look) {
   const kind = look ?? 'normal' // o Pal de um amigo vem com null quando é comum
   const key = kind === 'normal' ? species : `${species}_${kind}`
@@ -138,9 +140,10 @@ export function palSheet(species, look) {
   sheets.set(key, entry)
   if (sheets.size > SHEETS_KEPT) sheets.delete(sheets.keys().next().value)
   const { floor, fps, scale } = SPECIES[species]
-  load(key, spriteUrl(key)).then(([, img]) => {
-    const sized = resize(img, scale)
-    entry.sheet = { ...sized, floor: Math.round(floor[FLOORS[kind]] * sized.scale), walk: fps[0], idle: fps[1] }
+  const skinned = isSkinLook(species, kind.replace(/_ko$/, ''))
+  load(key, spriteUrl(skinned ? `${key}_map` : key)).then(([, img]) => {
+    const sized = skinned ? { img, frame: img.width / 8, scale } : resize(img, scale)
+    entry.sheet = { ...sized, floor: Math.round(floor[skinned ? FLOORS[kind.endsWith('_ko') ? 'ko' : 'normal'] : FLOORS[kind]] * sized.scale), walk: fps[0], idle: fps[1] }
   }).catch(() => setTimeout(() => sheets.delete(key), RETRY_AFTER))
   return null
 }

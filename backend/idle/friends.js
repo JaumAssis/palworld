@@ -1,5 +1,5 @@
 // Amigos do Palidle. As pessoas só são citadas pelo nickname: o número da conta e o nome de usuário nunca saem daqui.
-// Nível, personagem, equipe, estatísticas e quem está online só aparecem para quem foi aceito.
+// Nível, personagem, equipe, estatísticas e quem está online só aparecem para quem foi aceito ou é da mesma guilda.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { cleanNick, nickKey } = require('./nicks');
@@ -34,6 +34,7 @@ function createFriendsRouter(db, isOnline, guildOf = () => null, titleOf = (_id,
     sent: sent.all(me)
   });
 
+  const mates = db.prepare('SELECT 1 FROM idle_guild_people a JOIN idle_guild_people b ON b.guild_id = a.guild_id WHERE a.player_id = ? AND b.player_id = ?');
   const saveOf = db.prepare('SELECT data FROM idle_saves WHERE player_id = ?').pluck();
 
   // O que um amigo vê. Só isto sai do progresso: moedas, mochila, depósito e posição no mapa são de cada um.
@@ -50,7 +51,7 @@ function createFriendsRouter(db, isOnline, guildOf = () => null, titleOf = (_id,
       title: titleOf(id, save.title),
       online: isOnline(id),
       guild: guildOf(id),
-      team: team.map((p) => ({ species: p.species, level: p.level, iv: p.iv, plus: p.plus, kind: p.kind, active: p.id === save.active, caught: caught[p.species] ?? 0 })),
+      team: team.map((p) => ({ species: p.species, level: p.level, iv: p.iv, plus: p.plus, kind: p.kind, skin: save.palWorn?.[p.species], active: p.id === save.active, caught: caught[p.species] ?? 0 })),
       defeated: save.defeated ?? 0,
       captures: counts.reduce((a, b) => a + b, 0),
       species: counts.filter((n) => n > 0).length,
@@ -90,11 +91,11 @@ function createFriendsRouter(db, isOnline, guildOf = () => null, titleOf = (_id,
   const router = express.Router();
   router.get('/', (req, res) => res.json(listOf(req.playerId)));
 
-  // Mesma resposta para quem não existe e para quem não é amigo: não serve para descobrir nicknames.
+  // Mesma resposta para quem não existe e para quem não é amigo nem da guilda: não serve para descobrir nicknames.
   router.get('/profile/:nick', (req, res) => {
     const nick = cleanNick(req.params.nick);
     const other = nick && idOf.get(nickKey(nick));
-    if (!other || !link.get({ me: req.playerId, other })?.accepted) return res.status(404).json({ error: 'not_friend' });
+    if (!other || !(link.get({ me: req.playerId, other })?.accepted || mates.get(req.playerId, other))) return res.status(404).json({ error: 'not_friend' });
     res.json(profileOf(other));
   });
 

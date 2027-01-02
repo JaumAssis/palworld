@@ -10,9 +10,10 @@ const { prepareSchema } = require('./schema');
 const { createPvpCounts } = require('./pvpCounts');
 const { createTitles } = require('./titles');
 const { createBonuses } = require('./bonuses');
+const { createPerks } = require('./guildWar');
 
 const CLIMB_MS = 15 * 60 * 1000; // mais que a luta mais longa dos Procurados
-const RULES = ['balance', 'serverBonus', 'peopleRules', 'wantedRules', 'campRules', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'orbRules', 'engine', 'gear/gear', 'gear/recipes'];
+const RULES = ['balance', 'serverBonus', 'peopleRules', 'wantedRules', 'campRules', 'guildRules', 'guildWarRules', 'palSkins', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'orbRules', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 const HOUR = 60 * 60 * 1000;
@@ -59,7 +60,7 @@ function createGuard(db) {
   const setRow = db.prepare('INSERT INTO idle_guard (player_id, at, ledger) VALUES (@id, @at, @ledger) ON CONFLICT(player_id) DO UPDATE SET at = excluded.at, ledger = excluded.ledger');
   const addRefused = db.prepare(`INSERT INTO idle_guard (player_id, at, ledger, refused, reason, refused_at) VALUES (@id, @at, '{}', 1, @reason, @now)
     ON CONFLICT(player_id) DO UPDATE SET refused = refused + 1, reason = excluded.reason, refused_at = excluded.refused_at`);
-  const guildPoints = db.prepare('SELECT g.points FROM idle_guild_people p JOIN idle_guilds g ON g.id = p.guild_id WHERE p.player_id = ?').pluck();
+  const guildPerks = createPerks(db);
   const giftsBetween = db.prepare('SELECT id, items FROM idle_gifts WHERE player_id = ? AND id > ? AND id <= ? AND delivered_at IS NULL');
 
   let r = null;
@@ -132,7 +133,7 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, orders: {}, supply: 0, vip: 0, sure: { time: 0, n: 0 }, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
+  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, orders: {}, supply: 0, vip: 0, sure: { time: 0, n: 0 }, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], palWorn: {}, eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
@@ -154,6 +155,7 @@ function createGuard(db) {
     const only = (map, has) => Object.fromEntries(Object.entries(map).filter(([id, n]) => has(id) && n !== 0));
     save.gear = only(save.gear, (key) => r.pieceOf(key));
     save.skins = r.loadSkins(save.skins);
+    save.palWorn = r.loadPalWorn(save.palWorn, save.skins);
     save.orders = r.loadOrders(save.orders);
     save.mats = only(save.mats, (id) => Object.hasOwn(r.MATERIALS, id));
     save.spheres = only(save.spheres, (id) => Object.hasOwn(r.SPHERES, id));
@@ -340,10 +342,16 @@ function createGuard(db) {
     const boosted = (key) => (1 + (boosting(key) ? r.XP_BOOST : 0) + (champion ? r.CHAMPION.xp : 0)) * (vipOn ? 1 + r.VIP_XP : 1);
     // O boost de Loot não vale para os chefes, mas aqui não se separa.
     const looting = boosting('loot') ? 1 + r.LOOT_BOOST : 1;
-    const moreAt = (place) => (1 + bonus.xp / 100) * gain('xp', place);
+    // Os da guilda. O jogo só sabe que um acabou na gravação seguinte, então valem também os de antes.
+    const guild = guildPerks(id);
+    const perks = r.perksAt(guild, now);
+    const before = ledger.guild ?? { xp: 0, coins: 0 };
+    const shared = { xp: Math.max(perks.xp, before.xp), coins: Math.max(perks.coins, before.coins) };
+    if (perks.xp + perks.coins > 0) ledger.guild = perks;
+    else delete ledger.guild;
+    const moreAt = (place) => (1 + (bonus.xp + shared.xp) / 100) * gain('xp', place);
     const more = moreAt('hunt');
-    const guild = guildPoints.get(id);
-    const richerAt = (place) => (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100) * gain('coins', place) * looting;
+    const richerAt = (place) => (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + shared.coins + (guild ? r.coinBonus(r.levelOf(guild.points).level) : 0)) / 100) * gain('coins', place) * looting;
     const richer = richerAt('hunt');
     // O melhor derrotado comum, para quem está em um nível.
     const bestXp = (level) => Math.max(...places.filter(({ id: hunt }) => r.HUNTS[hunt].minLevel <= level || !long).map(({ id: hunt, worth }) => r.xpOf(topOf(hunt, level)) * worth)) * more + 1;

@@ -12,7 +12,7 @@ const ERRORS = {
   friend_unknown: 'friendUnknown', friend_self: 'friendSelf', friend_already: 'friendAlready', friend_waiting: 'friendWaiting',
   friends_full: 'friendsFull', friend_busy: 'friendBusy', request_gone: 'requestGone', not_authenticated: 'sessionEnded', not_friend: 'notFriend',
   ...Object.fromEntries(['arena_not_ready', 'rival_gone', 'arena_empty', 'raid_closed', 'raid_daily', 'raid_again', 'raid_shield', 'market_pal', 'market_price', 'market_full', 'market_gone', 'market_own', 'market_level', 'market_poor',
-    'guild_none', 'guild_role', 'guild_full', 'guild_level', 'guild_already', 'guild_name', 'guild_tag', 'guild_name_taken', 'guild_tag_taken', 'guild_gone', 'guild_asks', 'guild_busy', 'guild_mate', 'guild_taken', 'guild_left', 'guild_leader', 'guild_confirm', 'guild_donation', 'guild_donated', 'guild_goal', 'guild_help', 'guild_claimed'].map((code) => [code, code])),
+    'guild_none', 'guild_role', 'guild_full', 'guild_level', 'guild_already', 'guild_name', 'guild_tag', 'guild_name_taken', 'guild_tag_taken', 'guild_gone', 'guild_asks', 'guild_busy', 'guild_mate', 'guild_taken', 'guild_left', 'guild_leader', 'guild_confirm', 'guild_donation', 'guild_donated', 'guild_goal', 'guild_help', 'guild_claimed', 'guild_orbs', 'guild_bank', 'guild_bankDay', 'guild_squad', 'guild_min', 'guild_fight'].map((code) => [code, code])),
 }
 export const errorText = (err) => ERRORS[err.code] ?? 'offline'
 

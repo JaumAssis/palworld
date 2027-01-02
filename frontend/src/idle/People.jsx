@@ -1,3 +1,4 @@
+import { lookOf } from './palSkins'
 import { palName, useIdleText } from './strings'
 import PalSprite from './PalSprite'
 import TrainerSprite from './TrainerSprite'
@@ -14,5 +15,5 @@ export function Person({ who, children }) {
 }
 export function PalRow({ pals }) {
   const { t } = useIdleText()
-  return <div className="ph-pal-row">{pals.map((pal, n) => <span key={n} title={`${palName(pal)} ${t('level')} ${pal.level}`}><PalSprite id={pal.species} kind={pal.kind} size={48} /><small>{t('level')} {pal.level}</small></span>)}</div>
+  return <div className="ph-pal-row">{pals.map((pal, n) => <span key={n} title={`${palName(pal)} ${t('level')} ${pal.level}`}><PalSprite id={pal.species} kind={lookOf(pal)} size={48} /><small>{t('level')} {pal.level}</small></span>)}</div>
 }

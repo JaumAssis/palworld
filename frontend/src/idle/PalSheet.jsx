@@ -2,6 +2,7 @@ import { TALENT_MAX, attackBonus, hitEvery, palStats, talentBonus, talentsOf } f
 import { powerOf } from './duelRules'
 import { SKY_BONUS, skyBoost } from './sky'
 import { lifeOf } from './gearRules'
+import { lookOf } from './palSkins'
 import { PAL_NAMES, plusText, useIdleText } from './strings'
 import Bar from './Bar'
 import Icon from './Icon'
@@ -69,8 +70,8 @@ export function ZoomSprite({ pal, still, onZoom }) {
   const { t } = useIdleText()
   const label = `${t('tipZoom')}: ${PAL_NAMES[pal.species]}`
   return (
-    <button className="ph-zoom-btn" title={label} aria-label={label} onClick={() => onZoom({ species: pal.species, kind: pal.kind })}>
-      <PalSprite id={pal.species} kind={pal.kind} size={96} walking={!still} />
+    <button className="ph-zoom-btn" title={label} aria-label={label} onClick={() => onZoom({ species: pal.species, kind: lookOf(pal) })}>
+      <PalSprite id={pal.species} kind={lookOf(pal)} size={96} walking={!still} />
       <Icon name="plus" size={16} />
     </button>
   )

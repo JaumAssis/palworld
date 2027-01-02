@@ -166,7 +166,8 @@ function onUserCreated(userId) {
   db.prepare('INSERT INTO players (user_id, gold_coins, pal_fluid) VALUES (?, 500, 0)').run(userId);
 }
 
-app.use('/api/auth', createAuthRouter(db, { onUserCreated }));
+const discordClub = {}; // o prêmio do servidor do Discord, posto mais abaixo, junto com o /idle
+app.use('/api/auth', createAuthRouter(db, { onUserCreated, social: { club: discordClub } }));
 
 // /learning: produto à parte (trilha de Python), banco e conteúdo próprios em backend/learning/ —
 // só reaproveita req.playerId (linha 127-129) pra ligar progresso a quem já tem conta no jogo. Se o
@@ -196,6 +197,7 @@ try {
   const guard = require('./idle/guard').createGuard(idleDb);
   const idleRouter = createIdleRouter(idleDb, guard);
   app.use('/api/idle', idleRouter);
+  if (process.env.SESSION_SECRET) discordClub.prize = require('./idle/discordPrize').createDiscordPrize(idleDb, { playerOf: resolvePlayerId, secret: process.env.SESSION_SECRET });
   app.use('/api/mercadopago', idleRouter.payNotice); // avisos de pagamento (backend/idle/pay.js)
   idleRouter.payWatch();
   attachGuild = idleRouter.attachGuild;

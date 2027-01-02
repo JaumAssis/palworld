@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const { createFeats } = require('./feats');
 const { createPvpCounts } = require('./pvpCounts');
 const { dayNow } = require('./ranking');
+const { dressed } = require('./palWorn');
 
 const TICK_MS = 1000;
 const NEAR = 150; // diferença de pontos aceita ao entrar na fila
@@ -48,7 +49,7 @@ function createQueue(db, banOf, needsCheck = () => false) {
     if (mine.count > LIMIT[0]) fail('too_many_requests');
   }
 
-  const readSave = (id) => ({ arena: {}, caught: {}, team: [], box: [], ...JSON.parse(saveOf.get(id) ?? '{}') });
+  const readSave = (id) => ({ arena: {}, caught: {}, team: [], box: [], ...dressed(JSON.parse(saveOf.get(id) ?? '{}')) });
 
   const tellCount = () => { for (const id of queue.keys()) send(id, 'count', { count: queue.size }); };
 

@@ -6,6 +6,7 @@ import { DEFENDER, DEFENDERS_MAX } from './peopleRules'
 import { FORT, FORT_MAX, POSTS, RAID_DAILY, RAID_LEVEL, SHIELD_HOURS, STEAL, THIEF, TIERS, canUpgrade, fortCost, fortLevel, guardOf, postKind, raidSetup, raidersOf, tierOf, towerBonus, vaultSafe, wallBonus } from './raidRules'
 import { duration } from './duration'
 import { invade, loadRaid } from './social'
+import { lookOf } from './palSkins'
 import { palName, useIdleText } from './strings'
 import { useServer } from './useServer'
 import Duel, { DuelCanvas } from './Duel'
@@ -74,7 +75,7 @@ function Defense({ engine, game }) {
           return (
             <button key={post} className="ph-slot ph-slot-pal" aria-pressed={spot === post} title={`${label}. ${t(`post_${postKind(post)}Text`)}`} onClick={() => setSpot(spot === post ? null : post)}>
               <strong>{postName(post, t)}</strong>
-              {pal ? <PalSprite id={pal.species} kind={pal.kind} size={64} /> : <span className="ph-post-free"><Icon name="plus" size={24} /></span>}
+              {pal ? <PalSprite id={pal.species} kind={lookOf(pal)} size={64} /> : <span className="ph-post-free"><Icon name="plus" size={24} /></span>}
               <span>{pal ? `${palName(pal)} ${t('level')} ${pal.level}` : t('freeCell')}</span>
               {pal && <Power value={powerOf(pal, game.caught[pal.species])} />}
               <small>{t(`post_${postKind(post)}${pal && isHuman(pal.species) ? 'Human' : 'Text'}`)}</small>

@@ -105,9 +105,9 @@ function Play({ store }) {
   useEffect(() => drafts.connect(), [drafts])
   useEffect(() => duels.hold(drafting), [duels, drafting])
   useEffect(() => guilds.chat.connect(), [guilds])
-  const { id: guildId, level: guildLevel = 0 } = guild.guild ?? {}
+  const guildId = guild.guild?.id
   useEffect(() => { guilds.chat.refresh() }, [guilds, guildId])
-  useEffect(() => engine.setGuild(guildLevel), [engine, guildLevel])
+  useEffect(() => engine.setGuild(guild.guild && { level: guild.guild.level, perks: guild.guild.perks }), [engine, guild])
   useEffect(() => engine.setEvents(bonuses), [engine, bonuses])
   useEffect(() => engine.setVote(vote, voteCount), [engine, vote, voteCount])
   useEffect(() => engine.setPvp(fights), [engine, fights])

@@ -89,10 +89,12 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const clearRaids = db.prepare('DELETE FROM idle_raids WHERE from_id = @id OR to_id = @id');
   const { leave: leaveGuild, dissolve } = createLeave(db);
   const guildOf = db.prepare('SELECT g.id, g.name, g.tag, g.about, p.role FROM idle_guild_people p JOIN idle_guilds g ON g.id = p.guild_id WHERE p.player_id = ?');
+  const clearBank = ['DELETE FROM idle_guild_bank WHERE player_id = @id', 'UPDATE idle_guild_fights SET a_id = NULL WHERE a_id = @id', 'UPDATE idle_guild_fights SET b_id = NULL WHERE b_id = @id', 'UPDATE idle_guilds SET banker = NULL WHERE banker = @id'].map((sql) => db.prepare(sql));
   const clearAsks = db.prepare('DELETE FROM idle_guild_asks WHERE player_id = ?');
   const clearMarket = db.prepare('DELETE FROM idle_market WHERE seller_id = ?');
   const clearColosseum = ['DELETE FROM idle_colosseum WHERE player_id = @id', 'DELETE FROM idle_colosseum_fights WHERE a_id = @id OR b_id = @id', 'DELETE FROM idle_colosseum_winners WHERE player_id = @id'].map((sql) => db.prepare(sql));
   const clearDuels = db.prepare('DELETE FROM idle_duels WHERE player_id = @id OR foe_id = @id');
+  const clearDiscord = db.prepare('DELETE FROM idle_discord WHERE player_id = ?'); // os Orbes do prêmio também se foram
   const clearFeats = db.prepare('DELETE FROM idle_feats WHERE player_id = ?');
   const clearPvp = db.prepare('DELETE FROM idle_pvp WHERE player_id = ?');
 
@@ -371,9 +373,11 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
       clearDuels.run({ id: req.target.id });
       clearPvp.run(req.target.id);
       clearFeats.run(req.target.id);
+      clearDiscord.run(req.target.id);
       clearColosseum.forEach((clear) => clear.run({ id: req.target.id }));
       clearMarket.run(req.target.id);
       clearAsks.run(req.target.id);
+      clearBank.forEach((one) => one.run({ id: req.target.id })); // antes de sair: se a guilda acabar, o cofre não volta para esta conta
       leaveGuild(req.target.id); // antes de apagar a linha, para a guilda ganhar outro líder
       clearMember.run(req.target.id);
       clearFriends.run({ id: req.target.id });

@@ -5,8 +5,8 @@ import { isHuman, xpToNext } from './balance'
 import { BOOST_EFFECTS, COIN_SPHERES, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
-import { DISCORD } from './links'
 import { PATCH_NOTES } from './patchNotes'
+import { lookOf } from './palSkins'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Arena from './Arena'
 import Automations from './Automations'
@@ -27,6 +27,7 @@ import Battles from './Battles'
 import ChatBox from './ChatBox'
 import Colosseum from './Colosseum'
 import DailyGift from './DailyGift'
+import Discord from './Discord'
 import Dungeon from './Dungeon'
 import Leaders from './Leaders'
 import Equipment from './Equipment'
@@ -118,7 +119,7 @@ function TopBar({ game, open, people, onOpen, onNews }) {
       </div>
       <Shrines game={game} open={open} onOpen={onOpen} />
       <button className="ph-news-btn" onClick={onNews} title={t('patch')} aria-label={t('patch')}><Icon name="news" size={30} /></button>
-      <a className="ph-news-btn" href={DISCORD} target="_blank" rel="noopener noreferrer" title={t('tipDiscord')} aria-label={t('tipDiscord')}><Icon name="talk" size={30} /></a>
+      <button className="ph-news-btn ph-disc-btn" title={t('tipDiscWindow')} aria-label={t('discord')} aria-pressed={open === 'discord'} onClick={() => onOpen(open === 'discord' ? null : 'discord')}><Icon name="discord" size={36} /></button>
       <button className="ph-news-btn" onClick={leave} title={site('authLogout')} aria-label={site('authLogout')}><Icon name="exit" size={27} /></button>
       <LangButton />
       {failed && <p className="ph-chat-error ph-leave-error" role="alert">{t('offline')}</p>}
@@ -129,13 +130,14 @@ function TopBar({ game, open, people, onOpen, onNews }) {
 const NO_GUILD = { guild: null, news: 0 }
 const SOCIAL = [['guild', 'guild'], ['friends', 'friends'], ['equipment', 'armor']]
 const WALLET = [['coins', 'coin'], ['doge', 'doge'], ['orbs', 'orb'], ['tokens', 'token']]
+const PERK_ICONS = { boost: 'guild', rank: 'swords', raid: 'boss' } // os da guilda
 const BUFF_SLOTS = 12 // com mais do que isso, a janela cresce
 
 // Quantas vezes um efeito ruim somou.
 const Times = ({ n }) => n > 1 && <b className="ph-times">×{n}</b>
 
 // O que está valendo: a perda de dano por frio ou calor, o Ladrão, os efeitos do Sacrifício, a bênção, o VIP e os boosts ligados, com o tempo que resta. Os outros espaços ficam vazios.
-function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, thiefLeft: thief, thiefLoss, vipLeft, climate: { feel, loss } } }) {
+function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, guildBuffs, thiefLeft: thief, thiefLoss, vipLeft, climate: { feel, loss } } }) {
   const { t, lang } = useIdleText()
   const [folded, toggle] = useStoredFlag('palidle.min.buffs.v1')
   const server = events.filter(({ wait, notice }) => wait === 0 && !notice)
@@ -148,7 +150,8 @@ function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, 
   const robber = thief > 0 && `${t('thief')}: ${t('thiefText').replace('{loss}', thiefLoss)} ${timeLeft(thief)}`
   const bounty = bountyLeft > 0 && `${t('bounty')}: ${t('bountyText').replace('{coins}', BOUNTY.coins).replace('{loot}', BOUNTY.loot)} ${timeLeft(bountyLeft)}`
   const vip = vipLeft > 0 && `VIP: ${t('vipXp').replace('{n}', VIP_XP * 100)} ${timeLeft(vipLeft)}`
-  const taken = [vip, loss > 0, robber, scared, blessed, butcher, bounty].filter(Boolean).length + server.length + active.length
+  const shared = guildBuffs.map(({ id, n, left }) => ({ id, left, label: `${t(`perk_${id}`)}: ${t(`perk_${id}Text`).replace('{n}', n)}${left ? ` ${timeLeft(left)}` : ''}`, n }))
+  const taken = [vip, loss > 0, robber, scared, blessed, butcher, bounty].filter(Boolean).length + server.length + active.length + shared.length
   return (
     <section className={folded ? 'ph-panel ph-folded' : 'ph-panel'}>
       <Title extra={<>{taken > 0 && <span className="ph-fold-note">{taken}</span>}<FoldButton name={t('buffs')} folded={folded} onToggle={toggle} /></>}>{t('buffs')}</Title>
@@ -161,6 +164,7 @@ function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, 
         return <span key={`event${one.id}`} role="img" title={label} aria-label={label}><Icon name="event" size={18} /><small>{timeLeft(one.left)}</small></span>
       })}
       {vip && <span role="img" title={vip} aria-label={vip}><Icon name="orb" size={18} /><small>{timeLeft(vipLeft)}</small></span>}
+      {shared.map(({ id, n, left, label }) => <span key={id} role="img" title={label} aria-label={label}><Icon name={PERK_ICONS[id]} size={18} /><small>{left ? timeLeft(left) : `+${n}%`}</small></span>)}
       {butcher && <span role="img" title={butcher} aria-label={butcher}><Icon name="cleaver" size={18} /><small>{timeLeft(ritual.butcher)}</small></span>}
       {bounty && <span role="img" title={bounty} aria-label={bounty}><Icon name="wanted" size={18} /><small>{timeLeft(bountyLeft)}</small></span>}
       {blessed && <span role="img" title={blessed} aria-label={blessed}><img src={blessArt} alt={t('art_bless')} width={25} height={18} /><small className="ph-stars">{'★'.repeat(bless.tier)}</small></span>}
@@ -283,7 +287,7 @@ function Pals({ engine, game, onInfo }) {
           </>
         }>{t('inField')}</Title>
         {!noField && <div className="ph-card ph-field" data-drop="field" data-over={over('field')}>
-          <button key={pal.id} className="ph-grab" title={`${t('seeInfo')}. ${t('dragField')}`} {...grab(pal, 'field')} onClick={() => { if (!wasDragged()) onInfo(pal.id) }}><PalSprite id={pal.species} kind={pal.kind} walking={!game.fainted} /></button>
+          <button key={pal.id} className="ph-grab" title={`${t('seeInfo')}. ${t('dragField')}`} {...grab(pal, 'field')} onClick={() => { if (!wasDragged()) onInfo(pal.id) }}><PalSprite id={pal.species} kind={lookOf(pal)} walking={!game.fainted} /></button>
           <div>
             <strong>{name(pal)}</strong>
             <small>{t('power')} {game.power}</small>
@@ -313,7 +317,7 @@ function Pals({ engine, game, onInfo }) {
                 {...grab(p, 'team')}
                 onClick={() => { if (!wasDragged()) onInfo(p.id) }}
               >
-                <PalSprite id={p.species} kind={p.kind} size={48} />
+                <PalSprite id={p.species} kind={lookOf(p)} size={48} />
                 <small>{t('level')} {p.level}</small>
                 <i className="ph-mini-hp"><b style={{ width: `${(p.hp / p.maxHp) * 100}%` }} /></i>
               </button>
@@ -321,7 +325,7 @@ function Pals({ engine, game, onInfo }) {
           })}
         </div>}
       </section>
-      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}
+      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={lookOf(drag.pal)} walking /></span>, document.body)}
     </div>
   )
 }
@@ -392,7 +396,7 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, orbShop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, vote: Vote, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, wanted: Wanted, camps: Camps, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, skins: SkinShop, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, orbShop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, vote: Vote, discord: Discord, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, wanted: Wanted, camps: Camps, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, skins: SkinShop, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
 
 // orbShop é a Loja, já aberta na aba Orbes.
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
@@ -537,11 +541,11 @@ function DraftBar({ draft: { phase, seconds, count }, onOpen, onLeave }) {
 // party: a sala de luta (party.js). Sem ela, uma sala que não chama ninguém. onSync grava o progresso no servidor na hora.
 export default function Hud({ engine, game, onSync, party: online, duels: arena, drafts: coliseum, market: bazaar, guilds: society, guild = NO_GUILD, people = 1, requests = 0, onRequests, answers = 0, onAnswers }) {
   const { t } = useIdleText()
-  // Quem volta do Google ou do Discord para vincular a conta chega com ?contas=, e as Configurações já abrem.
+  // Quem volta do Google ou do Discord para vincular a conta chega com ?contas=, e as Configurações já abrem. Com ?discord=, a janela do Discord.
   const [params, setParams] = useSearchParams()
-  const [returned, setReturned] = useState(() => params.get('contas'))
-  useEffect(() => { if (params.has('contas')) setParams({}, { replace: true }) }, [params, setParams])
-  const [open, show] = useState(returned ? 'settings' : null)
+  const [returned, setReturned] = useState(() => params.get('contas') ?? params.get('discord'))
+  useEffect(() => { if (params.has('contas') || params.has('discord')) setParams({}, { replace: true }) }, [params, setParams])
+  const [open, show] = useState(() => (params.has('contas') ? 'settings' : params.has('discord') ? 'discord' : null))
   const [offline] = useState(() => createParty(engine, null))
   const party = online ?? offline
   const lobby = useSyncExternalStore(party.subscribe, party.getSnapshot)
@@ -672,7 +676,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
   const alerts = {
     inventory: game.eggsReady,
     squadTab: requests + guild.news + answers + game.freshGear,
-    phone: (game.unguarded ? 1 : 0) + game.campsReady,
+    phone: (game.unguarded ? 1 : 0) + game.campsReady + guild.news,
     more: game.quests.ready + (game.gift.ready ? 1 : 0) + (game.bless.cost === 0 ? 1 : 0),
   }
   const dock = (
@@ -712,7 +716,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
         </div>}
         {mobile && sheet === 'more' && <MoreSheet game={game} answers={answers} people={people} onOpen={setOpen} />}
         <div className="ph-col ph-right" data-tour={mobile ? undefined : 'phone'}>
-          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} duelNews={duel.news} mobile={mobile} shown={!mobile || sheet === 'phone'} />
+          <Phone engine={engine} game={game} muted={muted} onMute={toggleMuted} onWindow={setOpen} duelNews={duel.news} guildNews={guild.news} mobile={mobile} shown={!mobile || sheet === 'phone'} />
           <ChatBox log={game.log} notices={game.notices} nick={game.nick} muted={muted} guild={guild.guild} chat={guilds.chat} onGuild={openGuild} shown={!mobile || sheet === 'chat'} onShow={mobile ? showChat : undefined} />
         </div>
         {alone && <button className="ph-btn ph-leave-immersive" title={t('leaveImmersive')} onClick={() => setSetting('immersive', false)}>{t('leaveImmersive')}</button>}
@@ -727,7 +731,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
         {game.raidsOpen && calm && <RaidsOpen guarded={!game.unguarded} onOpen={() => { engine.seeRaids(); setOpen('raid') }} onLater={() => { engine.seeRaids(); setLater(true) }} />}
         {game.unguarded && !game.raidsOpen && calm && draft.phase === 'idle' && (duel.phase !== 'queue' || duelAuto) && !later && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
         {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} drafts={drafts} draft={draft} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} onWindow={setOpen} />}
-        {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
+        {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit' && !game.base} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}
       </div>
       {mobile && dock}

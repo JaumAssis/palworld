@@ -1,3 +1,4 @@
+import { isSkinLook } from './palSkins'
 import { SPHERE_FRAME, frameFor, koFrame, palSheet } from './sprites'
 
 // Desenhos que o mapa (SceneCanvas.jsx) e as lutas entre jogadores (duelDraw.js) usam.
@@ -44,9 +45,10 @@ export function topOf(sheet) {
   return tops.get(sheet)
 }
 
-// Pal desmaiado: cai e fica no chão com estrelas. A arte olha para a direita.
-export function drawFainted(ctx, species, who, zoom = 1) {
-  const sheet = palSheet(species, 'ko')
+// Pal desmaiado: cai e fica no chão com estrelas. A arte olha para a direita. Com uma skin (look), a folha tem também as linhas da esquerda.
+export function drawFainted(ctx, species, who, zoom = 1, look) {
+  const skinned = isSkinLook(species, look)
+  const sheet = palSheet(species, skinned ? `${look}_ko` : 'ko')
   if (!sheet) return
   const { sx, sy } = koFrame(sheet, who.down)
   const { frame, floor } = sheet
@@ -54,8 +56,9 @@ export function drawFainted(ctx, species, who, zoom = 1) {
   ctx.translate(Math.round(who.x), Math.round(who.y))
   ctx.fillStyle = 'rgba(20, 30, 40, 0.25)'
   ctx.fillRect(-16, -2, 32, 4)
-  ctx.scale(who.dir === 'left' ? -zoom : zoom, zoom)
-  ctx.drawImage(sheet.img, sx, sy, frame, frame, -frame / 2, -floor, frame, frame)
+  const left = who.dir === 'left'
+  ctx.scale(left && !skinned ? -zoom : zoom, zoom)
+  ctx.drawImage(sheet.img, sx, sy + (left && skinned ? frame * 2 : 0), frame, frame, -frame / 2, -floor, frame, frame)
   ctx.restore()
 }
 

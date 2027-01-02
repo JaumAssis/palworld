@@ -69,7 +69,7 @@ export const NEWCOMER = { until: 5, times: 4 }
 
 // Versões especiais. chance é por Pal que aparece.
 // catch multiplica a chance de captura da espécie.
-export const LUCKY = { chance: 1 / 5000, catch: 0.5, hp: 1.2, atk: 1.15, def: 1.15, talent: 50, reward: 20 }
+export const LUCKY = { chance: 1 / 10000, catch: 0.5, hp: 1.2, atk: 1.15, def: 1.15, talent: 50, reward: 20 }
 // Só as espécies que têm o desenho da versão (floor, em species.js).
 export const variantsOf = (id) => ['lucky', 'predator'].filter((_, n) => SPECIES[id].floor[2 + n] > 0)
 export const PREDATOR = { chance: 1 / 400, hp: 6, atk: 1.5, reward: 15 }
@@ -186,18 +186,21 @@ export const strength = (species, hp, atk) => {
   return { hpTimes: (hp * 1e4) / (base.hp * base.def), atkTimes: (atk * 100) / base.atk }
 }
 
+// Um chefe também usa os golpes dele, os mesmos que um Pal do jogador usaria, com esta força a mais. Os humanos não têm golpes.
+export const BOSS_MOVE = 2
+
 // Quanto o chefe bate mais forte em um Pal de nível menor que o dele: com metade do nível, o dobro.
 export const underLevel = (foe, pal) => Math.min(4, Math.max(1, foe.level / pal.level))
 
 // Boss: lendários e chefes de raid, os objetivos de longo prazo, do nível 200 ao 1000. Só aceitam jogador do nível
 // deles. O de raid não se captura: ao
 // vencer, há uma chance (egg) de ganhar um filhote de nível 1.
-const legendary = (species, level) => ({ key: `boss_${species}`, group: 'legendary', species, level, ...strength(species, 34, 1.65), seconds: 240, wait: 8 * HOUR, reward: 80, catch: 0.03 })
+const legendary = (species, level) => ({ key: `boss_${species}`, group: 'legendary', species, level, ...strength(species, 34, 2.4), seconds: 240, wait: 8 * HOUR, reward: 80, catch: 0.03 })
 const raid = (species, level, atk) => ({ key: `boss_${species}`, group: 'raid', species, level, ...strength(species, 46, atk), seconds: 360, wait: 12 * HOUR, reward: 150, egg: 0.1 })
 export const BOSSES = [
   legendary('paladius', 200), legendary('necromus', 240), legendary('frostallion', 300), legendary('neptilius', 420),
   legendary('frostallion_dark', 550), legendary('jetragon', 700), legendary('panthalus', 900),
-  raid('bellanoir', 365, 1.65), raid('bellanoir_libero', 480, 1.7), raid('blazamut_ryu', 625, 1.45), raid('xenolord', 800, 1.8), raid('hartalis', 1000, 1.85),
+  raid('bellanoir', 365, 2.2), raid('bellanoir_libero', 480, 2.25), raid('blazamut_ryu', 625, 1.95), raid('xenolord', 800, 2.35), raid('hartalis', 1000, 2.4),
 ]
 // Torre: os Reinos Selados, um chefe por andar, na ordem de todos/bosses.txt. Os níveis se intercalam com as áreas e
 // os chefes, para sempre haver um próximo desafio; a vida e o dano também crescem.
@@ -207,7 +210,7 @@ export const FLOORS = [
   ['blazehowl', 150, 'Myriad Flames'], ['lunaris', 175, 'Mystic'], ['verdash', 215, 'Swift'], ['sibelyx', 260, 'Pristine'],
   ['smokie', 310, 'Little Hero'], ['nitemary', 340, 'Soul'], ['tetroise_primo', 390, 'Wardenstone'], ['neptilius', 440, 'Glacial Core'],
   ['prunelia', 500, 'Indigo'], ['wistella', 600, 'Astral Vow'],
-].map(([species, level, realm], n) => ({ key: `realm_${species}`, group: 'tower', floor: n + 1, realm, species, level, ...strength(species, 12.5 + n * 0.7, 1 + n * 0.025), seconds: 180, wait: 4 * HOUR, reward: 30 + n * 2, catch: 0.08 }))
+].map(([species, level, realm], n) => ({ key: `realm_${species}`, group: 'tower', floor: n + 1, realm, species, level, ...strength(species, 12.5 + n * 0.7, 1.5 + n * 0.04), seconds: 180, wait: 4 * HOUR, reward: 30 + n * 2, catch: 0.08 }))
 export const FIRST_CLEAR = 3 // a primeira vitória em cada andar paga 3 vezes
 
 // O cenário da luta é o mapa do elemento do chefe.

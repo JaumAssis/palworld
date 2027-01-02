@@ -44,8 +44,8 @@ export const FOUND = {
   worldtree: ['lamball', 'tanzee', 'cattiva'],
 }
 export const biomesOf = (id) => Object.keys(FOUND).filter((biome) => id === 'lifmunk' || FOUND[biome].includes(id))
-export const EFFIGY_CHANCE = 1 / 1000 // por derrotado nas áreas: 0,1%
-export const RARE_CHANCE = 1 / 10000 // das três raras, sorteada à parte
+export const EFFIGY_CHANCE = 1 / 2500 // por derrotado nas áreas: 0,04%
+export const RARE_CHANCE = 1 / 25000 // das três raras, sorteada à parte
 const LIFMUNK_SHARE = 0.4 // das comuns que caem, quantas são de Lifmunk
 
 // state é o progresso: { effigies, statue, caught }.

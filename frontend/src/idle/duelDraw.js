@@ -10,6 +10,7 @@ import fortUrl from './raid/fort.png'
 // O desenho de uma luta entre jogadores (duelRules.js): o tabuleiro do PvP e o da Arena, vistos de cima, e a Invasão, vista de perto, da altura do chão.
 export const VIEW = { arena: { w: 480, h: 360 }, colosseum: { w: 480, h: 360 }, raid: { w: 480, h: 270 } }
 const TOWER = { w: 112, h: 200, x: 4, y: 40, tops: [84, 68, 68] } // tops: onde pisa quem está em cima, em cada material
+const BIG = 2 // o chefe da guilda, perto dos outros
 const WALL = { w: 96, h: 144, x: 78, y: 110 }
 const EFFECT = 0.45 // segundos de um golpe na tela
 const FLOAT = 0.9 // e do número do dano
@@ -78,12 +79,12 @@ export function drawDuel(ctx, art, kind, setup, duel, view, now, passed) {
       continue
     }
     if (unit.hp <= 0) {
-      drawFainted(ctx, unit.species, { ...who, dir: who.dir === 'left' ? 'left' : 'right' })
+      drawFainted(ctx, unit.species, { ...who, dir: who.dir === 'left' ? 'left' : 'right' }, unit.big ? BIG : 1, unit.kind)
       continue
     }
     const sheet = palSheet(unit.species, unit.kind)
-    if (sheet) drawActor(ctx, sheet.img, sheet, who, now)
-    bars.push(() => drawBar(ctx, who, unit.maxHp, unit.side === setup.mine ? '#5ee06a' : '#ff6b5b', sheet ? topOf(sheet) : HEAD))
+    if (sheet) drawActor(ctx, sheet.img, sheet, who, now, unit.big ? BIG : 1)
+    bars.push(() => drawBar(ctx, who, unit.maxHp, unit.side === setup.mine ? '#5ee06a' : '#ff6b5b', (sheet ? topOf(sheet) : HEAD) * (unit.big ? BIG : 1)))
   }
   drawSky(ctx, setup.sky, now, { x: 0, y: 0 })
   bars.forEach((bar) => bar())

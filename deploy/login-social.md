@@ -51,6 +51,10 @@ Depois, reinicie o backend.
 
 Quem já tem usuário e senha vincula pelo jogo, em Configurações > Contas. Usa os mesmos endereços de retorno: não há nada a mais para cadastrar.
 
+## O prêmio do servidor do Discord
+
+No jogo, quem entra no servidor do Palidle com a conta vinculada ganha 5 Orbes. Usa as mesmas chaves e os mesmos endereços: não há nada a mais para cadastrar, e nenhum bot é preciso. Se um dia o servidor mudar, troque o número dele (`CLUB`, em `backend/auth/social.js`) e o convite (`frontend/src/idle/links.js`).
+
 ## O que fica guardado
 
 Só o número da conta no Google ou no Discord (tabela `user_logins`), para reconhecer a pessoa. E-mail não é pedido. Os tokens, o nome e a foto que o Discord manda não são gravados. Apagar a conta em `users` apaga o vínculo junto, e desvincular apaga na hora.

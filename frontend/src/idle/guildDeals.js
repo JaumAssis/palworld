@@ -1,5 +1,6 @@
 import { apiJson } from '../api'
 import { CHAT_MAX, COINS_POINT, GUILD_COST } from './guildRules'
+import { BANK_COINS } from './guildWarRules'
 import { known } from './social'
 
 const PATH = '/api/idle/guild'
@@ -20,18 +21,19 @@ export function createGuild(engine, store, socket) {
   // Toda resposta traz a guilda inteira; o resumo vai para store, que mostra a sigla e o aviso fora da janela.
   function read(view) {
     store.setGuild({ guild: view.guild, news: view.news })
-    return view.full ? { ...view, full: { ...view.full, members: view.full.members.map(known) } } : view
+    // O relógio do aparelho pode estar errado: o servidor diz quanto falta.
+    return view.full ? { ...view, full: { ...view.full, war: { ...view.full.war, next: Date.now() + view.full.war.left }, members: view.full.members.map(known) } } : view
   }
   async function request(path, options) {
     if (!store) throw new Error('offline')
     return apiJson(`${PATH}${path}`, options)
   }
-  async function pay(path, body, coins) {
+  async function pay(path, body, price) {
     if (!store) throw new Error('offline')
     engine.persist()
     return read(await store.trade(`${PATH}/${path}`, body, () => {
-      const undo = engine.trade({ coins: -coins })
-      if (!undo) throw Object.assign(new Error('trade'), { code: 'market_poor' })
+      const undo = engine.trade(price)
+      if (!undo) throw Object.assign(new Error('trade'), { code: price.orbs ? 'guild_orbs' : 'market_poor' })
       return undo
     }))
   }
@@ -48,10 +50,13 @@ export function createGuild(engine, store, socket) {
 
   return {
     load: async () => read(await request('')),
-    list: async (query) => (await request(`/list?q=${encodeURIComponent(query)}`)).list,
+    list: (query, sort = 'gp') => request(`/list?q=${encodeURIComponent(query)}&sort=${sort}`),
+    war: () => request('/war'), // a última guerra
+    fight: (id) => request(`/fight/${id}`), // uma luta dela, para assistir
     act: async (action, body = {}) => read(await request(`/${action}`, { method: 'POST', body: JSON.stringify(body) })),
-    create: (body) => pay('create', body, GUILD_COST),
-    donate: (points) => pay('donate', { points }, points * COINS_POINT),
+    create: (body) => pay('create', body, { coins: -GUILD_COST }),
+    donate: (points) => pay('donate', { points }, { coins: -points * COINS_POINT }),
+    bank: (points, coins) => pay('bank', { points, coins }, coins ? { coins: -points * BANK_COINS } : { orbs: -points }),
     // O prêmio vai pela fila de presentes, que chega com a próxima gravação.
     async prize(goal) {
       const view = await this.act('prize', { goal })

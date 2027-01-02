@@ -2,9 +2,10 @@
 // Umas se compram (SKIN_PRICES), outras vêm do servidor, como presente, e as do VIP só se usam enquanto ele vale. O texto sai de skinText.js.
 // As de elemento e a de campeão dependem de vitórias, que quem conta é o servidor (backend/idle/feats.js).
 // O desenho das feitas aqui é skin_id em STYLES (dress.js) e na lista de palidle_hats.py. As dos líderes usam a roupa e a cabeça deles; as dos
-// humanos trocam o personagem inteiro pela folha do humano, e o id é o próprio id dele.
+// humanos trocam o personagem inteiro pela folha do humano, e o id é o próprio id dele. As dos Pals estão em palSkins.js, mas entram na mesma lista.
 import { isHuman } from './balance.js'
 import { KEYS, LEADERS } from './leaderRules.js'
+import { PAL_SKIN_IDS, isPalSkin } from './palSkins.js'
 import { WANTED } from './wantedRules.js'
 
 export const ELEMENT_SKINS = ['normal', 'grass', 'ground', 'water', 'electric', 'fire', 'ice', 'dark', 'dragon'] // o nome é o do elemento (SPECIES[id].el)
@@ -32,7 +33,7 @@ export const SKIN_PRICES = {
 }
 
 export const PRIZE_SKINS = ['champion', ...ELEMENT_SKINS]
-export const SKIN_IDS = [...PRIZE_SKINS, ...Object.keys(SKIN_PRICES)] // as que são da pessoa para sempre
+export const SKIN_IDS = [...new Set([...PRIZE_SKINS, ...Object.keys(SKIN_PRICES), ...PAL_SKIN_IDS])] // as que são da pessoa para sempre
 const KNOWN = new Set([...SKIN_IDS, ...VIP_SKINS])
 export const isSkin = (id) => KNOWN.has(id)
 // Quantas vitórias cada skin pede, para as que pedem. O nome da conta no servidor é o da própria skin.
@@ -40,8 +41,8 @@ export const winsFor = (id) => (id === 'champion' ? CHAMPION_WINS : ELEMENT_SKIN
 
 // As que a pessoa tem, na ordem da lista.
 export const loadSkins = (raw) => SKIN_IDS.filter((id) => Array.isArray(raw) && raw.includes(id))
-// As que pode vestir agora, e se pode vestir esta.
-export const closetOf = ({ skins, vip }, now) => (vip > now ? [...VIP_SKINS, ...skins] : skins)
+// As que o personagem pode vestir agora, e se pode vestir esta.
+export const closetOf = ({ skins, vip }, now) => [...(vip > now ? VIP_SKINS : []), ...skins.filter((id) => !isPalSkin(id))]
 export const mayWear = (save, now, id) => closetOf(save, now).includes(id)
 
 // O líder de uma skin de líder, ou undefined.

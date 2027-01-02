@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { DISCORD } from './links'
 import { offersOf } from './statueRules'
 import { useLeave } from './session'
+import { lookOf } from './palSkins'
 import { palName, useIdleText } from './strings'
 import anubisArt from './bag/anubis.png'
 import blessArt from './bag/bless.png'
@@ -20,7 +20,7 @@ export function MobileBar({ game, onTeam }) {
     <>
       <header className="ph-mbar" data-tour="character">
         <button title={t('mobileTeamTip')} onClick={onTeam}>
-          <PalSprite id={pal.species} kind={pal.kind} size={40} walking={!game.fainted} />
+          <PalSprite id={pal.species} kind={lookOf(pal)} size={40} walking={!game.fainted} />
           <span><strong>{palName(pal)} {t('level')} {pal.level}</strong><i className="ph-mini-hp"><b style={{ width: `${(game.hp / game.maxHp) * 100}%` }} /></i><small>{num(game.hp)}/{num(game.maxHp)}</small></span>
         </button>
         <p><span title={t('character')}><Icon name="person" size={18} /> {t('level')} <b>{game.level}</b></span><span title={t('coins')}><Icon name="coin" size={18} /> <b>{num(game.coins)}</b></span></p>
@@ -50,7 +50,7 @@ export function MoreSheet({ game, answers, people, onOpen }) {
       <p className="ph-note">{num(people)} {t('online')}</p>
       <div className="ph-mtiles">
         {tiles.map(([id, art, count]) => <button key={id} className="ph-btn" title={t(id)} onClick={() => onOpen(id)}>{art}<span>{t(id)}</span><Badge count={count} /></button>)}
-        <a className="ph-btn" href={DISCORD} target="_blank" rel="noopener noreferrer" title={t('tipDiscord')}><Icon name="talk" size={36} /><span>Discord</span></a>
+        <button className="ph-btn" title={t('tipDiscWindow')} onClick={() => onOpen('discord')}><Icon name="discord" size={36} /><span>{t('discord')}</span></button>
       </div>
       {game.voteWait !== null && game.nick && <VoteLink wait={game.voteWait} count={game.voteCount} onOpen={() => onOpen('vote')} />}
       <div className="ph-mlinks">

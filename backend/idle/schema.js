@@ -156,6 +156,11 @@ function prepareSchema(db) {
       wins INTEGER NOT NULL,
       PRIMARY KEY (player_id, skin)
     );
+    -- Quem já ganhou o prêmio do servidor do Discord (discordPrize.js). mark: uma marca da conta do Discord, e não o número dela.
+    CREATE TABLE IF NOT EXISTS idle_discord (
+      mark TEXT PRIMARY KEY,
+      player_id INTEGER NOT NULL UNIQUE
+    );
     -- Guildas (guilds.js). name_key e tag_key: sem acento, maiúscula nem espaço, para não haver duas iguais.
     CREATE TABLE IF NOT EXISTS idle_guilds (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -200,6 +205,49 @@ function prepareSchema(db) {
       at INTEGER NOT NULL,
       PRIMARY KEY (guild_id, player_id)
     );
+    -- Pontos doados ao cofre de cada guilda, em Orbes ou, com coins = 1, em moedas. As do cofre ainda aberto voltam para quem doou se a guilda acabar.
+    CREATE TABLE IF NOT EXISTS idle_guild_bank (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      guild_id INTEGER NOT NULL,
+      player_id INTEGER NOT NULL,
+      amount INTEGER NOT NULL,
+      bank INTEGER NOT NULL,      -- em qual cofre: 0 é o primeiro
+      full INTEGER NOT NULL DEFAULT 0, -- 1: foi a que completou
+      at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_guild_bank ON idle_guild_bank(guild_id, id);
+    -- A guerra e o chefe de cada dia (guildWar.js). place nulo: não foi à guerra; boss nulo: não tinha reservas.
+    CREATE TABLE IF NOT EXISTS idle_guild_days (
+      day INTEGER NOT NULL,
+      guild_id INTEGER NOT NULL,
+      place INTEGER,
+      guilds INTEGER,
+      killed INTEGER NOT NULL DEFAULT 0,
+      lost INTEGER NOT NULL DEFAULT 0,
+      survive REAL NOT NULL DEFAULT 0,
+      defeat REAL NOT NULL DEFAULT 0,
+      boss TEXT,
+      hp INTEGER NOT NULL DEFAULT 0,
+      taken INTEGER NOT NULL DEFAULT 0,
+      people INTEGER NOT NULL DEFAULT 0,
+      bonus INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (day, guild_id)
+    );
+    -- As lutas do último dia, para assistir. b nulo: contra o chefe.
+    CREATE TABLE IF NOT EXISTS idle_guild_fights (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      a_guild INTEGER NOT NULL,
+      a_id INTEGER,
+      b_guild INTEGER,
+      b_id INTEGER,
+      winner INTEGER NOT NULL,
+      a_down INTEGER NOT NULL,
+      b_down INTEGER NOT NULL,
+      taken INTEGER NOT NULL DEFAULT 0,
+      setup TEXT NOT NULL
+    );
+    -- Uma linha só: o último dia de guerra que já rodou e o mês dos pontos.
+    CREATE TABLE IF NOT EXISTS idle_guild_clock (id INTEGER PRIMARY KEY CHECK (id = 1), day INTEGER NOT NULL, month INTEGER NOT NULL);
     -- Pals anunciados no Mercado Clandestino. Enquanto está aqui, o Pal não está no progresso de ninguém.
     CREATE TABLE IF NOT EXISTS idle_market (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -327,6 +375,21 @@ function prepareSchema(db) {
   const ago = (days) => Date.now() - days * 24 * 60 * 60 * 1000;
   db.prepare("DELETE FROM idle_orders WHERE (status = 'open' AND at < ?) OR at < ?").run(ago(OPEN_DAYS), ago(ORDER_YEARS * 366));
   db.prepare('DELETE FROM idle_votes WHERE at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
+  // O cofre, a guerra e o chefe das reservas (guildWar.js) vieram depois das guildas.
+  const grow = (table, columns) => {
+    const have = db.prepare(`SELECT name FROM pragma_table_info('${table}')`).pluck().all();
+    for (const [name, type] of Object.entries(columns)) if (!have.includes(name)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+  };
+  const hadSquad = db.prepare("SELECT 1 FROM pragma_table_info('idle_guild_people') WHERE name = 'squad'").get();
+  const number = 'INTEGER NOT NULL DEFAULT 0';
+  // bank: pontos no cofre; banks: quantas vezes encheu; boost: até quando vale; banker: quem completou; gp: pontos de guerra do mês;
+  // rank e raid: bônus em %; enrolled: vai à guerra; min_level: nível para entrar.
+  grow('idle_guilds', { bank: number, banks: number, boost: number, banker: 'INTEGER', gp: number, rank: number, raid: number, raid_until: number, enrolled: 'INTEGER NOT NULL DEFAULT 1', min_level: number });
+  grow('idle_guild_bank', { coins: number }); // 1: pago com moedas
+  db.exec('CREATE INDEX IF NOT EXISTS idx_idle_guild_bank_person ON idle_guild_bank(player_id, at)');
+  grow('idle_guild_people', { squad: number, wars: number }); // squad: está no time; wars: guerras em que lutou no mês
+  if (!hadSquad) db.exec('UPDATE idle_guild_people SET squad = 1 WHERE role = 2 AND guild_id IS NOT NULL');
+  db.prepare('DELETE FROM idle_guild_days WHERE day < ?').run(Math.floor(ago(KEEP_DAYS) / (24 * 60 * 60 * 1000)));
   // Onde o bônus vale (bonuses.js): '' é em todo lugar.
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_bonuses') WHERE name = 'places'").get()) db.exec("ALTER TABLE idle_bonuses ADD COLUMN places TEXT NOT NULL DEFAULT ''");
   db.prepare('DELETE FROM idle_bonuses WHERE ends_at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);

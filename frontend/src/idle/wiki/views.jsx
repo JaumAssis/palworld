@@ -34,6 +34,7 @@ import PalSprite from '../PalSprite'
 import PotionIcon from '../PotionIcon'
 import SkinArt from '../SkinArt'
 import { ORB_BOOSTS, ORB_PACKS, ORB_SPHERE, PACK_BOOSTS, ORB_SPHERES, VIP_PLANS } from '../orbRules'
+import { PAL_SKIN_IDS } from '../palSkins'
 import { PRIZE_SKINS, SKIN_GROUPS, SKIN_PRICES, VIP_SKINS } from '../skins'
 import { skinFrom, skinName } from '../skinText'
 import { SKIES, SKY_IDS, skyIcon } from '../sky'
@@ -410,7 +411,7 @@ export function SkinTable() {
   const groups = Object.entries(SKIN_GROUPS).filter(([, ids]) => ids.length > 1)
   return (
     <>
-      <Table head={[t('skinOne'), t('wk_how')]} rows={[...SKIN_GROUPS.others, ...PRIZE_SKINS, ...VIP_SKINS].map((id) => ({ key: id, cells: [named(id), SKIN_PRICES[id] ? `${skinFrom(id, t)}: ${price(id)}` : skinFrom(id, t)] }))} />
+      <Table head={[t('skinOne'), t('wk_how')]} rows={[...SKIN_GROUPS.others, ...PRIZE_SKINS, ...VIP_SKINS, ...PAL_SKIN_IDS].map((id) => ({ key: id, cells: [named(id), SKIN_PRICES[id] ? `${skinFrom(id, t)}: ${price(id)}` : skinFrom(id, t)] }))} />
       <Table head={[t('skins'), t('wk_price'), t('wk_item')]} rows={groups.map(([group, ids]) => ({ key: group, cells: [`${t(`skinGroup_${group}`)} (${ids.length})`, price(ids[0]), ids.map((id) => skinName(id, t)).join(', ')] }))} />
     </>
   )

@@ -6,6 +6,7 @@ import { powerOf, totalPower } from './duelRules'
 import { stopwatch } from './clock'
 import { setSetting, useSettings } from './preferences'
 import { loadArena } from './social'
+import { lookOf } from './palSkins'
 import { palName, talentText, useIdleText } from './strings'
 import { usePalDrag } from './usePalDrag'
 import { useServer } from './useServer'
@@ -24,7 +25,7 @@ function PalCard({ pal, cell, caught }) {
   const { t, num } = useIdleText()
   return (
     <li>
-      <span className="ph-lineup-art"><PalSprite id={pal.species} kind={pal.kind} size={64} /></span>
+      <span className="ph-lineup-art"><PalSprite id={pal.species} kind={lookOf(pal)} size={64} /></span>
       <strong>{palName(pal)}</strong>
       <small>{t('level')} {num(pal.level)} · {t(`row_${rowOf(cell)}`)}</small>
       <Power value={powerOf(pal, caught)} />
@@ -87,7 +88,7 @@ function Formation({ engine, game }) {
         {Array.from({ length: ARENA_TEAM - team.length }, (_, n) => <li key={n} className="ph-lineup-free"><Icon name="plus" size={16} /><small>{t('freeCell')}</small></li>)}
       </ul>
       {/* Fora da janela, que tem transform: dentro dela, a posição fixa sairia do lugar do mouse. */}
-      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}
+      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={lookOf(drag.pal)} walking /></span>, document.body)}
     </section>
   )
 }

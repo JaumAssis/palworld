@@ -11,6 +11,7 @@ const express = require('express');
 const { cleanNick, nickKey } = require('./nicks');
 const { createPvpCounts } = require('./pvpCounts');
 const { dayNow } = require('./ranking');
+const { dressed } = require('./palWorn');
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -63,8 +64,8 @@ function createArena(db, banOf) {
   const raidedToday = db.prepare('SELECT 1 FROM idle_raids WHERE from_id = @me AND to_id = @other AND day = @day');
   const forgetRaids = db.prepare('DELETE FROM idle_raids WHERE at < ?');
 
-  const full = (id) => ({ arena: {}, guard: {}, fort: {}, mats: {}, caught: {}, team: [], box: [], level: 1, ...JSON.parse(saveOf.get(id) ?? '{}') });
-  const palsOf = (list) => list.map(([, { species, level, kind }]) => ({ species, level, ...(kind && { kind }) }));
+  const full = (id) => ({ arena: {}, guard: {}, fort: {}, mats: {}, caught: {}, team: [], box: [], level: 1, ...dressed(JSON.parse(saveOf.get(id) ?? '{}')) });
+  const palsOf = (list) => list.map(([, { species, level, kind, skin }]) => ({ species, level, ...(kind && { kind }), ...(skin && { skin }) }));
   const personOf = (id, save) => ({ nick: nickOf.get(id), level: save.level, trainer: save.trainer ?? null, look: save.look ?? null, worn: save.worn ?? null });
 
   // Guarda os poderes de quem acabou de gravar, para achar oponentes sem abrir todos os progressos.

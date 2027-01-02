@@ -6,10 +6,13 @@ import { bornOf, valueOf } from './marketRules'
 import { Coins, Quality } from './SellPals'
 import { lifeOf } from './gearRules'
 import { spaceOf } from './storageRules'
+import { PAL_SKINS, isPalSkin, palSkinsOf } from './palSkins'
+import { skinFrom, skinName } from './skinText'
 import { PAL_NAMES, palName, useIdleText } from './strings'
 import { LEARNS, MOVES } from './moves'
 import Bar from './Bar'
 import HumanInfo from './HumanInfo'
+import PalSkinUse from './PalSkinUse'
 import { Stats, ZoomSprite } from './PalSheet'
 import info from './palInfo.json' // gerado por scripts/palidle_status.py
 
@@ -78,10 +81,30 @@ function About({ sheet }) {
   )
 }
 
-// As versões especiais que a espécie tem. O Lucky se captura; o Predador só se vence.
-function Variants({ pal, game, onZoom }) {
+// Uma skin da espécie, com a animação dela.
+function PalSkin({ id, engine, game, onZoom }) {
+  const { t } = useIdleText()
+  const { species, look } = PAL_SKINS[id]
+  const has = game.skins.includes(id)
+  return (
+    <section className="ph-card ph-pal-head">
+      <ZoomSprite pal={{ species, kind: look }} onZoom={onZoom} />
+      <div>
+        <strong>{skinName(id, t)}</strong>
+        <p className={has ? 'ph-friend-ok' : undefined}>{t(has ? 'skinOwned' : 'palSkinMissing')}</p>
+        <small>{skinFrom(id, t)}</small>
+      </div>
+      {has && <span className="ph-pal-actions"><PalSkinUse engine={engine} game={game} id={id} /></span>}
+    </section>
+  )
+}
+
+// As versões especiais que a espécie tem e, embaixo do Lucky, as skins. O Lucky se captura; o Predador só se vence.
+const looksOf = (species) => [...variantsOf(species), ...palSkinsOf(species)].sort((a, b) => (a === 'predator') - (b === 'predator'))
+function Variants({ pal, game, engine, onZoom }) {
   const { t, num } = useIdleText()
-  return variantsOf(pal.species).map((kind) => {
+  return looksOf(pal.species).map((kind) => {
+    if (isPalSkin(kind)) return <PalSkin key={kind} id={kind} engine={engine} game={game} onZoom={onZoom} />
     const count = (kind === 'lucky' ? game.lucky : game.predators)[pal.species] ?? 0
     const done = t(kind === 'lucky' ? 'variantCaught' : 'variantBeaten')
     const pending = t(kind === 'lucky' ? 'variantNotCaught' : 'variantNotBeaten')
@@ -147,7 +170,7 @@ export default function PalInfo({ engine, game, palId, teamLocked, onZoom, onClo
           )}
       </section>
       <div className="ph-tabs ph-shop-tabs">
-        {Object.keys(TABS).filter((id) => id !== 'palVariants' || variantsOf(pal.species).length > 0).map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === tab} onClick={() => setTab(id)}>{t(id)}</button>)}
+        {Object.keys(TABS).filter((id) => id !== 'palVariants' || looksOf(pal.species).length > 0).map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === tab} onClick={() => setTab(id)}>{t(id)}</button>)}
       </div>
       <Content pal={pal} sheet={sheet} game={game} engine={engine} onZoom={onZoom} />
     </>

@@ -77,6 +77,7 @@ const APPS = {
   shop: { icon: 'shop', size: 56 },
   skins: { icon: 'skins', size: 56 },
   battles: { icon: 'swords', size: 54, Content: Battles },
+  guild: { icon: 'guild', size: 54 },
   boss: { icon: 'boss', size: 54, parent: 'battles' },
   tower: { icon: 'tower', size: 54, parent: 'battles' },
   leaders: { icon: 'leaders', size: 56, parent: 'battles' },
@@ -89,7 +90,7 @@ const APPS = {
 }
 const appsIn = (parent) => Object.keys(APPS).filter((id) => APPS[id].parent === parent)
 
-export default function Phone({ engine, game, muted, onMute, onWindow, duelNews, mobile = false, shown = true }) {
+export default function Phone({ engine, game, muted, onMute, onWindow, duelNews, guildNews = 0, mobile = false, shown = true }) {
   const { t } = useIdleText()
   const [open, setOpen] = useState(null)
   const [tab, setTab] = useState(TABS[0])
@@ -103,7 +104,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews,
     captures: muted ? 0 : game.notices.captures - seen.notices.captures,
     combat: muted ? 0 : game.notices.combat - seen.notices.combat,
   }
-  const appUnread = { journal: unread.captures + unread.combat, battles: (game.unguarded ? 1 : 0) + game.campsReady }
+  const appUnread = { journal: unread.captures + unread.combat, battles: (game.unguarded ? 1 : 0) + game.campsReady, guild: guildNews }
 
   const event = muted ? undefined : game.log.findLast((m) => m.key !== 'defeated')
   const eventTab = event && (LOG_TABS.captures(event) ? 'captures' : 'combat')
@@ -154,7 +155,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews,
     <section className={folded ? 'ph-phone ph-phone-min' : 'ph-phone'} aria-label={t('phone')} hidden={!shown}>
       <div className="ph-status">
         <Clock clock={game.clock} />
-        {folded && <Badge count={appUnread.journal + appUnread.battles} />}
+        {folded && <Badge count={appUnread.journal + appUnread.battles + appUnread.guild} />}
         <span aria-hidden="true"><i /><i /><i /><i /></span>
         {!mobile && <FoldButton name={t('phone')} folded={folded} onToggle={toggleFolded} />}
       </div>
@@ -165,7 +166,7 @@ export default function Phone({ engine, game, muted, onMute, onWindow, duelNews,
         </div>
       ) : (
         <div className="ph-home">
-          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} label={id === 'battles' ? (game.campsReady > 0 ? 'campsReady' : 'raidUnguarded') : undefined} onClick={() => openApp(id)} />)}
+          {appsIn(undefined).map((id) => <AppIcon key={id} id={id} unread={appUnread[id]} label={id === 'guild' ? 'guildNews' : id === 'battles' ? (game.campsReady > 0 ? 'campsReady' : 'raidUnguarded') : undefined} onClick={() => openApp(id)} />)}
           {event && (
             <button className="ph-news" title={t('tipNews')} onClick={() => openApp('journal', eventTab)}>
               <small>{t(eventTab)} · {clock(event.at)}</small>

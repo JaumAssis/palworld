@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { NEST_MAX } from './eggRules'
 import { POTIONS, POTION_COSTS, POTION_IDS, SIN_POTION, SPHERE_IDS, TEAM_MAX } from './engine'
 import { SPECIES } from './balance'
+import { lookOf } from './palSkins'
 import { SPHERE_NAMES, palName, talentText, useIdleText } from './strings'
 import { HEADS_MIN, canOffer } from './sacrificeRules'
 import { offersOf } from './statueRules'
@@ -21,8 +22,7 @@ import PalSprite from './PalSprite'
 import Resources from './Resources'
 import Sacrifice from './Sacrifice'
 import SellPals from './SellPals'
-import SkinOver from './SkinOver'
-import SkinPicker from './SkinPicker'
+import SkinCloset from './SkinCloset'
 import PalFilter from './PalFilter'
 import PotionIcon from './PotionIcon'
 import SphereIcon from './SphereIcon'
@@ -93,7 +93,7 @@ function PalSlot({ pal, away, caught, by, from, teamFull, onInfo, onMove, onTeam
   return (
     <div className="ph-slot-wrap" data-pal={from && pal.id} data-from={from}>
       <button className={`ph-slot ph-slot-pal${pal.kind ? ' ph-lucky' : ''}`} title={`${palName(pal)}. ${talentText(pal, t)}. ${t('seeInfo')}`} onClick={() => onInfo(pal.id)}>
-        <PalSprite id={pal.species} kind={pal.kind} />
+        <PalSprite id={pal.species} kind={lookOf(pal)} />
         <strong>{t('level')} {pal.level}</strong>
         <span className="ph-slot-name">{palName(pal)}</span>
         <span className="ph-slot-els"><Elements ids={SPECIES[pal.species].el} /></span>
@@ -168,8 +168,8 @@ function TeamStrip({ engine, game, over, onInfo }) {
   )
 }
 
-// O depósito em duas partes: a caixa e a coleção, da qual a equipe faz parte. Aberto pelo Inventário (locked), não
-// deixa mexer no time; pelo baú da base, mostra as vagas dele para arrastar ou usar os botões.
+// O depósito em duas partes: a caixa e a coleção, da qual a equipe faz parte. Aberto pelo Inventário fora da Base (locked),
+// não deixa mexer no time; nela, ou pelo baú, mostra as vagas dele para arrastar ou usar os botões.
 export function Pals({ engine, game, market, locked = false, onInfo }) {
   const { t, num } = useIdleText()
   const { team, box } = game
@@ -198,7 +198,7 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
   }
   return (
     <div className={`ph-storage${drag ? ' ph-dragging' : ''}`} {...(!locked && grabInside((id) => team.find((p) => p.id === id) ?? box.find((p) => p.id === id)))}>
-      {locked ? <p className="ph-note">{t('teamAtChest')}</p> : <TeamStrip engine={engine} game={game} over={over} onInfo={onInfo} />}
+      {locked ? <p className="ph-card ph-team-note">{t('teamAtChest')}</p> : <TeamStrip engine={engine} game={game} over={over} onInfo={onInfo} />}
       <div className="ph-tabs ph-shelves">
         {['boxed', 'collection'].map((id) => <button key={id} className="ph-btn" title={t(`tip_${id}`)} aria-pressed={id === shelf} onClick={() => setShelf(id)}>{t(id)} ({count[id]})</button>)}
       </div>
@@ -220,7 +220,7 @@ export function Pals({ engine, game, market, locked = false, onInfo }) {
         <Stored box={box} away={Object.values(game.camps).flatMap(({ pals }) => pals).join()} kept={shelf === 'collection'} find={find} sort={sort} caught={JSON.stringify(game.caught)} teamFull={team.length >= TEAM_MAX} onInfo={onInfo} onMove={engine.collect} onTeam={locked ? undefined : join} />
       </div>
       {/* Fora da janela, que tem transform: dentro dela, a posição fixa sairia do lugar do mouse. */}
-      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={drag.pal.kind} walking /></span>, document.body)}
+      {drag && createPortal(<span className="ph-drag" style={{ left: drag.x, top: drag.y }} aria-hidden="true"><PalSprite id={drag.pal.species} kind={lookOf(drag.pal)} walking /></span>, document.body)}
     </div>
   )
 }
@@ -260,10 +260,9 @@ export default function Inventory({ engine, game, market, onInfo }) {
         {open === 'incubator' && <Incubator engine={engine} game={game} />}
         {open === 'bless' && <Bless engine={engine} game={game} />}
         {open === 'sacrifice' && <Sacrifice engine={engine} game={game} />}
-        {open === 'skins' && <SkinPicker owned={game.closet} worn={game.look.costume} trainer={game.trainer} onChoose={engine.setSkin} />}
-        {open === 'skins' && game.closet.length > 0 && <SkinOver engine={engine} game={game} />}
+        {open === 'skins' && <SkinCloset engine={engine} game={game} />}
         {open === 'statue' && <Statue engine={engine} game={game} />}
-        {open === 'pals' && <Pals engine={engine} game={game} market={market} locked onInfo={onInfo} />}
+        {open === 'pals' && <Pals engine={engine} game={game} market={market} locked={!game.base} onInfo={onInfo} />}
       </>
     )
   }

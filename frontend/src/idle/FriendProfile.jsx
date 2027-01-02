@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FLOORS, SPECIES, SPECIES_IDS } from './balance'
 import { KEYS, keysOf } from './leaderRules'
 import { errorText, loadProfile } from './social'
+import { lookOf } from './palSkins'
 import { palName, talentText, useIdleText } from './strings'
 import { useTitles } from './specialTitles'
 import CardStats from './CardStats'
@@ -59,7 +60,7 @@ export default function FriendProfile({ friend }) {
           <ul className="ph-profile-team">
             {profile.team.map((pal, n) => (
               <li key={n} className={`ph-slot ph-slot-pal${pal.kind ? ' ph-lucky' : ''}`} title={`${palName(pal)}. ${talentText(pal, t)}`}>
-                <PalSprite id={pal.species} kind={pal.kind} walking={pal.active} />
+                <PalSprite id={pal.species} kind={lookOf(pal)} walking={pal.active} />
                 <strong>{t('level')} {pal.level}</strong>
                 <span className="ph-slot-name">{palName(pal)}</span>
                 <Elements ids={SPECIES[pal.species].el} />

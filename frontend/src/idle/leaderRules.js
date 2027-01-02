@@ -26,7 +26,7 @@ export const LEADERS = [
 
 // Vida e dano de cada dificuldade: o primeiro líder e quanto soma a cada um depois dele.
 const HOUR = 60 * 60 * 1000
-const FORCE = [{ hp: 20, moreHp: 0.8, atk: 1.15, moreAtk: 0.04, seconds: 240, reward: 40 }, { hp: 29, moreHp: 0.6, atk: 1.4, moreAtk: 0.02, seconds: 300, reward: 60 }, { hp: 42, moreHp: 0, atk: 1.7, moreAtk: 0, seconds: 360, reward: 100 }]
+const FORCE = [{ hp: 20, moreHp: 0.8, atk: 1.75, moreAtk: 0.05, seconds: 240, reward: 40 }, { hp: 29, moreHp: 0.6, atk: 2.1, moreAtk: 0.03, seconds: 300, reward: 60 }, { hp: 42, moreHp: 0, atk: 2.5, moreAtk: 0, seconds: 360, reward: 100 }]
 // Além disso, a primeira vitória paga FIRST_CLEAR vezes mais moedas e XP.
 const prizesOf = ({ id, sphere, hat }, grade) => [
   [{ kind: 'key', id, amount: 1 }, { kind: 'sphere', id: sphere, amount: 10 }, { kind: 'doge', amount: 2 }],

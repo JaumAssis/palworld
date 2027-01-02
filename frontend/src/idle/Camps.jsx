@@ -4,6 +4,7 @@ import { CAMPS, CAMPS_AT_ONCE, CAMP_HOURS, CAMP_TOP, SQUAD, campChance, campLeve
 import { powerOf } from './duelRules'
 import { giftText } from './giftText'
 import { duration } from './duration'
+import { lookOf } from './palSkins'
 import { palName, useIdleText } from './strings'
 import Elements from './Elements'
 import GiftArt from './GiftArt'
@@ -43,7 +44,7 @@ function Camp({ camp: { id, open, el, people }, engine, game, away, busy }) {
           {campPrize(id, wins, true).map((item) => <li key={item.id ?? item.kind} title={giftText(item, t)}><GiftArt item={item} /><span>{giftText(item, t)}</span></li>)}
         </ul>
       )}
-      {out && <div className="ph-camp-squad">{sent.map((pal) => <PalSprite key={pal.id} id={pal.species} kind={pal.kind} size={56} walking={left > 0} label={palName(pal)} />)}</div>}
+      {out && <div className="ph-camp-squad">{sent.map((pal) => <PalSprite key={pal.id} id={pal.species} kind={lookOf(pal)} size={56} walking={left > 0} label={palName(pal)} />)}</div>}
       {out && (left > 0
         ? <p role="status">{t('campAway')} <b>{duration(Math.ceil(left / 60))}</b></p>
         : <button className="ph-btn" title={t('tipMeetSquad')} onClick={() => engine.meetSquad(id)}>{t('meetSquad')}</button>)}
@@ -56,7 +57,7 @@ function Camp({ camp: { id, open, el, people }, engine, game, away, busy }) {
               if (!pal) return <span key={n} className="ph-post-free"><Icon name="plus" size={20} alt={t('freeSlot')} /></span>
               return (
                 <button key={pal.id} className="ph-slot ph-slot-pal" title={`${t('takeOut')}: ${palName(pal)}`} onClick={() => toggle(pal.id)}>
-                  <PalSprite id={pal.species} kind={pal.kind} size={56} />
+                  <PalSprite id={pal.species} kind={lookOf(pal)} size={56} />
                   <Power value={powerOf(pal, game.caught[pal.species])} />
                   {hasEdge(id, pal) && <small className="ph-friend-ok">{t('campEdge')}</small>}
                 </button>

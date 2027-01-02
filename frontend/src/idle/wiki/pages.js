@@ -10,7 +10,7 @@ export const GROUPS = [
   { id: 'progress', pages: ['levels', 'missions', 'incubator', 'bless', 'effigies', 'sacrifice', 'shop', 'market', 'automations', 'money', 'server'] },
   { id: 'battles', pages: ['boss', 'tower', 'leaders', 'wanted', 'camps', 'dungeon', 'party', 'pvp', 'colosseum', 'raid'] },
   { id: 'gear', pages: ['equipment', 'pieces', 'materials', 'crafting', 'titles', 'skins'] },
-  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'settings', 'fair', 'terms', 'account', 'soon'] },
+  { id: 'more', pages: ['base', 'storage', 'friends', 'guild', 'guildwar', 'settings', 'fair', 'terms', 'account', 'soon'] },
 ]
 
 export const PAGES = {
@@ -92,7 +92,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Mapa do tesouro:** as suas [[missions|Missões]]. O número avisa quantos prêmios estão prontos.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
-- **Balão:** o servidor do jogo no Discord, em outra aba.
+- **Discord:** abre a janela do servidor do jogo, com o convite e o prêmio de 5 [[money|Orbes]] para quem entra com a conta vinculada.
 - **Porta:** sai da conta.
 ## À esquerda: o seu personagem
 - O seu nível, o seu XP e o que você tem: **moedas, Dogecoins, Orbes de Dragão Valiosos e fichas de chefe**. Veja [[money|Moedas e fichas]].
@@ -114,7 +114,7 @@ The level that counts here is **your character's**, in the left panel.
 - **Inventário:** as suas esferas, poções e [[materials|recursos]], a caixa, a coleção, a incubadora, as [[skins|skins]], o Sacrifício, o Bless e a estátua de Anubis.
 - **Wiki:** esta aqui.
 ## À direita: o celular
-- **Automações, Diário, Loja, Skins e Batalhas.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]], [[colosseum|Arena]] e [[raid|Invasão]].
+- **Automações, Diário, Loja, Skins, Batalhas e Guilda.** Dentro de Batalhas ficam Boss, Torre, Líderes, Masmorras, [[pvp|PvP]], [[colosseum|Arena]] e [[raid|Invasão]].
 - Logo embaixo, o chat. Ao lado do nome aparecem os ícones, a sigla da guilda e o [[titles|título]] de quem escreveu; dá para desligar em [[settings|Configurações]], Painéis. A aba Avisos mostra capturas, níveis e desmaios.
 ## Recolher e atalhos
 - O **−** no título de cada painel recolhe só ele, e o **+** abre de novo. O jogo lembra da sua escolha.
@@ -131,7 +131,7 @@ No navegador de um celular a tela é outra, e o progresso é o mesmo.
 - **Treasure map:** your [[missions|Missions]]. The number tells you how many prizes are ready.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
-- **Speech bubble:** the game server on Discord, in another tab.
+- **Discord:** opens the window of the game server, with the invite and the prize of 5 [[money|Orbs]] for joining with your account linked.
 - **Door:** logs you out.
 ## On the left: your character
 - Your level, your XP and what you own: **coins, Dogecoins, Precious Dragon Orbs and Boss tokens**. See [[money|Coins and tokens]].
@@ -153,7 +153,7 @@ No navegador de um celular a tela é outra, e o progresso é o mesmo.
 - **Inventory:** your spheres, potions and [[materials|resources]], the box, the collection, the incubator, the [[skins|skins]], the Sacrifice, the Bless and the Anubis statue.
 - **Wiki:** this one.
 ## On the right: the phone
-- **Automations, Journal, Shop, Skins and Battles.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]], [[colosseum|Arena]] and [[raid|Raid]] are inside Battles.
+- **Automations, Journal, Shop, Skins, Battles and Guild.** Boss, Tower, Leaders, Dungeons, [[pvp|PvP]], [[colosseum|Arena]] and [[raid|Raid]] are inside Battles.
 - Right below it, the chat. Next to the name you see the icons, the guild tag and the [[titles|title]] of whoever wrote; you can turn it off in [[settings|Settings]], Panels. The Alerts tab shows captures, levels and faints.
 ## Collapsing and shortcuts
 - The **−** in each panel title collapses just that one, and the **+** opens it again. The game remembers your choice.
@@ -172,7 +172,7 @@ In a phone browser the screen is different, and the progress is the same.
 - **Por que não consigo ir para a Base?** Durante uma luta a saída espera ela acabar. Clique uma vez e você sai assim que der.
 - **Por que o Pal escapou?** Cada Pal derrotado aceita **uma** esfera. Se ela falhar, ele foge. Veja [[catch|Captura]].
 - **Para onde foi o Pal que capturei?** Com o time cheio, ele vai para a caixa, no Inventário. Veja [[team|Time, caixa e coleção]].
-- **Por que não consigo trocar o time?** Trocar quem luta dá em qualquer lugar. Colocar ou tirar do time é só no baú da [[base|Base]].
+- **Por que não consigo trocar o time?** Trocar quem luta dá em qualquer lugar. Colocar ou tirar do time é só na [[base|Base]], pelo baú ou pelo Inventário.
 - **Como ganho Fichas de chefe?** Em [[missions|missões]]: uma das diárias e a semanal mais difícil. O presente do 7º dia também dá.
 - **Para que servem os Dogecoins?** Para abrir mais vagas na [[incubator|Incubadora]], sortear de novo no [[bless|Bless]], entrar de novo nas [[dungeon|Masmorras]] no mesmo dia e comprar a [[skins|skin]] Faxineira.
 - **O jogo tem compra com dinheiro de verdade?** Não.
@@ -194,7 +194,7 @@ In a phone browser the screen is different, and the progress is the same.
 - **Why can't I go to the Base?** During a fight, leaving waits until it ends. Click once and you will leave as soon as possible.
 - **Why did the Pal escape?** Each defeated Pal takes **one** sphere. If it fails, the Pal runs away. See [[catch|Capturing]].
 - **Where did the Pal I caught go?** With a full team, it goes to the box, in the Inventory. See [[team|Team, box and collection]].
-- **Why can't I change my team?** You can switch who fights anywhere. Adding to or removing from the team is only at the chest in the [[base|Base]].
+- **Why can't I change my team?** You can switch who fights anywhere. Adding to or removing from the team is only in the [[base|Base]], at the chest or in the Inventory.
 - **How do I get Boss tokens?** From [[missions|missions]]: one of the dailies and the hardest weekly. The gift of day 7 gives them too.
 - **What are Dogecoins for?** To open more slots in the [[incubator|Incubator]], draw again at the [[bless|Bless]], go into the [[dungeon|Dungeons]] again on the same day and buy the Maid [[skins|skin]].
 - **Are there real-money purchases?** No.
@@ -580,11 +580,11 @@ Two Pals of the same species and level can be quite different. That is why captu
 - Até **{team} Pals**, contando o que está em campo.
 - O Pal **em campo** ganha a XP inteira. Os outros do time, se estiverem de pé, ganham {sharedXp}% dela, sem tirar nada de quem luta.
 - Trocar quem luta: arraste, use o botão Trocar ou as teclas de 1 a 5. Dá para fazer em qualquer hora.
-- Colocar ou tirar do time: só no **baú da [[base|Base]]**.
+- Colocar ou tirar do time: só na **[[base|Base]]**, pelo baú ou pelo Inventário.
 ## Caixa
 - Com o time cheio, os próximos Pals capturados vão para a caixa. Ela fica no Inventário, em Pals.
 - Caixa e coleção juntas guardam **{box}**, e até **{boxTop}** com as [[storage|melhorias]].
-- Dá para procurar pelo nome, mostrar só um elemento e ordenar por nome, nível, tipo, ataque, vida, defesa ou talentos. Vale para a caixa, a coleção, a venda e a escolha do time.
+- Dá para procurar pelo nome, mostrar só um elemento ou só os humanos e ordenar por nome, nível, tipo, ataque, vida, defesa ou talentos. Vale para a caixa, a coleção, a venda e a escolha do time.
 - Com tudo cheio, a captura conta para as [[talents|medalhas]], mas o Pal é solto.
 ## Coleção
 - É onde ficam os Pals que você quer **manter**. Passe o mouse em um Pal da caixa e clique na seta para mandar para lá, ou deixe a [[automations|Auto Coleção]] fazer isso.
@@ -594,11 +594,11 @@ Two Pals of the same species and level can be quite different. That is why captu
 - Up to **{team} Pals**, counting the one in the field.
 - The Pal **in the field** earns the full XP. The others in the team, if they are standing, earn {sharedXp}% of it, taking nothing from the fighter.
 - Switching who fights: drag it, use the Switch button or keys 1 to 5. You can do it at any time.
-- Adding to or removing from the team: only at the **chest in the [[base|Base]]**.
+- Adding to or removing from the team: only in the **[[base|Base]]**, at the chest or in the Inventory.
 ## Box
 - With a full team, the next captured Pals go to the box. It is in the Inventory, under Pals.
 - Box and collection together hold **{box}**, and up to **{boxTop}** with [[storage|upgrades]].
-- You can search by name, show only one element and sort by name, level, type, attack, health, defense or talents. It works in the box, the collection, the sale and the team choice.
+- You can search by name, show only one element or only the humans and sort by name, level, type, attack, health, defense or talents. It works in the box, the collection, the sale and the team choice.
 - When everything is full, the capture counts for the [[talents|medals]], but the Pal is released.
 ## Collection
 - It holds the Pals you want to **keep**. Hover a Pal in the box and click the arrow to send it there, or let [[automations|Auto Collection]] do it.
@@ -977,9 +977,10 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Onde usar:** para abrir vagas na [[incubator|Incubadora]] para sortear de novo no [[bless|Bless]], para entrar de novo nas [[dungeon|Masmorras]] no mesmo dia e para a skin Faxineira, que custa {maidDoge}. É só um item do jogo, sem valor em dinheiro.
 ## Orbes de Dragão Valiosos
 - **Como ganhar:** votando no Palidle, no site IdleHub. Clique em Vote e Ganhe, em cima da tela, e depois em Votar no IdleHub. A cada 2 votos, você ganha 1. Cada nickname pode votar uma vez a cada 24 horas, e os votos não precisam ser em dias seguidos. A janela mostra se você já tem 1 dos 2. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
+- **No Discord:** entre no servidor do Palidle com a conta vinculada e ganhe 5, uma vez por conta do jogo e por conta do Discord. O botão do Discord, em cima da tela, mostra os passos.
 - **Como comprar:** na Loja, aba Orbes, em Comprar Orbes, quando a venda está aberta. Só para quem tem 18 anos ou mais. Escolha um pacote ou escreva a quantidade, de {saleMin} a {saleMax}: quanto mais, mais barato cada Orbe. Você paga por Pix na página do Mercado Pago, e os Orbes chegam sozinhos, como um presente. A página de pagamento vale por 1 hora.
 - **Devolução:** em até 7 dias, se os Orbes dessa compra não foram gastos. Peça em Configurações, na aba Suporte. As regras estão nos [[terms|Termos de Uso]].
-- **Onde usar:** no app Skins, para comprar [[skins|skins]], e na aba Orbes da [[shop|Loja]], para VIP, boosts e Exotic Spheres. Não dá para vender nem trocar com outros jogadores.`],
+- **Onde usar:** no app Skins, para comprar [[skins|skins]], na aba Orbes da [[shop|Loja]], para VIP, boosts e Exotic Spheres, e no cofre da [[guild|guilda]]. Não dá para vender nem trocar com outros jogadores.`],
     en: ['Coins, tokens, Dogecoins and Orbs', `
 ## Coins
 - **How to get:** every defeated Pal, missions, Dungeon chests, and selling pieces, materials and Pals. The [[guild|guild]] level raises the ones from defeated Pals.
@@ -992,15 +993,18 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Where to use:** to open slots in the [[incubator|Incubator]] to draw again at the [[bless|Bless]], to go into the [[dungeon|Dungeons]] again on the same day and for the Maid skin, which costs {maidDoge}. It is only a game item, with no money value.
 ## Precious Dragon Orbs
 - **How to get:** by voting for Palidle on the IdleHub website. Click Vote and Win, at the top of the screen, and then Vote on IdleHub. Every 2 votes give you 1. Each nickname can vote once every 24 hours, and the votes do not need to be on days in a row. The window shows if you already have 1 of the 2. The Orb arrives by itself, with the game open or the next time you log in.
+- **On Discord:** join the Palidle server with your account linked and get 5, once per game account and per Discord account. The Discord button, at the top of the screen, shows the steps.
 - **How to buy:** in the Shop, Orbs tab, in Buy Orbs, when the sale is open. Only for people 18 or older. Pick a pack or write the amount, from {saleMin} to {saleMax}: the more, the cheaper each Orb. You pay with Pix on the Mercado Pago page, and the Orbs arrive by themselves, as a gift. The payment page lasts 1 hour.
 - **Refund:** within 7 days, if the Orbs of that purchase were not spent. Ask in Settings, in the Support tab. The rules are in the [[terms|Terms of Use]].
-- **Where to use:** in the Skins app, to buy [[skins|skins]], and in the Orbs tab of the [[shop|Shop]], for VIP, boosts and Exotic Spheres. They cannot be sold or traded with other players.`],
+- **Where to use:** in the Skins app, to buy [[skins|skins]], in the Orbs tab of the [[shop|Shop]], for VIP, boosts and Exotic Spheres, and in the vault of the [[guild|guild]]. They cannot be sold or traded with other players.`],
   },
   boss: {
     pt: ['Boss', `
 São {bosses} chefes, no celular, em Batalhas. Cada luta gasta **1 ficha**, ganhando ou perdendo.
 - Cada chefe só aceita jogadores do nível dele em diante.
 - Ele bate mais forte em Pals de nível menor: com metade do nível dele, o dobro do dano. O limite é 4 vezes.
+- Além do ataque comum, ele usa os golpes da espécie, como os seus Pals, e cada golpe dele vem com o dobro da força. Vale também na Torre, nos [[leaders|Líderes]] e nos chefes das [[dungeon|Masmorras]].
+- O dano dele aparece em vermelho, e o dos golpes, em laranja. Um Pal com vantagem de elemento sofre menos e derruba mais rápido.
 - O time todo luta. Poções valem.
 - Se todos desmaiam ou o tempo acaba, vocês voltam para a Base.
 - No fim, uma janela mostra o que você ganhou, enquanto a caçada continua atrás dela.
@@ -1014,6 +1018,8 @@ São {bosses} chefes, no celular, em Batalhas. Cada luta gasta **1 ficha**, ganh
 There are {bosses} bosses, on the phone, under Battles. Each fight costs **1 token**, win or lose.
 - Each boss only takes players of its level or higher.
 - It hits harder on lower-level Pals: at half its level, double damage. The limit is 4 times.
+- Besides the normal attack, it uses the moves of its species, like your Pals, and each of its moves has double power. This is also true in the Tower, for [[leaders|Leaders]] and for the bosses of the [[dungeon|Dungeons]].
+- Its damage shows in red, and the damage of moves, in orange. A Pal with the element advantage takes less and wins faster.
 - The whole team fights. Potions work.
 - If all of them faint or time runs out, you go back to the Base.
 - At the end, a window shows what you got, while the hunt goes on behind it.
@@ -1458,7 +1464,7 @@ The administration also gives **icons**, which sit before the name in the chat. 
     pt: ['Skins', `
 A skin é uma aparência que fica **por cima** da roupa e da peça de cabeça. Ela não muda nenhum número: os bônus continuam os do [[equipment|equipamento]] que você veste, e a proteção contra frio e calor também.
 @skins
-- O app **Skins**, no celular do jogo, mostra todas: as compráveis, as ganháveis, que são prêmio, e as do [[shop|VIP]].
+- O app **Skins**, no celular do jogo, mostra todas, em duas abas: **Personagem** e **Pals**. Em cada uma ficam as compráveis, as ganháveis, que são prêmio, e as do [[shop|VIP]].
 - Os Procurados, dois de cada tipo de inimigo e os Líderes custam {skinOrbs} [[money|Orbes de Dragão Valiosos]] cada. A Faxineira custa {maidDoge} [[money|Dogecoins]].
 - A de um Procurado ou inimigo troca o personagem inteiro: já vem com roupa e arma, e o equipamento não aparece por cima.
 - As duas do VIP saem do armário quando ele acaba, e voltam se você renovar.
@@ -1466,6 +1472,11 @@ A skin é uma aparência que fica **por cima** da roupa e da peça de cabeça. E
 - Para usar, abra o Inventário e clique no armário **Skins**. Lá ficam só as que você tem. "Nenhuma" volta a mostrar a roupa.
 - Os outros jogadores também veem a sua skin.
 - Quem ganha uma skin que já tem não recebe nada no lugar dela.
+## Skins de Pal
+- A skin de um Pal aparece em todos os seus Pals comuns daquela espécie: no mapa, na equipe, na base e nas lutas. Os outros jogadores também a veem.
+- O Lucky e o Predador continuam com a aparência deles.
+- Para usar, abra o Inventário, clique em **Skins** e na aba **Pals**. Também dá para usar pela ficha do Pal, na aba **Variantes**, que mostra a animação dele com a skin.
+- A primeira é o Lamball com a tiara de 2027, para quem entrou no jogo de 29/12/2026 até 08/01/2027, às 23:00 de Brasília. Ela chega sozinha, como presente, uma vez por conta.
 ## Skins de elemento
 - Cada [[elements|elemento]] tem a sua. Para ganhar, vença {elementWins} partidas do [[pvp|PvP]] com um time de {arenaTeam} Pals, todos daquele elemento.
 - Um Pal de dois elementos serve para os dois. Se os {arenaTeam} tiverem os mesmos dois, a vitória conta nas duas skins.
@@ -1479,7 +1490,7 @@ Embaixo do armário fica **Mostrar o equipamento**.
     en: ['Skins', `
 A skin is a look that goes **over** the clothes and the head piece. It changes no number: the bonuses are still the ones from the [[equipment|equipment]] you wear, and so is the protection against cold and heat.
 @skins
-- The **Skins** app, on the game phone, shows all of them: the ones for sale, the prizes and the ones of [[shop|VIP]].
+- The **Skins** app, on the game phone, shows all of them, in two tabs: **Character** and **Pals**. Each one has the skins for sale, the prizes and the ones of [[shop|VIP]].
 - The Wanted, two of each type of enemy and the Leaders cost {skinOrbs} [[money|Precious Dragon Orbs]] each. The Maid costs {maidDoge} [[money|Dogecoins]].
 - The one of a Wanted or enemy swaps the whole character: it comes with clothes and weapon, and equipment does not show over it.
 - The two VIP ones leave the wardrobe when it ends, and come back if you renew.
@@ -1487,6 +1498,11 @@ A skin is a look that goes **over** the clothes and the head piece. It changes n
 - To use one, open the Inventory and click the **Skins** wardrobe. It only has the ones you own. "None" shows the clothes again.
 - Other players see your skin too.
 - If you win a skin you already have, you get nothing in its place.
+## Pal skins
+- A Pal skin shows on all your regular Pals of that species: on the map, in the team, at the base and in fights. Other players see it too.
+- The Lucky and the Predator keep their own look.
+- To use one, open the Inventory, click **Skins** and then the **Pals** tab. You can also use it from the Pal sheet, in the **Variants** tab, which shows the Pal moving with the skin.
+- The first one is the Lamball with the 2027 tiara, for everyone who logged in from 12/29/2026 to 01/08/2027, 23:00 in Brasília. It arrives by itself, as a gift, once per account.
 ## Element skins
 - Each [[elements|element]] has its own. To get it, win {elementWins} [[pvp|PvP]] matches with a team of {arenaTeam} Pals, all of that element.
 - A Pal with two elements works for both. If all {arenaTeam} have the same two, the win counts for both skins.
@@ -1502,7 +1518,7 @@ Below the wardrobe there is **Show the equipment**.
     pt: ['Base', `
 O botão Base, no menu, leva você até lá. Não há selvagens, então ninguém luta e a caçada para.
 - **Bancada de medicina:** cura o time todo, de graça.
-- **Baú:** o depósito. É o **único lugar** para colocar ou tirar Pals do time.
+- **Baú:** o depósito. Nele você coloca ou tira Pals do time. Na Base, o Inventário também faz isso.
 - **Armário:** os seus [[materials|Recursos]].
 - **Seta verde** ao lado do baú: aumenta o espaço dele. Veja [[storage|Armazenamento]].
 - **Bancada de Criação:** faz peças e materiais. Veja [[crafting|Criação]].
@@ -1514,7 +1530,7 @@ A partir do nível {raidLevel}, outros jogadores podem invadir. Veja [[raid|Inva
     en: ['Base', `
 The Base button, in the menu, takes you there. There are no wild Pals, so nobody fights and the hunt stops.
 - **Medicine bench:** heals the whole team, for free.
-- **Chest:** the storage. It is the **only place** to add or remove Pals from the team.
+- **Chest:** the storage. There you add or remove Pals from the team. In the Base, the Inventory does it too.
 - **Cabinet:** your [[materials|Resources]].
 - **Green arrow** next to the chest: makes it bigger. See [[storage|Storage space]].
 - **Crafting bench:** makes pieces and materials. See [[crafting|Crafting]].
@@ -1562,6 +1578,44 @@ In the [[base|Base]], the green arrow next to the chest opens the space upgrades
 - The **Alerts** tab only shows what happened in your game. The Mute button turns those alerts off.
 - The Guild tab is the chat of your [[guild|guild]]. Only members read it.`],
   },
+  guildwar: {
+    pt: ['Guerra das guildas', `
+Todo dia às **{warHour}h de Brasília**, as guildas inscritas se enfrentam. Ninguém precisa estar online: o servidor roda as lutas, e depois dá para assistir. Fica na [[guild|Guilda]], na aba **Guerra**.
+## O time e as reservas
+- Cada guilda leva até {warSquad} pessoas. Quem escolhe são os oficiais e quem lidera, na lista de **Membros** ou em **Os mais fortes**.
+- Quem está fora do time é **reserva** e enfrenta o chefe na mesma hora.
+- A sua equipe de guerra é a formação do [[pvp|PvP]]. Sem ela, vão os Pals da sua equipe, menos os humanos.
+- Os níveis ficam mais próximos: o 50 conta como {warLow}, e o 1.000, como {warHigh}.
+## Como a guerra funciona
+- Entram até {warGuilds} guildas, as de mais pontos de guerra (PG). A cada rodada elas se enfrentam duas a duas.
+- Cada guilda manda uma pessoa por vez, da mais fraca à mais forte. Quem perde sai; quem vence segue com os Pals que sobraram, com a vida que tinham.
+- **Sobreviver** vale até {survive} pontos e **derrubar Pals**, até {defeatTop}. Os dois caem com a posição. A soma vira PG.
+## Ranking do mês
+Os PG formam o ranking. Até a guerra seguinte, quem está **no time** ganha XP e moedas a mais: +{rankFirst}% na 1ª guilda, +{rankThird}% até a 3ª, +{rankTenth}% até a 10ª e +{rankRest}% nas outras que pontuaram.
+Na virada do mês, quem está no time e lutou pelo menos {monthWars} guerras recebe [[money|Dogecoins]]: {prizeFirst} na 1ª guilda, {prizeSecond} na 2ª, {prizeThird} na 3ª e {prizeTenth} até a 10ª. Depois, os PG recomeçam.
+## O chefe das reservas
+- Na aba **Chefe** você vê quem é o próximo e contra o que ele é fraco. Muda todo dia.
+- Cada reserva soma {bossHp} de vida ao chefe e luta sozinha contra ele.
+- A cada {bossShare}% da vida tirada, a guilda inteira ganha +1% de XP e de moedas até a luta seguinte, no máximo +{bossTop}%. O time da guerra também ganha.`],
+    en: ['Guild war', `
+Every day at **{warHour}:00 in Brasília**, the enrolled guilds face each other. Nobody needs to be online: the server runs the fights, and you can watch them later. It is in the [[guild|Guild]], in the **War** tab.
+## The squad and the reserves
+- Each guild takes up to {warSquad} people. Officers and the leader choose them, in the **Members** list or with **The strongest**.
+- Whoever is out of the squad is a **reserve** and faces the boss at the same time.
+- Your war team is your [[pvp|PvP]] formation. Without one, the Pals of your team go, except humans.
+- Levels get closer to each other: 50 counts as {warLow}, and 1,000, as {warHigh}.
+## How the war works
+- Up to {warGuilds} guilds get in, the ones with the most war points (WP). Each round they face each other two by two.
+- Each guild sends one person at a time, from the weakest to the strongest. Whoever loses is out; whoever wins goes on with the Pals that are left, with the health they had.
+- **Surviving** is worth up to {survive} points and **defeating Pals**, up to {defeatTop}. Both drop with the place. The sum becomes WP.
+## Monthly ranking
+WP make the ranking. Until the next war, everyone **in the squad** gets more XP and coins: +{rankFirst}% in the 1st guild, +{rankThird}% down to the 3rd, +{rankTenth}% down to the 10th and +{rankRest}% in the others that scored.
+When the month turns, everyone in the squad who fought at least {monthWars} wars gets [[money|Dogecoins]]: {prizeFirst} in the 1st guild, {prizeSecond} in the 2nd, {prizeThird} in the 3rd and {prizeTenth} down to the 10th. Then WP restart.
+## The boss of the reserves
+- In the **Boss** tab you see who is next and what it is weak to. It changes every day.
+- Each reserve adds {bossHp} health to the boss and fights it alone.
+- For every {bossShare}% of the health taken, the whole guild gets +1% XP and coins until the next fight, up to +{bossTop}%. The war squad gets it too.`],
+  },
   settings: {
     pt: ['Configurações', `
 Abra pela engrenagem no painel do personagem. Cada opção tem um **?** que explica o que ela faz.
@@ -1584,11 +1638,12 @@ The options are kept on this device.`],
   },
   guild: {
     pt: ['Guilda', `
-Um grupo de jogadores que cresce junto. Abra pelo ícone da guilda, no painel do personagem.
+Um grupo de jogadores que cresce junto. Abra pelo app **Guilda**, no celular, ou pelo ícone no painel do personagem. A guerra de todo dia e o chefe estão em [[guildwar|Guerra das guildas]].
 ## Entrar
 - Em **Achar**, procure pelo nome ou pela sigla. Nas abertas você entra na hora. Nas outras, manda um pedido.
 - Os oficiais também podem convidar você pelo nickname. O aviso aparece no ícone.
-- Dá para estar em uma guilda por vez, com qualquer nível.
+- Dá para estar em uma guilda por vez. Algumas pedem um nível mínimo; quem foi convidado entra com qualquer um.
+- O **Quadro** mostra todas: dá para ordenar por pontos de guerra, membros, força ou nível.
 ## Criar
 Precisa de nível {guildLevel} e de {guildCost} moedas. Escolha nome, sigla, texto e bandeira. O nome e a sigla não mudam depois.
 ## Nível da guilda
@@ -1599,19 +1654,27 @@ Vai de 1 a {guildTop}. Cada nível dá mais {guildCoins}% de moedas por Pal derr
 ## Metas da semana
 São {goals}, de segunda a domingo: derrotar, capturar e doar. O tamanho depende de quantos membros a guilda tinha quando a semana começou, contando no mínimo {goalPeople}.
 Quando a guilda cumpre uma, quem ajudou recebe em **Metas** {goalDoge} Dogecoins e as moedas de {goalKills} Pals do seu nível. Ajudar é derrotar {helpKills}, capturar {helpCatches} ou doar {helpPoints} pontos na semana. Cada prêmio vale uma vez por semana, mesmo trocando de guilda.
+## O cofre e o Boost
+Em **Cofre**, os membros doam [[money|Orbes de Dragão Valiosos]] ou moedas. Com {bank} pontos ele enche, e **todos** ganham +{bankXp}% de XP por {bankDays} dias, para o jogador e para os Pals. Encher de novo soma os dias.
+- **Pontos:** 1 Orbe vale 1 ponto, e {bankCoins} moedas também.
+- **Limite:** cada pessoa doa até {bankDay} pontos por dia, somando Orbes e moedas. Muda às 18h, no horário de Brasília.
+- O que você doa é da guilda: não volta se você sair ou for tirado dela.
+- Se a guilda acabar antes de o cofre encher, o que está nele volta para quem doou.
+- A guilda toda vê quem doou, quanto e quando.
 ## Cargos
 - **Membro:** conversa, doa e recebe os prêmios.
-- **Oficial:** convida, responde pedidos, tira membros e escreve o recado.
+- **Oficial:** convida, responde pedidos, tira membros, escreve o recado, escolhe o time da guerra e inscreve a guilda.
 - **Líder:** tudo isso, e também dá cargos, muda a bandeira e pode acabar com a guilda.
 Para sair, quem lidera passa a liderança antes. Se quem lidera ficar {leaderAway} dias sem jogar, um oficial pode assumir.
 ## Conversa
 Fica na aba **Guilda** do chat. Só os membros leem, e as mensagens somem em até 2 horas. Não passe senha nem dados pessoais.`],
     en: ['Guild', `
-A group of players that grows together. Open it from the guild icon, in the character panel.
+A group of players that grows together. Open it from the **Guild** app, on the phone, or from the icon in the character panel. The daily war and the boss are in [[guildwar|Guild war]].
 ## Joining
 - In **Find**, search by name or tag. You join open ones right away. For the others, you send a request.
 - Officers can also invite you by nickname. The notice shows on the icon.
-- You can be in one guild at a time, at any level.
+- You can be in one guild at a time. Some ask for a minimum level; people with an invite join at any level.
+- The **Board** shows all of them: you can sort by war points, members, power or level.
 ## Creating
 It needs level {guildLevel} and {guildCost} coins. Pick a name, a tag, a text and a flag. The name and the tag do not change later.
 ## Guild level
@@ -1622,9 +1685,16 @@ It goes from 1 to {guildTop}. Each level gives {guildCoins}% more coins per defe
 ## Weekly goals
 There are {goals}, from Monday to Sunday: defeat, capture and donate. Their size depends on how many members the guild had when the week started, counting at least {goalPeople}.
 When the guild reaches one, whoever helped collects in **Goals** {goalDoge} Dogecoins and the coins of {goalKills} Pals of their level. Helping means defeating {helpKills}, capturing {helpCatches} or donating {helpPoints} points in the week. Each reward counts once a week, even if you change guilds.
+## The vault and the Boost
+In **Vault**, members give [[money|Precious Dragon Orbs]] or coins. With {bank} points it is full, and **everyone** gets +{bankXp}% XP for {bankDays} days, for the player and the Pals. Filling it again adds the days.
+- **Points:** 1 Orb is worth 1 point, and so are {bankCoins} coins.
+- **Limit:** each person gives up to {bankDay} points a day, adding Orbs and coins. It turns at 18:00, Brasília time.
+- What you give belongs to the guild: it does not come back if you leave or are removed.
+- If the guild ends before the vault is full, what is in it goes back to whoever gave it.
+- The whole guild sees who gave, how much and when.
 ## Roles
 - **Member:** chats, donates and collects the rewards.
-- **Officer:** invites, answers requests, removes members and writes the message.
+- **Officer:** invites, answers requests, removes members, writes the message, picks the war squad and enrolls the guild.
 - **Leader:** all of that, and also gives roles, changes the flag and can end the guild.
 To leave, the leader hands over leadership first. If the leader goes {leaderAway} days without playing, an officer can take over.
 ## Chat
@@ -1694,7 +1764,7 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - Os Orbes chegam à conta do jogo logo depois do pagamento, em geral em instantes. Não chegaram? Fale com o Suporte.
 - Você pode desistir em até **7 dias** e receber o valor de volta pelo mesmo Pix, se não gastou os Orbes dessa compra. Peça em Configurações, na aba Suporte. Não mande documentos nem dados do banco.
 - Se o pagamento for devolvido ou contestado, os Orbes dessa compra saem da conta.
-- Os Orbes não podem ser sacados, vendidos nem passados para outra conta. O que foi comprado com eles não tem devolução.
+- Os Orbes não podem ser sacados, vendidos nem passados para outra conta. O que foi comprado com eles, ou doado ao cofre de uma guilda, não tem devolução.
 - Se o jogo for acabar, a venda fecha antes e isso é avisado nas novidades.
 ## Suspensão
 - Quem descumpre as regras pode ter o progresso recusado, sair de um ranking ou ter a conta suspensa. Quem decide uma suspensão é uma pessoa, depois de olhar o caso.
@@ -1732,7 +1802,7 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - The Orbs arrive in the game account right after the payment, usually in moments. They did not arrive? Contact Support.
 - You can change your mind within **7 days** and get the money back through the same Pix, if you did not spend the Orbs of that purchase. Ask in Settings, in the Support tab. Do not send documents or bank details.
 - If the payment is returned or disputed, the Orbs of that purchase leave the account.
-- Orbs cannot be withdrawn, sold or moved to another account. What was bought with them cannot be returned.
+- Orbs cannot be withdrawn, sold or moved to another account. What was bought with them, or given to the vault of a guild, cannot be returned.
 - If the game is going to end, the sale closes first and the patch notes say so.
 ## Suspension
 - Anyone who breaks the rules can have progress refused, be taken off a ranking or have the account suspended. A suspension is decided by a person, after looking at the case.
@@ -1767,11 +1837,11 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - O teste contra robôs é da **Cloudflare**, que recebe o seu endereço IP e dados do navegador para responder. Nós não mandamos o seu nome nem a sua conta.
 - Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Votar no IdleHub; nada mais vai junto.
 - Se você compra Orbes: a sua conta do jogo, o pacote, o valor, as datas e o número do pagamento, por 5 anos, por causa de impostos e devoluções, mesmo que a conta seja apagada. O pagamento é feito no **Mercado Pago**: o seu nome, CPF e banco ficam com eles, e nós não guardamos nada disso. Para eles vão só o pacote, o preço e o número do pedido.
-- O nosso servidor no **Discord** é opcional. O que você faz lá segue a política de privacidade do Discord, e o jogo não envia nada da sua conta para ele.
+- O nosso servidor no **Discord** é opcional. O que você faz lá segue a política de privacidade do Discord, e o jogo não envia nada da sua conta para ele. Se você pede o prêmio de quem entra, perguntamos ao Discord só se a sua conta está no nosso servidor, e guardamos uma marca embaralhada dela, para o mesmo Discord não ganhar duas vezes. Só com a marca, não dá para saber o número da conta. Ela fica mesmo se você desvincular.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
 - Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
 - Convites sem resposta somem depois de 180 dias.
-- A guilda em que você está, o seu cargo e quanto você ajudou. Pedidos e convites sem resposta somem em {guildAskDays} dias.
+- A guilda em que você está, o seu cargo, se está no time da guerra, quantas guerras lutou no mês e quanto você ajudou. Os Orbes e as moedas que doou ao cofre ficam no histórico por {bankHistory} dias, ou até ele encher. As lutas da última guerra ficam só até a seguinte. Pedidos e convites sem resposta somem em {guildAskDays} dias.
 - As mensagens do chat Global e as da guilda ficam no máximo 2 horas.
 - O histórico das invasões e as suas últimas partidas do PvP ficam {historyDays} dias.
 - Quantas lutas contra outros jogadores você fez e venceu por dia e por semana, para as [[missions|missões]] de PvP. São só números, e somem em até {historyDays} dias.
@@ -1783,7 +1853,7 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - Só para o jogo funcionar, para a segurança dele e para responder aos seus pedidos. Não vendemos dados, não há anúncios e não montamos um perfil seu.
 ## Quem vê
 - Os amigos veem o que está em [[friends|Amigos e chat]].
-- Quem está na sua [[guild|guilda]] vê o seu nickname, nível, personagem, cargo, quanto você ajudou e se você está online.
+- Quem está na sua [[guild|guilda]] vê o seu nickname, nível, personagem, cargo, força, time, estatísticas do jogo, quanto você ajudou e doou, e se você está online ou há quantos dias não joga. As guildas que lutam contra a sua veem o seu nickname e os Pals da formação, na luta.
 - Em uma [[party|sala de luta]], quem está nela vê o seu nickname, nível, personagem e Pal em campo. Com a sala aberta, pode ser alguém que você não conhece.
 - No ranking das Masmorras aparecem só o nickname, o andar e o tempo.
 - No [[pvp|PvP]] e na [[raid|Invasão]], quem joga vê o seu nickname, nível, personagem, poder e os Pals da formação.
@@ -1816,11 +1886,11 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - The robot test is from **Cloudflare**, which receives your IP address and browser data to answer it. We do not send your name or your account.
 - The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote on IdleHub; nothing else goes with it.
 - If you buy Orbs: your game account, the pack, the price, the dates and the payment number, for 5 years, because of taxes and refunds, even if the account is deleted. The payment happens on **Mercado Pago**: your name, CPF and bank stay with them, and we keep none of it. Only the pack, the price and the order number go to them.
-- Our **Discord** server is optional. What you do there follows the privacy policy of Discord, and the game sends nothing from your account to it.
+- Our **Discord** server is optional. What you do there follows the privacy policy of Discord, and the game sends nothing from your account to it. If you ask for the prize for joining, we only ask Discord whether your account is in our server, and we keep a scrambled mark of it, so the same Discord does not win twice. The mark alone does not tell the account number. It stays even if you unlink.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
 - The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.
 - Unanswered invites disappear after 180 days.
-- The guild you are in, your role and how much you helped. Unanswered requests and invites disappear in {guildAskDays} days.
+- The guild you are in, your role, whether you are in the war squad, how many wars you fought in the month and how much you helped. The Orbs and coins you gave to the vault stay in the history for {bankHistory} days, or until it is full. The fights of the latest war stay only until the next one. Unanswered requests and invites disappear in {guildAskDays} days.
 - Global chat and guild messages stay for 2 hours at most.
 - The raid history and your latest PvP matches stay for {historyDays} days.
 - How many fights against other players you did and won per day and per week, for the PvP [[missions|missions]]. They are only numbers, and are gone within {historyDays} days.
@@ -1832,7 +1902,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - Only for the game to work, for its security and to answer your requests. We do not sell data, there are no ads and we do not build a profile of you.
 ## Who sees it
 - Your friends see what is listed in [[friends|Friends and chat]].
-- The people in your [[guild|guild]] see your nickname, level, character, role, how much you helped and whether you are online.
+- The people in your [[guild|guild]] see your nickname, level, character, role, power, team, game stats, how much you helped and gave, and whether you are online or how many days you have been away. The guilds that fight yours see your nickname and the Pals in the formation, in the fight.
 - In a [[party|fight room]], the people in it see your nickname, level, character and Pal in the field. With the room open, it can be someone you do not know.
 - The Dungeon ranking shows only the nickname, the floor and the time.
 - In [[pvp|PvP]] and [[raid|Raids]], players see your nickname, level, character, power and the Pals in the formation.
