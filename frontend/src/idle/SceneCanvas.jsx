@@ -4,11 +4,12 @@ import { loadMap } from './maps'
 import { darkness } from './balance'
 import { getSettings } from './preferences'
 import { DUNGEON_IDS } from './dungeonRules'
-import { TRAINER_SHEET, loadSprites, palSheet, trainerSheet } from './sprites'
+import { loadSprites, palSheet, trainerSheet } from './sprites'
 import { drawSky } from './skyArt'
 import { FRAME_WAIT, HEAD, drawActor, drawBar, drawBlast, drawBurst, drawFainted, drawText, drawThrow, topOf } from './drawing'
 import { ICONS } from './gear/gear'
 import { LEADERS } from './leaderRules'
+import { isHumanSkin } from './skins'
 import { useIdleText } from './strings'
 import { useTitles } from './specialTitles'
 
@@ -60,6 +61,15 @@ function drawNight(ctx, dark) {
 
 const HAT_ROOM = 12 // espaço para o chapéu entre a cabeça e o título
 
+// Quanto o nome fica acima dos pés de alguém: o chapéu e os humanos de arma grande pedem mais.
+function nameRoom(look) {
+  if (isHumanSkin(look.costume)) {
+    const sheet = palSheet(look.costume)
+    return Math.max(74, sheet ? topOf(sheet) + 6 : 0)
+  }
+  return 74 + (look.head || look.costume ? HAT_ROOM : 0)
+}
+
 const leaderById = (id) => LEADERS.find((leader) => leader.id === id)
 
 // titleOf: { text, color } de um título, na língua do jogo, ou null.
@@ -95,7 +105,8 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
         if (who.dead < 5 && Math.floor(now / 200) % 2) continue
         bars.push(countdown(who))
       }
-      drawActor(ctx, trainerSheet(images[person], person, clothes, images.wear), TRAINER_SHEET, who, now)
+      const sheet = trainerSheet(images, person, clothes)
+      if (sheet) drawActor(ctx, sheet.img, sheet, who, now)
       continue
     }
     if (isHero && who.swap > 0) {
@@ -134,15 +145,15 @@ function draw(ctx, images, map, scene, now, focus, titleOf) {
   ctx.translate(-camera.x, -camera.y)
   bars.forEach((bar) => bar())
   if (!light) blasts.forEach((blast) => drawBlast(ctx, blast))
-  if (!light) bursts.forEach((burst) => drawBurst(ctx, images.spheres[burst.sphere], burst, now, burst.person && { img: trainerSheet(images[dressed(burst.person).avatar], dressed(burst.person).avatar, dressed(burst.person).look, images.wear), sheet: TRAINER_SHEET }))
+  if (!light) bursts.forEach((burst) => drawBurst(ctx, images.spheres[burst.sphere], burst, now, burst.person && trainerSheet(images, dressed(burst.person).avatar, dressed(burst.person).look)))
   ctx.font = 'bold 10px monospace'
   ctx.textAlign = 'center'
   const worn = titleOf(title)
-  if (worn) drawText(ctx, worn.text, Math.round(trainer.x), Math.round(trainer.y) - 74 - (look.head ? HAT_ROOM : 0), worn.color)
+  if (worn) drawText(ctx, worn.text, Math.round(trainer.x), Math.round(trainer.y) - nameRoom(look), worn.color)
   if (rival) drawText(ctx, leaderById(rival.id).name, Math.round(rival.x), Math.round(rival.y) - 74 - HAT_ROOM, '#ffc0b0')
   for (const w of wilds) if (w.person && !w.caged) drawText(ctx, leaderById(w.person).name, Math.round(w.x), Math.round(w.y) - 74 - HAT_ROOM, '#ffc0b0')
   for (const { id, person } of guests) drawText(ctx, leaderById(id).name, Math.round(person.x), Math.round(person.y) - 74 - HAT_ROOM, '#ffe08a')
-  for (const { nick, person, look: clothes } of allies) drawText(ctx, nick, Math.round(person.x), Math.round(person.y) - 74 - (clothes.head ? HAT_ROOM : 0), '#c8e6ff')
+  for (const { nick, person, look: clothes } of allies) drawText(ctx, nick, Math.round(person.x), Math.round(person.y) - nameRoom(clothes), '#c8e6ff')
   for (const f of light ? [] : floats) {
     if (f.icon !== undefined) {
       const { size, columns } = ICONS

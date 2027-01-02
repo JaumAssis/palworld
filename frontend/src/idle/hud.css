@@ -44,7 +44,22 @@
 .ph-gift { position: relative; padding: 0 8px; border: 0; cursor: pointer; }
 .ph-gift:hover, .ph-gift[aria-pressed='true'] { background: var(--blue); box-shadow: inset 0 0 0 2px var(--gold); }
 .ph-gift .ph-badge { top: -6px; right: -6px; min-width: 20px; padding: 0 3px; font-size: 11px; line-height: 16px; }
-.ph-vote { color: var(--cream); text-decoration: none; }
+.ph-vote { color: var(--cream); }
+.ph-votes { display: grid; gap: 10px; }
+.ph-votes p { margin: 0; }
+.ph-vote-prize { display: flex; align-items: center; gap: 12px; }
+.ph-vote-prize strong { font-size: 30px; }
+.ph-vote-dots { display: flex; align-items: center; gap: 6px; }
+.ph-vote-dots i { width: 14px; height: 14px; background: var(--well); border: 2px solid var(--gold); }
+.ph-vote-dots i[data-on] { background: var(--sun); }
+.ph-vote-dots span { margin-left: 6px; }
+.ph-vote-next { text-align: center; }
+.ph-hud .ph-vote-go { justify-content: center; padding: 12px; color: var(--ink); background: var(--sun); box-shadow: inset 0 -3px var(--gold); font-size: 16px; text-align: center; text-decoration: none; }
+.ph-hud .ph-vote-go:hover { background: #ffe07a; }
+.ph-vote-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; text-align: center; }
+.ph-vote-totals dt { color: #7ee89a; font-size: 13px; font-weight: 700; }
+.ph-vote-totals dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+.ph-votes ol { display: grid; gap: 4px; margin: 0; padding-left: 22px; }
 .ph-gift-ready { box-shadow: inset 0 0 0 2px var(--gold); }
 .ph-gift-ready .ph-icon { animation: ph-gift-hop 2.4s steps(6) infinite; }
 @keyframes ph-gift-hop { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: translateY(-4px) rotate(-8deg); } 82%, 94% { transform: rotate(8deg); } }
@@ -446,6 +461,7 @@ button.ph-slot:hover:not(:disabled) { background: var(--blue); }
 .ph-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; text-align: left; }
 .ph-entry > :nth-child(2) { flex: 1 1 130px; min-width: 0; }
 .ph-entry-pals { display: flex; }
+.ph-dex-search { width: 100%; height: 34px; padding: 0 10px; color: var(--cream); background: var(--well); border: 2px solid var(--ink); font: 600 14px var(--sans); }
 /* Ficha do Pal */
 .ph-window.ph-window-palInfo, .ph-window.ph-window-profile, .ph-window.ph-window-palZoom { z-index: 2; box-shadow: 0 0 0 3px var(--ink), 0 12px 40px 10px rgba(6, 12, 30, 0.75); }
 .ph-window-palZoom { width: min(720px, 100% - 40px); }
@@ -812,6 +828,8 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-auto-facts li { display: flex; align-items: center; gap: 12px; }
 .ph-auto-facts .ph-icon { flex: none; }
 .ph-auto-warn { border-color: #ff9d5c; }
+.ph-auto-vip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ph-auto-vip p { flex: 1 1 220px; margin: 0; }
 .ph-hud .ph-travel { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ph-travel li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; border-left: 4px solid var(--ink); }
 .ph-travel li[data-on] { border-left-color: var(--sun); }
@@ -959,12 +977,53 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-skin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .ph-skin-list .ph-btn { display: flex; align-items: center; gap: 8px; padding: 6px 10px; text-align: left; }
 .ph-skin-list .ph-btn > span:last-child { display: grid; min-width: 0; }
+/* O que aparece junto com a skin */
+.ph-skin-over { display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 8px; }
+.ph-skin-over ul { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ph-skin-over li, .ph-skin-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
+.ph-skin-over li > span, .ph-skin-main > span { display: grid; min-width: 0; }
+.ph-skin-over li[data-off] { opacity: 0.55; }
+.ph-mobile .ph-skin-over { grid-template-columns: minmax(0, 1fr); }
+.ph-mobile .ph-skin-over > :first-child { justify-self: center; }
+.ph-skin-wins { --tier: var(--gold); }
+.ph-arena-skin { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 8px; }
+.ph-arena-skin > div { display: grid; gap: 4px; }
 /* A Loja de Skins */
 .ph-skin-purse { display: flex; align-items: center; gap: 6px; }
 .ph-skin-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 12px; }
-.ph-skin-card > :first-child { background: radial-gradient(ellipse 46% 12% at 50% 88%, #2c5cac 0 96%, transparent); }
+.ph-skin-card { content-visibility: auto; contain-intrinsic-size: auto 156px; }
+.ph-window-paldeck .ph-entry { content-visibility: auto; contain-intrinsic-size: auto 92px; }
+.ph-skin-stage { display: block; width: 128px; height: 128px; background: radial-gradient(ellipse 46% 12% at 50% 88%, #2c5cac 0 96%, transparent); }
 .ph-skin-card > div { display: grid; justify-items: start; gap: 8px; }
 .ph-skin-card strong { font-size: 18px; }
+.ph-orb-buy { display: inline-grid; justify-items: start; gap: 4px; }
+/* A Loja de Orbes */
+.ph-orb-card { display: grid; gap: 10px; justify-items: start; }
+.ph-orb-card h3 { margin: 0; font-size: 20px; }
+.ph-orb-card ul { display: grid; gap: 4px; margin: 0; padding-left: 20px; }
+.ph-orb-head { display: flex; align-items: center; gap: 12px; }
+.ph-orb-head > div { display: grid; gap: 2px; }
+.ph-pack-art { display: inline-flex; gap: 4px; }
+.ph-hud .ph-pack-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ph-pack-list li { display: flex; align-items: center; gap: 8px; }
+.ph-orb-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; width: 100%; }
+.ph-orb-options .ph-btn { justify-content: space-between; padding: 8px; font-size: 13px; }
+.ph-orb-options span { display: inline-flex; align-items: center; gap: 3px; }
+.ph-orb-options .ph-sale { display: grid; justify-content: center; justify-items: center; gap: 2px; font-size: 15px; }
+.ph-sale small { color: inherit; }
+.ph-sale-amount { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.ph-sale-amount input { flex: 1; min-width: 110px; padding: 8px; color: var(--cream); background: var(--well); border: 2px solid var(--ink); border-radius: 0; font: 600 16px var(--sans); }
+.ph-sale-amount input:focus-visible { outline: 2px solid var(--gold); }
+.ph-sale-sum { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin: 0; }
+.ph-sale-sum div:last-child { text-align: right; }
+.ph-sale-sum dt { font-size: 13px; }
+.ph-sale-sum dd { margin: 0; font-size: 22px; font-weight: 700; }
+.ph-sale-agree { display: flex; align-items: flex-start; gap: 8px; }
+.ph-sale-agree input { flex: none; width: 20px; height: 20px; margin: 0; }
+.ph-sale-agree a { color: inherit; text-decoration: underline; }
+.ph-sale-list { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ph-orb-skins { display: flex; flex-wrap: wrap; gap: 12px; }
+.ph-orb-skins figure { display: grid; justify-items: center; margin: 0; }
 .ph-title-list { display: grid; gap: 8px; margin: 8px; padding: 12px; }
 .ph-title-list header { display: flex; align-items: center; justify-content: space-between; }
 .ph-doll-title { min-height: 20px; color: var(--gold-light); }
@@ -1263,6 +1322,7 @@ button.ph-entry:disabled .pi-sprite { filter: grayscale(1) brightness(0.6); }
 .ph-seek-options { display: grid; gap: 8px; width: 100%; margin-top: 4px; padding-top: 10px; border-top: 2px dashed #37589c; }
 .ph-seek-options > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
 .ph-seek-options > div > span { flex: 1 1 100px; font-size: 13px; font-weight: 700; text-align: left; }
+.ph-seek-options > div > small { flex: 1 1 100%; color: var(--soft); text-align: left; }
 .ph-seek-options .ph-btn { padding: 4px 9px; font-size: 13px; }
 .ph-board [data-pal] { cursor: grab; touch-action: none; user-select: none; }
 .ph-dragging .ph-board [data-pal] { cursor: grabbing; }

@@ -1,6 +1,7 @@
 import { loadImage } from './loadImage'
-import { recolor } from './look'
+import { PARTS, recolor } from './look'
 import { dress } from './dress'
+import { isHumanSkin, leaderOfSkin } from './skins'
 import iconsUrl from './gear/icons.png'
 import wearUrl from './gear/wear.png'
 import headsUrl from './gear/heads.png'
@@ -42,6 +43,12 @@ const pixelsOf = (img) => {
 }
 const atlases = new WeakMap() // os pixels das folhas de roupas, lidos uma vez só
 
+// Com a skin de um líder, o personagem é o dele, com as cores dele.
+function bodyOf(trainer, look) {
+  const leader = leaderOfSkin(look.costume)
+  return leader ? { trainer: leader.trainer, look: { ...look, ...Object.fromEntries(PARTS.map((part) => [part, leader.look[part]])) } } : { trainer, look }
+}
+
 // look traz as cores e, com equipamento, o id da peça de cada vaga. wear são as imagens [wear.png, heads.png].
 function paint(img, trainer, look, wear) {
   const canvas = document.createElement('canvas')
@@ -58,11 +65,17 @@ function paint(img, trainer, look, wear) {
   return canvas
 }
 
-// Folha do jogador, ou de um líder, com as cores e as roupas dele, para o mapa. Fica guardada enquanto aquele look existir.
+// Folha do jogador, ou de um líder, com as cores e as roupas dele, para o mapa: { img, frame, floor, walk, idle }, ou null enquanto a imagem não
+// chega. Fica guardada enquanto aquele look existir. images vem de loadSprites. A skin de um humano usa a folha dele inteira, sem pintar nada.
 const painted = new WeakMap()
-export function trainerSheet(img, trainer, look, wear) {
-  if (painted.get(look)?.img !== img) painted.set(look, { img, canvas: paint(img, trainer, look, wear) })
-  return painted.get(look).canvas
+export function trainerSheet(images, avatar, clothes) {
+  if (isHumanSkin(clothes.costume)) return palSheet(clothes.costume)
+  const kept = painted.get(clothes)
+  if (kept?.avatar === avatar) return kept.sheet
+  const { trainer, look } = bodyOf(avatar, clothes)
+  const sheet = { ...TRAINER_SHEET, img: paint(images[trainer], trainer, look, images.wear) }
+  painted.set(clothes, { avatar, sheet })
+  return sheet
 }
 
 // A mesma folha como endereço de imagem, para usar em CSS. Só existe na memória do navegador.
@@ -73,7 +86,9 @@ function loadWear() {
   wearing.catch(() => { wearing = null })
   return wearing
 }
-export function trainerUrl(trainer, look) {
+export function trainerUrl(avatar, clothes) {
+  if (isHumanSkin(clothes.costume)) return Promise.resolve(spriteUrl(clothes.costume))
+  const { trainer, look } = bodyOf(avatar, clothes)
   const key = JSON.stringify([trainer, look])
   if (!urls.has(key)) {
     if (urls.size > 40) urls.clear()

@@ -52,7 +52,7 @@ export function MoreSheet({ game, answers, people, onOpen }) {
         {tiles.map(([id, art, count]) => <button key={id} className="ph-btn" title={t(id)} onClick={() => onOpen(id)}>{art}<span>{t(id)}</span><Badge count={count} /></button>)}
         <a className="ph-btn" href={DISCORD} target="_blank" rel="noopener noreferrer" title={t('tipDiscord')}><Icon name="talk" size={36} /><span>Discord</span></a>
       </div>
-      {game.voteWait !== null && game.nick && <VoteLink nick={game.nick} wait={game.voteWait} count={game.voteCount} />}
+      {game.voteWait !== null && game.nick && <VoteLink wait={game.voteWait} count={game.voteCount} onOpen={() => onOpen('vote')} />}
       <div className="ph-mlinks">
         <button className="ph-btn" title={t('switchLang')} onClick={toggleLang}>{t('switchLang')}</button>
         <Link className="ph-btn" to="/idle" title={t('home')}>{t('home')}</Link>

@@ -8,6 +8,7 @@ import AdminPalMaker from './AdminPalMaker'
 import { TitleTag } from './AdminTitles'
 import { giftText } from './giftText'
 import { SKIN_IDS } from './skins'
+import { skinName } from './skinText'
 import { PAL_NAMES, SPHERE_NAMES, useIdleText } from './strings'
 
 const KINDS = ['coins', 'doge', 'orb', 'token', 'sphere', 'potion', 'boost', 'egg', 'skin', 'pal']
@@ -130,7 +131,7 @@ function Gift({ busy, onAct }) {
     potion: Object.keys(POTION_COSTS).map((one) => [one, game(`potion_${one}`)]),
     boost: BOOST_EFFECTS.map((one) => [one, game(`boost_${one}`)]),
     egg: EGG_KEYS.map((one) => [one, eggName(one, game)]),
-    skin: SKIN_IDS.map((one) => [one, game(`skin_${one}`)]),
+    skin: SKIN_IDS.map((one) => [one, skinName(one, game)]),
     pal: BY_NAME.map((one) => [one, PAL_NAMES[one]]),
   }[kind]
   const number = Number(amount)
@@ -186,7 +187,33 @@ function Gift({ busy, onAct }) {
   )
 }
 
-const TABS = ['summary', 'gift', 'make', 'levels', 'titles', 'account', 'log']
+// As compras de Orbes. Devolver pede um segundo clique.
+function Orders({ orders, busy, onAct }) {
+  const { t, date } = useAdminText()
+  const { num } = useIdleText()
+  const [sure, setSure] = useState(null)
+  const refund = (id) => {
+    if (sure === id) onAct('refund', { order: id })
+    setSure(sure === id ? null : id)
+  }
+  return (
+    <section className="pa-box">
+      <h3>{t('ptab_orders')}</h3>
+      <p>{t('ordersNote')}</p>
+      {orders.length === 0 && <p>{t('noOrders')}</p>}
+      <ul className="pa-items">
+        {orders.map(({ id, orbs, cents, status, at }) => (
+          <li key={id}>
+            <small>{date(at)} · {t(`order_${status}`)}</small> {num(orbs)} {t('orbs')}, R$ {(cents / 100).toFixed(2)}{' '}
+            {status !== 'refunded' && <button type="button" className="pi-btn pi-btn-small pa-danger" title={`${t('tipRefund')}: ${num(orbs)} ${t('orbs')}`} disabled={busy} onClick={() => refund(id)}>{t(sure === id ? 'refundSure' : 'refund')}</button>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+const TABS = ['summary', 'gift', 'make', 'levels', 'titles', 'orders', 'account', 'log']
 
 // Ficha de um jogador, em abas. tab fica em Admin.jsx, para abrir o próximo jogador na mesma. Todas ficam montadas: trocar de aba não perde o
 // que estava escrito. onAct(ação, dados) devolve true quando dá certo.
@@ -225,6 +252,7 @@ export default function AdminPlayer({ player, titles = [], tab, onTab, busy, onA
       <div className="pa-tab" hidden={tab !== 'make'}><AdminPalMaker busy={busy} onAct={onAct} /></div>
       <div className="pa-tab" hidden={tab !== 'levels'}>{player.squad.length > 0 ? <Levels player={player} busy={busy} onAct={onAct} /> : <p>{t('noSquad')}</p>}</div>
       <div className="pa-tab" hidden={tab !== 'titles'}><Titles held={player.titles ?? []} titles={titles} busy={busy} onAct={onAct} /></div>
+      <div className="pa-tab" hidden={tab !== 'orders'}><Orders orders={player.orders ?? []} busy={busy} onAct={onAct} /></div>
       <div className="pa-tab" hidden={tab !== 'account'}>
         <Ban player={player} busy={busy} onAct={onAct} />
         {player.guild && <Guild guild={player.guild} busy={busy} onAct={onAct} />}

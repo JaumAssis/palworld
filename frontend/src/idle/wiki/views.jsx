@@ -12,7 +12,7 @@ import { DAILY, DAILY_PVP, GIFT_DAYS, WEEKLY, WEEKLY_PVP } from '../missionRules
 import { DEPTH, DUNGEONS, TITLES, chestOf, levelAt } from '../dungeonRules'
 import { GRADES, KEYS, LEADERS, LEADER_FOES, LEADER_TITLES } from '../leaderRules'
 import { LeaderFace, LeaderKey } from '../LeaderArt'
-import { BOOSTS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_PACK } from '../engine'
+import { COIN_SPHERES, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_PACK } from '../engine'
 import { GEAR, MATERIALS } from '../gear/gear'
 import { MADE } from '../gear/recipes'
 import { KINDS, RARITIES } from '../gearRules'
@@ -33,7 +33,9 @@ import ItemIcon from '../ItemIcon'
 import PalSprite from '../PalSprite'
 import PotionIcon from '../PotionIcon'
 import SkinArt from '../SkinArt'
-import { SKIN_IDS, SKIN_PRICES } from '../skins'
+import { ORB_BOOSTS, ORB_PACKS, ORB_SPHERE, PACK_BOOSTS, ORB_SPHERES, VIP_PLANS } from '../orbRules'
+import { PRIZE_SKINS, SKIN_GROUPS, SKIN_PRICES, VIP_SKINS } from '../skins'
+import { skinFrom, skinName } from '../skinText'
 import { SKIES, SKY_IDS, skyIcon } from '../sky'
 import SphereIcon from '../SphereIcon'
 import Stars from '../Stars'
@@ -261,17 +263,12 @@ export function ShopTable() {
       <h3>{t('spheres')}</h3>
       <Table
         head={[t('wk_item'), `${t('wk_price')} (${SPHERE_PACK})`, t('catchChance')]}
-        rows={Object.entries(SPHERES).map(([id, { cost, strength }]) => ({ key: id, cells: [named(<SphereIcon id={id} size={28} />, SPHERE_NAMES[id]), num(cost * SPHERE_PACK), `×${num(strength)}`] }))}
+        rows={COIN_SPHERES.map((id) => ({ key: id, cells: [named(<SphereIcon id={id} size={28} />, SPHERE_NAMES[id]), num(SPHERES[id].cost * SPHERE_PACK), `×${num(SPHERES[id].strength)}`] }))}
       />
       <h3>{t('potions')}</h3>
       <Table
         head={[t('wk_item'), t('wk_price'), t('wk_effect')]}
         rows={Object.entries(POTION_COSTS).map(([id, cost]) => ({ key: id, cells: [named(<PotionIcon id={id} small />, t(`potion_${id}`)), num(cost), id === SIN_POTION ? t('sinText') : `${t('heals')} ${POTIONS[id].heal * 100}% ${t('ofHp')}`] }))}
-      />
-      <h3>{t('boosts')}</h3>
-      <Table
-        head={[t('wk_item'), t('wk_price'), t('wk_effect')]}
-        rows={Object.entries(BOOSTS).map(([id, { cost }]) => ({ key: id, cells: [t(`boost_${id}`), num(cost), t(`boost_${id}Text`)] }))}
       />
     </>
   )
@@ -405,9 +402,41 @@ export function TitleTable() {
   return <Table head={[t('title'), t('wk_how')]} rows={[...floors, ...leaders].map(([id, icon, how]) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><Icon name={icon} size={24} />{t(`title_${id}`)}</span>, how] }))} />
 }
 
+// As feitas para o jogo, com a figura; as de humanos e líderes são muitas, e vão só os nomes de cada grupo.
 export function SkinTable() {
   const { t } = useWikiText()
-  return <Table head={[t('skinOne'), t('wk_how')]} rows={SKIN_IDS.map((id) => ({ key: id, cells: [<span key="a" className="ph-wiki-named"><SkinArt id={id} size={96} />{t(`skin_${id}`)}</span>, SKIN_PRICES[id] ? `${t(`skinFrom_${id}`)}: ${SKIN_PRICES[id]} ${t('orbs')}` : t(`skinFrom_${id}`)] }))} />
+  const named = (id) => <span key="a" className="ph-wiki-named"><SkinArt id={id} size={96} />{skinName(id, t)}</span>
+  const price = (id) => `${SKIN_PRICES[id].cost} ${t(SKIN_PRICES[id].coin)}`
+  const groups = Object.entries(SKIN_GROUPS).filter(([, ids]) => ids.length > 1)
+  return (
+    <>
+      <Table head={[t('skinOne'), t('wk_how')]} rows={[...SKIN_GROUPS.others, ...PRIZE_SKINS, ...VIP_SKINS].map((id) => ({ key: id, cells: [named(id), SKIN_PRICES[id] ? `${skinFrom(id, t)}: ${price(id)}` : skinFrom(id, t)] }))} />
+      <Table head={[t('skins'), t('wk_price'), t('wk_item')]} rows={groups.map(([group, ids]) => ({ key: group, cells: [`${t(`skinGroup_${group}`)} (${ids.length})`, price(ids[0]), ids.map((id) => skinName(id, t)).join(', ')] }))} />
+    </>
+  )
+}
+
+// A aba Orbes da Loja.
+export function OrbTable() {
+  const { t, num } = useWikiText()
+  const boosts = Object.keys(ORB_BOOSTS)
+  const packs = Object.keys(ORB_PACKS)
+  const length = (hours) => (hours > 24 ? `${hours / 24} ${t('daysLong')}` : `${hours} h`)
+  const pricesOf = (list, ids) => list[ids[0]].map(([hours], n) => ({ key: hours, cells: [length(hours), ...ids.map((id) => num(list[id][n][1]))] }))
+  return (
+    <>
+      <h3>{t('boosts')}</h3>
+      <Table head={[t('wk_item'), t('wk_effect')]} rows={boosts.map((id) => ({ key: id, cells: [t(`boost_${id}`), t(`boost_${id}Text`)] }))} />
+      <Table head={[t('orbs'), ...boosts.map((id) => t(`boost_${id}`))]} rows={pricesOf(ORB_BOOSTS, boosts)} />
+      <h3>{t('orb_packs')}</h3>
+      <Table head={[t('wk_item'), t('boosts')]} rows={packs.map((id) => ({ key: id, cells: [t(`pack_${id}`), PACK_BOOSTS[id].map((one) => t(`boost_${one}`)).join(', ')] }))} />
+      <Table head={[t('orbs'), ...packs.map((id) => t(`pack_${id}`))]} rows={pricesOf(ORB_PACKS, packs)} />
+      <h3>{SPHERE_NAMES[ORB_SPHERE]}</h3>
+      <Table head={[t('wk_item'), t('orbs')]} rows={ORB_SPHERES.map(([amount, cost]) => ({ key: amount, cells: [num(amount), num(cost)] }))} />
+      <h3>VIP</h3>
+      <Table head={[t('daysLong'), t('orbs')]} rows={VIP_PLANS.map(([days, cost]) => ({ key: days, cells: [days, cost] }))} />
+    </>
+  )
 }
 
 export function HumanTable() {

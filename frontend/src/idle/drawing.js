@@ -125,11 +125,10 @@ function drawStar(ctx, x, y, dot, color) {
   ctx.fillStyle = color
   put(0, 0)
 }
-const palSheetOf = (runner, species, kind) => (runner ? { ...runner.sheet, img: runner.img } : palSheet(species, kind))
 const STAR_COLORS = ['#ffd84a', '#fff7c8', '#ffb03a']
 
 // O resultado: estrelinhas se capturou; se não, a esfera parte ao meio e o Pal foge.
-// runner: { img, sheet } de quem foge, quando não é um Pal.
+// runner: a folha de quem foge (trainerSheet), quando não é um Pal.
 export function drawBurst(ctx, sheet, { x, y, caught, species, kind, boss, dir, t }, now, runner) {
   const size = sizeOf(boss)
   const middle = y - size / 2 + 4
@@ -145,7 +144,7 @@ export function drawBurst(ctx, sheet, { x, y, caught, species, kind, boss, dir, 
     ctx.restore()
     return
   }
-  const pal = palSheetOf(runner, species, kind)
+  const pal = runner ?? palSheet(species, kind)
   if (pal) {
     ctx.globalAlpha = Math.max(0, 1 - t * 1.1)
     drawActor(ctx, pal.img, pal, { x: x + (dir === 'left' ? -1 : 1) * t * 110, y, dir, moving: true, lunge: 0 }, now, boss ? 2 : 1)

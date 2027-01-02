@@ -12,8 +12,9 @@ import { BOX_TOP, SPACE, SPACES, canExpand, spaceCost, spaceLevel, spaceOf, spac
 import { MADE } from './gear/recipes.js'
 import { MOVES } from './moves.js'
 import { ORIGINAL, cleanLook, cleanNick } from './look.js'
-import { SKIN_PRICES, isSkin, loadSkins } from './skins.js'
-import { CHEST_KILLS, GOALS, chestOf, costOf, dungeonOn, foeOn, isBossFloor, loadDungeon, needOn, newDungeon } from './dungeonRules.js'
+import { LOOT_BOOST, LUCKY_BOOST, ORB_GOODS, ORB_SPHERE, SURE, VIP_AUTOMATIONS, VIP_MAX, VIP_XP, isVip, loadOrders, supplyWeek, vipAfter } from './orbRules.js'
+import { SKIN_PRICES, closetOf, isSkin, loadSkins, mayWear } from './skins.js'
+import { againCost, CHEST_KILLS, GOALS, chestOf, costOf, dungeonOn, foeOn, isBossFloor, loadDungeon, needOn, newDungeon } from './dungeonRules.js'
 import { GUEST_CATCH, LEADERS, LEADER_FOES, ORDER, loadGuests, loadLeaders, lockOf } from './leaderRules.js'
 import { createGuests, stepGuests } from './guests.js'
 import { earnedTitles, isSpecial } from './titleRules.js'
@@ -51,9 +52,10 @@ export const SPHERES = {
   ultra: { cost: 350, strength: 3.2 },
   legendary: { cost: 700, strength: 4.5 },
   ultimate: { cost: 1300, strength: 6.5 },
-  exotic: { cost: 2200, strength: 10 },
+  exotic: { strength: 10 }, // sem preço em moedas: só com Orbes (orbRules.js) ou como prêmio
 }
 export const SPHERE_IDS = Object.keys(SPHERES)
+export const COIN_SPHERES = SPHERE_IDS.filter((id) => SPHERES[id].cost)
 export const SPHERE_PACK = 5
 export const RESTOCK_MAX = 999 // maior quantidade de uma reposição
 export const TRAINERS = ['jogador', 'jogadora']
@@ -69,19 +71,12 @@ export const POTION_IDS = Object.keys(POTIONS)
 // A Poção dos pecados não cura: tira um debuff de tempo, sorteado. Por isso fica fora de POTIONS, que a automação de cura usa.
 export const SIN_POTION = 'sin'
 export const POTION_COSTS = { ...Object.fromEntries(Object.entries(POTIONS).map(([id, { cost }]) => [id, cost])), [SIN_POTION]: 50000 }
-// Cada boost à venda soma BOOST_SECONDS a um ou mais efeitos. O tempo só corre com o jogo rodando.
-export const BOOST_SECONDS = 30 * 60
+// Os boosts são vendidos por Orbes (orbRules.js) ou vêm de prêmio. O tempo só corre durante a caçada.
 export const XP_BOOST = 0.5 // +50% de XP
 export const CAPTURE_BOOST = 2 // multiplica a chance de captura
-export const BOOST_EFFECTS = ['playerXp', 'palXp', 'capture', 'champion']
+export const BOOST_EFFECTS = ['playerXp', 'palXp', 'loot', 'capture', 'lucky', 'champion']
 // O boost de quem vence a semana da Arena (colosseumRules.js), que não se compra: XP soma com o boost da loja; captura vale o maior dos dois.
 export const CHAMPION = { xp: 0.6, coins: 20, capture: 2 }
-export const BOOSTS = {
-  playerXp: { cost: 10000, gives: ['playerXp'] },
-  palXp: { cost: 10000, gives: ['palXp'] },
-  bothXp: { cost: 14000, gives: ['playerXp', 'palXp'] },
-  capture: { cost: 13000, gives: ['capture'] },
-}
 export const BODY_SECONDS = 30
 export const TEAM_MAX = 5 // contando o que está em campo
 export const BOX_MAX = SPACE.box[0] // antes de qualquer melhoria
@@ -146,11 +141,13 @@ const freeSlot = (team) => Array.from({ length: TEAM_MAX }, (_, n) => n).find((n
 // melhorias da base; space, o do depósito (storageRules.js); thief, até quando vale o debuff Ladrão, e thiefTimes, quantas vezes ele somou;
 // skins, as que a pessoa ganhou (skins.js), e a em uso é look.costume; title, o título em uso (titleRules.js); keep, as regras da Auto Coleção (keepRules.js); sold, quantos a Auto Venda já vendeu e por quanto;
 // wanted, o que já se venceu dos Procurados e até quando vale a recompensa (wantedRules.js); camps, os Acampamentos (campRules.js);
-// areas, quantos já foram derrotados, capturados e vistos em cada área (huntRules.js).
+// areas, quantos já foram derrotados, capturados e vistos em cada área (huntRules.js);
+// orders, quantas vezes cada item da loja de Orbes foi comprado, supply, a última semana do pacote semanal, e vip, até quando ele vale (orbRules.js);
+// sure, a garantia do boost de Lucky: há quantos segundos dele nenhum aparece (time) e quantas vezes ela já pagou (n).
 // No depósito (box), kept separa a coleção da caixa. A equipe sempre conta como coleção.
 const SEEN_RANGE = 360 // distância em que o selvagem já aparece na tela, mesmo em celular
 function newSave() {
-  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, orbs: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: { playerXp: 0, palXp: 0, capture: 0, champion: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, gift: newGift(), dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, thiefTimes: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '', wanted: newWanted(), camps: {} }
+  return { active: null, hunt: HUNT_IDS[0], coins: STARTER_COINS, doge: 0, orbs: 0, orders: {}, supply: 0, vip: 0, trainer: TRAINERS[0], nick: '', look: ORIGINAL, tour: false, level: 1, xp: 0, sphere: 'pal', spheres: { pal: STARTER_SPHERES }, potions: {}, boosts: Object.fromEntries(BOOST_EFFECTS.map((id) => [id, 0])), sure: { time: 0, n: 0 }, defeated: 0, autoKeep: false, autoSell: false, autoTravel: false, autoReturn: false, areas: {}, keep: newKeep(), sold: { n: 0, coins: 0 }, auto: false, restock: false, restockAmount: 5, base: false, at: null, restockPotion: false, potionAmount: 5, autoPotion: false, potion: 'small', potionAt: 50, team: [], box: [], caught: {}, seen: {}, lucky: {}, predators: {}, tower: 0, bossAt: {}, giftId: 0, tokens: 0, eggs: {}, nests: [null], effigies: {}, statue: {}, bless: newBless(), ritual: newRitual(), missions: { day: 0, week: 0, count: {}, done: {} }, gift: newGift(), dungeon: newDungeon(), leaders: {}, guests: {}, arena: {}, guard: {}, fort: {}, raidTold: false, space: {}, thief: 0, thiefTimes: 0, gear: {}, newGear: [], worn: {}, mats: {}, skins: [], title: '', wanted: newWanted(), camps: {} }
 }
 
 // Antes havia um registro por espécie, com a conta de capturas. Vira um Pal com aquele nível e os
@@ -251,8 +248,12 @@ function loadSave(storage, now, random) {
   save.trainer = TRAINERS.find((id) => id === raw.trainer) ?? TRAINERS[0]
   save.nick = cleanNick(raw.nick)
   save.skins = loadSkins(raw.skins)
+  save.orders = loadOrders(raw.orders)
+  save.supply = int(raw.supply, 0, 1e6, 0)
+  save.vip = int(raw.vip, 0, now + VIP_MAX, 0)
+  save.sure = { time: int(raw.sure?.time, 0, SURE.seconds, 0), n: int(raw.sure?.n, 0, 1e6, 0) }
   save.look = cleanLook(raw.look)
-  if (!save.skins.includes(save.look.costume)) delete save.look.costume
+  if (!mayWear(save, now, save.look.costume)) delete save.look.costume
   for (const id of BOOST_EFFECTS) save.boosts[id] = int(raw.boosts?.[id], 0, 1e12, 0) // sem limite: comprar mais só soma tempo
   save.defeated = int(raw.defeated, 0, 1e9, 0)
   for (const key of AUTOMATIONS) save[key] = raw[key] === true
@@ -355,6 +356,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   let inbox = [] // presentes recebidos que a pessoa ainda não viu; só em memória
   let omen = null // o que a roleta do Sacrifício deu, para avisar só quando ela parar: { at, key, value, before }
   // Os efeitos do Sacrifício que já apareceram: enquanto a roleta gira, os de antes dela (before), para o tempo não entregar o resultado.
+  // Sem o VIP, as automações dele ficam como a pessoa deixou, mas paradas.
+  const needsVip = (key) => VIP_AUTOMATIONS.includes(key) && !isVip(save, now())
+  const runs = (key) => save[key] && !needsVip(key)
   const ritual = () => (omen && omen.at > now() ? omen.before : save.ritual)
   // Os debuffs de tempo. O frio e o calor não entram: passam ao sair do lugar.
   const debuffs = () => [ritualLeft(ritual(), 'fright', now()) > 0 && 'fright', save.thief > now() && 'thief'].filter(Boolean)
@@ -383,7 +387,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   const lifeMax = (p) => lifeOf(p, bonus)
 
   // Os bônus de tempo que estão valendo: quando isto muda, bonus tem de ser refeito.
-  const timed = () => [ritualLeft(ritual(), 'butcher', now()) > 0, bountyLeft(save.wanted, now()) > 0, fightPlace(), ...eventsOn().map(({ id }) => id)].join()
+  const timed = () => [isVip(save, now()), ritualLeft(ritual(), 'butcher', now()) > 0, bountyLeft(save.wanted, now()) > 0, fightPlace(), ...eventsOn().map(({ id }) => id)].join()
   let counted = timed()
 
   function tellOmen() {
@@ -395,6 +399,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   function redress() {
     bonus = allBonuses()
     counted = timed()
+    if (save.look.costume && !mayWear(save, now(), save.look.costume)) save.look = { ...save.look, costume: undefined } // o VIP acabou
     dressed = dress()
     const fit = (p) => (p.hp > lifeMax(p) ? { ...p, hp: lifeMax(p) } : p)
     save.team = save.team.map(fit)
@@ -531,6 +536,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       today,
       left: timeLeft(now()).daily,
       used: dungeon.day === today,
+      again: dungeon.day === today ? againCost(dungeon.again + 1) : 0, // Dogecoins da próxima entrada
       run: going && { ...going, kills: Math.floor((going.kills * needOn(going.day, going.floor)) / needHere()), time: Math.floor(going.time), need: needOn(going.day, going.floor), id: dungeonOn(going.day), bosses: wilds.filter((w) => w.boss && !w.dead).map(({ id, species, level, hp, maxHp: max }) => ({ id, species, level, ...bossLife({ hp, maxHp: max }) })) },
     }
   }
@@ -626,7 +632,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (hero.hp <= 0) return 'swapFainted'
     if (which === 'dungeon') {
       if (!GOALS.includes(n)) return 'foeLocked'
-      if (save.dungeon.day === claimDayOf(now())) return 'dungeonUsed'
+      if (save.dungeon.day === claimDayOf(now()) && save.doge < againCost(save.dungeon.again + 1)) return 'dungeonDoge'
       if (save.tokens < costOf(n)) return 'dungeonTokens'
       return save.base ? null : 'dungeonFromBase'
     }
@@ -647,7 +653,11 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       return
     }
     save.tokens -= costOf(n)
-    save.dungeon.day = claimDayOf(now())
+    const today = claimDayOf(now())
+    if (save.dungeon.day === today) { // entrar de novo no mesmo dia custa Dogecoins
+      save.dungeon.again += 1
+      save.doge -= againCost(save.dungeon.again)
+    } else Object.assign(save.dungeon, { day: today, again: 0 })
     save.dungeon.run = { day: party?.day ?? save.dungeon.day, goal: n, floor: 1, kills: 0, time: 0 }
     loot = []
     save.base = false
@@ -659,6 +669,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     const life = battle && bossLife(wilds[0] ?? { hp: 0, maxHp: 1 })
     snapshot = {
       ...save,
+      ...Object.fromEntries(VIP_AUTOMATIONS.map((key) => [key, runs(key)])), // a tela mostra as que estão valendo
       bless: { ...save.bless, left: Math.max(0, Math.ceil((save.bless.until - now()) / 1000)), cost: costNow(save.bless, now()) },
       ritual: Object.fromEntries(['fright', 'butcher'].map((id) => [id, Math.ceil(ritualLeft(ritual(), id, now()) / 1000)])), // segundos
       nests,
@@ -667,6 +678,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       thiefLoss: thiefLoss({ until: save.thief, times: save.thiefTimes }, now()),
       thiefLeft: Math.max(0, Math.ceil((save.thief - now()) / 1000)),
       unguarded: needsGuard(save),
+      vipLeft: Math.max(0, Math.ceil((save.vip - now()) / 1000)), // segundos
+      closet: closetOf(save, now()), // as skins que dá para vestir agora
+      supplyReady: save.supply < supplyWeek(now()),
       gift: giftState(),
       raidsOpen: save.level >= RAID_LEVEL && !save.raidTold, // acabou de chegar ao nível das invasões
       eggsReady: nests.filter((nest) => nest?.left === 0).length,
@@ -858,14 +872,14 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (endless) return
     enterBase()
     rescued = true
-    returnIn = save.autoReturn ? RETURN_SECONDS : 0
+    returnIn = runs('autoReturn') ? RETURN_SECONDS : 0
     say('teamDown', save.trainer)
     persist()
   }
 
   // De volta depois de todos desmaiarem: para a melhor área, com a Caçada automática ligada, ou para a mesma.
   function goBack() {
-    const best = save.autoTravel ? nextHunt(rankHunts(fighter(), about()), save.hunt) : null
+    const best = runs('autoTravel') ? nextHunt(rankHunts(fighter(), about()), save.hunt) : null
     checkIn = HUNT_CHECK
     if (best) say('autoMoved', save.trainer, best)
     enterHunt(best ?? save.hunt)
@@ -921,10 +935,11 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
     const species = ids[random() < rareShare(ids[1]) ? 1 : 0]
     const level = from + Math.floor(random() * (top - from + 1))
-    const lucky = SPECIES[species].floor[2] > 0 && random() < LUCKY.chance * (1 + extra.lucky / 100)
+    const lucky = SPECIES[species].floor[2] > 0 && random() < LUCKY.chance * (1 + extra.lucky / 100) * (save.boosts.lucky > 0 ? LUCKY_BOOST : 1)
     wilds.push({ ...makeWild({ species, level, ...hunted, ...(lucky && { kind: 'lucky', reward: tier * LUCKY.reward }) }), ...edgePoint() })
     if (lucky) {
       session.luckySeen += 1
+      save.sure.time = 0
       say('luckySeen', species)
     }
   }
@@ -1226,12 +1241,15 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
 
   const setNest = (slot, nest) => { save.nests = save.nests.map((old, n) => (n === slot ? nest : old)) }
 
+  // O boost de Loot não vale para os chefes.
+  const lootTimes = () => (save.boosts.loot > 0 ? 1 + LOOT_BOOST : 1)
+
   // O que o selvagem deixa além das moedas.
   function dropLoot(wild) {
     if (battle && (battle.foe.leader !== undefined || battle.foe.wanted !== undefined)) return // o parceiro de um líder e o procurado não deixam nada: os prêmios já são outros
     const stolen = thiefLoss({ until: save.thief, times: save.thiefTimes }, now())
     const kept = (list) => (stolen > 0 ? list.filter(() => random() * 100 >= stolen) : list)
-    const from = { ...wild, hunt: battle || run() ? undefined : save.hunt, loot: bonus.loot, random }
+    const from = { ...wild, hunt: battle || run() ? undefined : save.hunt, loot: wild.boss ? bonus.loot : ((1 + bonus.loot / 100) * lootTimes() - 1) * 100, random }
     kept(wildMaterials(from)).forEach(({ id, amount }, n) => {
       addMaterial(id, amount)
       battle?.spoils.items.push({ kind: 'material', id, amount })
@@ -1249,7 +1267,16 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
   }
 
-  const boostedXp = (boost) => 1 + (save.boosts[boost] > 0 ? XP_BOOST : 0) + (save.boosts.champion > 0 ? CHAMPION.xp : 0)
+  // A garantia do boost de Lucky: cada hora dele sem aparecer nenhum dá esferas.
+  function sureStep(dt) {
+    save.sure.time += dt
+    if (save.sure.time < SURE.seconds) return
+    save.sure = { time: 0, n: save.sure.n + 1 }
+    receiveItem({ kind: 'sphere', id: ORB_SPHERE, amount: SURE.amount })
+    say('luckySure', save.trainer, SURE.amount)
+  }
+
+  const boostedXp = (boost) => (1 + (save.boosts[boost] > 0 ? XP_BOOST : 0) + (save.boosts.champion > 0 ? CHAMPION.xp : 0)) * (isVip(save, now()) ? 1 + VIP_XP : 1)
 
   function defeat(wild) {
     wild.hp = 0
@@ -1267,7 +1294,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     }
     dropLoot(wild)
     const prize = wild.reward * rarityBonus(wild.species)
-    const coins = Math.round(coinsOf(wild.level) * prize * (1 + (bonus.coins + (save.boosts.champion > 0 ? CHAMPION.coins * (1 + extra.coins / 100) : 0)) / 100))
+    const coins = Math.round(coinsOf(wild.level) * prize * (1 + (bonus.coins + (save.boosts.champion > 0 ? CHAMPION.coins * (1 + extra.coins / 100) : 0)) / 100) * (wild.boss ? 1 : lootTimes()))
     save.coins += coins
     session.coins += coins
     session.xp += Math.round(xpOf(wild.level) * prize)
@@ -1522,14 +1549,14 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     if (kind === 'lucky' && !ready) save.lucky[species] = (save.lucky[species] ?? 0) + 1
     const caught = { id: nextId++, species, level, xp, iv, born, ...(plus && { plus }), ...(kind === 'lucky' && { kind }) }
     const how = { boss, fresh: before === 0 }
-    const chosen = !gift && save.autoKeep && keepsPal(caught, save.keep, how)
+    const chosen = !gift && runs('autoKeep') && keepsPal(caught, save.keep, how)
     if (gift || chosen || isHuman(species)) caught.kept = true // humano vai para a coleção, e só sai se a pessoa quiser
     const stored = gift ? news : chosen ? 'autoKept' : 'stored'
     caught.hp = lifeMax(caught)
     if (save.team.length < TEAM_MAX) {
       save.team = bySlot([...save.team, { ...caught, slot: freeSlot(save.team) }])
       say(gift ? news : 'captured', species)
-    } else if (save.autoSell && !caught.kept && autoSells(caught, how)) {
+    } else if (runs('autoSell') && !caught.kept && autoSells(caught, how)) {
       const coins = valueOf(caught)
       save.coins = Math.min(1e12, save.coins + coins)
       save.sold = { n: save.sold.n + 1, coins: save.sold.coins + coins }
@@ -1558,7 +1585,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   }
 
   function buySpheres(id) {
-    if (!Object.hasOwn(SPHERES, id)) return false
+    if (!COIN_SPHERES.includes(id)) return false
     const cost = SPHERES[id].cost * SPHERE_PACK
     if (save.coins < cost) return false
     save.coins -= cost
@@ -1566,8 +1593,9 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     return true
   }
 
-  // Só entra quando a esfera ativa acaba. Compra a quantidade pedida, ou o que o dinheiro der.
+  // Só entra quando a esfera ativa acaba. Compra a quantidade pedida, ou o que o dinheiro der. A que não se vende por moedas não é reposta.
   function restock() {
+    if (!COIN_SPHERES.includes(save.sphere)) return
     const { cost } = SPHERES[save.sphere]
     const amount = Math.min(save.restockAmount, Math.floor(save.coins / cost))
     save.coins -= amount * cost
@@ -1603,13 +1631,6 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
   function sell(key, amount) {
     dropGear(key, amount)
     save.coins = Math.min(1e12, save.coins + priceOf(key) * amount)
-  }
-
-  function buyBoost(id) {
-    if (!Object.hasOwn(BOOSTS, id) || save.coins < BOOSTS[id].cost) return false
-    save.coins -= BOOSTS[id].cost
-    for (const effect of BOOSTS[id].gives) save.boosts[effect] += BOOST_SECONDS
-    return true
   }
 
   const speciesOf = (id) => [...save.team, ...save.box].find((p) => p.id === id)?.species
@@ -1663,6 +1684,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     clockTime += dt
     session.seconds += dt
     baseLock = Math.max(0, baseLock - dt)
+    if (save.boosts.lucky > 0) sureStep(dt)
     for (const id of BOOST_EFFECTS) save.boosts[id] = Math.max(0, save.boosts[id] - dt / (1 + bonus.boost / 100))
     spawnIn -= dt
     if (battle) battleStep(dt)
@@ -1684,10 +1706,10 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     wilds.forEach(notice)
     spread()
     // Contra um chefe a esfera é escolha do jogador: a captura automática fica parada.
-    if (save.auto && !battle && throws.every((t) => t.t >= 1)) launch(freeBodies()[0])
-    if (save.restock && !save.spheres[save.sphere]) restock()
+    if (runs('auto') && !battle && throws.every((t) => t.t >= 1)) launch(freeBodies()[0])
+    if (runs('restock') && !save.spheres[save.sphere]) restock()
     if (save.restockPotion && !save.potions[save.potion]) restockPotion()
-    if (save.autoTravel && !battle && !run()) travelStep(dt)
+    if (runs('autoTravel') && !battle && !run()) travelStep(dt)
     throws.forEach((t) => {
       if (t.t >= 1) t.spin += dt
       else t.t = Math.min(1, t.t + dt / 0.5)
@@ -1827,17 +1849,44 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     },
     buySkin(id) {
       const price = SKIN_PRICES[id]
-      if (!price || save.skins.includes(id) || save.orbs < price) return
-      save.orbs -= price
+      if (!price || save.skins.includes(id) || save[price.coin] < price.cost) return
+      save[price.coin] -= price.cost
       save.skins = loadSkins([...save.skins, id])
       commit()
     },
+    // A loja de Orbes (orbRules.js). Devolve se comprou.
+    buyGood(id) {
+      const good = Object.hasOwn(ORB_GOODS, id) ? ORB_GOODS[id] : null
+      if (!good || save.orbs < good.cost || (good.weekly && save.supply >= supplyWeek(now()))) return false
+      save.orbs -= good.cost
+      save.orders = { ...save.orders, [id]: (save.orders[id] ?? 0) + 1 }
+      if (good.weekly) save.supply = supplyWeek(now())
+      if (good.days) {
+        save.vip = vipAfter(save.vip, good.days, now())
+        if (save.autoReturn && rescued && save.base && returnIn === 0) returnIn = RETURN_SECONDS // o Voltar à caçada, que estava parado, retoma
+      }
+      good.items?.forEach(receiveItem)
+      redress()
+      commit()
+      return true
+    },
     // A skin em uso. Vazio, nenhuma: volta a aparecer a roupa vestida.
     setSkin(id) {
-      if (id && !save.skins.includes(id)) return
+      if (id && !mayWear(save, now(), id)) return
       const look = { ...save.look, costume: id }
       if (!id) delete look.costume
       save.look = look
+      redress()
+      commit()
+    },
+    // Com a skin, quais peças aparecem por cima dela (OVER, em look.js), e se alguma aparece. Só o desenho muda.
+    setOver(parts) {
+      save.look = cleanLook({ ...save.look, over: parts.join('_') || 'none' })
+      redress()
+      commit()
+    },
+    setBare(bare) {
+      save.look = cleanLook({ ...save.look, bare: bare ? 'yes' : undefined })
       redress()
       commit()
     },
@@ -2217,7 +2266,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
     setHunt(id) {
       if (!save.active || run() || !Object.hasOwn(HUNTS, id) || (id === save.hunt && !save.base && !battle) || save.level < HUNTS[id].minLevel) return
       // Quem escolhe uma área quer ficar nela.
-      if (save.autoTravel && id !== save.hunt) {
+      if (runs('autoTravel') && id !== save.hunt) {
         save.autoTravel = false
         say('autoTravelOff', save.trainer)
       }
@@ -2272,9 +2321,6 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       Object.assign(save, { potion, potionAt: at })
       commit()
     },
-    buyBoost(id) {
-      if (buyBoost(id)) commit()
-    },
     // Quantas esferas a reposição compra de cada vez.
     setRestockAmount(n) {
       if (!Number.isInteger(n) || n < 1 || n > RESTOCK_MAX) return
@@ -2305,7 +2351,7 @@ export function createEngine({ storage, random = Math.random, now = Date.now, en
       commit()
     },
     toggle(key) {
-      if (!AUTOMATIONS.includes(key)) return
+      if (!AUTOMATIONS.includes(key) || needsVip(key)) return
       save[key] = !save[key]
       if (key === 'autoReturn') returnIn = save.autoReturn && rescued && save.base ? RETURN_SECONDS : 0
       if (key === 'autoTravel') {

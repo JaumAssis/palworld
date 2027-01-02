@@ -92,7 +92,11 @@ function createVoteRouter(db) {
 function createVotes(db) {
   const nextOf = db.prepare('SELECT MAX(next_at) FROM idle_votes WHERE player_id = ?').pluck();
   const waitingOf = db.prepare('SELECT COUNT(*) FROM idle_votes WHERE player_id = ? AND waiting = 1').pluck();
+  const votesOf = db.prepare('SELECT COUNT(*) FROM idle_votes WHERE player_id = ?').pluck();
+  const prizesOf = db.prepare("SELECT COUNT(*) FROM idle_gifts WHERE player_id = ? AND source = 'votePrize'").pluck();
   return {
+    // Para a janela do voto, só os da própria pessoa. Os registros duram 180 dias (schema.js), e a conta também.
+    totalsOf: (playerId) => ({ votes: votesOf.get(playerId), orbs: prizesOf.get(playerId) * PRIZE[0].amount }),
     nextFor: (playerId) => (readKey() ? nextOf.get(playerId) ?? 0 : null),
     countFor: (playerId) => waitingOf.get(playerId) // votos já contados para o próximo prêmio
   };

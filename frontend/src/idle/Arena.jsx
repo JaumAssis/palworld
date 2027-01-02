@@ -172,14 +172,16 @@ function LastDuels({ duels }) {
 }
 
 // O que acontece quando a fila acha alguém, e se ela continua sozinha depois.
-function QueueOptions({ duels, empty }) {
+function QueueOptions({ duels, empty, vip }) {
   const { t } = useIdleText()
   const { duelAuto, duelScreen } = useSettings()
+  const why = !duelAuto && (empty ? 'arena_empty' : !vip && 'autoVip') // por que não dá para ligar
   return (
     <div className="ph-seek-options">
       <div>
         <span>{t('autoQueue')}</span>
-        <button className="ph-switch" role="switch" aria-checked={duelAuto} aria-label={t('autoQueue')} disabled={empty && !duelAuto} title={t(empty && !duelAuto ? 'arena_empty' : 'tipAutoQueue')} onClick={() => duels.setAuto(!duelAuto)}><i />{t(duelAuto ? 'on' : 'off')}</button>
+        <button className="ph-switch" role="switch" aria-checked={duelAuto} aria-label={t('autoQueue')} disabled={Boolean(why)} title={t(why || 'tipAutoQueue')} onClick={() => duels.setAuto(!duelAuto)}><i />{t(duelAuto ? 'on' : 'off')}</button>
+        {!vip && <small>{t('autoVip')}</small>}
       </div>
       <div role="group" aria-label={t('whenFound')}>
         <span>{t('whenFound')}</span>
@@ -191,7 +193,7 @@ function QueueOptions({ duels, empty }) {
 }
 
 // O botão de procurar, ou há quanto tempo está procurando.
-function Search({ duels, duel: { phase, message, busy, seconds, count, news }, rating, empty }) {
+function Search({ duels, duel: { phase, message, busy, seconds, count, news }, rating, empty, vip }) {
   const { t } = useIdleText()
   const { duelAuto } = useSettings()
   const queued = phase === 'queue'
@@ -217,7 +219,7 @@ function Search({ duels, duel: { phase, message, busy, seconds, count, news }, r
           <small>{t('arenaRules')}</small>
         </>
       )}
-      <QueueOptions duels={duels} empty={empty} />
+      <QueueOptions duels={duels} empty={empty} vip={vip} />
     </section>
   )
 }
@@ -247,7 +249,7 @@ export default function Arena({ engine, game, onWatch, duels, duel }) {
         <Formation engine={engine} game={game} />
       </div>
       <div>
-        <Search duels={duels} duel={duel} rating={data?.rating} empty={team.length === 0} />
+        <Search duels={duels} duel={duel} rating={data?.rating} empty={team.length === 0} vip={game.vipLeft > 0} />
         {data && <Ranking data={data} nick={mine} onReload={reload} />}
         {data && <LastDuels duels={data.duels} />}
         <p className="ph-note">{t('arenaPrivacy')}</p>

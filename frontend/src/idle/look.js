@@ -1,5 +1,12 @@
 import { isSkin } from './skins.js'
 
+// As peças que podem aparecer com uma skin. look.over guarda as escolhidas, juntas por _, e look.bare as desliga todas sem esquecer a escolha.
+// Sem over, aparecem as de sempre: a arma e a barreira do escudo.
+export const OVER = ['head', 'body', 'weapon', 'shield', 'neck']
+const FIRST = ['weapon', 'shield']
+export const chosenOver = ({ over }) => (typeof over === 'string' ? OVER.filter((part) => over.split('_').includes(part)) : FIRST)
+export const shownOver = (look) => (look.bare ? [] : chosenOver(look))
+
 // Aparência do jogador: troca as cores originais do sprite por outra paleta, sem criar arquivo novo.
 // Aqui não há DOM: recolor() recebe os pixels prontos (ver sprites.js).
 
@@ -65,7 +72,12 @@ export function cleanLook(raw) {
     const id = raw?.[part]
     return [part, typeof id === 'string' && Object.hasOwn(COLORS[part], id) ? id : 'original']
   }))
-  return isSkin(raw?.costume) ? { ...colors, costume: raw.costume } : colors
+  return {
+    ...colors,
+    ...(isSkin(raw?.costume) && { costume: raw.costume }),
+    ...(typeof raw?.over === 'string' && { over: chosenOver(raw).join('_') || 'none' }),
+    ...(raw?.bare === 'yes' && { bare: 'yes' }),
+  }
 }
 
 export const NICK_MAX = 16

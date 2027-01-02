@@ -4,9 +4,12 @@ const firstAdmin = require('./firstAdmin');
 const { cleanNick, nickKey } = require('./nicks');
 
 const KEEP_DAYS = 180; // depois disso o histórico do admin, os presentes já entregues, os pedidos de suporte respondidos e os convites sem resposta são apagados (LGPD: guardar só o necessário)
+const ORDER_YEARS = 5; // as compras pagas
+const OPEN_DAYS = 30; // e as que ninguém pagou
 const RAID_DAYS = 30; // o mesmo para o histórico das invasões e das partidas do PvP, que citam o nickname de outra pessoa; igual a HISTORY_DAYS de raidRules.js
 
 function prepareSchema(db) {
+  const hadFeats = db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'idle_feats'").get();
   db.exec(`
     CREATE TABLE IF NOT EXISTS idle_saves (
       player_id INTEGER PRIMARY KEY,
@@ -146,6 +149,13 @@ function prepareSchema(db) {
       player_id INTEGER NOT NULL,
       points INTEGER NOT NULL
     );
+    -- Vitórias que dão skin (feats.js): semanas da Arena em 1º lugar (champion) e vitórias no PvP com o time todo de um elemento. Ficam para sempre.
+    CREATE TABLE IF NOT EXISTS idle_feats (
+      player_id INTEGER NOT NULL,
+      skin TEXT NOT NULL,
+      wins INTEGER NOT NULL,
+      PRIMARY KEY (player_id, skin)
+    );
     -- Guildas (guilds.js). name_key e tag_key: sem acento, maiúscula nem espaço, para não haver duas iguais.
     CREATE TABLE IF NOT EXISTS idle_guilds (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -233,6 +243,21 @@ function prepareSchema(db) {
       ends_at INTEGER,                   -- em ms; NULL fica sempre ativo
       admin TEXT NOT NULL
     );
+    -- Compras de Orbes (pay.js). De quem pagou, só a conta do jogo: nome, CPF e banco ficam com o Mercado Pago. Datas em ms.
+    -- As pagas ficam por ORDER_YEARS, por causa do imposto e de devoluções, mesmo que a conta seja reiniciada.
+    CREATE TABLE IF NOT EXISTS idle_orders (
+      id TEXT PRIMARY KEY,        -- sorteado; é o external_reference do Mercado Pago
+      player_id INTEGER NOT NULL,
+      orbs INTEGER NOT NULL,
+      cents INTEGER NOT NULL,     -- o preço, em centavos
+      status TEXT NOT NULL,       -- open | paid | refunding | refunded
+      payment_id TEXT UNIQUE,     -- um pagamento entrega uma vez só
+      gift_id INTEGER,            -- o presente que levou os Orbes
+      url TEXT,                   -- a página de pagamento, enquanto está aberto
+      at INTEGER NOT NULL,        -- quando pediu e aceitou os Termos
+      paid_at INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS idx_idle_orders_player ON idle_orders(player_id, at);
     CREATE INDEX IF NOT EXISTS idx_idle_bonuses ON idle_bonuses(ends_at);
     -- O que cada conta ainda pode ganhar (guard.js) e quantas gravações foram recusadas. Some quando a conta é reiniciada.
     CREATE TABLE IF NOT EXISTS idle_guard (
@@ -290,6 +315,8 @@ function prepareSchema(db) {
   }
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_arena') WHERE name = 'thief_times'").get()) db.exec('ALTER TABLE idle_arena ADD COLUMN thief_times INTEGER NOT NULL DEFAULT 0');
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_titles') WHERE name = 'icon'").get()) db.exec("ALTER TABLE idle_titles ADD COLUMN icon TEXT NOT NULL DEFAULT ''");
+  // Quem já tinha vencido semanas da Arena antes de haver a conta começa com as que ainda estavam guardadas.
+  if (!hadFeats) db.exec("INSERT INTO idle_feats (player_id, skin, wins) SELECT player_id, 'champion', COUNT(*) FROM idle_colosseum_winners GROUP BY player_id");
   // De onde veio cada item da fila: '' é presente do admin; os outros, da Invasão (arena.js), do Mercado (market.js) e da guilda (guilds.js).
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_gifts') WHERE name = 'source'").get()) db.exec("ALTER TABLE idle_gifts ADD COLUMN source TEXT NOT NULL DEFAULT ''");
   db.prepare("DELETE FROM idle_gifts WHERE source <> '' AND delivered_at < datetime('now', ?)").run(`-${RAID_DAYS} days`);
@@ -297,6 +324,8 @@ function prepareSchema(db) {
   db.prepare(`DELETE FROM idle_admin_log WHERE created_at < datetime('now', ?)`).run(`-${KEEP_DAYS} days`);
   // 1: o voto ainda espera outro para completar um Orbe (idlehub.js). Os de antes já foram pagos.
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_votes') WHERE name = 'waiting'").get()) db.exec('ALTER TABLE idle_votes ADD COLUMN waiting INTEGER NOT NULL DEFAULT 0');
+  const ago = (days) => Date.now() - days * 24 * 60 * 60 * 1000;
+  db.prepare("DELETE FROM idle_orders WHERE (status = 'open' AND at < ?) OR at < ?").run(ago(OPEN_DAYS), ago(ORDER_YEARS * 366));
   db.prepare('DELETE FROM idle_votes WHERE at < ?').run(Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000);
   // Onde o bônus vale (bonuses.js): '' é em todo lugar.
   if (!db.prepare("SELECT 1 FROM pragma_table_info('idle_bonuses') WHERE name = 'places'").get()) db.exec("ALTER TABLE idle_bonuses ADD COLUMN places TEXT NOT NULL DEFAULT ''");

@@ -196,6 +196,8 @@ try {
   const guard = require('./idle/guard').createGuard(idleDb);
   const idleRouter = createIdleRouter(idleDb, guard);
   app.use('/api/idle', idleRouter);
+  app.use('/api/mercadopago', idleRouter.payNotice); // avisos de pagamento (backend/idle/pay.js)
+  idleRouter.payWatch();
   attachGuild = idleRouter.attachGuild;
   idleTagOf = idleRouter.tagOf;
   idleBanOf = createBanCheck(idleDb);

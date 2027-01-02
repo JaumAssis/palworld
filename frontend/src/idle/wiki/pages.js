@@ -19,8 +19,8 @@ export const PAGES = {
 No Palidle os seus Pals caçam **sozinhos** enquanto a aba está aberta. Você escolhe onde caçar, quem luta e o que fazer com o que ganhou. O seu primeiro Pal já começa no nível {starterLevel}, e você começa com {starterCoins} moedas e {starterSpheres} Pal Spheres.
 ## Faça nesta ordem
 1. **Capture até ter {team} Pals.** Clique em um Pal derrotado para jogar uma esfera. Até a sua captura de número {newUntil}, a chance é {newTimes} vezes maior. Veja [[catch|Captura]].
-2. **Ligue as Automações** no celular. Com "Esfera" e "Repor esferas" ligadas, o jogo captura sozinho. Veja [[automations|Automações]].
-3. **Compre poções** na Loja e ligue "Usar poção". Os Pals não se curam sozinhos.
+2. **Compre poções** na Loja e ligue "Usar poção" e "Repor poções" no celular. Os Pals não se curam sozinhos. Veja [[automations|Automações]].
+3. **Não deixe as esferas acabarem.** Elas estão na [[shop|Loja]]. Com o VIP, o jogo joga e repõe as esferas por você.
 4. **Mude de área sempre que abrir uma nova.** Quem libera as áreas é o **seu** nível, e não o do Pal. Veja [[areas|Áreas]].
 5. **Leve o elemento certo.** O Mapa mostra o que funciona em cada área. Veja [[elements|Elementos]].
 6. **Faça as missões do dia.** Elas dão as [[money|Fichas de chefe]], que você usa mais para a frente. Veja [[missions|Missões]].
@@ -31,8 +31,8 @@ A página [[plan|O que fazer em cada nível]] mostra o próximo objetivo. Se um 
 In Palidle your Pals hunt **on their own** while the tab is open. You choose where to hunt, who fights and what to do with what you earn. Your first Pal already starts at level {starterLevel}, and you start with {starterCoins} coins and {starterSpheres} Pal Spheres.
 ## Do it in this order
 1. **Capture until you have {team} Pals.** Click a defeated Pal to throw a sphere. Up to your capture number {newUntil}, the chance is {newTimes} times higher. See [[catch|Capturing]].
-2. **Turn on Automations** on the phone. With "Sphere" and "Restock spheres" on, the game captures by itself. See [[automations|Automations]].
-3. **Buy potions** in the Shop and turn on "Use potion". Pals do not heal on their own.
+2. **Buy potions** in the Shop and turn on "Use potion" and "Restock potions" on the phone. Pals do not heal on their own. See [[automations|Automations]].
+3. **Do not run out of spheres.** They are in the [[shop|Shop]]. With VIP, the game throws and restocks the spheres for you.
 4. **Change areas whenever a new one opens.** Areas are unlocked by **your** level, not the Pal's. See [[areas|Areas]].
 5. **Bring the right element.** The Map shows what works in each area. See [[elements|Elements]].
 6. **Do the daily missions.** They give the [[money|Boss tokens]] you will use later on. See [[missions|Missions]].
@@ -50,7 +50,7 @@ O nível que conta aqui é o **do seu personagem**, no painel da esquerda.
 ## A partir do nível {towerLevel}
 - Comece a [[tower|Torre]]. São {floors} andares, não gasta ficha, e a primeira vitória em cada um paga {firstClear} vezes mais.
 - Enfrente os [[leaders|Líderes]], a partir do nível {leaderLevel}. Também não gastam ficha.
-- Entre nas [[dungeon|Masmorras]] uma vez por dia. A descida mais curta custa {costMin} ficha, e o primeiro chefe é de nível {caveBoss}.
+- Entre nas [[dungeon|Masmorras]] todo dia. A descida mais curta custa {costMin} ficha, e o primeiro chefe é de nível {caveBoss}.
 - Junte materiais e faça peças na [[crafting|Criação]].
 ## A partir do nível {bossLevel}
 - Os [[boss|Bosses]] abrem um a um. Cada luta gasta 1 ficha. Dali saem os lendários e peças que não caem em outro lugar.
@@ -71,7 +71,7 @@ The level that counts here is **your character's**, in the left panel.
 ## From level {towerLevel}
 - Start the [[tower|Tower]]. It has {floors} floors, costs no token, and the first win on each pays {firstClear} times more.
 - Face the [[leaders|Leaders]], from level {leaderLevel} on. They cost no token either.
-- Enter the [[dungeon|Dungeons]] once a day. The shortest descent costs {costMin} token, and the first boss is level {caveBoss}.
+- Enter the [[dungeon|Dungeons]] every day. The shortest descent costs {costMin} token, and the first boss is level {caveBoss}.
 - Gather materials and make pieces at [[crafting|Crafting]].
 ## From level {bossLevel}
 - The [[boss|Bosses]] open one by one. Each fight costs 1 token. That is where the legendaries come from, and pieces that drop nowhere else.
@@ -88,7 +88,7 @@ The level that counts here is **your character's**, in the left panel.
     pt: ['Onde fica cada coisa', `
 ## Em cima
 - **Presente:** o [[missions|presente diário]]. O número avisa que o de hoje está pronto.
-- **Vote e Ganhe:** abre a votação do jogo, no site IdleHub, em outra aba. A cada 2 votos, você ganha um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
+- **Vote e Ganhe:** abre a janela que explica o voto, com o que falta para o próximo prêmio e o botão que leva ao site IdleHub, em outra aba. A cada 2 votos, você ganha um [[money|Orbe de Dragão Valioso]]. O número 1 avisa que você já pode votar; depois do voto, o botão mostra quanto falta para o próximo.
 - **Mapa do tesouro:** as suas [[missions|Missões]]. O número avisa quantos prêmios estão prontos.
 - **Jetragon e Anubis:** atalhos para o Bless e para a estátua. O número avisa que há algo a fazer.
 - **Exclamação:** as novidades de cada atualização.
@@ -109,7 +109,7 @@ The level that counts here is **your character's**, in the left panel.
 - Os quadradinhos embaixo são os [[moves|golpes]] do Pal em campo.
 ## Embaixo: o menu
 - **Base:** cura o time e abre o depósito, o armário, a incubadora e a bancada. Veja [[base|Base]].
-- **Palpédia:** os Pals que você já viu e capturou.
+- **Palpédia:** os Pals que você já viu e capturou, por ilha ou todos de uma vez, com busca. Os [[humans|humanos]], os [[wanted|Procurados]], as [[camps|facções]] e os [[leaders|Líderes]] também aparecem, só como informação.
 - **Mapa:** troca de área.
 - **Inventário:** as suas esferas, poções e [[materials|recursos]], a caixa, a coleção, a incubadora, as [[skins|skins]], o Sacrifício, o Bless e a estátua de Anubis.
 - **Wiki:** esta aqui.
@@ -127,7 +127,7 @@ No navegador de um celular a tela é outra, e o progresso é o mesmo.
     en: ['Where everything is', `
 ## At the top
 - **Gift box:** the [[missions|daily gift]]. The number tells you that today's is ready.
-- **Vote and Win:** opens the voting page of the game, on the IdleHub website, in another tab. Every 2 votes give you one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
+- **Vote and Win:** opens the window that explains the vote, with what is left for the next prize and the button that takes you to the IdleHub website, in another tab. Every 2 votes give you one [[money|Precious Dragon Orb]]. The number 1 tells you that you can vote; after the vote, the button shows how long until the next one.
 - **Treasure map:** your [[missions|Missions]]. The number tells you how many prizes are ready.
 - **Jetragon and Anubis:** shortcuts to Bless and to the statue. The number tells you there is something to do.
 - **Exclamation mark:** what is new in each update.
@@ -148,7 +148,7 @@ No navegador de um celular a tela é outra, e o progresso é o mesmo.
 - The small squares below are the [[moves|moves]] of the Pal in the field.
 ## At the bottom: the menu
 - **Base:** heals the team and opens the storage, the cabinet, the incubator and the bench. See [[base|Base]].
-- **Palpedia:** the Pals you have seen and caught.
+- **Palpedia:** the Pals you have seen and caught, by island or all at once, with search. [[humans|Humans]], the [[wanted|Wanted]], the [[camps|factions]] and the [[leaders|Leaders]] are there too, only as information.
 - **Map:** changes areas.
 - **Inventory:** your spheres, potions and [[materials|resources]], the box, the collection, the incubator, the [[skins|skins]], the Sacrifice, the Bless and the Anubis statue.
 - **Wiki:** this one.
@@ -174,7 +174,7 @@ In a phone browser the screen is different, and the progress is the same.
 - **Para onde foi o Pal que capturei?** Com o time cheio, ele vai para a caixa, no Inventário. Veja [[team|Time, caixa e coleção]].
 - **Por que não consigo trocar o time?** Trocar quem luta dá em qualquer lugar. Colocar ou tirar do time é só no baú da [[base|Base]].
 - **Como ganho Fichas de chefe?** Em [[missions|missões]]: uma das diárias e a semanal mais difícil. O presente do 7º dia também dá.
-- **Para que servem os Dogecoins?** Para abrir mais vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]].
+- **Para que servem os Dogecoins?** Para abrir mais vagas na [[incubator|Incubadora]], sortear de novo no [[bless|Bless]], entrar de novo nas [[dungeon|Masmorras]] no mesmo dia e comprar a [[skins|skin]] Faxineira.
 - **O jogo tem compra com dinheiro de verdade?** Não.
 ## Palavras do jogo
 - **Selvagem:** o Pal que aparece no mapa para lutar.
@@ -196,7 +196,7 @@ In a phone browser the screen is different, and the progress is the same.
 - **Where did the Pal I caught go?** With a full team, it goes to the box, in the Inventory. See [[team|Team, box and collection]].
 - **Why can't I change my team?** You can switch who fights anywhere. Adding to or removing from the team is only at the chest in the [[base|Base]].
 - **How do I get Boss tokens?** From [[missions|missions]]: one of the dailies and the hardest weekly. The gift of day 7 gives them too.
-- **What are Dogecoins for?** To open more slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]].
+- **What are Dogecoins for?** To open more slots in the [[incubator|Incubator]], draw again at the [[bless|Bless]], go into the [[dungeon|Dungeons]] again on the same day and buy the Maid [[skins|skin]].
 - **Are there real-money purchases?** No.
 ## Game words
 - **Wild:** a Pal that shows up on the map to fight.
@@ -296,7 +296,7 @@ Um Pal derrotado fica {body} segundos no chão. Nesse tempo você pode jogar **u
 ## O que muda a chance
 - A **raridade** da espécie, de 1 a 10 ou mais: quanto maior, mais difícil.
 - A **esfera**: as melhores multiplicam a chance.
-- O boost de Captura, que multiplica a chance por {catchBoost}.
+- O boost de Captura, que multiplica a chance por {catchBoost}. Veja [[shop|Loja]].
 - Peças com chance de captura. Veja [[equipment|Equipamento]].
 - Até a sua captura de número {newUntil}, a chance é {newTimes} vezes maior.
 - O nível do Pal **não** muda a chance. O máximo é {catchMax}%.
@@ -309,7 +309,7 @@ A defeated Pal stays on the ground for {body} seconds. In that time you can thro
 ## What changes the chance
 - The **rarity** of the species, from 1 to 10 or more: the higher, the harder.
 - The **sphere**: better ones multiply the chance.
-- The Capture boost, which multiplies the chance by {catchBoost}.
+- The Capture boost, which multiplies the chance by {catchBoost}. See [[shop|Shop]].
 - Pieces with capture chance. See [[equipment|Equipment]].
 - Up to your capture number {newUntil}, the chance is {newTimes} times higher.
 - The Pal's level does **not** change the chance. The maximum is {catchMax}%.
@@ -493,6 +493,7 @@ Duas versões especiais podem aparecer em qualquer área, no lugar de um selvage
 - Paga {luckyReward} vezes mais moedas e XP.
 - **Dá para capturar**, mas a chance é {luckyCatch}% menor que a normal da espécie. Vale guardar as melhores esferas para ele.
 - Se a caixa estiver cheia, um Pal comum de lá sai para ele entrar.
+- O boost de Lucky, da [[shop|Loja]], multiplica por {luckyBoost} a chance de um aparecer.
 ## Predador
 - Aparece 1 vez em cada {predatorOdds}.
 - Tem {predatorHp} vezes mais vida e {predatorAtk}% a mais de ataque.
@@ -507,6 +508,7 @@ Two special versions can show up in any area, in place of a wild one.
 - Pays {luckyReward} times more coins and XP.
 - **It can be captured**, but the chance is {luckyCatch}% lower than normal for its species. Your best spheres are worth saving for it.
 - If the box is full, a common Pal from there leaves to make room.
+- The Lucky boost, from the [[shop|Shop]], multiplies by {luckyBoost} the chance of one showing up.
 ## Predator
 - Shows up 1 time in {predatorOdds}.
 - Has {predatorHp} times more health and {predatorAtk}% more attack.
@@ -611,7 +613,7 @@ Você e o Pal em campo ganham XP **juntos**, a mesma quantidade, cada um no seu 
 - O jogo não tem um nível final perto: a subida é longa de propósito.
 ## Como subir mais rápido
 - Cace na área mais forte que você **aguenta bem**. Vencer rápido vale mais que um selvagem forte que demora.
-- Boost de XP: +{xpBoost}% por {boostTime} minutos. Veja [[shop|Loja]].
+- Boost de XP: +{xpBoost}%. Veja [[shop|Loja]].
 - Pals de raridade maior dão um pouco mais de XP e moedas: 5% por ponto de raridade.
 - Nas [[dungeon|Masmorras]] cada Pal dá de 3 a 8 vezes mais.
 ## Quanto falta
@@ -625,7 +627,7 @@ You and the Pal in the field earn XP **together**, the same amount, each at your
 - There is no final level nearby: the climb is long on purpose.
 ## How to level faster
 - Hunt in the strongest area you can handle **well**. Winning fast is worth more than a strong wild one that takes long.
-- XP boost: +{xpBoost}% for {boostTime} minutes. See [[shop|Shop]].
+- XP boost: +{xpBoost}%. See [[shop|Shop]].
 - Rarer Pals give a bit more XP and coins: 5% per point of rarity.
 - In the [[dungeon|Dungeons]] each Pal gives 3 to 8 times more.
 ## How much is left
@@ -790,28 +792,56 @@ Effigies are small Pal statues. Offer them to the **Anubis statue**, in the Inve
   },
   shop: {
     pt: ['Loja', `
-A Loja fica no celular. Tudo é pago com moedas do jogo.
+A Loja fica no celular. Esferas e poções são pagas com moedas; a aba **Orbes** usa [[money|Orbes de Dragão Valiosos]].
 - As esferas vêm em pacotes de {pack}.
-- **Boosts** duram {boostTime} minutos. Comprar de novo soma tempo, sem limite, e o efeito continua o mesmo. O tempo só passa durante a caçada: na Base e com o jogo fechado, ele para.
 - Poções de cura são para o Pal em campo, e não valem nas Masmorras.
 - A **Poção dos pecados** custa {sinCost} moedas e não cura: ela tira um debuff de tempo, **sorteado**, com tudo o que ele acumulou. Os debuffs de tempo são os Pals espantados, do [[sacrifice|Sacrifício]], e o Ladrão, da [[raid|Invasão]]. O frio e o calor não contam, porque passam ao sair do lugar. Ela fica no Inventário, em Itens.
 @shop
+## A aba Orbes
+- **Boosts:** de 1 hora a 30 dias. Comprar de novo soma tempo, sem limite, e o efeito continua o mesmo. O tempo só passa durante a caçada: na Base e com o jogo fechado, ele para.
+- **Loot:** aumenta em {lootBoost}% as moedas dos derrotados e a chance de achar materiais e equipamento. Não vale para os chefes, nem para ovos e efígies.
+- **Garantia do Lucky:** a cada hora do boost de Lucky sem aparecer nenhum, você ganha {sure} Exotic Spheres.
+- **Pacotes:** juntam boosts de 24 horas, 7 dias ou 30 dias e custam menos que separados.
+- **Exotic Sphere:** só se compra aqui, em pacotes grandes; quanto maior, mais barata cada uma. O **Pacote de Suprimentos** dá {supply} por {supplyCost} Orbes, uma vez por semana, e volta no domingo.
+- **VIP:** veja abaixo.
+- **Comprar Orbes:** por Pix, na página do Mercado Pago. Esta aba só aparece quando a venda está aberta. Veja [[money|Moedas e fichas]].
+- Cada compra feita com Orbes pede uma confirmação e não tem devolução.
+@orbs
+## VIP
+- Dá +{vipXp}% de XP para você e os seus Pals. Ele **multiplica** os boosts: com um boost de XP ligado, o total vai de +{xpBoost}% para +{vipTotal}%.
+- Libera duas [[skins|skins]] que só se usam enquanto ele vale.
+- O tempo corre sem parar, mesmo com o jogo fechado. Comprar de novo soma os dias.
+- Libera as [[automations|automações]] que capturam, viajam, voltam à caçada, guardam e vendem por você, e a fila automática do [[pvp|PvP]]. As de poção são de todos.
 ## O que comprar primeiro
 - No começo, Pal Sphere e Poção Pequena bastam.
 - Guarde as esferas caras para [[special|Lucky]], raros e chefes.
-- Use um boost de XP quando for deixar o jogo aberto por bastante tempo.
+- Use um boost quando for deixar o jogo aberto por bastante tempo.
 A bandeira no alto da janela da Loja esconde o [[market|Mercado Clandestino]].`],
     en: ['Shop', `
-The Shop is on the phone. Everything is paid with in-game coins.
+The Shop is on the phone. Spheres and potions are paid with coins; the **Orbs** tab uses [[money|Precious Dragon Orbs]].
 - Spheres come in packs of {pack}.
-- **Boosts** last {boostTime} minutes. Buying again adds time, with no limit, and the effect stays the same. Time only runs during the hunt: in the Base and with the game closed, it stops.
 - Healing potions are for the Pal in the field, and do not work in the Dungeons.
 - The **Potion of Sins** costs {sinCost} coins and does not heal: it removes a **random** timed debuff, with all the time it had added up. Timed debuffs are the scared Pals, from the [[sacrifice|Sacrifice]], and the Thief, from the [[raid|Raid]]. Cold and heat do not count, because they go away when you leave the place. It is in the Inventory, under Items.
 @shop
+## The Orbs tab
+- **Boosts:** from 1 hour to 30 days. Buying again adds time, with no limit, and the effect stays the same. Time only runs during the hunt: in the Base and with the game closed, it stops.
+- **Loot:** raises by {lootBoost}% the coins of defeated Pals and the chance to find materials and equipment. It does not count for bosses, nor for eggs and effigies.
+- **Lucky guarantee:** for each hour of the Lucky boost with none showing up, you get {sure} Exotic Spheres.
+- **Packs:** they join boosts of 24 hours, 7 days or 30 days and cost less than apart.
+- **Exotic Sphere:** sold only here, in big packs; the bigger, the cheaper each one. The **Supply pack** gives {supply} for {supplyCost} Orbs, once a week, and comes back on Sunday.
+- **VIP:** see below.
+- **Buy Orbs:** with Pix, on the Mercado Pago page. This tab only shows when the sale is open. See [[money|Coins and tokens]].
+- Each purchase made with Orbs asks for a confirmation and cannot be returned.
+@orbs
+## VIP
+- It gives +{vipXp}% XP for you and your Pals. It **multiplies** the boosts: with an XP boost on, the total goes from +{xpBoost}% to +{vipTotal}%.
+- It unlocks two [[skins|skins]] you can only wear while it is on.
+- Time never stops, even with the game closed. Buying again adds the days.
+- It unlocks the [[automations|automations]] that capture, travel, go back to the hunt, keep and sell for you, and the auto queue of [[pvp|PvP]]. The potion ones are for everyone.
 ## What to buy first
 - Early on, Pal Spheres and Small Potions are enough.
 - Save the expensive spheres for [[special|Lucky ones]], rares and bosses.
-- Use an XP boost when you are going to leave the game open for a while.
+- Use a boost when you are going to leave the game open for a while.
 The flag at the top of the Shop window hides the [[market|Black Market]].`],
   },
   market: {
@@ -860,10 +890,11 @@ The Pal sheet shows the value. For Pals you had before the market existed, it us
   },
   automations: {
     pt: ['Automações', `
-Clique em Automações no celular: abre uma janela com a lista de um lado e os ajustes do outro. Com as quatro primeiras ligadas, o jogo segue sozinho.
+Clique em Automações no celular: abre uma janela com a lista de um lado e os ajustes do outro.
+**Usar poção** e **Repor poções** são de todos. As outras são do VIP, que está na aba Orbes da [[shop|Loja]]. Sem ele, elas ficam paradas, mas o que você ajustou continua guardado e volta a valer quando o VIP voltar.
 ## Na caçada
 - **Esfera:** joga a esfera ativa em cada Pal derrotado.
-- **Repor esferas:** compra a esfera ativa quando ela acaba. Você escolhe quantas.
+- **Repor esferas:** compra a esfera ativa quando ela acaba. Você escolhe quantas. A Exotic Sphere não é reposta, porque só se compra com Orbes.
 - **Usar poção:** cura o Pal em campo quando a vida chega na porcentagem que você escolher, de {potionMin}% a {potionMax}%.
 - **Repor poções:** compra a poção escolhida quando ela acaba.
 ## Caçada automática
@@ -874,7 +905,7 @@ Leva você para a área em que o Pal em campo mais ganha **XP por segundo**. Um 
 - Se todas forem perigosas, fica na que o Pal aguenta mais.
 - Confere a cada {huntCheck} segundos e só viaja no fim da luta. Se você escolher outra área no Mapa, ela se desliga.
 ## Voltar à caçada
-Quando o time todo desmaia, ele acorda curado na [[base|base]] e volta a caçar sozinho depois de {returnTime} segundos.
+Quando o time todo desmaia, ele acorda curado na [[base|base]] e volta a caçar sozinho depois de {returnTime} segundos. Sem ela, o time espera na base até você voltar.
 - Com a Caçada automática ligada, volta para a melhor área. Sem ela, para a mesma.
 - O botão **Ficar na base** cancela. Se você foi para a base por vontade própria, ela não tira você de lá.
 ## Auto Coleção
@@ -896,10 +927,11 @@ Vende na hora, pelo [[market|preço do mercador]], os Pals capturados que iriam 
 - A esfera automática usa a esfera **ativa**, inclusive as caras. Troque a ativa no botão dourado do mapa.
 - As automações não funcionam com a aba fechada.`],
     en: ['Automations', `
-Click Automations on the phone: it opens a window with the list on one side and the settings on the other. With the first four on, the game goes on by itself.
+Click Automations on the phone: it opens a window with the list on one side and the settings on the other.
+**Use potion** and **Restock potions** are for everyone. The others are part of VIP, in the Orbs tab of the [[shop|Shop]]. Without it, they stay stopped, but what you set is kept and works again when VIP is back.
 ## While hunting
 - **Sphere:** throws the active sphere at every defeated Pal.
-- **Restock spheres:** buys the active sphere when it runs out. You choose how many.
+- **Restock spheres:** buys the active sphere when it runs out. You choose how many. The Exotic Sphere is not restocked, because it is sold only for Orbs.
 - **Use potion:** heals the Pal in the field when its health reaches the percentage you choose, from {potionMin}% to {potionMax}%.
 - **Restock potions:** buys the chosen potion when it runs out.
 ## Auto Hunt
@@ -910,7 +942,7 @@ Takes you to the area where the Pal in the field earns the most **XP per second*
 - If they are all dangerous, it stays in the one the Pal can take the longest.
 - It checks every {huntCheck} seconds and only travels at the end of a fight. If you choose another area on the Map, it turns itself off.
 ## Back to the hunt
-When the whole team faints, it wakes up healed at the [[base|base]] and goes back to hunting by itself after {returnTime} seconds.
+When the whole team faints, it wakes up healed at the [[base|base]] and goes back to hunting by itself after {returnTime} seconds. Without this, the team waits at the base until you come back.
 - With Auto Hunt on, it goes to the best area. Without it, to the same one.
 - The **Stay at the base** button cancels it. If you went to the base on your own, it does not take you away.
 ## Auto Collection
@@ -942,10 +974,12 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Onde usar:** cada luta de [[boss|Boss]] custa 1. As [[dungeon|Masmorras]] custam de {costMin} a {costMax}, conforme até onde você quer descer.
 ## Dogecoins
 - **Como ganhar:** missões, baús das Masmorras, metas da guilda e a primeira vitória contra cada um dos [[leaders|Líderes]].
-- **Onde usar:** para abrir vagas na [[incubator|Incubadora]] e para sortear de novo no [[bless|Bless]]. É só um item do jogo, sem valor em dinheiro.
+- **Onde usar:** para abrir vagas na [[incubator|Incubadora]] para sortear de novo no [[bless|Bless]], para entrar de novo nas [[dungeon|Masmorras]] no mesmo dia e para a skin Faxineira, que custa {maidDoge}. É só um item do jogo, sem valor em dinheiro.
 ## Orbes de Dragão Valiosos
-- **Como ganhar:** votando no Palidle, no site IdleHub. O botão fica em cima da tela e abre a votação em outra aba. A cada 2 votos, você ganha 1. Cada nickname pode votar uma vez a cada 24 horas, e os votos não precisam ser em dias seguidos. Com o mouse no botão, você vê se já tem 1 dos 2. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
-- **Onde usar:** no app Skins, no celular do jogo, para comprar [[skins|skins]]. Não dá para vender nem trocar com outros jogadores.`],
+- **Como ganhar:** votando no Palidle, no site IdleHub. Clique em Vote e Ganhe, em cima da tela, e depois em Votar no IdleHub. A cada 2 votos, você ganha 1. Cada nickname pode votar uma vez a cada 24 horas, e os votos não precisam ser em dias seguidos. A janela mostra se você já tem 1 dos 2. O Orbe chega sozinho, com o jogo aberto ou na próxima vez que você entrar.
+- **Como comprar:** na Loja, aba Orbes, em Comprar Orbes, quando a venda está aberta. Só para quem tem 18 anos ou mais. Escolha um pacote ou escreva a quantidade, de {saleMin} a {saleMax}: quanto mais, mais barato cada Orbe. Você paga por Pix na página do Mercado Pago, e os Orbes chegam sozinhos, como um presente. A página de pagamento vale por 1 hora.
+- **Devolução:** em até 7 dias, se os Orbes dessa compra não foram gastos. Peça em Configurações, na aba Suporte. As regras estão nos [[terms|Termos de Uso]].
+- **Onde usar:** no app Skins, para comprar [[skins|skins]], e na aba Orbes da [[shop|Loja]], para VIP, boosts e Exotic Spheres. Não dá para vender nem trocar com outros jogadores.`],
     en: ['Coins, tokens, Dogecoins and Orbs', `
 ## Coins
 - **How to get:** every defeated Pal, missions, Dungeon chests, and selling pieces, materials and Pals. The [[guild|guild]] level raises the ones from defeated Pals.
@@ -955,10 +989,12 @@ Sells right away, at the [[market|merchant's price]], the captured Pals that wou
 - **Where to use:** each [[boss|Boss]] fight costs 1. The [[dungeon|Dungeons]] cost from {costMin} to {costMax}, depending on how deep you want to go.
 ## Dogecoins
 - **How to get:** missions, Dungeon chests, guild goals and the first win against each of the [[leaders|Leaders]].
-- **Where to use:** to open slots in the [[incubator|Incubator]] and to draw again at the [[bless|Bless]]. It is only a game item, with no money value.
+- **Where to use:** to open slots in the [[incubator|Incubator]] to draw again at the [[bless|Bless]], to go into the [[dungeon|Dungeons]] again on the same day and for the Maid skin, which costs {maidDoge}. It is only a game item, with no money value.
 ## Precious Dragon Orbs
-- **How to get:** by voting for Palidle on the IdleHub website. The button is at the top of the screen and opens the voting page in another tab. Every 2 votes give you 1. Each nickname can vote once every 24 hours, and the votes do not need to be on days in a row. Hover the button to see if you already have 1 of the 2. The Orb arrives by itself, with the game open or the next time you log in.
-- **Where to use:** in the Skins app, on the game phone, to buy [[skins|skins]]. They cannot be sold or traded with other players.`],
+- **How to get:** by voting for Palidle on the IdleHub website. Click Vote and Win, at the top of the screen, and then Vote on IdleHub. Every 2 votes give you 1. Each nickname can vote once every 24 hours, and the votes do not need to be on days in a row. The window shows if you already have 1 of the 2. The Orb arrives by itself, with the game open or the next time you log in.
+- **How to buy:** in the Shop, Orbs tab, in Buy Orbs, when the sale is open. Only for people 18 or older. Pick a pack or write the amount, from {saleMin} to {saleMax}: the more, the cheaper each Orb. You pay with Pix on the Mercado Pago page, and the Orbs arrive by themselves, as a gift. The payment page lasts 1 hour.
+- **Refund:** within 7 days, if the Orbs of that purchase were not spent. Ask in Settings, in the Support tab. The rules are in the [[terms|Terms of Use]].
+- **Where to use:** in the Skins app, to buy [[skins|skins]], and in the Orbs tab of the [[shop|Shop]], for VIP, boosts and Exotic Spheres. They cannot be sold or traded with other players.`],
   },
   boss: {
     pt: ['Boss', `
@@ -1055,7 +1091,7 @@ Partidas ao vivo contra outra pessoa que está jogando agora, **sempre valendo p
 3. Quando o oponente aparecer, a luta começa na hora. Até lá, dá para mudar o time.
 4. A luta é automática e termina em até {arenaTime} segundos. Se ninguém cair, ganha quem tiver mais vida.
 ## Fila automática
-Ligada, ela procura outra partida sozinha depois de cada uma, enquanto o jogo estiver aberto. Contra quem já lutou com você todas as que valem pontos no dia, ela espera outra pessoa.
+É do VIP, que está na [[shop|Loja]]. Ligada, ela procura outra partida sozinha depois de cada uma, enquanto o jogo estiver aberto. Contra quem já lutou com você todas as que valem pontos no dia, ela espera outra pessoa.
 - **Ver a luta:** ela abre na tela e, no fim, aparece o resultado.
 - **Sem tela:** você continua caçando, e um aviso no celular diz se ganhou ou perdeu, e quantos pontos.
 ## O tabuleiro
@@ -1068,6 +1104,7 @@ Ligada, ela procura outra partida sozinha depois de cada uma, enquanto o jogo es
 - Vencer dá de {pointsLow} a {pointsHigh} pontos: mais contra quem tem mais pontos que você.
 - Perder tira só uma parte disso, que cresce com o tier. Ninguém fica abaixo de zero.
 - Contra a mesma pessoa, só as primeiras {duelRepeats} partidas do dia valem pontos.
+- Vencer com os {arenaTeam} Pals do mesmo elemento conta para a [[skins|skin]] dele.
 ## Poder de combate
 Um número por Pal, que junta vida, defesa, ataque, velocidade e golpes. Está na ficha dele. **Nível**, [[talents|talentos e medalhas]], ser Lucky e os [[moves|golpes]] em uso contam. Equipamento, estátuas e boosts **não** contam.
 ## Quem vê o quê
@@ -1081,7 +1118,7 @@ Live matches against another person who is playing right now, **always for point
 3. When the opponent shows up, the fight starts right away. Until then, you can change the team.
 4. The fight is automatic and ends within {arenaTime} seconds. If nobody falls, whoever has more health left wins.
 ## Auto queue
-When on, it looks for another match on its own after each one, while the game is open. Against someone who already fought you all the matches that count that day, it waits for another person.
+It is part of VIP, in the [[shop|Shop]]. When on, it looks for another match on its own after each one, while the game is open. Against someone who already fought you all the matches that count that day, it waits for another person.
 - **Watch the fight:** it opens on the screen and, at the end, the result shows up.
 - **No screen:** you keep hunting, and a notice on the phone says if you won or lost, and how many points.
 ## The board
@@ -1094,6 +1131,7 @@ When on, it looks for another match on its own after each one, while the game is
 - Winning gives {pointsLow} to {pointsHigh} points: more against people with more points than you.
 - Losing takes only a part of that, which grows with the tier. Nobody goes below zero.
 - Against the same person, only the first {duelRepeats} matches of the day count for points.
+- Winning with {arenaTeam} Pals of the same element counts for the [[skins|skin]] of that element.
 ## Combat power
 One number per Pal, joining health, defense, attack, speed and moves. It is on its sheet. **Level**, [[talents|talents and medals]], being Lucky and the [[moves|moves]] in use count. Equipment, statues and boosts do **not** count.
 ## Who sees what
@@ -1121,9 +1159,10 @@ O **evento da semana**. Partidas ao vivo em que os dois montam o time na hora, c
 A semana vira no **domingo, às 00:00 de Brasília**, e todos voltam a zero. Quem estiver em 1º recebe, como presente:
 - O boost **Campeão da Arena**, por {championTime} horas: +{championXp}% de XP para você e os Pals, +{championCoins}% de moedas e a chance de captura vezes {championCatch}. A XP soma com a dos boosts da [[shop|Loja]]; a captura não soma com o boost de Captura. O tempo só passa durante a caçada.
 - {championSpheres} Exotic Spheres.
-- A [[skins|skin]] de campeão, sua para sempre.
+
+Quem termina {championWins} semanas em 1º, seguidas ou não, ganha também a [[skins|skin]] de campeão, sua para sempre. A janela da Arena mostra quantas você já tem.
 ## Quem vê o quê
-O ranking mostra o seu nickname, os seus pontos, as vitórias e as derrotas. O oponente vê os Pals que você escolheu só quando a luta começa. Tudo é apagado na virada da semana; só o campeão fica guardado, por {championWeeks} semanas.`],
+O ranking mostra o seu nickname, os seus pontos, as vitórias e as derrotas. O oponente vê os Pals que você escolheu só quando a luta começa. Tudo é apagado na virada da semana. O campeão fica guardado por {championWeeks} semanas, e a conta das semanas que você venceu, sem prazo.`],
     en: ['Arena', `
 The **event of the week**. Live matches where both build the team on the spot, with Pals drawn at random. It is on the phone, under Battles. Whoever ends the week at the top of the ranking gets the prize.
 ## How to play
@@ -1144,9 +1183,10 @@ The **event of the week**. Live matches where both build the team on the spot, w
 The week turns on **Sunday, at 00:00 Brasília time**, and everyone goes back to zero. Whoever is 1st gets, as a gift:
 - The **Arena champion** boost, for {championTime} hours: +{championXp}% XP for you and the Pals, +{championCoins}% coins and the capture chance times {championCatch}. The XP adds to the boosts of the [[shop|Shop]]; the capture does not add to the Capture boost. Time only runs during the hunt.
 - {championSpheres} Exotic Spheres.
-- The champion [[skins|skin]], yours forever.
+
+Whoever ends {championWins} weeks in 1st place, in a row or not, also gets the champion [[skins|skin]], yours forever. The Arena window shows how many you have.
 ## Who sees what
-The ranking shows your nickname, points, wins and losses. Your opponent sees the Pals you picked only when the fight starts. It is all erased when the week turns; only the champion is kept, for {championWeeks} weeks.`],
+The ranking shows your nickname, points, wins and losses. Your opponent sees the Pals you picked only when the fight starts. It is all erased when the week turns. The champion is kept for {championWeeks} weeks, and the count of the weeks you won has no time limit.`],
   },
   raid: {
     pt: ['Invasão', `
@@ -1258,12 +1298,16 @@ Once beaten, the leader stands still waiting for **one** sphere. It is much hard
   },
   dungeon: {
     pt: ['Masmorras', `
-{depth} andares, **uma entrada por dia**, sempre a partir da [[base|Base]]. Fica no celular, em Batalhas.
+{depth} andares, **uma entrada por dia** só com fichas, sempre a partir da [[base|Base]]. Fica no celular, em Batalhas.
 ## Como funciona
 1. Escolha até onde descer. Quanto mais fundo, mais fichas: de {costMin} a {costMax}.
 2. Derrote todos os Pals do andar para passar. São {firstPals} no primeiro, e a quantidade cresce até {lastPals} no nono.
 3. A cada 10 andares há um **chefe**. Do andar {pairFrom} em diante, são dois de uma vez.
 4. Vencer o chefe abre um **baú**. Depois dele a contagem volta para {firstPals}.
+## Entrar de novo no mesmo dia
+- Custa {again} [[money|Dogecoins]], além das fichas. A cada vez no mesmo dia, sobe mais {again}: {again}, {again2}, {again3}...
+- A conta recomeça às {claimHour}h de Brasília. Com amigos, cada um paga só as suas próprias entradas.
+- Uma descida até o fim devolve {diveDoge} Dogecoins nos baús, então ela não se paga sozinha: o ganho são as moedas, o XP, os ovos e as peças.
 ## Regras
 - Poções não valem e ninguém se cura. A vida do time tem que durar até o fim.
 - Se todos desmaiam, ou se você desiste, fica com os baús que já ganhou.
@@ -1276,12 +1320,16 @@ Cada baú também dá as moedas de {chestKills} Pals daquele andar.
 ## Quem aparece
 @caves`],
     en: ['Dungeons', `
-{depth} floors, **one entry a day**, always from the [[base|Base]]. They are on the phone, under Battles.
+{depth} floors, **one entry a day** with tokens only, always from the [[base|Base]]. They are on the phone, under Battles.
 ## How it works
 1. Choose how deep to go. The deeper, the more tokens: from {costMin} to {costMax}.
 2. Defeat every Pal on the floor to move on. There are {firstPals} on the first, and the number grows up to {lastPals} on the ninth.
 3. Every 10 floors there is a **boss**. From floor {pairFrom} on, there are two at once.
 4. Beating the boss opens a **chest**. After it the count goes back to {firstPals}.
+## Going in again on the same day
+- It costs {again} [[money|Dogecoins]], besides the tokens. Each time on the same day it goes up by {again}: {again}, {again2}, {again3}...
+- The count restarts at {claimHour}:00 in Brasília. With friends, each one pays only for their own entries.
+- A descent to the bottom returns {diveDoge} Dogecoins in the chests, so it does not pay for itself: the gain is the coins, the XP, the eggs and the pieces.
 ## Rules
 - Potions do not work and nobody heals. Your team's health has to last until the end.
 - If all of them faint, or if you give up, you keep the chests you already won.
@@ -1410,19 +1458,45 @@ The administration also gives **icons**, which sit before the name in the chat. 
     pt: ['Skins', `
 A skin é uma aparência que fica **por cima** da roupa e da peça de cabeça. Ela não muda nenhum número: os bônus continuam os do [[equipment|equipamento]] que você veste, e a proteção contra frio e calor também.
 @skins
-- O app **Skins**, no celular do jogo, mostra todas: as compráveis, com [[money|Orbes de Dragão Valiosos]], e as ganháveis, que são prêmio.
+- O app **Skins**, no celular do jogo, mostra todas: as compráveis, as ganháveis, que são prêmio, e as do [[shop|VIP]].
+- Os Procurados, dois de cada tipo de inimigo e os Líderes custam {skinOrbs} [[money|Orbes de Dragão Valiosos]] cada. A Faxineira custa {maidDoge} [[money|Dogecoins]].
+- A de um Procurado ou inimigo troca o personagem inteiro: já vem com roupa e arma, e o equipamento não aparece por cima.
+- As duas do VIP saem do armário quando ele acaba, e voltam se você renovar.
 - Comprada ou ganha, a skin é sua para sempre. Não dá para vender nem devolver.
 - Para usar, abra o Inventário e clique no armário **Skins**. Lá ficam só as que você tem. "Nenhuma" volta a mostrar a roupa.
-- A arma e a barreira do escudo continuam aparecendo. Os outros jogadores também veem a sua skin.
-- Quem ganha uma skin que já tem não recebe nada no lugar dela.`],
+- Os outros jogadores também veem a sua skin.
+- Quem ganha uma skin que já tem não recebe nada no lugar dela.
+## Skins de elemento
+- Cada [[elements|elemento]] tem a sua. Para ganhar, vença {elementWins} partidas do [[pvp|PvP]] com um time de {arenaTeam} Pals, todos daquele elemento.
+- Um Pal de dois elementos serve para os dois. Se os {arenaTeam} tiverem os mesmos dois, a vitória conta nas duas skins.
+- Só contam as vitórias que valem pontos: contra a mesma pessoa, no máximo {duelRepeats} por dia. A Arena e a Invasão não contam.
+- O app Skins mostra quantas vitórias você já tem em cada uma.
+## O equipamento junto com a skin
+Embaixo do armário fica **Mostrar o equipamento**.
+- **Desligado:** aparece só a skin.
+- **Ligado:** você escolhe quais peças aparecem por cima dela: cabeça, corpo, arma, escudo e colar. A peça de corpo troca a roupa da skin, e a de cabeça troca o chapéu dela.
+- No começo, ficam ligados a arma e o escudo. A sua escolha não muda nenhum bônus.`],
     en: ['Skins', `
 A skin is a look that goes **over** the clothes and the head piece. It changes no number: the bonuses are still the ones from the [[equipment|equipment]] you wear, and so is the protection against cold and heat.
 @skins
-- The **Skins** app, on the game phone, shows all of them: the ones for sale, for [[money|Precious Dragon Orbs]], and the prizes.
+- The **Skins** app, on the game phone, shows all of them: the ones for sale, the prizes and the ones of [[shop|VIP]].
+- The Wanted, two of each type of enemy and the Leaders cost {skinOrbs} [[money|Precious Dragon Orbs]] each. The Maid costs {maidDoge} [[money|Dogecoins]].
+- The one of a Wanted or enemy swaps the whole character: it comes with clothes and weapon, and equipment does not show over it.
+- The two VIP ones leave the wardrobe when it ends, and come back if you renew.
 - Bought or won, a skin is yours forever. It cannot be sold or returned.
 - To use one, open the Inventory and click the **Skins** wardrobe. It only has the ones you own. "None" shows the clothes again.
-- The weapon and the shield barrier still show. Other players see your skin too.
-- If you win a skin you already have, you get nothing in its place.`],
+- Other players see your skin too.
+- If you win a skin you already have, you get nothing in its place.
+## Element skins
+- Each [[elements|element]] has its own. To get it, win {elementWins} [[pvp|PvP]] matches with a team of {arenaTeam} Pals, all of that element.
+- A Pal with two elements works for both. If all {arenaTeam} have the same two, the win counts for both skins.
+- Only the wins worth points count: against the same person, {duelRepeats} per day at most. The Arena and Raids do not count.
+- The Skins app shows how many wins you have for each one.
+## Equipment with the skin
+Below the wardrobe there is **Show the equipment**.
+- **Off:** only the skin shows.
+- **On:** you choose which pieces show over it: head, body, weapon, shield and necklace. The body piece replaces the clothes of the skin, and the head piece replaces its hat.
+- At first, the weapon and the shield are on. Your choice changes no bonus.`],
   },
   base: {
     pt: ['Base', `
@@ -1613,8 +1687,15 @@ Palidle was made to play on its own, so leaving the tab open all day **is allowe
 - Não tente invadir, derrubar ou sobrecarregar o jogo. Achou uma falha de segurança? Conte ao Suporte.
 ## Itens e moedas do jogo
 - Moedas, Dogecoins, Orbes, Pals e peças são só do jogo. **Não valem dinheiro** e não podem ser trocados por dinheiro.
-- Hoje nada é vendido por dinheiro de verdade. Se isso mudar, estes termos serão atualizados antes, com preço, entrega e direito de arrependimento.
 - Votar em sites de ranking é opcional. O prêmio é um bônus, e nunca uma exigência para jogar.
+## Compra de Orbes
+- Comprar é opcional, e a venda pode estar fechada. Só pode comprar quem tem **18 anos ou mais**.
+- O preço em reais aparece antes de pagar. O pagamento é por Pix, na página do **Mercado Pago**, e é uma compra única, sem cobrança automática.
+- Os Orbes chegam à conta do jogo logo depois do pagamento, em geral em instantes. Não chegaram? Fale com o Suporte.
+- Você pode desistir em até **7 dias** e receber o valor de volta pelo mesmo Pix, se não gastou os Orbes dessa compra. Peça em Configurações, na aba Suporte. Não mande documentos nem dados do banco.
+- Se o pagamento for devolvido ou contestado, os Orbes dessa compra saem da conta.
+- Os Orbes não podem ser sacados, vendidos nem passados para outra conta. O que foi comprado com eles não tem devolução.
+- Se o jogo for acabar, a venda fecha antes e isso é avisado nas novidades.
 ## Suspensão
 - Quem descumpre as regras pode ter o progresso recusado, sair de um ranking ou ter a conta suspensa. Quem decide uma suspensão é uma pessoa, depois de olhar o caso.
 ## Funcionamento
@@ -1644,8 +1725,15 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - Do not try to break into, take down or overload the game. Found a security flaw? Tell Support.
 ## Game items and coins
 - Coins, Dogecoins, Orbs, Pals and pieces belong to the game only. **They have no money value** and cannot be exchanged for money.
-- Today nothing is sold for real money. If that changes, these terms will be updated first, with price, delivery and the right to cancel.
 - Voting on ranking websites is optional. The prize is a bonus, and never a requirement to play.
+## Buying Orbs
+- Buying is optional, and the sale can be closed. Only people **18 or older** can buy.
+- The price, in Brazilian reais, shows before you pay. You pay with Pix, on the **Mercado Pago** page, and it is a single purchase, with no automatic charge.
+- The Orbs arrive in the game account right after the payment, usually in moments. They did not arrive? Contact Support.
+- You can change your mind within **7 days** and get the money back through the same Pix, if you did not spend the Orbs of that purchase. Ask in Settings, in the Support tab. Do not send documents or bank details.
+- If the payment is returned or disputed, the Orbs of that purchase leave the account.
+- Orbs cannot be withdrawn, sold or moved to another account. What was bought with them cannot be returned.
+- If the game is going to end, the sale closes first and the patch notes say so.
 ## Suspension
 - Anyone who breaks the rules can have progress refused, be taken off a ranking or have the account suspended. A suspension is decided by a person, after looking at the case.
 ## How it runs
@@ -1677,7 +1765,8 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - Quantos avanços o servidor recusou, e o último motivo.
 - Contagens de sinais de robô por dia, apagadas em {signDays} dias, e quando você passou no teste. Veja [[fair|Jogo justo]].
 - O teste contra robôs é da **Cloudflare**, que recebe o seu endereço IP e dados do navegador para responder. Nós não mandamos o seu nome nem a sua conta.
-- Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Vote e Ganhe; nada mais vai junto.
+- Os avisos dos seus votos no **IdleHub**, por 180 dias, para não pagar o mesmo duas vezes. O seu nickname só vai para o site deles quando você clica em Votar no IdleHub; nada mais vai junto.
+- Se você compra Orbes: a sua conta do jogo, o pacote, o valor, as datas e o número do pagamento, por 5 anos, por causa de impostos e devoluções, mesmo que a conta seja apagada. O pagamento é feito no **Mercado Pago**: o seu nome, CPF e banco ficam com eles, e nós não guardamos nada disso. Para eles vão só o pacote, o preço e o número do pedido.
 - O nosso servidor no **Discord** é opcional. O que você faz lá segue a política de privacidade do Discord, e o jogo não envia nada da sua conta para ele.
 - Os Pals que você anunciou no [[market|Mercado Clandestino]], até serem vendidos ou voltarem. Quem compra não vê de quem são.
 - Os pedidos de suporte que você enviar. São apagados 180 dias depois da resposta, ou antes, se você apagar.
@@ -1687,6 +1776,7 @@ Last updated: January 1, 2027. By creating an account or playing, you accept the
 - O histórico das invasões e as suas últimas partidas do PvP ficam {historyDays} dias.
 - Quantas lutas contra outros jogadores você fez e venceu por dia e por semana, para as [[missions|missões]] de PvP. São só números, e somem em até {historyDays} dias.
 - Os seus pontos na [[colosseum|Arena]], até a semana virar. Quem venceu a semana fica guardado por {championWeeks} semanas.
+- Quantas semanas da Arena e quantas partidas do PvP com um elemento só você venceu, para as [[skins|skins]]. São só números, e ficam enquanto a conta existir.
 - Um cookie, só para manter você dentro da conta.
 - O seu endereço IP, a página pedida e o navegador, no registro de acessos do servidor. É para segurança, e some em cerca de 14 dias.
 ## Para que usamos
@@ -1724,7 +1814,8 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - How many gains the server refused, and the last reason.
 - Counts of robot signs per day, deleted in {signDays} days, and when you passed the test. See [[fair|Fair play]].
 - The robot test is from **Cloudflare**, which receives your IP address and browser data to answer it. We do not send your name or your account.
-- The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote and Win; nothing else goes with it.
+- The notices of your votes on **IdleHub**, for 180 days, so the same one is not paid twice. Your nickname only goes to their website when you click Vote on IdleHub; nothing else goes with it.
+- If you buy Orbs: your game account, the pack, the price, the dates and the payment number, for 5 years, because of taxes and refunds, even if the account is deleted. The payment happens on **Mercado Pago**: your name, CPF and bank stay with them, and we keep none of it. Only the pack, the price and the order number go to them.
 - Our **Discord** server is optional. What you do there follows the privacy policy of Discord, and the game sends nothing from your account to it.
 - The Pals you listed at the [[market|Black Market]], until they are sold or come back. Buyers do not see whose they are.
 - The support requests you send. They are deleted 180 days after the answer, or sooner if you delete them.
@@ -1734,6 +1825,7 @@ Pela LGPD, você pode pedir para ver, corrigir ou apagar os seus dados. Use Conf
 - The raid history and your latest PvP matches stay for {historyDays} days.
 - How many fights against other players you did and won per day and per week, for the PvP [[missions|missions]]. They are only numbers, and are gone within {historyDays} days.
 - Your points in the [[colosseum|Arena]], until the week turns. The winner of the week is kept for {championWeeks} weeks.
+- How many Arena weeks and how many PvP matches with a single element you won, for the [[skins|skins]]. They are only numbers, and stay while the account exists.
 - One cookie, only to keep you logged in.
 - Your IP address, the page requested and the browser, in the access log of the server. It is for security, and is gone in about 14 days.
 ## What we use it for

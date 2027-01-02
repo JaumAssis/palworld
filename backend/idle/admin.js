@@ -9,6 +9,7 @@ const { createTitles, cleanTitle } = require('./titles');
 const { createBonuses, cleanBonus } = require('./bonuses');
 const { createNotices, cleanNotice, untilOf } = require('./notices');
 const { createSuspects } = require('./suspects');
+const { createPay } = require('./pay');
 const { createHuman } = require('../auth/human');
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -37,7 +38,7 @@ function cleanItem(raw) {
   if (kind === 'sphere' || kind === 'potion') return isId(id) && whole(amount, 1e4) ? { kind, id, amount } : null;
   if (kind === 'skin') return isId(id) ? { kind, id } : null;
   if (kind === 'egg') return isId(id) && whole(amount, 100) ? { kind, id, amount } : null;
-  if (kind === 'boost') return ['playerXp', 'palXp', 'capture', 'champion'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
+  if (kind === 'boost') return ['playerXp', 'palXp', 'loot', 'capture', 'lucky', 'champion'].includes(id) && whole(amount, 600) ? { kind, id, amount } : null; // minutos
   if (kind === 'pal' && raw.made === true) { // criado do zero: o jogo e guard.js o recebem como está, sem sorteio
     const three = (list, top) => Array.isArray(list) && list.length === 3 && list.every((n) => Number.isInteger(n) && n >= 0 && n <= top);
     if (!isId(species) || !whole(level, LEVEL_MAX) || !three(raw.iv, TALENT_MAX) || !three(raw.plus, PLUS_MAX)) return null;
@@ -79,7 +80,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const setSave = db.prepare('UPDATE idle_saves SET data = ?, session = ? WHERE player_id = ?');
   const clearNick = db.prepare('DELETE FROM idle_nicks WHERE player_id = ?');
   const clearFriends = db.prepare('DELETE FROM idle_friends WHERE from_id = @id OR to_id = @id');
-  const clearGifts = db.prepare('DELETE FROM idle_gifts WHERE player_id = ?');
+  const clearGifts = db.prepare("DELETE FROM idle_gifts WHERE player_id = ? AND source <> 'orbPix'");
   const clearVotes = db.prepare('UPDATE idle_votes SET player_id = NULL, next_at = 0, waiting = 0 WHERE player_id = ?'); // o aviso continua pago
   const clearTickets = db.prepare('DELETE FROM idle_tickets WHERE player_id = ?');
   const clearMember = db.prepare('DELETE FROM idle_guild_people WHERE player_id = ?');
@@ -92,12 +93,14 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   const clearMarket = db.prepare('DELETE FROM idle_market WHERE seller_id = ?');
   const clearColosseum = ['DELETE FROM idle_colosseum WHERE player_id = @id', 'DELETE FROM idle_colosseum_fights WHERE a_id = @id OR b_id = @id', 'DELETE FROM idle_colosseum_winners WHERE player_id = @id'].map((sql) => db.prepare(sql));
   const clearDuels = db.prepare('DELETE FROM idle_duels WHERE player_id = @id OR foe_id = @id');
+  const clearFeats = db.prepare('DELETE FROM idle_feats WHERE player_id = ?');
   const clearPvp = db.prepare('DELETE FROM idle_pvp WHERE player_id = ?');
 
   const guardOf = db.prepare("SELECT refused, reason, datetime(refused_at / 1000, 'unixepoch') AS at FROM idle_guard WHERE player_id = ? AND refused > 0");
   const clearGuard = db.prepare('DELETE FROM idle_guard WHERE player_id = ?');
 
   const titles = createTitles(db);
+  const pay = createPay(db);
   const bonuses = createBonuses(db);
   const notices = createNotices(db);
 
@@ -294,6 +297,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
     titles: titles.of(id),
     refused: guardOf.get(id) ?? null, // gravações que guard.js recusou
     gifts: giftsOf.all(id, HISTORY).map((gift) => ({ ...gift, items: JSON.parse(gift.items) })),
+    orders: pay.ordersOf(id).filter(({ status }) => status !== 'open').map(({ id: order, orbs, cents, status, at }) => ({ id: order, orbs, cents, status, at: new Date(at).toISOString().slice(0, 19) })),
     log: logOf.all(id, HISTORY)
   });
 
@@ -350,7 +354,8 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
   });
 
   // A conta volta a ser como na primeira vez no Palidle: a pessoa escolhe nickname, personagem e primeiro Pal de novo. Sai tudo o que é do
-  // jogo: nickname, amigos, rankings, histórico, pedidos de suporte. Ficam o login, uma suspensão e o registro do que os admins fizeram.
+  // jogo: nickname, amigos, rankings, histórico, pedidos de suporte. Ficam o login, uma suspensão, o registro do que os admins fizeram, as
+  // compras (idle_orders) e os Orbes comprados que ainda não chegaram ao jogo.
   // Não tem volta, então o nome da conta precisa vir junto.
   router.post('/players/:id/reset', (req, res) => {
     if (!isObject(req.body) || req.body.confirm !== req.target.username) return res.status(400).json({ error: 'confirm_mismatch' });
@@ -365,6 +370,7 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
       clearRaids.run({ id: req.target.id });
       clearDuels.run({ id: req.target.id });
       clearPvp.run(req.target.id);
+      clearFeats.run(req.target.id);
       clearColosseum.forEach((clear) => clear.run({ id: req.target.id }));
       clearMarket.run(req.target.id);
       clearAsks.run(req.target.id);
@@ -388,6 +394,15 @@ function createIdleAdminRouter(db, accounts, human = createHuman()) {
     const items = list.map(cleanItem);
     if (items.length === 0 || items.length > ITEMS_MAX || items.includes(null)) return res.status(400).json({ error: 'invalid_gift' });
     act(req, res, 'gift', () => addGift.run(req.target.id, JSON.stringify(items), text(req.body.note)));
+  });
+
+  // Devolve o dinheiro de uma compra de Orbes. Só quando os Orbes dela ainda estão na conta.
+  router.post('/players/:id/refund', (req, res, next) => {
+    const order = isObject(req.body) && typeof req.body.order === 'string' ? req.body.order : '';
+    pay.refund(order, req.target.id).then((error) => {
+      if (error) return res.status(error === 'order_not_found' ? 404 : 409).json({ error });
+      act(req, res, 'refund', () => {});
+    }).catch(next);
   });
 
   // Dar também manda um presente, que é como a pessoa fica sabendo.

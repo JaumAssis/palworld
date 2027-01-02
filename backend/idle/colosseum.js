@@ -8,6 +8,7 @@
 // Filas e partidas ficam na memória. No banco: os pontos da semana, quem já se enfrentou (apagado em dias) e quem ganhou cada semana.
 const crypto = require('crypto');
 const express = require('express');
+const { createFeats } = require('./feats');
 const { createPvpCounts } = require('./pvpCounts');
 
 const TICK_MS = 1000;
@@ -27,8 +28,9 @@ const random = () => crypto.randomInt(2 ** 32) / 2 ** 32;
 // needsCheck(id): a conta ainda precisa responder ao teste de humano (suspects.js).
 function createColosseum(db, banOf, needsCheck = () => false) {
   const missions = createPvpCounts(db);
+  const feats = createFeats(db);
   let rules = null;
-  const ready = Promise.all(['duelRules', 'missionRules', 'colosseumRules', 'sky'].map(load)).then((parts) => {
+  const ready = Promise.all([...['duelRules', 'missionRules', 'colosseumRules', 'sky'].map(load), feats.ready]).then((parts) => {
     rules = Object.assign({}, ...parts);
     settle();
     setInterval(settle, WEEK_CHECK_MS).unref?.();
@@ -61,7 +63,10 @@ function createColosseum(db, banOf, needsCheck = () => false) {
     const week = weekNow();
     for (const over of oldWeeks.all(week)) {
       const [best] = ranking.all(over);
-      if (best?.points > 0 && addWinner.run(over, best.id, best.points).changes > 0) addGift.run(best.id, JSON.stringify(rules.PRIZE), String(best.points));
+      if (best?.points > 0 && addWinner.run(over, best.id, best.points).changes > 0) {
+        addGift.run(best.id, JSON.stringify(rules.PRIZE), String(best.points));
+        feats.add(best.id, 'champion'); // a skin vem depois de algumas
+      }
       clearWeek.run(over);
     }
     clearFights.run(today());

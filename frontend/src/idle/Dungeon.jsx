@@ -69,10 +69,10 @@ export default function Dungeon({ engine, game, onRoom }) {
   const { t } = useIdleText()
   const [goal, setGoal] = useState(GOALS[0])
   const [ranked, setRanked] = useState(false)
-  const { today, left, used, run, best, time, record } = game.dungeon
+  const { today, left, again, run, best, time, record } = game.dungeon
   const id = run ? run.id : dungeonOn(today)
   const cost = costOf(goal)
-  const why = run ? 'inDungeon' : used ? 'dungeonUsed' : game.tokens < cost ? 'dungeonTokens' : game.hp <= 0 ? 'swapFainted' : !game.base ? 'dungeonFromBase' : null
+  const why = run ? 'inDungeon' : game.doge < again ? 'dungeonDoge' : game.tokens < cost ? 'dungeonTokens' : game.hp <= 0 ? 'swapFainted' : !game.base ? 'dungeonFromBase' : null
   const titles = titlesOf(record)
   return (
     <div className="ph-dungeon">
@@ -97,11 +97,12 @@ export default function Dungeon({ engine, game, onRoom }) {
           ))}
         </div>
         <p className="ph-tokens"><Icon name="token" size={24} /> {t('youHave')} <strong>{game.tokens}</strong></p>
-        {!run && !used && !game.base && <button className="ph-btn" title={t('tip_base')} onClick={() => engine.goBase()}><Icon name="base" size={24} />{t('goToBase')}</button>}
+        {!run && !game.base && <button className="ph-btn" title={t('tip_base')} onClick={() => engine.goBase()}><Icon name="base" size={24} />{t('goToBase')}</button>}
         <button className="ph-btn ph-descend" disabled={Boolean(why)} title={why ? t(why) : `${t('goDownTo')} ${goal}`} onClick={() => onRoom({ which: 'dungeon', n: goal })}>
           <Icon name="cave" size={27} />{t('enterDungeon')}
         </button>
-        <p className="ph-note" role="status">{t(why ?? 'dungeonReady')}</p>
+        {!run && again > 0 && <p className="ph-tokens"><Icon name="doge" size={24} /> {t('dungeonAgain').replace('{n}', again.toLocaleString(t('locale')))} {t('youHave')} <strong>{game.doge.toLocaleString(t('locale'))}</strong></p>}
+        <p className="ph-note" role="status">{t(why ?? (again > 0 ? 'dungeonPay' : 'dungeonReady'))}</p>
         <div className="ph-card">
           <strong>{t('yourWeek')}</strong>
           <p>{best > 0 ? `${t('floor')} ${best} · ${stopwatch(time)}` : t('noFloorYet')}</p>

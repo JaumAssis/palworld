@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } fro
 import { createPortal } from 'react-dom'
 import { Link, useSearchParams } from 'react-router-dom'
 import { isHuman, xpToNext } from './balance'
-import { BOOSTS, BOOST_EFFECTS, BOOST_SECONDS, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_IDS, SPHERE_PACK, TEAM_MAX } from './engine'
+import { BOOST_EFFECTS, COIN_SPHERES, POTIONS, POTION_COSTS, SIN_POTION, SPHERES, SPHERE_PACK, TEAM_MAX } from './engine'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { DISCORD } from './links'
@@ -13,6 +13,7 @@ import Automations from './Automations'
 import Badge from './Badge'
 import { BLESSINGS } from './blessRules'
 import { BOUNTY } from './wantedRules'
+import { VIP_XP } from './orbRules'
 import { statLine } from './gearText'
 import { RAID_LEVEL, STEAL, THIEF } from './raidRules'
 import { offersOf } from './statueRules'
@@ -44,7 +45,9 @@ import LangButton from './LangButton'
 import MapWindow from './MapWindow'
 import Missions from './Missions'
 import { MobileBar, MoreSheet } from './Mobile'
+import OrbShop from './OrbShop'
 import SkinShop from './SkinShop'
+import Vote from './Vote'
 import VoteLink from './VoteLink'
 import { useMobile } from './useMobile'
 import Paldeck from './Paldeck'
@@ -82,7 +85,7 @@ import { HIDE_KEY, WINDOW_KEYS, keyFor, useHotkeys } from './useHotkeys'
 import { useStoredFlag } from './useStoredFlag'
 import Temperature from './Temperature'
 import Tour from './Tour'
-import BoostArt from './BoostArt'
+import BoostIcon from './BoostIcon'
 import TrainerSprite from './TrainerSprite'
 import './hud.css'
 
@@ -111,7 +114,7 @@ function TopBar({ game, open, people, onOpen, onNews }) {
         <button className={`ph-chip ph-gift${game.gift.ready ? ' ph-gift-ready' : ''}`} title={t(game.gift.ready ? 'tipGiftReady' : 'tipDailyGift')} aria-label={t('dailyGift')} aria-pressed={open === 'dailyGift'} onClick={() => onOpen(open === 'dailyGift' ? null : 'dailyGift')}>
           <Icon name="gift" size={36} /><Badge count={game.gift.ready ? 1 : 0} label="dailyGiftReady" />
         </button>
-        {game.voteWait !== null && game.nick && <VoteLink nick={game.nick} wait={game.voteWait} count={game.voteCount} />}
+        {game.voteWait !== null && game.nick && <VoteLink wait={game.voteWait} count={game.voteCount} open={open === 'vote'} onOpen={() => onOpen(open === 'vote' ? null : 'vote')} />}
       </div>
       <Shrines game={game} open={open} onOpen={onOpen} />
       <button className="ph-news-btn" onClick={onNews} title={t('patch')} aria-label={t('patch')}><Icon name="news" size={30} /></button>
@@ -128,13 +131,11 @@ const SOCIAL = [['guild', 'guild'], ['friends', 'friends'], ['equipment', 'armor
 const WALLET = [['coins', 'coin'], ['doge', 'doge'], ['orbs', 'orb'], ['tokens', 'token']]
 const BUFF_SLOTS = 12 // com mais do que isso, a janela cresce
 
-const BoostIcon = ({ id, size }) => (id === 'capture' ? <SphereIcon id="pal" size={size} /> : <Icon name={id} size={size} />)
-
 // Quantas vezes um efeito ruim somou.
 const Times = ({ n }) => n > 1 && <b className="ph-times">×{n}</b>
 
-// O que está valendo: a perda de dano por frio ou calor, o Ladrão, os efeitos do Sacrifício, a bênção e os boosts ligados, com o tempo que resta. Os outros espaços ficam vazios.
-function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, thiefLeft: thief, thiefLoss, climate: { feel, loss } } }) {
+// O que está valendo: a perda de dano por frio ou calor, o Ladrão, os efeitos do Sacrifício, a bênção, o VIP e os boosts ligados, com o tempo que resta. Os outros espaços ficam vazios.
+function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, thiefLeft: thief, thiefLoss, vipLeft, climate: { feel, loss } } }) {
   const { t, lang } = useIdleText()
   const [folded, toggle] = useStoredFlag('palidle.min.buffs.v1')
   const server = events.filter(({ wait, notice }) => wait === 0 && !notice)
@@ -146,7 +147,8 @@ function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, 
   const butcher = ritual.butcher > 0 && `${t('sacGot_butcher')} ${t('sacButcherText').replace('{atk}', BUTCHER.atk).replace('{xp}', BUTCHER.xp).replace('{time}', BUTCHER.minutes)} ${timeLeft(ritual.butcher)}`
   const robber = thief > 0 && `${t('thief')}: ${t('thiefText').replace('{loss}', thiefLoss)} ${timeLeft(thief)}`
   const bounty = bountyLeft > 0 && `${t('bounty')}: ${t('bountyText').replace('{coins}', BOUNTY.coins).replace('{loot}', BOUNTY.loot)} ${timeLeft(bountyLeft)}`
-  const taken = [loss > 0, robber, scared, blessed, butcher, bounty].filter(Boolean).length + server.length + active.length
+  const vip = vipLeft > 0 && `VIP: ${t('vipXp').replace('{n}', VIP_XP * 100)} ${timeLeft(vipLeft)}`
+  const taken = [vip, loss > 0, robber, scared, blessed, butcher, bounty].filter(Boolean).length + server.length + active.length
   return (
     <section className={folded ? 'ph-panel ph-folded' : 'ph-panel'}>
       <Title extra={<>{taken > 0 && <span className="ph-fold-note">{taken}</span>}<FoldButton name={t('buffs')} folded={folded} onToggle={toggle} /></>}>{t('buffs')}</Title>
@@ -158,6 +160,7 @@ function Buffs({ game: { events, bountyLeft, boosts, bless, ritual, frightLoss, 
         const label = `${one[lang] || one.pt || t('serverBonus')}. ${one.places?.length > 0 ? `${t('onlyAt')} ${one.places.map((place) => t(`place_${place}`)).join(', ')}. ` : ''}${t('eventEnds').replace('{time}', timeLeft(one.left))}`
         return <span key={`event${one.id}`} role="img" title={label} aria-label={label}><Icon name="event" size={18} /><small>{timeLeft(one.left)}</small></span>
       })}
+      {vip && <span role="img" title={vip} aria-label={vip}><Icon name="orb" size={18} /><small>{timeLeft(vipLeft)}</small></span>}
       {butcher && <span role="img" title={butcher} aria-label={butcher}><Icon name="cleaver" size={18} /><small>{timeLeft(ritual.butcher)}</small></span>}
       {bounty && <span role="img" title={bounty} aria-label={bounty}><Icon name="wanted" size={18} /><small>{timeLeft(bountyLeft)}</small></span>}
       {blessed && <span role="img" title={blessed} aria-label={blessed}><img src={blessArt} alt={t('art_bless')} width={25} height={18} /><small className="ph-stars">{'★'.repeat(bless.tier)}</small></span>}
@@ -331,7 +334,7 @@ function Price({ cost }) {
 function SphereShop({ engine, game }) {
   const { t } = useIdleText()
   const { lang } = useLanguage()
-  return SPHERE_IDS.map((id) => {
+  return COIN_SPHERES.map((id) => {
     const { cost, strength } = SPHERES[id]
     const price = cost * SPHERE_PACK
     return (
@@ -361,36 +364,11 @@ function PotionShop({ engine, game }) {
   ))
 }
 
-function BoostShop({ engine, game }) {
-  const { t } = useIdleText()
-  return (
-    <>
-      <p className="ph-card">{t('boostNote')}</p>
-      {Object.entries(BOOSTS).map(([id, { cost, gives }]) => {
-        const left = Math.min(...gives.map((effect) => game.boosts[effect]))
-        return (
-          <div key={id} className="ph-card ph-entry">
-            {id === 'capture' ? <span className="ph-boost-art"><SphereIcon id="pal" size={44} /></span> : <BoostArt id={id} />}
-            <div>
-              <strong>{t(`boost_${id}`)}</strong>
-              <small>{t(`boost_${id}Text`)} · {BOOST_SECONDS / 60} min</small>
-              {left > 0 && <small className="ph-boost-on">{t('active')}: {timeLeft(left)}</small>}
-            </div>
-            <button className="ph-btn" title={`${t('buy')} ${t(`boost_${id}`)}: ${cost} ${t('coins')}`} disabled={game.coins < cost} onClick={() => engine.buyBoost(id)}>
-              <Price cost={cost} />
-            </button>
-          </div>
-        )
-      })}
-    </>
-  )
-}
-
-const SHOP_TABS = { spheres: SphereShop, potions: PotionShop, boosts: BoostShop }
+const SHOP_TABS = { spheres: SphereShop, potions: PotionShop, orbShop: OrbShop }
 
 function ShopWindow(props) {
   const { t } = useIdleText()
-  const [tab, setTab] = useState('spheres')
+  const [tab, setTab] = useState(Object.hasOwn(SHOP_TABS, props.id) ? props.id : 'spheres')
   const Goods = SHOP_TABS[tab]
   return (
     <>
@@ -414,10 +392,11 @@ function PatchWindow() {
   ))
 }
 
-const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, wanted: Wanted, camps: Camps, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, skins: SkinShop, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
+const WINDOWS = { paldeck: Paldeck, map: MapWindow, shop: ShopWindow, orbShop: ShopWindow, inventory: Inventory, help: Wiki, patch: PatchWindow, vote: Vote, boss: Battles, tower: Battles, leaders: Leaders, dungeon: Dungeon, wanted: Wanted, camps: Camps, pvp: Arena, colosseum: Colosseum, raid: Raid, market: Market, palInfo: PalInfo, deposit: Deposit, guild: Guild, friends: Friends, profile: FriendProfile, palZoom: PalZoom, equipment: Equipment, resources: Resources, storage: Storage, crafting: Crafting, incubator: Incubator, bless: Bless, statue: Statue, missions: Missions, skins: SkinShop, dailyGift: DailyGift, settings: Settings, automations: Automations, room: Room }
 
+// orbShop é a Loja, já aberta na aba Orbes.
 // A passagem secreta: a Loja gira e vira o Mercado Clandestino, e de volta.
-const TITLES = { tower: 'realms', skins: 'skinShop' } // as que têm outro nome no alto
+const TITLES = { tower: 'realms', skins: 'skinShop', orbShop: 'shop' } // as que têm outro nome no alto
 const PASSAGE = { shop: 'market', market: 'shop' }
 const TURN_MS = 400 // meia volta; a mesma de ph-turn em hud.css
 
@@ -747,7 +726,7 @@ export default function Hud({ engine, game, onSync, party: online, duels: arena,
         {draft.phase === 'idle' && (duel.phase === 'queue' || (duelAuto && duel.phase === 'idle' && arena)) && open !== 'pvp' && !touring && <QueueBar duel={duel} auto={duelAuto} onOpen={() => setOpen('pvp')} onLeave={duels.leave} />}
         {game.raidsOpen && calm && <RaidsOpen guarded={!game.unguarded} onOpen={() => { engine.seeRaids(); setOpen('raid') }} onLater={() => { engine.seeRaids(); setLater(true) }} />}
         {game.unguarded && !game.raidsOpen && calm && draft.phase === 'idle' && (duel.phase !== 'queue' || duelAuto) && !later && <GuardAlert onOpen={() => setOpen('raid')} onLater={() => setLater(true)} />}
-        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} drafts={drafts} draft={draft} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} />}
+        {open && <Window key={open} id={open} covered={above.length > 0 || Boolean(inRoom)} turn={turn?.side} onPassage={passage} market={market} guilds={guilds} onRoom={openRoom} onSync={onSync} onWatch={setWatching} duels={duels} duel={duel} drafts={drafts} draft={draft} engine={engine} game={game} onInfo={openPal} onProfile={openProfile} onRequests={onRequests} answers={answers} onAnswers={onAnswers} returned={returned} onClose={close} onWindow={setOpen} />}
         {above.map(({ key, ...one }, n) => <Window key={key} {...one} covered={n < above.length - 1 || Boolean(inRoom)} teamLocked={open !== 'deposit'} engine={engine} game={game} onZoom={openZoom} onClose={closeTop} />)}
         {inRoom && !touring && <Window key="room" id="room" engine={engine} game={game} party={party} state={lobby} onClose={party.leave} />}
       </div>

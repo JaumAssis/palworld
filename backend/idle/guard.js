@@ -12,7 +12,7 @@ const { createTitles } = require('./titles');
 const { createBonuses } = require('./bonuses');
 
 const CLIMB_MS = 15 * 60 * 1000; // mais que a luta mais longa dos Procurados
-const RULES = ['balance', 'serverBonus', 'peopleRules', 'wantedRules', 'campRules', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'engine', 'gear/gear', 'gear/recipes'];
+const RULES = ['balance', 'serverBonus', 'peopleRules', 'wantedRules', 'campRules', 'guildRules', 'marketRules', 'gearRules', 'craftRules', 'missionRules', 'dungeonRules', 'eggRules', 'sacrificeRules', 'blessRules', 'statueRules', 'leaderRules', 'raidRules', 'storageRules', 'titleRules', 'skins', 'orbRules', 'engine', 'gear/gear', 'gear/recipes'];
 const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 const HOUR = 60 * 60 * 1000;
@@ -37,6 +37,7 @@ const CAPS = { kills: [60, 60], dive: [160, 160], xp: [200, 60], pal: [200, 60],
 const GEAR_CAPS = [[24, 14], [18, 11], [14, 9], [11, 7], [9, 6]];
 const LUCKY_ONES = [...['one90', 'two90', 'three90', 'lucky', 'egg', 'egg_rare', 'effigy', 'effigy_rare', 'bless4', 'bless5'].map((name) => [name, CAPS[name][1]]), ...GEAR_CAPS.map(([, start], rarity) => [`g${rarity}`, start])];
 const SOLD_TALENT = 85; // daí para cima a qualidade é Perfeita, que a Auto Venda não vende
+const SPHERES_BACK = 10; // quantas Exotic Spheres podem voltar de uma vez, com a efígie que devolve as que falharam
 const DROPS = 12; // quantas vezes um material pode cair em seguida
 
 const sum = (list) => list.reduce((total, n) => total + n, 0);
@@ -131,12 +132,12 @@ function createGuard(db) {
   // ---- O progresso como o jogo o entende.
   const known = (list) => list.filter((pal) => pal.species && Object.hasOwn(r.SPECIES, pal.species));
   const palsIn = (save) => [...save.team, ...save.box];
-  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
+  const blank = () => ({ wanted: r.newWanted(), camps: {}, active: null, hunt: r.HUNT_IDS[0], level: 1, xp: 0, coins: r.STARTER_COINS, doge: 0, orbs: 0, orders: {}, supply: 0, vip: 0, sure: { time: 0, n: 0 }, tokens: 0, defeated: 0, tower: 0, giftId: 0, base: false, spheres: { pal: r.STARTER_SPHERES }, potions: {}, boosts: {}, caught: {}, bossAt: {}, gear: {}, worn: {}, mats: {}, skins: [], eggs: {}, nests: [], effigies: {}, statue: {}, leaders: {}, guests: {}, fort: {}, space: {}, sold: { n: 0, coins: 0 }, team: [], box: [] });
   function full(raw) {
     const save = { ...blank(), ...raw };
     save.team = known(save.team);
     save.box = known(save.box);
-    save.dungeon = { day: 0, week: 0, best: 0, time: 0, record: 0, run: null, ...save.dungeon };
+    save.dungeon = { day: 0, again: 0, week: 0, best: 0, time: 0, record: 0, run: null, ...save.dungeon };
     save.missions = { day: 0, week: 0, count: {}, done: {}, ...save.missions };
     save.gift = { ...r.newGift(), ...save.gift };
     save.bless = { day: 0, stat: '', tier: 0, until: 0, ...save.bless };
@@ -153,6 +154,7 @@ function createGuard(db) {
     const only = (map, has) => Object.fromEntries(Object.entries(map).filter(([id, n]) => has(id) && n !== 0));
     save.gear = only(save.gear, (key) => r.pieceOf(key));
     save.skins = r.loadSkins(save.skins);
+    save.orders = r.loadOrders(save.orders);
     save.mats = only(save.mats, (id) => Object.hasOwn(r.MATERIALS, id));
     save.spheres = only(save.spheres, (id) => Object.hasOwn(r.SPHERES, id));
     save.potions = only(save.potions, (id) => Object.hasOwn(r.POTION_COSTS, id));
@@ -169,7 +171,6 @@ function createGuard(db) {
     const worn = {};
     for (const slot of r.SLOTS) if (save.worn[slot] && r.canWear({ ...save, worn }, slot, save.worn[slot])) worn[slot] = save.worn[slot];
     save.worn = worn;
-    if (save.look?.costume && !save.skins.includes(save.look.costume)) delete save.look.costume;
     if (!r.earnedTitles(save.dungeon.record, save.leaders).some(({ id }) => id === save.title)) save.title = '';
     return save;
   }
@@ -222,9 +223,7 @@ function createGuard(db) {
     // O relógio do aparelho pode estar um dia adiantado. O que é do dia vira às 18h; as semanas, à meia-noite.
     const lastClaim = r.claimDayOf(now) + 1;
     const lastWeek = r.weekOf(r.dayOf(now) + 1);
-    const grant = { champion: 0, skins: [], coins: 0, doge: 0, orbs: 0, tokens: 0, wealth: 0, xp: 0, mats: {}, any: [], gear: {}, pieces: [], eggs: [0, 0], pals: [], traded: [], caught: 0 };
-    // champion não se compra: tem conta própria, logo depois dos presentes.
-    const boostWorth = (key) => (key === 'champion' ? 0 : key === 'capture' ? r.BOOSTS.capture.cost : r.BOOSTS.bothXp.cost / 2) / r.BOOST_SECONDS;
+    const grant = { boosts: {}, exotic: 0, skins: [], coins: 0, doge: 0, orbs: 0, tokens: 0, wealth: 0, xp: 0, mats: {}, any: [], gear: {}, pieces: [], eggs: [0, 0], pals: [], traded: [], caught: 0 };
 
     function reward(items, level) {
       for (const item of items) {
@@ -233,10 +232,10 @@ function createGuard(db) {
         else if (kind === 'doge') grant.doge += amount;
         else if (kind === 'orb') grant.orbs += amount;
         else if (kind === 'token') grant.tokens += amount;
+        else if (kind === 'sphere' && key === r.ORB_SPHERE) grant.exotic += amount; // não se compra com moedas: tem conta própria, como os boosts
         else if (kind === 'sphere') grant.wealth += (r.SPHERES[key]?.cost ?? 0) * amount;
         else if (kind === 'potion') grant.wealth += (r.POTION_COSTS[key] ?? 0) * amount;
-        else if (kind === 'boost' && key === 'champion') grant.champion += amount * 60;
-        else if (kind === 'boost') grant.wealth += boostWorth(key) * amount * 60;
+        else if (kind === 'boost') add(grant.boosts, key, amount * 60);
         else if (kind === 'skin') grant.skins.push(key);
         else if (kind === 'egg') grant.eggs[(key ? r.eggOf(key).rare : rare) ? 1 : 0] += amount;
         else if (kind === 'material') add(grant.mats, key, amount);
@@ -257,22 +256,53 @@ function createGuard(db) {
       gifts.forEach((gift) => reward(JSON.parse(gift.items), 1));
     }
 
-    if (count(next.boosts, 'champion') > count(prev.boosts, 'champion') + grant.champion + 1) refuse('gift');
+    if (count(next.boosts, 'champion') > count(prev.boosts, 'champion') + count(grant.boosts, 'champion') + 1) refuse('gift');
     // Skins novas: as de presente, ou compradas com Orbes, que saem da conta mais abaixo.
     const bought = next.skins.filter((skin) => !prev.skins.includes(skin) && !grant.skins.includes(skin));
     if (bought.some((skin) => !r.SKIN_PRICES[skin])) refuse('gift');
-    const spentOrbs = bought.reduce((sum, skin) => sum + r.SKIN_PRICES[skin], 0);
+    const spentIn = (coin) => sum(bought.map((skin) => r.SKIN_PRICES[skin]).filter((price) => price.coin === coin).map(({ cost }) => cost));
+    let spentOrbs = spentIn('orbs');
+    // A loja de Orbes: cada compra aparece em orders. O que ela dá entra na conta como um presente, e o preço sai dos Orbes.
+    let vip = prev.vip;
+    for (const [good, { cost, items, days, weekly }] of Object.entries(r.ORB_GOODS)) {
+      const times = Math.max(0, count(next.orders, good) - count(prev.orders, good));
+      if (times === 0) { // um jogo aberto em uma versão antiga não manda a lista: o que já foi comprado continua lá
+        if (count(prev.orders, good) > 0) next.orders[good] = prev.orders[good];
+        continue;
+      }
+      spentOrbs += cost * times;
+      if (items) for (let n = 0; n < Math.min(times, 1000); n++) reward(items, 1);
+      if (days) vip = r.vipAfter(vip, days * times, now);
+      if (weekly) {
+        if (times > 1 || next.supply > r.supplyWeek(now + SKEW_MS) || next.supply <= (ledger.supply ?? prev.supply)) refuse('orbs');
+        ledger.supply = next.supply;
+      }
+    }
+    next.supply = Math.max(prev.supply, ledger.supply ?? 0);
+    next.vip = vip; // a data é sempre a daqui, com o relógio do servidor
+    if (next.look?.costume && !r.mayWear(next, now, next.look.costume)) delete next.look.costume;
     const orbsNow = prev.orbs + grant.orbs - spentOrbs;
     if (orbsNow < 0) refuse('orbs');
-    const champion = grant.champion > 0 || count(prev.boosts, 'champion') > 0;
+    const boosting = (key) => count(prev.boosts, key) > 0 || count(grant.boosts, key) > 0;
+    const champion = boosting('champion');
+
+    // ---- A garantia do boost de Lucky: cada vez que paga gasta uma hora dele.
+    next.sure.n = Math.max(next.sure.n, prev.sure.n); // um jogo aberto em uma versão antiga não manda a conta
+    const sure = next.sure.n - prev.sure.n;
+    take('sure', boosting('lucky') ? seconds * 1.05 : 0, sure * r.SURE.seconds, 'gift', [1.2 * r.SURE.seconds, 600]);
+    grant.exotic += sure * r.SURE.amount;
 
     // ---- Quantos foram derrotados, e onde.
     const run = next.dungeon.run;
     const was = prev.dungeon.run;
-    const entered = next.dungeon.day !== prev.dungeon.day;
+    const newDay = next.dungeon.day !== prev.dungeon.day;
+    if (!newDay) next.dungeon.again = Math.max(next.dungeon.again, prev.dungeon.again);
+    const paidFrom = newDay ? 0 : prev.dungeon.again; // as entradas a mais do dia, que custam Dogecoins
+    const paidEntries = next.dungeon.again - paidFrom;
+    const entered = newDay || paidEntries > 0;
     if (entered) {
-      if (next.dungeon.day > lastClaim || next.dungeon.day <= (ledger.dive ?? prev.dungeon.day)) refuse('dungeon');
-      ledger.dive = next.dungeon.day;
+      if (newDay && (next.dungeon.day > lastClaim || next.dungeon.day <= (ledger.dive ?? prev.dungeon.day))) refuse('dungeon');
+      if (newDay) ledger.dive = next.dungeon.day;
       delete left.dive;
       delete left.floors;
     } else if (run && (!was || was.goal !== run.goal || was.day !== run.day)) refuse('dungeon');
@@ -304,13 +334,16 @@ function createGuard(db) {
     const bonus = (() => {
       const of = (save, at) => r.totalOf(save.worn, [...r.statueBonuses(save.statue), r.blessBonus(save.bless.tier > 0 ? save.bless : r.newBless(), at), r.ritualBonus(save.ritual, at), r.bountyBonus(save.wanted, at)]);
       const both = [of(prev, from), of(next, now)];
-      return { xp: Math.max(...both.map(({ xp }) => xp)), coins: Math.max(...both.map(({ coins }) => coins)), loot: Math.max(...both.map(({ loot }) => loot)) };
+      return { xp: Math.max(...both.map(({ xp }) => xp)), coins: Math.max(...both.map(({ coins }) => coins)), loot: Math.max(...both.map(({ loot }) => loot)), sphere: Math.max(...both.map(({ sphere }) => sphere)) };
     })();
-    const boosted = (key) => 1 + (long || count(prev.boosts, key) > 0 || count(next.boosts, key) > 0 ? r.XP_BOOST : 0) + (champion ? r.CHAMPION.xp : 0);
+    const vipOn = next.vip > from || prev.vip > from;
+    const boosted = (key) => (1 + (boosting(key) ? r.XP_BOOST : 0) + (champion ? r.CHAMPION.xp : 0)) * (vipOn ? 1 + r.VIP_XP : 1);
+    // O boost de Loot não vale para os chefes, mas aqui não se separa.
+    const looting = boosting('loot') ? 1 + r.LOOT_BOOST : 1;
     const moreAt = (place) => (1 + bonus.xp / 100) * gain('xp', place);
     const more = moreAt('hunt');
     const guild = guildPoints.get(id);
-    const richerAt = (place) => (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100) * gain('coins', place);
+    const richerAt = (place) => (1 + (bonus.coins + (champion ? r.CHAMPION.coins : 0) + (guild === undefined ? 0 : r.coinBonus(r.levelOf(guild).level))) / 100) * gain('coins', place) * looting;
     const richer = richerAt('hunt');
     // O melhor derrotado comum, para quem está em um nível.
     const bestXp = (level) => Math.max(...places.filter(({ id: hunt }) => r.HUNTS[hunt].minLevel <= level || !long).map(({ id: hunt, worth }) => r.xpOf(topOf(hunt, level)) * worth)) * more + 1;
@@ -429,6 +462,9 @@ function createGuard(db) {
     // Sem internet, dá para acabar uma descida e começar a do dia seguinte: as duas valem.
     const legs = [];
     if (was) legs.push({ start: was, run: entered ? null : run, goal: was.goal, day: was.day });
+    const entries = (newDay ? 1 : 0) + paidEntries;
+    // Mais de uma entrada sem gravar no meio: das primeiras não se vê nada, e contam como as outras que não se viram.
+    for (let n = 1; n < Math.min(entries, 10); n++) legs.push({ start: { floor: 1, kills: 0 }, run: null, goal: unseen || run.goal, day: next.dungeon.day });
     if (entered) legs.push({ start: { floor: 1, kills: 0 }, run, goal: run?.goal ?? unseen, day: run?.day ?? next.dungeon.day });
     for (const { start, run, goal, day } of legs) {
       if (!r.GOALS.includes(goal) || day > lastClaim || day < 1) refuse('dungeon');
@@ -567,7 +603,8 @@ function createGuard(db) {
     }
 
     // ---- Bless e incubadora, que gastam Dogecoins.
-    let spentDoge = 0;
+    let spentDoge = spentIn('doge');
+    for (let n = 1; n <= paidEntries; n++) spentDoge += r.againCost(paidFrom + n);
     const { bless } = next;
     if (bless.tier > 0 && (bless.until > prev.bless.until + 60 * 1000 || bless.tier !== prev.bless.tier || bless.stat !== prev.bless.stat)) {
       if (bless.until > now + r.BLESS_MS + SKEW_MS || bless.day > lastClaim) refuse('bless');
@@ -614,7 +651,7 @@ function createGuard(db) {
 
     // ---- Materiais e peças. O que a bancada, a base e as vendas gastaram conta como material achado a mais.
     const drops = merge([...places, ...(diveDrops ? [diveDrops] : [])]);
-    const loot = (1 + bonus.loot / 100) * Math.max(gain('loot', 'hunt'), diveDrops ? gain('loot', 'dungeon') : 1);
+    const loot = (1 + bonus.loot / 100) * looting * Math.max(gain('loot', 'hunt'), diveDrops ? gain('loot', 'dungeon') : 1);
     let spentCoins = 0;
     if (prev.thief > now + 60 * 1000 && (next.thief < prev.thief - 60 * 1000 || next.thiefTimes < prev.thiefTimes)) spentCoins += r.POTION_COSTS[r.SIN_POTION]; // deixou de ser Ladrão, ou perde menos, antes da hora
     let base = {};
@@ -842,13 +879,18 @@ function createGuard(db) {
       grant.caught += 1;
     }
     take('caught', fielded * r.CATCH_MAX * 1.1, sum(Object.values(caught)) - grant.caught, 'pals');
-    take('lucky', fielded * r.LUCKY.chance * (1 + server.lucky / 100) * LUCK, luckies, 'lucky');
+    take('lucky', fielded * r.LUCKY.chance * (1 + server.lucky / 100) * (boosting('lucky') ? r.LUCKY_BOOST : 1) * LUCK, luckies, 'lucky');
     take('pal', fielded * LUMPS + extra.xp / bestXp(next.level), gained / (bestXp(next.level) * boosted('palXp') * (1 + r.SHARED_XP * reserves)), 'palLevel');
 
     // ---- Auto Venda: só de quem foi capturado agora numa área e não ficou, e pelo preço do mercador. Os que ela nunca vende: keepRules.js.
     const sold = Math.max(0, next.sold.n - prev.sold.n);
     const paidFor = Math.max(0, next.sold.coins - prev.sold.coins);
     if (sold > 0 || paidFor > 0) {
+      // Ela é do VIP. Quem estava com o jogo aberto quando ela deixou de ser de todos ainda vende por um dia, até a página se atualizar.
+      if (prev.vip < from - SKEW_MS && next.vip <= from) {
+        ledger.freeSale ??= now;
+        if (now - ledger.freeSale > DAY) refuse('sale', 'sem VIP');
+      }
       const gone = Object.entries(caught).filter(([species]) => wild.has(species)).flatMap(([species, n]) => Array(Math.min(sold, Math.max(0, n - count(newOnes, species)))).fill(species));
       const worthOf = (iv) => sum(gone.map((species) => r.valueOf({ species, level: wild.get(species), born: wild.get(species), iv: [iv, iv, iv] }) + 1).sort((one, two) => two - one).slice(0, sold));
       if (gone.length < sold || paidFor > worthOf(SOLD_TALENT)) refuse('sale', `${sold} por ${paidFor}, de ${gone.length}: ${JSON.stringify(caught)} novos ${JSON.stringify(newOnes)} em ${[...wild.keys()]}, até ${worthOf(SOLD_TALENT)}`);
@@ -857,11 +899,23 @@ function createGuard(db) {
       grant.wealth += paidFor;
     }
 
+    // ---- Exotic Spheres e boosts: nada aqui se compra com moedas. O que passa do que a pessoa tinha mais o que ganhou não é gravado.
+    // Com a efígie de Lunaris, uma esfera jogada antes da última gravação pode voltar depois dela: back guarda quantas ainda podem.
+    const mine = count(prev.spheres, r.ORB_SPHERE) + grant.exotic;
+    const gone_ = mine - count(next.spheres, r.ORB_SPHERE);
+    const odds = Math.min(0.9, bonus.sphere / 100);
+    const returns = odds > 0 ? Math.min(SPHERES_BACK, ledger.back ?? SPHERES_BACK) : 0;
+    const returned = Math.floor(Math.min(returns, Math.max(0, -gone_)));
+    if (odds > 0) ledger.back = Math.round((returns - returned + Math.max(0, gone_) * 1.2 * (odds / (1 - odds))) * 100) / 100;
+    const exotics = Math.min(count(next.spheres, r.ORB_SPHERE), mine + returned);
+    if (exotics > 0) next.spheres[r.ORB_SPHERE] = exotics;
+    else delete next.spheres[r.ORB_SPHERE];
+    for (const key of r.BOOST_EFFECTS) next.boosts[key] = Math.min(count(next.boosts, key), count(prev.boosts, key) + count(grant.boosts, key) + 1);
+
     // ---- Moedas e tudo o que se compra e vende por elas, em uma conta só.
     const wealthOf = (save) => save.coins
       + sum(Object.entries(save.spheres).map(([key, n]) => (r.SPHERES[key]?.cost ?? 0) * n))
       + sum(Object.entries(save.potions).map(([key, n]) => (r.POTION_COSTS[key] ?? 0) * n))
-      + sum(r.BOOST_EFFECTS.map((key) => boostWorth(key) * count(save.boosts, key)))
       + sum(Object.entries(save.mats).map(([key, n]) => (r.MATERIALS[key]?.price ?? 0) * n))
       + sum(Object.entries(save.gear).map(([key, n]) => (r.pieceOf(key) ? r.priceOf(key) : 0) * n));
     const [had, has] = [wealthOf(prev), wealthOf(next)];

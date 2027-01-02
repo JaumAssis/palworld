@@ -34,7 +34,7 @@ import './landing.css'
 
 // Partida de demonstração: só na memória, sem ler nem gravar o jogo da pessoa.
 const DEMO = JSON.stringify({
-  active: 1, auto: true, restock: true, coins: 5000, sphere: 'pal', spheres: { pal: 50 },
+  active: 1, vip: Number.MAX_SAFE_INTEGER, auto: true, restock: true, coins: 5000, sphere: 'pal', spheres: { pal: 50 },
   autoPotion: true, restockPotion: true, potions: { small: 50 },
   team: [{ id: 1, species: 'lamball', level: 4, xp: 0 }],
 })

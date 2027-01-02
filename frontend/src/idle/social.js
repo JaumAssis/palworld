@@ -51,6 +51,9 @@ export const loadRanking = () => apiJson('/api/idle/ranking')
 // Invasão. Quem decide a luta é o servidor (backend/idle/arena.js): a resposta traz setup, para a tela mostrar a mesma luta.
 // loadArena: { rating, wins, losses, place, ranking, duels }. As partidas do PvP estão em duels.js.
 export const loadArena = () => apiJson('/api/idle/arena')
+// loadFeats: quantas vitórias a pessoa já tem para cada skin, { skin: vitórias } (skins.js, winsFor).
+export const loadVotes = () => apiJson('/api/idle/votes')
+export const loadFeats = () => apiJson('/api/idle/feats')
 // loadColosseum, a Arena da semana: { left, points, wins, losses, place, ranking, champion }. As partidas estão em drafts.js.
 export const loadColosseum = () => apiJson('/api/idle/colosseum')
 export async function loadRaid() {

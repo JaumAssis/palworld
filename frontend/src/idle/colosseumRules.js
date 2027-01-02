@@ -13,8 +13,8 @@ export const DRAFT_REPEATS = 3 // partidas por dia entre as mesmas duas pessoas 
 export const CHAMPION_WEEKS = 4 // por quantas semanas se guarda quem ganhou
 const LOSS = 0.6 // parte dos pontos de uma vitória que se perde na derrota
 
-// O prêmio de quem termina a semana no topo. champion é um boost só daqui: CHAMPION, em engine.js.
-export const PRIZE = [{ kind: 'boost', id: 'champion', amount: 12 * 60 }, { kind: 'sphere', id: 'exotic', amount: 100 }, { kind: 'skin', id: 'champion' }]
+// O prêmio de quem termina a semana no topo; a skin de campeão vem depois de CHAMPION_WINS delas (skins.js). champion é um boost só daqui: CHAMPION, em engine.js.
+export const PRIZE = [{ kind: 'boost', id: 'champion', amount: 12 * 60 }, { kind: 'sphere', id: 'exotic', amount: 100 }]
 
 export const draftWin = winPoints
 export const draftLoss = (mine, theirs) => Math.round(winPoints(theirs, mine) * LOSS)

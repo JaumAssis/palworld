@@ -4,6 +4,7 @@ import { KEEP_RULES, QUALITY_STEPS, RARITY_STEPS, TALENT_KEYS, activeRules, keep
 import { QUALITIES } from './marketRules'
 import { decimal } from './numbers'
 import { HUNT_CHECK, RETURN_SECONDS } from './huntRules'
+import { VIP_AUTOMATIONS } from './orbRules'
 import { SPHERE_NAMES, palName, useIdleText } from './strings'
 import Icon from './Icon'
 import PotionIcon from './PotionIcon'
@@ -64,9 +65,9 @@ function PotionSetup({ engine, game }) {
   )
 }
 
-function Switch({ on, name, onClick }) {
+function Switch({ on, name, disabled, onClick }) {
   const { t } = useIdleText()
-  return <button className="ph-switch" role="switch" aria-checked={on} aria-label={name} title={`${t(on ? 'turnOff' : 'turnOn')}: ${name}`} onClick={onClick}><i />{t(on ? 'on' : 'off')}</button>
+  return <button className="ph-switch" role="switch" aria-checked={on} aria-label={name} disabled={disabled} title={disabled ? t('vipOnly') : `${t(on ? 'turnOff' : 'turnOn')}: ${name}`} onClick={onClick}><i />{t(on ? 'on' : 'off')}</button>
 }
 
 // O texto de uma regra ligada, para o resumo.
@@ -188,8 +189,8 @@ const ICONS = {
   autoSell: (_game, size) => <Icon name="coin" size={size} />,
 }
 
-// Uma automação nova é uma chave em AUTOMATIONS, um lugar em GROUPS, um ícone e os textos dela.
-export default function Automations({ engine, game }) {
+// Uma automação nova é uma chave em AUTOMATIONS (e em VIP_AUTOMATIONS, se for do VIP), um lugar em GROUPS, um ícone e os textos dela.
+export default function Automations({ engine, game, onWindow }) {
   const { t, num } = useIdleText()
   const [chosen, choose] = useState(AUTOMATIONS[0])
   // O estado de cada uma, com o que ela está fazendo.
@@ -203,7 +204,8 @@ export default function Automations({ engine, game }) {
     autoKeep: () => `${activeRules(game.keep).length} ${t(activeRules(game.keep).length === 1 ? 'ruleOne' : 'ruleMany')}`,
     autoSell: () => `${num(game.sold.n)} ${t('soldPals')}`,
   }
-  const state = (key) => (game[key] ? `${t('turnedOn')}: ${doing[key]()}` : t('turnedOff'))
+  const needsVip = (key) => VIP_AUTOMATIONS.includes(key) && game.vipLeft === 0
+  const state = (key) => needsVip(key) ? t('vipOnly') : (game[key] ? `${t('turnedOn')}: ${doing[key]()}` : t('turnedOff'))
   const setups = {
     restock: () => <div className="ph-card"><Amount label={t('restockAmount')} value={game.restockAmount} max={RESTOCK_MAX} onSet={engine.setRestockAmount} /></div>,
     autoPotion: () => <div className="ph-card"><PotionSetup engine={engine} game={game} /></div>,
@@ -231,8 +233,14 @@ export default function Automations({ engine, game }) {
         <header className="ph-card ph-auto-head">
           <span className="ph-auto-icon">{ICONS[chosen](game, 36)}</span>
           <div><strong>{t(chosen)}</strong><p>{t(`${chosen}Hint`)}</p><small data-on={game[chosen] || undefined}>{state(chosen)}</small></div>
-          <Switch on={game[chosen]} name={t(chosen)} onClick={() => engine.toggle(chosen)} />
+          <Switch on={game[chosen]} name={t(chosen)} disabled={needsVip(chosen)} onClick={() => engine.toggle(chosen)} />
         </header>
+        {needsVip(chosen) && (
+          <div className="ph-card ph-auto-warn ph-auto-vip" role="note">
+            <p>{t('vipOnlyText')}</p>
+            <button className="ph-btn" title={t('tipOrb_vip')} onClick={() => onWindow('orbShop')}><Icon name="orb" size={18} /> {t('seeVip')}</button>
+          </div>
+        )}
         {setups[chosen]?.()}
       </section>
     </div>

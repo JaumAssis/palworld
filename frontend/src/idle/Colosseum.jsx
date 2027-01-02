@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { PRIZE, draftLoss, draftWin } from './colosseumRules'
 import { span, stopwatch } from './clock'
 import { giftText } from './giftText'
-import { loadColosseum } from './social'
+import { loadColosseum, loadFeats } from './social'
 import { useIdleText } from './strings'
 import { useServer } from './useServer'
 import bannerUrl from './colosseum/banner.png'
@@ -10,7 +10,9 @@ import Draft from './Draft'
 import Duel from './Duel'
 import GiftArt from './GiftArt'
 import Icon from './Icon'
+import SkinWins from './SkinWins'
 
+const CHAMPION_SKIN = { kind: 'skin', id: 'champion' }
 const signed = (n) => (n > 0 ? `+${n}` : String(n))
 
 function Row({ place, mine, who: { nick, points, wins, losses } }) {
@@ -69,6 +71,7 @@ function Search({ drafts, draft: { phase, message, busy, seconds, count }, point
 // O evento: a faixa com o tempo que falta, a minha conta da semana, o prêmio e o campeão da semana passada.
 function Event({ data }) {
   const { t, num } = useIdleText()
+  const { data: feats } = useServer(loadFeats)
   const stats = data && [['points', num(data.points)], ['duelPlace', data.place ? `#${data.place}` : '–'], ['duelWins', num(data.wins)], ['duelLosses', num(data.losses)]]
   return (
     <>
@@ -79,7 +82,8 @@ function Event({ data }) {
       {stats && <dl className="ph-arena-stats">{stats.map(([id, value]) => <div key={id}><dt>{t(id)}</dt><dd>{value}</dd></div>)}</dl>}
       <section className="ph-card ph-arena-prize">
         <h3>{t('weekPrize')}</h3>
-        <ul>{PRIZE.map((item) => <li key={item.kind}><GiftArt item={item} /><span><strong>{giftText(item, t)}</strong>{item.kind === 'boost' && <small>{t('boost_championText')}</small>}{item.kind === 'skin' && <small>{t('skinPrize')}</small>}</span></li>)}</ul>
+        <ul>{PRIZE.map((item) => <li key={item.kind}><GiftArt item={item} /><span><strong>{giftText(item, t)}</strong>{item.kind === 'boost' && <small>{t('boost_championText')}</small>}</span></li>)}</ul>
+        <div className="ph-arena-skin"><GiftArt item={CHAMPION_SKIN} /><div><strong>{giftText(CHAMPION_SKIN, t)}</strong><small>{t('skinFrom_champion')}</small>{feats && <SkinWins id="champion" wins={feats.champion} />}</div></div>
         <p className="ph-note">{t('weekPrizeNote')}</p>
         {data?.champion && <p className="ph-arena-champion"><Icon name="champion" size={36} /><span>{t('lastChampion')}: <strong>{data.champion.nick}</strong> ({num(data.champion.points)} {t('points')})</span></p>}
       </section>

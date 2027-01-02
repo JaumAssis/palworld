@@ -111,6 +111,7 @@ export default function Room({ engine, game, party, state }) {
   const why = engine.whyNot(foe)
   const pal = game.team.find((one) => one.id === game.active)
   const cost = foe.which === 'boss' ? 1 : foe.which === 'dungeon' ? costOf(foe.n) : 0
+  const again = foe.which === 'dungeon' ? game.dungeon.again : 0 // quem já entrou hoje paga Dogecoins
   const waiting = members.some((member) => member.why || (!member.host && !member.ready))
   const free = PARTY_MAX - 1 - members.length
   const stateOf = (member) => t(member.why ? `other_${member.why}` : member.host ? 'roomLeads' : member.ready ? 'roomReady' : 'roomNotReady')
@@ -119,7 +120,7 @@ export default function Room({ engine, game, party, state }) {
   const blocked = why ? `${t(why)}${why === 'foeLevel' ? `: ${foeOf(foe).level}` : ''}` : null
   return (
     <>
-      <p className="ph-card"><strong><RoomFoe foe={foe} /></strong><br />{cost > 0 ? <><Icon name="token" size={18} /> {t('roomCost').replace('{n}', cost)}</> : t('roomFree')}</p>
+      <p className="ph-card"><strong><RoomFoe foe={foe} /></strong><br />{cost > 0 ? <><Icon name="token" size={18} /> {t('roomCost').replace('{n}', cost)}</> : t('roomFree')}{again > 0 && <><br /><Icon name="doge" size={18} /> {t('roomAgain').replace('{n}', again.toLocaleString(t('locale')))}</>}</p>
       <ul className="ph-seats">
         <Seat nick={game.nick || t(game.trainer)} level={game.level} trainer={game.trainer} look={game.look} pal={pal} host={host} bad={Boolean(why)} state={blocked ?? t(host ? 'roomLeads' : ready ? 'roomReady' : 'roomNotReady')} />
         {members.map((member) => <Seat key={member.nick} {...member} pal={member.live} bad={Boolean(member.why)} state={stateOf(member)} onKick={host && !busy ? party.kick : undefined} />)}

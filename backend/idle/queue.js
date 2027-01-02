@@ -5,6 +5,7 @@
 // luta, os Pals do tabuleiro. A fila fica na memória; no banco, só os pontos, a conta de vitórias e derrotas e as últimas partidas de cada
 // pessoa.
 const crypto = require('crypto');
+const { createFeats } = require('./feats');
 const { createPvpCounts } = require('./pvpCounts');
 const { dayNow } = require('./ranking');
 
@@ -21,8 +22,9 @@ const load = (name) => import(`../../frontend/src/idle/${name}.js`);
 
 function createQueue(db, banOf, needsCheck = () => false) {
   const missions = createPvpCounts(db);
+  const feats = createFeats(db);
   let rules = null;
-  Promise.all(['balance', 'duelRules', 'arenaRules', 'sky'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); }, (err) => console.error('[idle] fila do PvP desligada:', err.message));
+  Promise.all(['balance', 'duelRules', 'arenaRules', 'sky', 'orbRules'].map(load)).then((parts) => { rules = Object.assign({}, ...parts); }, (err) => console.error('[idle] fila do PvP desligada:', err.message));
 
   const saveOf = db.prepare('SELECT data FROM idle_saves WHERE player_id = ?').pluck();
   const nickOf = db.prepare('SELECT nick FROM idle_nicks WHERE player_id = ?').pluck();
@@ -92,6 +94,7 @@ function createQueue(db, banOf, needsCheck = () => false) {
       return { won, ...score(id, sides[1 - side].id, points, won) };
     }))();
     sides.forEach(({ id }, side) => missions.note(id, setup, side, end));
+    if (counts && sides[winner]) feats.noteDuel(sides[winner].id, setup, winner); // só as que valem pontos, para dois amigos não ficarem se revezando
     sides.forEach(({ id }, side) => send(id, 'fight', { setup, side, counts, foe: sides[1 - side].nick, ...results[side] }));
   }
 
@@ -136,13 +139,15 @@ function createQueue(db, banOf, needsCheck = () => false) {
       here.set(id, socket);
       return {};
     },
-    // auto: a pessoa deixou a fila ligada e volta para ela sozinha.
+    // auto: a pessoa deixou a fila ligada e volta para ela sozinha. É do VIP.
     join(id, { auto }) {
       if (!rules) fail('offline');
       if (needsCheck(id)) fail('human_needed'); // suspects.js
       const nick = nickOf.get(id);
       if (!nick || ratingOf.get(id) === undefined) fail('arena_not_ready');
-      if (rules.boardOf(readSave(id)).length === 0) fail('arena_empty');
+      const save = readSave(id);
+      if (auto === true && !rules.isVip({ vip: save.vip ?? 0 }, Date.now())) fail('vip_needed');
+      if (rules.boardOf(save).length === 0) fail('arena_empty');
       enqueue({ id, nick, auto: auto === true, since: queue.get(id)?.since ?? Date.now() });
       return { count: queue.size };
     },

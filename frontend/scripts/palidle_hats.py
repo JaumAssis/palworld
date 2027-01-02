@@ -1273,6 +1273,233 @@ def maid(h):
         f.part(f.ell(0, 5, 2, 2), BLACK, tone=3)
 
 
+# ---------------------------------------------------------------- as skins do VIP
+def tycoon(h):
+    """Cartola preta alta, com fita, fivela e fio de ouro."""
+    f = h.f
+    h.brim(BLACK, 7.2, 14.4, 15, 3.4)
+    f.flat(f.arc(8.2, h.wide(14, 14.6), 2.4, 1) & (f.px[..., 3] > 0), GOLD[3])
+    lean = -1.5 if h.side else 0
+    f.part(f.poly((-8, 6.6), (-9.6 + lean, -12), (9.6 + lean, -12), (8, 6.6)) | f.ell(0, 6.6, 8, 1.8), BLACK, tone=2, slope=0.4)
+    f.part(f.ell(lean, -12, 9.6, 2), BLACK, tone=4)
+    f.body(f.arc(1.6, 8.4, 1.8, 3.6), GOLD, tone=3)
+    f.flat(f.rect(-7 + lean * 0.5, -9, -5.6 + lean * 0.5, 0), BLACK[4])
+    if not h.back:
+        x = h.wide(0, 7)
+        f.part(f.poly((x, -1.4), (x + 3.4, 3.6), (x, 8.6), (x - 3.4, 3.6)), ramp('#5c1c8c', '#8c3cc8', '#bc74f0', '#e0b4fc', '#ffffff'), tone=3)
+    if h.front:
+        f.flat(f.ell(3, 15, 4) & ~f.ell(3, 15, 3), GOLD[3])
+        f.flat(f.line((6.8, 16), (8, 21), w=0.8), GOLD[2])
+
+
+def neon(h):
+    """Fone de ouvido com orelhas de Pal acesas e uma viseira de luz."""
+    cyan, pink = CYAN, ramp('#8c1464', '#d02890', '#fc5cc0', '#fca4e0', '#ffffff')
+    h.ears(DARK, 6.2, 0.4, 8, 11, 2.4, inner=cyan)
+    f = h.f
+    visor(h, BLACK, cyan, None, pink)
+    if h.side:
+        f.part(f.poly((-3.4, -1.4), (0.6, -1.4), (1.4, 9), (-2.6, 9)), DARK, tone=2)
+        f.part(f.ell(-1.4, 12.6, 5, 5.6), DARK, tone=3)
+        f.part(f.ell(-1.4, 12.6, 3, 3.6), cyan, tone=3)
+        return
+    hairband(h, DARK)
+    for s in (1, -1):
+        f.part(f.ell(s * 11, 12.6, 2.8, 5.4), DARK, tone=3)
+        f.flat(f.ell(s * 12, 12.6, 1, 3.4), cyan[2])
+
+
+# ---------------------------------------------------------------- as skins de cada elemento
+def jewel(h, colors, y=6.6, a=2, b=2.6):
+    """A pedra do meio da testa; de costas não se vê."""
+    if not h.back:
+        h.gem(colors, y, a, b, f=h.wide(0, 9.6))
+
+
+def around(h, count, front, side, y, sag=2.2):
+    """Pontos em volta da testa, da beirada para o meio: (x, y, de -1 a 1)."""
+    half = h.wide(front, side)
+    for k in sorted(np.linspace(-0.92, 0.92, count), key=lambda v: -abs(v)):
+        yield half * k, y + sag * math.sqrt(1 - k * k), k
+
+
+def skin_normal(h):
+    """Capuz de pelo com orelhas redondas e uma estrela de ouro."""
+    fur = T('#e0b888')
+    h.ears(fur, 7.6, 0.5, 8, 8, 2, round_=True, inner=ramp('#8c5444', '#b87460', '#f0b8a0', '#f8d0b8', '#fce4d4'))
+    h.hood(fur, low=21, face=(8, 9.6, 23))
+    f = h.f
+    for x in np.arange(-10, 11, 4):
+        f.flat(f.poly((x - 1.2, 1.4), (x + 1.2, 1.4), (x, 4.4)) & (f.px[..., 3] > 0), fur[3])
+    if not h.back:
+        x = h.wide(0, 9.2)
+        f.part(f.poly(*[(x + math.cos(a) * r, 6.2 + math.sin(a) * r) for a, r in ((-math.pi / 2 + n * math.pi / 5, 3.6 if n % 2 == 0 else 1.6) for n in range(10))]), GOLD, tone=3)
+
+
+def skin_grass(h):
+    """Coroa de folhas com galhos e uma flor."""
+    bark, leaf = T('#9c6c40'), T('#78c048')
+    for s in (1, -1):
+        x, near = h.spot(s * 6.6, 0)
+        layer = h.b if h.side and near < 0 else h.f
+        x += 3 if layer is h.b else 0
+        way = (1 if x > 0 else -1) if not h.side else -1
+        horn = layer.line((x, 3), (x + 2.6 * way, -4), (x + 2 * way, -10), (x + 5 * way, -15), w=2.2) | layer.line((x + 2.4 * way, -4), (x + 7.6 * way, -7), (x + 8.4 * way, -11), w=1.9) | layer.line((x + 2 * way, -9), (x - 1.6 * way, -13), w=1.7)
+        layer.part(horn, bark, tone=3)
+        for dx, dy in ((5 * way, -15), (8.4 * way, -11), (-1.6 * way, -13)):
+            layer.part(layer.ell(x + dx, dy, 2, 1.6), leaf, tone=3)
+    f = h.f
+    for x, y, k in around(h, 5, 9.6, 11, 4.6):
+        f.part(f.poly((x - 3, y + 2.4), (x - 3.4 + k, y - 1.6), (x + k * 4, y - 6.4), (x + 3.4 + k, y - 1.6), (x + 3, y + 2.4), (x, y + 3.4)), leaf, tone=2 if abs(k) > 0.5 else 3)
+        f.flat(f.line((x, y + 1.6), (x + k * 1.6, y - 3), w=0.7), leaf[1])
+    if not h.back:
+        x = h.wide(0, 8.6)
+        for n in range(5):
+            a = n * 2 * math.pi / 5 - math.pi / 2
+            f.part(f.ell(x + 2.6 * math.cos(a), 5.6 + 2.6 * math.sin(a), 1.9), ramp('#a04070', '#d868a0', '#f8a8cc', '#fcd0e4', '#ffffff'), tone=3)
+        f.flat(f.ell(x, 5.6, 1.5), GOLD[3])
+
+
+def skin_ground(h):
+    """Elmo de pedra com dois chifres grossos e rachaduras de lava."""
+    rock, lava = ramp('#4c4038', '#6c6054', '#94887a', '#b8ac9c', '#dcd0c0'), ramp('#b84010', '#e06018', '#fc9c30', '#fcc858', '#fcf0b0')
+    for s in (1, -1):
+        x, near = h.spot(s * 9.4, 0)
+        layer = h.b if h.side and near < 0 else h.f
+        x += 3 if layer is h.b else 0
+        way = (1 if x > 0 else -1) if not h.side else -1
+        shape = layer.poly((x - 2.4 * way, 6), (x + 3 * way, 8), (x + 8.4 * way, 4), (x + 9 * way, -6), (x + 5.6 * way, -3), (x + 2 * way, -1))
+        layer.part(shape, ramp('#5c4030', '#8c6848', '#c49c70', '#e4c898', '#f8ecc8'), tone=2)
+        for k in (0, 1):
+            layer.flat(layer.line((x + (3 + k * 2.6) * way, 7.4 - k * 1.6), (x + (3.2 + k * 1.6) * way, 0.6 - k * 1.4), w=0.9) & shape, T('#8c6848')[1])
+    h.dome(rock, top=-4, low=8, front=11, side=12.4, sag=2.4)
+    f = h.f
+    solid = f.px[..., 3] > 0
+    for points in (((-9, 1), (-5, 3), (-4, 6.4)), ((9, 0), (5.4, 1.6), (5, 5.6), (2.6, 7.6)), ((-2, -3.6), (0, -0.6), (-1, 2.4))):
+        f.flat(f.line(*points, w=1.3) & solid, lava[1])
+        f.flat(f.line(*points, w=0.6) & solid, lava[3])
+    h.band(rock, 7.4, 10.8, 12.2, 2.6, 2.4, tone=3)
+    jewel(h, lava, 8)
+
+
+def skin_water(h):
+    """Tiara de ondas, com barbatanas dos lados e uma pérola."""
+    sea, foam = T('#2c9cd8'), ramp('#5c98b8', '#98ccdc', '#ccf0f4', '#ecfcfc', '#ffffff')
+    for s in (1, -1):
+        x, near = h.spot(s * 10.4, -1)
+        layer = h.b if h.side and near < 0 else h.f
+        x += 2.6 if layer is h.b else 0
+        way = (1 if x > 0 else -1) if not h.side else -1
+        fin = layer.poly((x - way, 14), (x - way, 5), (x + 7.6 * way, -2), (x + 5.4 * way, 4), (x + 8.4 * way, 6), (x + 5.4 * way, 9.6), (x + 6.4 * way, 13.4), (x + 2 * way, 14))
+        layer.part(fin, sea, tone=3)
+        for dx, dy in ((6.4, 0), (6.8, 6.4), (5, 12)):
+            layer.flat(layer.line((x, 9), (x + dx * way, dy), w=0.8) & fin, sea[1])
+    f = h.f
+    for x, y, k in around(h, 5, 9.4, 10.8, 5):
+        tall = 10 - 5 * abs(k)
+        wave = f.poly((x - 3, y + 1.4), (x - 2.6, y - tall * 0.5), (x - 0.4, y - tall), (x + 2.8, y - tall * 0.9), (x + 1.2, y - tall * 0.62), (x + 3, y - tall * 0.2), (x + 3, y + 1.4))
+        f.part(wave, sea, tone=3)
+        f.body(wave & f.above(y - tall * 0.68), foam, tone=3, rim=False)
+    h.band(foam, 5, 9.6, 11, 2.6, 2.2, tone=3)
+    if not h.back:
+        f.part(f.ell(h.wide(0, 9.4), 8, 2.1), foam, 'ball')
+
+
+def skin_electric(h):
+    """Faixa preta com raios que sobem da testa."""
+    bolt = ramp('#986810', '#d8a018', '#fcd030', '#fcec7c', '#ffffe0')
+    f = h.f
+    for x, y, k in around(h, 3, 8.6, 9.6, 4.6):
+        tall, way = 19 - 7 * abs(k), 1 if k >= 0 else -1
+        lean, s = k * 7, 1.25
+        f.part(f.poly((x - 1 * way * s, y + 1), (x + 0.4 * way * s + lean * 0.3, y - tall * 0.36), (x - 2.8 * way * s + lean * 0.3, y - tall * 0.36), (x - 1 * way * s + lean, y - tall), (x + 2.8 * way * s + lean, y - tall), (x + 1.2 * way * s + lean * 0.6, y - tall * 0.58), (x + 3.8 * way * s + lean * 0.5, y - tall * 0.58)), bolt, tone=3)
+    h.band(BLACK, 4.6, 9.8, 11.2, 3.4, 2.2, tone=2)
+    for x, y, k in around(h, 4, 9, 10.4, 4.6):
+        f.flat(f.ell(x, y + 1.8, 0.8), bolt[3])
+    jewel(h, bolt, 8)
+
+
+def skin_fire(h):
+    """Coroa de chamas, da brasa da testa até as pontas."""
+    red, hot, glow = T('#d83820'), T('#f88828'), ramp('#e88020', '#f8b030', '#fcdc58', '#fcf0a0', '#ffffff')
+    f = h.f
+    for layer, back in ((h.b, True), (f, False)):
+        for x, y, k in around(h, 6 if back else 5, 10, 11.4, 1 if back else 4.8, -2 if back else 2.2):
+            tall = (17 if back else 15) - 7 * abs(k)
+            lean = k * 5 - (3 if h.side else 0)
+            flame = lambda s, top: layer.poly((x - 3.4 * s, y + 1.4), (x - 3.8 * s + lean * 0.2, y - top * 0.34), (x - 1.2 * s + lean * 0.5, y - top * 0.58), (x + lean, y - top), (x + 1.8 * s + lean * 0.6, y - top * 0.56), (x + 3.6 * s + lean * 0.2, y - top * 0.3), (x + 3.4 * s, y + 1.4))
+            layer.part(flame(1, tall), red, tone=2)
+            layer.body(flame(0.66, tall * 0.68), hot, tone=3, rim=False)
+            layer.flat(flame(0.34, tall * 0.4), glow[2])
+    h.band(ramp('#2c1418', '#4c2024', '#743430', '#a45440', '#d08c60'), 4.8, 9.8, 11.2, 2.8, 2.2, tone=2)
+    jewel(h, glow, 7.4)
+
+
+def skin_ice(h):
+    """Coroa de cristais de gelo."""
+    ice = ramp('#4c7cb8', '#7cb4e0', '#b0dcf8', '#dcf4fc', '#ffffff')
+    f = h.f
+    for x, y, k in around(h, 7, 9.8, 11.2, 4.8):
+        tall = (17 if abs(k) < 0.1 else 12) - 5 * abs(k)
+        lean, w = k * 5, 2.4
+        crystal = f.poly((x - w, y + 1), (x - w * 1.1 + lean * 0.7, y - tall * 0.7), (x + lean, y - tall), (x + w * 1.1 + lean * 0.7, y - tall * 0.7), (x + w, y + 1))
+        f.part(crystal, ice, tone=2)
+        f.flat(f.poly((x - w * 0.5, y), (x - w * 0.6 + lean * 0.7, y - tall * 0.66), (x + lean, y - tall * 0.86), (x + lean * 0.5, y)) & crystal, ice[3])
+        f.flat(f.line((x + lean * 0.1, y - 1), (x + lean * 0.68, y - tall * 0.7), w=0.6), ice[4])
+    h.band(SILVER, 4.8, 9.6, 11, 2.4, 2.2, tone=3)
+    jewel(h, ramp('#1c50a0', '#2c78d0', '#58b0f4', '#a4dcfc', '#ffffff'), 7.2)
+
+
+def skin_dark(h):
+    """Capuz da noite, de ponta caída, com uma lua na testa."""
+    night, moon = ramp('#0c0818', '#181030', '#2c2050', '#443474', '#6c54a4'), ramp('#7c3cc0', '#a864e8', '#d0a0fc', '#ecd4fc', '#ffffff')
+    f = h.f
+    tip = f.poly((-10, 2), (-5, -9), (2, -13), (9, -11), (5, -7), (9, 2)) if not h.side else f.poly((-11, 6), (-16, -6), (-22, -5), (-16, -12), (-6, -9), (8, 1))
+    h.hood(night, top=-5, low=23.5, front=12.4, side=13.4, face=(7.8, 9, 24), shape=tip)
+    if not h.back:
+        rim = h.hole(9.2, 7.6, 25) & ~h.hole(7.8, 9, 24) & (f.px[..., 3] > 0)
+        f.flat(rim, moon[0])
+        x = h.wide(0, 8)
+        f.part(f.ell(x, 3, 3.2) & ~f.ell(x + 1.7, 2.2, 2.7), moon, tone=3)
+    for x, y in ((-7, -1), (6.6, -4), (-3.6, -5.4), (8.6, 2.6)):
+        f.flat(f.ell(x, y, 0.7) & (f.px[..., 3] > 0), moon[2])
+
+
+def skin_dragon(h):
+    """Cabeça de dragão: chifres de ouro, escamas e a viseira do focinho."""
+    scale, horn = T('#a83478'), ramp('#8c5c1c', '#c48c2c', '#f0c450', '#fce490', '#fffce0')
+    for s in (1, -1):
+        x, near = h.spot(s * 6.6, -1)
+        layer = h.b if h.side and near < 0 else h.f
+        x += 3 if layer is h.b else 0
+        way = (1 if x > 0 else -1) if not h.side else -1
+        shape = layer.poly((x - 2.4 * way, 3), (x + 2.6 * way, 4.6), (x + 6.6 * way, -2), (x + 7 * way, -9), (x + 11 * way, -16), (x + 3.4 * way, -11), (x + 1.6 * way, -4))
+        layer.part(shape, horn, tone=2)
+        for k in range(3):
+            layer.flat(layer.line((x + (0.6 + k * 1.3) * way, -1 - k * 3.4), (x + (6 + k * 0.6) * way, 0.6 - k * 3.4), w=0.8) & shape, horn[1])
+        x, near = h.spot(s * 11, -2)
+        if not (h.side and near < 0):
+            way = (1 if x > 0 else -1) if not h.side else -1
+            h.f.part(h.f.poly((x - way, 5), (x + 7 * way, 1), (x + 5 * way, 7), (x + 7 * way, 11), (x - way, 13)), T('#e070a8'), tone=3)
+    h.dome(scale, top=-4, low=8.4, front=11, side=12.4, sag=2.4)
+    f = h.f
+    solid = f.px[..., 3] > 0
+    for row, y in enumerate((-0.4, 2.6, 5.6)):
+        for x in np.arange(-12 + (row % 2) * 2, 13, 4):
+            f.flat((f.ell(x, y, 2, 1.9) & ~f.ell(x, y - 0.9, 2.1, 1.9)) & solid, scale[1])
+    for y, tall in ((-4.6, 4.6), (-3, 3.4)):
+        if not h.side:
+            continue
+        x = -4 if y < -4 else 2
+        f.part(f.poly((x - 2.4, y + 2.4), (x - 3, y - tall), (x + 2.2, y + 2)), horn, tone=3)
+    if h.front:
+        f.part(f.poly((-5, 6.6), (0, 2.6), (5, 6.6), (1.4, 12.4), (0, 13.6), (-1.4, 12.4)), horn, tone=3)
+        f.part(f.poly((0, 5), (1.8, 7.6), (0, 10.4), (-1.8, 7.6)), T('#e070a8'), tone=3)
+    elif h.side:
+        f.part(f.poly((6, 4), (10.4, 5), (13.8, 11.4), (11.6, 12), (7, 9.4)), horn, tone=3)
+    h.band(horn, 8, 10.8, 12.2, 1.8, 2.4, tone=2)
+
+
 # id da peça: (desenho, opções). cut: apaga o cabelo acima desta linha, para chapéus de copa mais estreita que a cabeça.
 # mane: pinta o que sobra do cabelo com estes tons, para o disfarce não deixar ver o cabelo de baixo.
 def tint(colors):
@@ -1298,7 +1525,9 @@ HATS = {
     'marcus_hat': (marcus, {'mane': tint(T('#d4a850'))}), 'victor_hat': (victor, {'mane': tint(ramp('#4c4c5c', '#84848f', '#c4c4cc', '#ececf0', '#ffffff'))}),
     'lily_hat': (lily, {'mane': tint(T('#d0e4d8'))}), 'bjorn_hat': (bjorn, {'mane': tint(ramp('#6c7894', '#a4b0c8', '#d8e0ec', '#f4f8fc', '#ffffff'))}),
     'saya_hat': (saya, {'mane': tint(T('#5454b4'))}), 'zoe_hat': (zoe, {'mane': tint(T('#f490a8'))}), 'auri_hat': (auri, {'mane': tint(T('#58a8cc'))}), 'zenara_hat': (zenara, {'mane': tint(T('#c0b0a0'))}),
-    'skin_champion': (laurel, {}), 'skin_maid': (maid, {}), 'axel_hat': (axel, {}), 'splatterina_hat': (splatterina, {}), 'eye_of_cthulhu_mask': (cthulhu, {}), 'moon_lord_mask': (moon_lord, {}),
+    'skin_normal': (skin_normal, {}), 'skin_grass': (skin_grass, {}), 'skin_ground': (skin_ground, {}), 'skin_water': (skin_water, {}), 'skin_electric': (skin_electric, {}),
+    'skin_fire': (skin_fire, {}), 'skin_ice': (skin_ice, {}), 'skin_dark': (skin_dark, {}), 'skin_dragon': (skin_dragon, {}),
+    'skin_tycoon': (tycoon, {'cut': 7}), 'skin_neon': (neon, {}), 'skin_champion': (laurel, {}), 'skin_maid': (maid, {}), 'axel_hat': (axel, {}), 'splatterina_hat': (splatterina, {}), 'eye_of_cthulhu_mask': (cthulhu, {}), 'moon_lord_mask': (moon_lord, {}),
 }
 
 

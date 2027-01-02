@@ -21,6 +21,7 @@ import PalSprite from './PalSprite'
 import Resources from './Resources'
 import Sacrifice from './Sacrifice'
 import SellPals from './SellPals'
+import SkinOver from './SkinOver'
 import SkinPicker from './SkinPicker'
 import PalFilter from './PalFilter'
 import PotionIcon from './PotionIcon'
@@ -259,7 +260,8 @@ export default function Inventory({ engine, game, market, onInfo }) {
         {open === 'incubator' && <Incubator engine={engine} game={game} />}
         {open === 'bless' && <Bless engine={engine} game={game} />}
         {open === 'sacrifice' && <Sacrifice engine={engine} game={game} />}
-        {open === 'skins' && <SkinPicker owned={game.skins} worn={game.look.costume} trainer={game.trainer} onChoose={engine.setSkin} />}
+        {open === 'skins' && <SkinPicker owned={game.closet} worn={game.look.costume} trainer={game.trainer} onChoose={engine.setSkin} />}
+        {open === 'skins' && game.closet.length > 0 && <SkinOver engine={engine} game={game} />}
         {open === 'statue' && <Statue engine={engine} game={game} />}
         {open === 'pals' && <Pals engine={engine} game={game} market={market} locked onInfo={onInfo} />}
       </>

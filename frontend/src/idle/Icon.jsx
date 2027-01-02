@@ -46,6 +46,7 @@ const ICONS = {
   sand: ['pppppppppp', '.oooooooo.', '..pppppp..', '...oooo...', '..pppp....', '...ooo....', '....pp....', '....oo....', '.....p....', '..........'],
   bloom: ['...kkkk...', '.kkkrrkkk.', 'krrkrrkrrk', 'krrryyrrrk', '.kkryyrkk.', '.krrkkrrk.', '.krrkgkrk.', '..kk.gkk..', '....gg....', '.....g....'],
   rainbow: ['..........', '..kkkkkk..', '.krrrrrrk.', 'krryyyyrrk', 'kryggggyrk', 'kryg..gyrk', 'kryg..gyrk', 'wwww..wwww', 'wwww..wwww', '..........'],
+  lucky: ['....kk....', '...kyyk...', 'kkkkyykkkk', 'kyAAyyyyyk', '.kyAyyyyk.', '..kyyyyk..', '..kyyyyk..', '.kyyyyyyk.', '.kyykkyyk.', '.kkk..kkk.'],
   phone: ['.kkkkkkkk.', '.kllllllk.', '.klbbbblk.', '.klbbbblk.', '.klbbbblk.', '.klbbbblk.', '.klbbbblk.', '.kllllllk.', '.kllkkllk.', '.kkkkkkkk.'],
   more: ['..........', '.ww.ww.ww.', '.ww.ww.ww.', '..........', '.ww.ww.ww.', '.ww.ww.ww.', '..........', '.ww.ww.ww.', '.ww.ww.ww.', '..........'],
   moon: ['...kkkk...', '..kAAk....', '.kAAk.....', 'kAAAk.....', 'kAAAk.....', 'kAAAAk...k', 'kyAAAAkkAk', '.kyAAAAAk.', '..kyyyyk..', '...kkkk...'],

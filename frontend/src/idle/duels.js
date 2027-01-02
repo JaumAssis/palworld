@@ -11,8 +11,8 @@ const REST = 20000 // entre uma partida e a próxima busca, na fila automática
 const RETRY = 30000 // depois de um erro, na fila automática
 const NEWS_TIME = 8000 // quanto o aviso do celular fica
 const LATE = 30000 // com a aba escondida, a luta não anda: passado este tempo além do fim, vira aviso
-const ERRORS = { too_many_requests: 'tooFast', arena_empty: 'arena_empty', arena_not_ready: 'arena_not_ready', duel_gone: 'duelGone', banned: 'banned', human_needed: 'human_needed' }
-const STOPS = ['arena_empty', 'banned', 'human_needed'] // tentar de novo não resolveria
+const ERRORS = { too_many_requests: 'tooFast', arena_empty: 'arena_empty', arena_not_ready: 'arena_not_ready', duel_gone: 'duelGone', banned: 'banned', human_needed: 'human_needed', vip_needed: 'autoVip' }
+const STOPS = ['arena_empty', 'banned', 'human_needed', 'vip_needed'] // tentar de novo não resolveria
 
 export function createDuels(socket, onSync) {
   const listeners = new Set()

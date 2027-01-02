@@ -11,6 +11,10 @@ const PER_FLOOR = 10 // Pals a mais a cada andar: 10, 20, 30... até o chefe, e 
 // Até onde descer, e quantas fichas de chefe a entrada custa.
 export const GOALS = [10, 20, 30, 40, 50, 60, DEPTH]
 export const costOf = (goal) => goal / BLOCK
+// A primeira entrada do dia não pede mais nada. As outras custam Dogecoins também, cada uma mais que a anterior: sempre acima do que uma descida
+// inteira devolve nos baús, para ela não se pagar. n: qual das entradas a mais é.
+export const AGAIN = 50
+export const againCost = (n) => AGAIN * n
 
 // Nível dos chefes, um por dezena. O primeiro número é onde o andar 1 começa.
 const LEVELS = [3, 40, 128, 216, 392, 568, 744, 986, 1228, 1470, 2000]
@@ -111,15 +115,16 @@ export const chestOf = (floor) => CHESTS[floor / BLOCK - 1]
 export const TITLES = [{ id: 'explorer', at: 20 }, { id: 'pathfinder', at: 60 }, { id: 'lord', at: DEPTH }]
 export const titlesOf = (record) => TITLES.filter(({ at }) => record >= at)
 
-// Progresso salvo. day: último dia em que entrou; week, best e time: o melhor andar da semana e em quantos segundos;
+// Progresso salvo. day: último dia em que entrou; again: quantas vezes entrou de novo nele; week, best e time: o melhor andar da semana e em quantos segundos;
 // record: o mais fundo de todos; run: a descida em andamento.
-export const newDungeon = () => ({ day: 0, week: 0, best: 0, time: 0, record: 0, run: null })
+export const newDungeon = () => ({ day: 0, again: 0, week: 0, best: 0, time: 0, record: 0, run: null })
 export function loadDungeon(raw, now) {
   const int = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : lo)
   const today = claimDayOf(now)
   const run = raw?.run
   return {
     day: int(raw?.day, 0, today), // se o relógio do aparelho estava adiantado, a entrada não fica presa
+    again: int(raw?.again, 0, 1000),
     week: int(raw?.week, 0, 1e6),
     best: int(raw?.best, 0, DEPTH),
     time: int(raw?.time, 0, 1e7),

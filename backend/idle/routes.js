@@ -11,6 +11,7 @@ const { createRanking } = require('./ranking');
 const { createSupportRouter } = require('./support');
 const { createArena } = require('./arena');
 const { createColosseum } = require('./colosseum');
+const { createFeats } = require('./feats');
 const { createGuilds } = require('./guilds');
 const { createMarket } = require('./market');
 const { createGuard } = require('./guard');
@@ -20,6 +21,7 @@ const { createNotices } = require('./notices');
 const { BUILD } = require('./build');
 const { createPvpCounts } = require('./pvpCounts');
 const { createVotes } = require('./idlehub');
+const { createPay } = require('./pay');
 const { createSuspects } = require('./suspects');
 const { createHuman } = require('../auth/human');
 const { cleanNick, nickKey } = require('./nicks');
@@ -34,7 +36,8 @@ const DEPTH = 100; // andares das Masmorras; igual ao de frontend/src/idle/dunge
 const EGG_KINDS = 40; // ovos diferentes
 const NEST_MAX = 4; // vagas da incubadora; igual ao de frontend/src/idle/eggRules.js
 const EFFIGY_KINDS = 20;
-const SKINS_MAX = 50;
+const SKINS_MAX = 200;
+const GOODS = 100; // itens da loja de Orbes (frontend/src/idle/orbRules.js), com folga
 const CELLS = 15; // casas do tabuleiro do PvP
 const MOVE_SLOTS = 3;
 const LEVEL_MAX = 99999; // igual ao de frontend/src/idle/balance.js
@@ -81,6 +84,10 @@ function cleanSave(raw) {
     coins: int(raw.coins, 0, 1e12),
     doge: int(raw.doge, 0, 1e12),
     orbs: int(raw.orbs, 0, 1e9), // Orbes de Dragão Valiosos; guard.js decide quantos são
+    orders: map(raw.orders, (n) => int(n, 0, 1e6), GOODS), // compras da loja de Orbes: item -> quantas vezes. guard.js confere
+    supply: int(raw.supply, 0, 1e6), // a última semana em que o pacote semanal foi comprado
+    vip: int(raw.vip, 0, 1e14), // até quando o VIP vale; guard.js decide
+    sure: { time: int(raw.sure?.time, 0, 3600), n: int(raw.sure?.n, 0, 1e6) }, // a garantia do boost de Lucky (orbRules.js); guard.js confere
     boosts: map(raw.boosts, (n) => int(n, 0, 1e12)), // segundos que restam, sem limite
     defeated: int(raw.defeated, 0, 1e9),
     auto: raw.auto === true,
@@ -116,7 +123,7 @@ function cleanSave(raw) {
     // Masmorras: a última entrada, o melhor andar da semana (é o que vai para o ranking), o recorde e a descida em andamento.
     ...(isObject(raw.dungeon) && {
       dungeon: {
-        day: int(raw.dungeon.day, 0, 1e6), week: int(raw.dungeon.week, 0, 1e6), best: int(raw.dungeon.best, 0, DEPTH), time: int(raw.dungeon.time, 0, 1e7), record: int(raw.dungeon.record, 0, DEPTH),
+        day: int(raw.dungeon.day, 0, 1e6), again: int(raw.dungeon.again, 0, 1000), week: int(raw.dungeon.week, 0, 1e6), best: int(raw.dungeon.best, 0, DEPTH), time: int(raw.dungeon.time, 0, 1e7), record: int(raw.dungeon.record, 0, DEPTH),
         run: isObject(raw.dungeon.run) ? Object.fromEntries(['day', 'goal', 'floor', 'kills', 'time'].map((key) => [key, int(raw.dungeon.run[key], 0, 1e7)])) : null
       }
     }),
@@ -311,12 +318,18 @@ function createIdleRouter(db, guard = createGuard(db), human = createHuman()) {
   router.use('/support', support.router);
 
   const ranking = createRanking(db);
+  const pay = createPay(db); // a venda de Orbes
+  router.use('/pay', pay.router);
+  router.payNotice = pay.notice; // o aviso do Mercado Pago não tem conta nem login (server.js)
+  router.payWatch = pay.watch;
+  router.get('/votes', (req, res) => res.json(votes.totalsOf(req.playerId))); // para a janela do voto
   router.get('/ranking', (req, res) => res.json(ranking(req.playerId)));
 
   const arena = createArena(db, banOf);
   router.use(arena.router);
   const colosseum = createColosseum(db, banOf, suspects.needs);
   router.use(colosseum.router);
+  router.use(createFeats(db).router);
   router.attachColosseum = colosseum.attach; // a fila e as partidas da Arena, por socket (server.js)
   router.use('/market', createMarket(db));
 

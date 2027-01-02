@@ -1,12 +1,13 @@
 import { eggName, gearName } from './gearText'
 import { thiefLoss } from './raidRules'
+import { skinName } from './skinText'
 import { PAL_NAMES, SPHERE_NAMES, talentText } from './strings'
 
 // Um item de presente por extenso. t é o do useIdleText.
 export function giftText({ kind, id, amount, species, level, lucky, made, iv, plus, rare, pt, en, icon, until, times }, t) {
   if (kind === 'title' && icon) return `${t('chatBadge')}: ${t('locale').startsWith('pt') ? pt : en}. ${t('badgeWhere')}`
   if (kind === 'title') return `${t('title')}: ${t('locale').startsWith('pt') ? pt : en}. ${t('titleWhere')}`
-  if (kind === 'skin') return `${t('skinOne')}: ${t(`skin_${id}`)}`
+  if (kind === 'skin') return `${t('skinOne')}: ${skinName(id, t)}`
   if (kind === 'doge' && amount === 1) return '1 Dogecoin'
   if (kind === 'coins' || kind === 'doge') return `${amount} ${t(kind)}`
   if (kind === 'gear') return gearName(id, t)
